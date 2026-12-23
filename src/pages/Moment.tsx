@@ -63,7 +63,7 @@ export function Viewer({ all, start, close, changed }: { all: Moment[][]; start:
       <div className="over-v"><p className="bars" aria-hidden="true">{g.map((m, i) => <i key={m.id} data-past={i < pos[1]}>{i === pos[1] && <b key={x.id} style={{ animationPlayState: hold || !ready ? 'paused' : 'running' }} onAnimationEnd={() => step(1)} />}</i>)}</p>
         <div className="between"><A className="by" href={`/m/${x.author.handle}`}><Avatar who={x.author} size={36} /><span><b>@{x.author.handle}</b><small>{ago(x.created_at)}</small></span></A><button type="button" className="shut-v" onClick={() => dlg.current?.close()} aria-label="Fermer"><Icon n="x" /></button></div></div>
       <div className="under-v">{x.brand && <A href={`/salons/${x.brand}`}><b>{brandName(x.brand)}</b> {x.model}</A>}{x.line && <p>{x.line}</p>}
-        <p className="tools" onClickCapture={() => setHold(true)}>{(x.author.id === me?.id || me?.role === 'equipe') && <Remove run={async () => { const r = await box().remove([x.photo]); if (r.error) throw new Error('La photo n’a pas pu être effacée.'); await get(db.from('moments').delete().eq('id', x.id)); await changed(); dlg.current?.close(); }} />}{x.author.id !== me?.id && <Report kind="moments" id={x.id} path={`/m/${x.author.handle}`} />}</p></div>
+        <p className="tools" onClickCapture={() => setHold(true)}>{(x.author.id === me?.id || me?.team) && <Remove run={async () => { const r = await box().remove([x.photo]); if (r.error) throw new Error('La photo n’a pas pu être effacée.'); await get(db.from('moments').delete().eq('id', x.id)); await changed(); dlg.current?.close(); }} />}{x.author.id !== me?.id && <Report kind="moments" id={x.id} path={`/m/${x.author.handle}`} />}</p></div>
     </div></dialog>;
 }
 

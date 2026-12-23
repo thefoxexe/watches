@@ -79,7 +79,7 @@ function Write({ thread, parent, done, focus }: { thread: string; parent?: strin
 function Branch({ n, thread, load, deep = 0 }: { n: Node<Reply>; thread: string; load: () => Promise<unknown>; deep?: number }) {
   const { me, gate, list } = useApp(), [open, setOpen] = useState(false), hidden = list('blocks').includes(n.author.id);
   return <li className="branch"><By who={n.author} size={30}>{ago(n.created_at)}</By>{hidden ? <p className="mut">Réponse d’un membre masqué.</p> : <p className="body">{n.body}</p>}
-    <div className="tools"><Vote kind="reply_votes" id={n.id} n={n.votes} /><button type="button" className="text" onClick={() => gate('Créez un compte pour répondre') && setOpen(!open)}>Répondre</button>{me?.id === n.author.id || me?.role === 'equipe' ? <Remove run={async () => { await get(db.from('replies').delete().eq('id', n.id)); await load(); }} /> : <Report kind="replies" id={n.id} />}</div>
+    <div className="tools"><Vote kind="reply_votes" id={n.id} n={n.votes} /><button type="button" className="text" onClick={() => gate('Créez un compte pour répondre') && setOpen(!open)}>Répondre</button>{me?.id === n.author.id || me?.team ? <Remove run={async () => { await get(db.from('replies').delete().eq('id', n.id)); await load(); }} /> : <Report kind="replies" id={n.id} />}</div>
     {open && <Write focus thread={thread} parent={n.id} done={async () => { setOpen(false); await load(); }} />}
     {!!n.kids.length && <ul data-flat={deep > 3}>{n.kids.map((k) => <Branch key={k.id} n={k} thread={thread} load={load} deep={deep + 1} />)}</ul>}</li>;
 }
@@ -93,7 +93,7 @@ export function ThreadPage({ id }: { id: string }) {
     <A className="back" href={`/salons/${t.brand}`}><Icon n="left" />{brandName(t.brand)}</A>
     <article className="topic solo"><Vote kind="thread_votes" id={t.id} n={t.votes} /><div>
       <By who={t.author}>{ago(t.created_at)}</By><h1>{fr(t.title)}</h1>{t.photo && <img className="shot" src={photoUrl(t.photo)} alt={`Photo de @${t.author.handle}`} width={t.w!} height={t.h!} />}{t.body && <p className="body big">{t.body}</p>}
-      <p className="tools"><Share path={`/sujet/${id}`}>Partager</Share>{me?.id === t.author.id || me?.role === 'equipe' ? <Remove what="Supprimer le sujet" run={async () => { await get(db.from('threads').delete().eq('id', id)); if (t.photo) await db.storage.from('photos').remove([t.photo]); go(`/salons/${t.brand}`); }} /> : <Report kind="threads" id={id} />}</p></div></article>
+      <p className="tools"><Share path={`/sujet/${id}`}>Partager</Share>{me?.id === t.author.id || me?.team ? <Remove what="Supprimer le sujet" run={async () => { await get(db.from('threads').delete().eq('id', id)); if (t.photo) await db.storage.from('photos').remove([t.photo]); go(`/salons/${t.brand}`); }} /> : <Report kind="threads" id={id} />}</p></div></article>
     <Write thread={id} done={q.load} />
     <h2>{notes.length ? plural(notes.length, 'réponse') : 'Soyez la première réponse'}</h2>
     <ul className="notes">{tree(notes).map((n) => <Branch key={n.id} n={n} thread={id} load={q.load} />)}</ul>

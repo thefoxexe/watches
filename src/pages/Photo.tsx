@@ -11,7 +11,7 @@ export function PhotoPage({ id }: { id: string }) {
   const post = q.data?.[0]; useHead(post ? `${[brandName(post.brand), post.model].filter(Boolean).join(' ')}, photo de @${post.author.handle} | 10-10` : undefined, post?.caption || undefined);
   if (!q.data) return <Wait error={q.error} />;
   const [p, notes] = q.data; if (!p) return <Missing what="Cette photo" />;
-  const team = me?.role === 'equipe', blocked = list('blocks');
+  const team = me?.team, blocked = list('blocks');
   const send = async (e: FormEvent) => { e.preventDefault(); if (sending || !gate('Créez un compte pour commenter') || !body.trim()) return; setSending(true); if (await attempt(() => get(db.from('comments').insert({ post: id, body: body.trim() })))) { setBody(''); await q.load(); } setSending(false); };
   const remove = async () => { await get(db.from('posts').delete().eq('id', id)); await db.storage.from('photos').remove(slides(p).map((x) => x.p)); go(`/m/${p.author.handle}`); };
   return (

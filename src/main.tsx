@@ -41,7 +41,7 @@ function Page() {
     case 'publier': return member(<Publish />);
     case 'now': return member(<MomentPage />);
     case 'activite': return member(<Activity />);
-    case 'moderation': return member(me?.role === 'equipe' ? <Moderation /> : <Missing />);
+    case 'moderation': return member(me?.team ? <Moderation /> : <Missing />);
     case 'compte': return b === 'reglages' ? member(<Settings />) : b === 'mot-de-passe' ? member(<Account mode="mot-de-passe" />) : b === 'inscription' || b === 'oubli' ? <Account mode={b} /> : b ? <Missing /> : <Account mode="connexion" />;
     default: return <Missing />;
   }

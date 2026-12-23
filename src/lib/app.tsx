@@ -44,29 +44,31 @@ const NONE = () => Object.fromEntries(Object.keys(KEY).map((k) => [k, new Set<st
 export type Ballot = 'thread_votes' | 'reply_votes';
 interface Ctx {
   vote: (k: Ballot, id: string) => number; cast: (k: Ballot, id: string, v: 1 | -1) => Promise<void>;
-  ready: boolean; me: Profile | null; reloadMe: () => Promise<void>; brands: Brand[]; reloadBrands: () => Promise<void>; brandName: (s: string) => string;
+  ready: boolean; me: Me | null; reloadMe: () => Promise<void>; brands: Brand[]; reloadBrands: () => Promise<void>; brandName: (s: string) => string;
   has: (k: Kind, id: string) => boolean; list: (k: Kind) => string[]; toggle: (k: Kind, id: string) => Promise<number>;
   gate: (why: string) => boolean; toast: (m: string) => void; attempt: (f: () => Promise<unknown>, ok?: string) => Promise<boolean>; unseen: number; setUnseen: (n: number) => void;
 }
+export type Me = Profile & { team: boolean };
 const C = createContext<Ctx>(null!);
 export const useApp = () => useContext(C);
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [me, setMe] = useState<Profile | null>(null), [ready, setReady] = useState(false), [brands, setBrands] = useState<Brand[]>([]);
+  const [me, setMe] = useState<Me | null>(null), [ready, setReady] = useState(false), [brands, setBrands] = useState<Brand[]>([]);
   const [mine, setMine] = useState(NONE), [ballots, setBallots] = useState<Record<string, number>>({}), [msg, setMsg] = useState(''), [why, setWhy] = useState(''), [unseen, setUnseen] = useState(0);
   const busy = useRef(new Set<string>()), uid = useRef<string | null>(null), dlg = useRef<HTMLDialogElement>(null);
 
   const loadUser = useCallback(async (id: string | null) => {
     if (!id) { setMe(null); setMine(NONE()); setBallots({}); setUnseen(0); setReady(true); return; }
     try {
-      const [p, n, v, ...sets] = await Promise.all([
+      const [p, team, n, v, ...sets] = await Promise.all([
         get<Profile | null>(db.from('profiles').select('*').eq('id', id).maybeSingle()),
+        db.rpc('is_team').then((r) => r.data === true), // connu de la personne seule, jamais affiché
         db.from('notifications').select('id', { count: 'exact', head: true }).eq('seen', false),
         Promise.all((['thread_votes', 'reply_votes'] as Ballot[]).map((k) => get<{ target: string; value: number }[]>(db.from(k).select('target,value').limit(5000)).then((r) => r.map((x) => [k + x.target, x.value] as const)))),
         ...(Object.keys(KEY) as Kind[]).map((k) => get<Record<string, string>[]>(db.from(k).select(KEY[k]).eq('member', id).limit(5000)).then((r) => [k, new Set(r.map((x) => x[KEY[k]]))] as const)),
       ]);
       if (uid.current !== id) return;
-      setMe(p); setUnseen(n.count ?? 0); setBallots(Object.fromEntries(v.flat())); setMine({ ...NONE(), ...Object.fromEntries(sets) });
+      setMe(p && { ...p, team }); setUnseen(n.count ?? 0); setBallots(Object.fromEntries(v.flat())); setMine({ ...NONE(), ...Object.fromEntries(sets) });
     } catch (e) { setMsg((e as Error).message); }
     setReady(true);
   }, []);

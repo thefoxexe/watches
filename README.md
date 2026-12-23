@@ -10,7 +10,7 @@ React, Vite, Supabase (base de données, comptes, stockage des photos). Aucun au
 2. **Adresse du site.** Dans Supabase, Authentication › URL Configuration : `https://10-10.watch` en Site URL, et `https://10-10.watch/**` dans les adresses de redirection.
 3. **E-mails.** L’envoi intégré de Supabase est limité à quelques messages par heure : brancher un service SMTP avant d’ouvrir les inscriptions (Authentication › Emails).
 4. **Hébergement.** Relier ce dépôt à Vercel, sans rien à remplir : l’adresse et la clé publiable de la base sont dans `.env.production` (jamais la clé secrète), et `vercel.json` fait le reste. Chaque envoi sur la branche principale met le site à jour.
-5. **Compte d’administration.** S’inscrire sur le site, puis exécuter : `update public.profiles set role = 'equipe' where handle = 'votre-pseudo';` Ce rôle permet d’accepter les salons proposés et de supprimer un contenu signalé (page `/moderation`).
+5. **Compte d’administration.** S’inscrire sur le site, puis exécuter : `insert into private.team select id from public.profiles where handle = 'votre-pseudo';` Rien ne le montre aux autres membres. Ce rôle permet d’accepter les salons proposés et de supprimer un contenu signalé (page `/moderation`).
 
 ## Développer
 
