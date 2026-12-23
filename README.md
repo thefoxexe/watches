@@ -39,6 +39,14 @@ Pour activer les comptes par e-mail et mot de passe :
 
 La sécurité au niveau des lignes limite chaque compte à ses propres montres et favoris.
 
-## Illustrations
+## Photos
 
-`src/components/WatchArt.tsx` dessine chaque montre à partir de six codes (forme, lunette, cadran, index, complication, bracelet). Aucune photo ni logo de marque.
+`src/data/photos.json` associe les montres à des photos sous licence libre de Wikimedia Commons, avec auteur et licence (page Crédits du site). `1` = référence exacte d'après le fichier, `0` = même modèle, signalé sur le site.
+
+Une photo sans champ `f` est chargée directement chez Wikimedia par le navigateur du visiteur. Les associations ont été faites d'après le titre et la description des fichiers : à contrôler à l'œil. Pour héberger les photos avec le site, à lancer depuis un ordinateur personnel :
+
+```sh
+npm run photos
+```
+
+Sans photo, ou si elle est injoignable, `src/components/WatchArt.tsx` dessine la montre. `VITE_LOCAL_PHOTOS=1` limite la construction aux photos hébergées avec le site.

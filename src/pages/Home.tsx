@@ -10,7 +10,7 @@ import { BRANDS, REAL_COUNT, WATCHES, findWatch, isReal } from '../data/watches'
 import { goBrand } from '../lib/nav';
 import { money, pct, portfolioSeries, tLabel } from '../lib/value';
 
-const ICONS = ['rolex-116500ln', 'patek-philippe-5711-1a-010', 'audemars-piguet-15202st', 'omega-145-022', 'cartier-wssa0018', 'rolex-126710blro'];
+const ICONS = ['rolex-126500ln', 'patek-philippe-5711-1a-010', 'audemars-piguet-15202st', 'omega-145-022', 'cartier-wssa0018', 'rolex-126710blro'];
 
 export function Home() {
   const [id, setId] = useState(ICONS[0]);

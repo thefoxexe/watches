@@ -5,6 +5,7 @@ import './styles.css';
 import { StoreProvider, useStore } from './lib/store';
 import { CURRENCIES, refreshRates, setCurrency, useCurrency } from './lib/currency';
 import { askLogin, go, useRoute } from './lib/nav';
+import { usePhotoFailures } from './data/photos';
 import { Home } from './pages/Home';
 import { Catalogue } from './pages/Catalogue';
 import { Detail } from './pages/Detail';
@@ -15,6 +16,7 @@ import { Method } from './pages/Method';
 
 function App() {
   const route = useRoute(), s = useStore(), cur = useCurrency(); // changer de devise redessine toute la page
+  usePhotoFailures();
   const locked = route === 'coffre' && s.ready && !s.session;
   useEffect(() => { if (locked) askLogin('coffre'); }, [locked]);
   useEffect(() => { if (s.recovering) go('connexion'); }, [s.recovering]);

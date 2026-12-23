@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "photos": "node scripts/fetch-photos.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "build:single": "SINGLE=1 vite build --outDir dist-single",
