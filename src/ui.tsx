@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ChangeEvent, type ReactNode } from 'react';
-import { A, useApp, type Ballot } from './lib/app';
+import { A, useApp, type Ballot, useHead } from './lib/app';
 import { db, get, photoUrl, slides, type Post, type Who } from './lib/db';
 import { ago, columns, plural, ratio } from './lib/util';
 import { Slides } from './pics';
@@ -129,7 +129,7 @@ export function Feed({ query, k, empty, big, even }: { even?: boolean; query: (b
 /** Attente : une trotteuse. */
 export const Sweep = () => <p className="sweep" role="status" aria-label="Chargement"><i /></p>;
 export const Wait = ({ error }: { error?: string }) => (error ? <p className="wait page" role="alert">{error}</p> : <Sweep />);
-export const Missing = ({ what = 'Cette page' }: { what?: string }) => <div className="empty page"><h1>{what} n’existe pas</h1><p>Le lien est peut-être ancien, ou le contenu a été retiré.</p><A className="btn" href="/">Revenir au fil</A></div>;
+export const Missing = ({ what = 'Cette page' }: { what?: string }) => { useHead('Page introuvable | 10-10', undefined, true); return <div className="empty page"><h1>{what} n’existe pas</h1><p>Le lien est peut-être ancien, ou le contenu a été retiré.</p><A className="btn" href="/">Revenir au fil</A></div>; };
 export const Count = ({ n, one, many }: { n: number; one: string; many?: string }) => (n ? <span className="count">{plural(n, one, many)}</span> : null);
 export function BrandSelect({ value, set, salons }: { salons?: boolean; value?: string; set?: (slug: string) => void }) {
   const { brands: every } = useApp(), brands = salons ? every.filter((b) => b.salon) : every, last = ['horlogerie', 'vintage', 'autres'];

@@ -34,7 +34,7 @@ function Side() {
     {!!people.length && <><h3>Membres à suivre</h3><ul>{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={38} /><b>@{p.handle}</b></A><Follow slim kind="follows" id={p.id} /></li>)}</ul></>}
     {!!d?.[1].length && <><h3>Ça discute</h3><ul>{d[1].map((t) => <li key={t.id}><A className="hot" href={`/sujet/${t.id}`}>{fr(t.title)}<small>{t.replies ? plural(t.replies, 'réponse') : 'Soyez le premier à répondre'}</small></A></li>)}</ul></>}
     <h3>Salons à suivre</h3><ul>{salons.map((b) => <li key={b.slug}><A className="by" href={`/salons/${b.slug}`}><span className="av" style={{ width: 38, height: 38 }}>{b.name[0]}</span><b>{b.name}</b></A><Follow slim kind="brand_follows" id={b.slug} /></li>)}</ul>
-    <p className="legal"><A href="/charte">Charte et données</A><span>10-10 est indépendant des marques.</span></p>
+    <p className="legal"><A href="/journal">Le Journal</A><A href="/charte">Charte et données</A><span>10-10 est indépendant des marques.</span></p>
   </aside>;
 }
 /** Personne n'a encore publié : une invitation, pas une page blanche. */
@@ -66,7 +66,7 @@ export function Search() {
       <Feed k={s} empty={<p>Aucune photo pour « {s} ».</p>} query={(before, n) => { let x = db.from('posts').select(POST).or([`model.ilike."${like}"`, `caption.ilike."${like}"`, hit.length && `brand.in.(${hit.map((b) => b.slug)})`].filter(Boolean).join(',')).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} />
     </>}
     {s.length < 2 && <>
-      <div className="head"><nav className="chips" aria-label="Marques">{[...brands].filter((b) => b.posts).sort((a, b) => b.posts - a.posts).slice(0, 12).map((b) => <A key={b.slug} href={`/salons/${b.slug}`}>{b.name}</A>)}</nav><div className="tabs" role="group" aria-label="Trier">{([['new', 'Récentes'], ['top', 'Les plus aimées']] as [typeof sort, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)}>{l}</button>)}</div></div>
+      <div className="head"><nav className="chips" aria-label="Marques"><A href="/journal">Le Journal</A>{[...brands].filter((b) => b.posts).sort((a, b) => b.posts - a.posts).slice(0, 12).map((b) => <A key={b.slug} href={`/salons/${b.slug}`}>{b.name}</A>)}</nav><div className="tabs" role="group" aria-label="Trier">{([['new', 'Récentes'], ['top', 'Les plus aimées']] as [typeof sort, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)}>{l}</button>)}</div></div>
       <Feed key={sort} k={sort} empty={<p>Aucune photo pour l’instant.</p>} query={async (before, n) => { let x = db.from('posts').select(POST); if (sort === 'top') { if (before) return []; return get<Post[]>(x.order('likes', { ascending: false }).order('created_at', { ascending: false }).limit(80)); } if (before) x = x.lt('created_at', before); return get<Post[]>(x.order('created_at', { ascending: false }).limit(n)); }} />
     </>}
   </div>;

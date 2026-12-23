@@ -1,7 +1,8 @@
-import { A, useApp, useData } from '../lib/app';
+import { A, useApp, useData, useHead } from '../lib/app';
 import { POST, db, get, type Post } from '../lib/db';
 import { plural } from '../lib/util';
-import { catalog, find, idOf, made } from '../lib/watches';
+import { catalog } from '../lib/catalog';
+import { find, idOf, made } from '../lib/watches';
 import { family, hint, members, same, useHunt } from '../models';
 import { By, Feed, Follow, Icon, Missing, Share, Wait } from '../ui';
 import { Dial, useWatchForm } from './Watch';
@@ -10,6 +11,7 @@ import { Dial, useWatchForm } from './Watch';
 export function ModelPage({ brand, id }: { brand: string; id: string }) {
   const { me, brands, brandName, gate } = useApp(), q = useData(async () => { const all = await catalog(), named = id.startsWith('nom-'), m = named ? all.find((x) => x.brand === brand && idOf(x) === id) : find(all, brand, id); return { m, list: !named ? await same({ brand, model: '', ref: m?.ref ?? id }) : m ? await family(brand, m.name) : [] }; }, [brand, id, !!me]);
   const m = q.data?.m, list = q.data?.list ?? [], who = members(list), sort = { brand, model: m?.name ?? list[0]?.model ?? '', ref: m ? m.ref : (list[0]?.ref ?? '') }, form = useWatchForm(q.load, undefined, sort);
+  const full = `${brandName(brand)} ${sort.model}${sort.ref && !sort.model.includes(sort.ref) ? ` ${sort.ref}` : ''}`; useHead(sort.model ? `${full} : fiche, photos et propriétaires | 10-10` : undefined, `${full} : voyez les membres qui la possèdent et leurs photos.`, !m && !!q.data);
   if (!q.data || !brands.length) return <Wait error={q.error} />; if (!brands.some((b) => b.slug === brand) || (!m && !list.length)) return <Missing what="Cette référence" />;
   const facts = m ? [['Diamètre', m.mm && `${m.mm.replace('.', ',')} mm`], ['Calibre', m.cal], ['Production', made(m.years)]].filter(([, v]) => v) : [], mine = who.some((x) => x.id === me?.id);
   return <div className="wrap page model"><header><p><A href={`/salons/${brand}`}>{brandName(brand)}</A></p><h1>{sort.model}</h1>{sort.ref && <p className="ref">{sort.ref}</p>}

@@ -1,9 +1,9 @@
-import { Component, StrictMode, useEffect, type ReactNode } from 'react';
+import { Component, StrictMode, Suspense, lazy, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource/libre-caslon-display';
 import '@fontsource-variable/hanken-grotesk';
 import './styles.css';
-import { A, AppProvider, go, useApp, usePath } from './lib/app';
+import { A, AppProvider, go, useApp, useHead, usePath } from './lib/app';
 import { configured } from './lib/db';
 import { Avatar, Icon, Missing, Wait } from './ui';
 import { Account, Charter, Settings } from './pages/Account';
@@ -16,12 +16,14 @@ import { Publish } from './pages/Publish';
 import { Salon, Salons, ThreadPage } from './pages/Salons';
 import { WatchPage } from './pages/Watch';
 
+const Journal = lazy(() => import('./pages/Journal'));
 const UUID = /^[0-9a-f-]{36}$/;
-const TITLES: Record<string, string> = { salons: 'Discussions', marketplace: 'Marketplace', explorer: 'Explorer', publier: 'Publier', activite: 'Activité', compte: 'Compte', charte: 'Charte', moderation: 'À valider', photo: 'Photo', sujet: 'Discussion', montre: 'Collection', modele: 'Référence', m: 'Membre' };
+const TITLES: Record<string, string> = { marketplace: 'Marketplace', explorer: 'Explorer les photos de montres', publier: 'Publier', activite: 'Activité', compte: 'Compte', charte: 'Charte', moderation: 'À valider' }; // les autres pages se nomment elles-mêmes
 function Page() {
   const [, a = '', b = '', c = ''] = usePath().split('/'), { me, ready } = useApp();
-  useEffect(() => { document.title = a ? `${TITLES[a] ?? 'Page introuvable'}, 10-10` : '10-10, le réseau des passionnés d’horlogerie'; }, [a]);
+  useHead(a ? TITLES[a] && `${TITLES[a]} | 10-10` : '10-10, le réseau social des passionnés de montres', a ? undefined : 'Publiez vos montres, ajoutez votre collection, retrouvez les membres qui ont la même et discutez marque par marque. Gratuit, de Citizen à Patek Philippe.');
   const member = (el: ReactNode) => (me ? el : <Account mode="connexion" />);
+  if (a === 'journal' && !c) return <Suspense fallback={<Wait />}><Journal key={b} slug={b} /></Suspense>;
   if (!configured) return <div className="empty page"><h1>Base de données non reliée</h1><p>Renseignez VITE_SUPABASE_URL et VITE_SUPABASE_KEY, puis reconstruisez le site.</p></div>;
   if (!ready) return <Wait />; // sinon un membre qui clique trop vite serait pris pour un visiteur
   switch (a) {

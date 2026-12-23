@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { A, useApp, useData } from '../lib/app';
+import { A, useApp, useData, useHead } from '../lib/app';
 import { POST, WHO, db, get, photoUrl, type Post, type Profile, type Watch, type Who } from '../lib/db';
 import { ago } from '../lib/util';
 import { Avatar, By, Feed, Follow, Icon, Missing, Remove, Report, Share, Wait } from '../ui';
@@ -10,6 +10,7 @@ export function Member({ handle }: { handle: string }) {
   const { me, brandName, has, toggle, gate, attempt, reloadMe } = useApp(), [tab, setTab] = useState<Tab>('photos'), [d, setD] = useState(0), [ppl, setPpl] = useState<'followers' | 'following' | null>(null);
   const q = useData(async () => { const p = await get<Profile | null>(db.from('profiles').select('*').eq('handle', handle).maybeSingle()); return { p, watches: p ? await get<Watch[]>(db.from('watches').select('*').eq('owner', p.id).order('created_at', { ascending: false }).limit(200)) : [] }; }, [handle, !!me]);
   const form = useWatchForm(q.load);
+  useHead(q.data?.p ? `@${handle} | 10-10` : undefined);
   if (!q.data) return <Wait error={q.error} />;
   const { p, watches } = q.data; if (!p) return <Missing what="Ce membre" />;
   const mine = me?.id === p.id, blocked = has('blocks', p.id), hidden = p.closed && !mine, TABS: [Tab, string, 'grid' | 'watch' | 'repost' | 'save'][] = [['photos', 'Publications', 'grid'], ['collection', 'Collection', 'watch'], ['reposts', 'Reposts', 'repost'], ...(mine ? [['saves', 'Enregistrées', 'save'] as [Tab, string, 'save']] : [])];

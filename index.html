@@ -2,10 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--tete-->
 <title>10-10, le réseau des passionnés d’horlogerie</title>
 <meta name="description" content="Publiez les photos de vos montres, suivez d’autres passionnés et discutez dans le salon de chaque marque.">
+<!--/tete-->
 <meta name="theme-color" content="#0a0908"><link rel="icon" href="/marque/icone-64.png" type="image/png"><link rel="apple-touch-icon" href="/marque/icone-180.png">
-<meta property="og:type" content="website"><meta property="og:url" content="https://10-10.watch/"><meta property="og:title" content="10-10"><meta property="og:description" content="Le réseau des passionnés d’horlogerie."><meta property="og:image" content="https://10-10.watch/photos/site/partage.jpg">
 <link rel="preload" as="image" href="/marque/cadran.webp" media="(min-aspect-ratio: 4/5)"><link rel="preload" as="image" href="/marque/cadran-haut.webp" media="(max-aspect-ratio: 4/5)">
 <style>
 /* Ouverture, une fois par visite : le cadran apparaît, la lumière passe sur l'or, puis il se referme sur les aiguilles du rail. */
@@ -17,7 +18,7 @@ body { margin: 0; background: #0a0908; }
 @keyframes open-in { from { opacity: 0; transform: scale(1.120); } 35% { opacity: 1; } to { transform: none; } } @keyframes open-light { from { transform: translateX(-70%); } to { transform: translateX(70%); } } @keyframes open-end { 85% { opacity: 1; } to { clip-path: circle(0 at 46px 46px); opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .open { display: none; } }
 </style>
-<script>try { if (sessionStorage.vu) document.documentElement.className = 'seen'; sessionStorage.vu = 1; } catch {}</script>
+<script>try { if (sessionStorage.vu || location.pathname !== '/') document.documentElement.className = 'seen'; if (location.pathname === '/') sessionStorage.vu = 1; } catch {}</script>
 </head>
 <body><div id="root"></div><div class="open" aria-hidden="true"><i></i></div><script type="module" src="/src/main.tsx"></script></body>
 </html>

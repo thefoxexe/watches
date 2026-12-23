@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { A, go, useApp, useData } from '../lib/app';
+import { A, go, useApp, useData, useHead } from '../lib/app';
 import { POST, THREAD, WHO, db, get, photoUrl, type Brand, type Post, type Reply, type Thread } from '../lib/db';
 import { ago, fr, heat, plural, shrink, slugify, tree, type Node } from '../lib/util';
 import { BrandSelect, By, Count, Feed, Follow, Icon, Missing, Remove, Report, Share, Vote, Wait } from '../ui';
@@ -46,6 +46,7 @@ export function Salons() {
   const TOP = ['rolex', 'omega', 'seiko', 'patek-philippe', 'audemars-piguet', 'cartier', 'tudor', 'casio', 'horlogerie', 'vintage', 'autres'], first = [...found.filter(live), ...TOP.flatMap((x) => found.filter((b) => b.slug === x && !live(b)))].slice(0, 12);
   const propose = () => { if (gate('Créez un compte pour proposer un salon')) { setName(found.length ? '' : q.trim()); dlg.current?.showModal(); } };
   const send = async (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); if (exists) return; const f = e.currentTarget, why = String(new FormData(f).get('why')).trim(); if (await attempt(() => get(db.from('salon_requests').insert({ name: name.trim(), why })), 'Proposition envoyée. Vous serez prévenu si le salon ouvre.')) { f.reset(); dlg.current?.close(); } };
+  useHead('Discussions sur les montres, marque par marque | 10-10', 'Questions, avis et débats entre passionnés de montres, rangés par marque : Rolex, Citizen, Seiko, Omega, Casio, Tissot et des centaines d’autres.');
   return <div className="wrap page forum">
     <Topics title={<h1>Discussions</h1>} />
     <aside data-open={all || !!s}><input id="b-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Trouver une marque" aria-label="Trouver une marque" />
@@ -62,6 +63,7 @@ export function Salons() {
 }
 export function Salon({ slug }: { slug: string }) {
   const { brands } = useApp(), [d, setD] = useState(0), [tab, setTab] = useState<'sujets' | 'photos'>('sujets'), b = brands.find((x) => x.slug === slug), show = b?.salon ? tab : 'photos';
+  useHead(b && `${b.name} : modèles, photos et avis de passionnés | 10-10`, b && `${b.name} sur 10-10 : photos de membres, discussions et références.`);
   if (!brands.length) return <Wait />; if (!b) return <Missing what="Ce salon" />;
   return <>
     <header className="wrap house"><A className="back" href="/salons"><Icon n="left" />Discussions</A><div className="between"><h1>{b.name}</h1><Follow kind="brand_follows" id={slug} onChange={(n) => setD((x) => x + n)} /></div><p><Count n={b.threads} one="sujet" /><Count n={b.posts} one="photo" /><Count n={b.followers + d} one="abonné" /></p></header>
@@ -84,6 +86,7 @@ function Branch({ n, thread, load, deep = 0 }: { n: Node<Reply>; thread: string;
 export function ThreadPage({ id }: { id: string }) {
   const { me, brandName } = useApp();
   const q = useData(() => Promise.all([get<Thread | null>(db.from('threads').select(THREAD).eq('id', id).maybeSingle()), get<Reply[]>(db.from('replies').select(`id,parent,body,votes,created_at,author:profiles!author(${WHO})`).eq('thread', id).order('votes', { ascending: false }).order('created_at').limit(500))]), [id]);
+  const topic = q.data?.[0]; useHead(topic ? `${topic.title} | ${brandName(topic.brand)} | 10-10` : undefined, topic?.body.slice(0, 155) || undefined);
   if (!q.data) return <Wait error={q.error} />;
   const [t, notes] = q.data; if (!t) return <Missing what="Ce sujet" />;
   return <div className="wrap page thread">

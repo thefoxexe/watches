@@ -6,6 +6,17 @@ export function go(path: string, replace = false) {
   history[replace ? 'replaceState' : 'pushState'](null, '', path);
   dispatchEvent(new Event('popstate')); scrollTo(0, 0);
 }
+declare const __SITE__: string;
+/** Titre, description et adresse officielle de la page. Sans titre : rien (les données arrivent). */
+export function useHead(title?: string, text?: string, hide = false) {
+  useEffect(() => {
+    if (!title) return; document.title = title;
+    const tag = (q: string, make: string, k: string, v: string) => { let e = document.head.querySelector(q); if (!e) { document.head.insertAdjacentHTML('beforeend', make); e = document.head.querySelector(q)!; } e.setAttribute(k, v); };
+    if (text) tag('meta[name=description]', '<meta name="description">', 'content', text);
+    tag('link[rel=canonical]', '<link rel="canonical">', 'href', __SITE__ + (location.pathname.replace(/\/$/, '') || '/'));
+    if (hide) tag('meta[name=robots]', '<meta name="robots">', 'content', 'noindex'); else document.head.querySelector('meta[name=robots]')?.remove();
+  }, [title, text, hide]);
+}
 export function usePath() {
   const [p, set] = useState(location.pathname);
   useEffect(() => { const f = () => set(location.pathname); addEventListener('popstate', f); return () => removeEventListener('popstate', f); }, []);

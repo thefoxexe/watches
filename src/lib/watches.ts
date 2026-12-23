@@ -12,8 +12,6 @@ export function parse(refs: string, lines = ''): Model[] {
   }
   return all;
 }
-let once: Promise<Model[]> | undefined;
-export const catalog = () => (once ??= Promise.all([import('../data/montres.txt?raw'), import('../data/lignes.txt?raw')]).then(([a, b]) => parse(a.default, b.default), (e) => { once = undefined; throw e; }));
 /** Une ligne sans référence a pour adresse « nom-… ». */
 export const idOf = (m: Model) => m.key || `nom-${flat(m.name).replace(/ /g, '-')}`;
 export const line = (all: Model[], brand: string, name: string) => all.find((m) => m.brand === brand && !m.key && flat(m.name) === flat(name));

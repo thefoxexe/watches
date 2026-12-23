@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { A, go, useApp, useData } from '../lib/app';
+import { A, go, useApp, useData, useHead } from '../lib/app';
 import { POST, WHO, db, get, slides, type Note, type Post } from '../lib/db';
 import { ago, plural } from '../lib/util';
 import { Acts, By, Follow, Icon, Missing, Remove, Report, Wait, alt, useDouble } from '../ui';
@@ -8,6 +8,7 @@ import { Slides } from '../pics';
 export function PhotoPage({ id }: { id: string }) {
   const { me, brandName, gate, attempt, list } = useApp(), [body, setBody] = useState(''), [sending, setSending] = useState(false), { pop, onClick } = useDouble(id);
   const q = useData(() => Promise.all([get<Post | null>(db.from('posts').select(POST).eq('id', id).maybeSingle()), get<Note[]>(db.from('comments').select(`id,body,created_at,author:profiles!author(${WHO})`).eq('post', id).order('created_at').limit(300))]), [id]);
+  const post = q.data?.[0]; useHead(post ? `${[brandName(post.brand), post.model].filter(Boolean).join(' ')}, photo de @${post.author.handle} | 10-10` : undefined, post?.caption || undefined);
   if (!q.data) return <Wait error={q.error} />;
   const [p, notes] = q.data; if (!p) return <Missing what="Cette photo" />;
   const team = me?.role === 'equipe', blocked = list('blocks');

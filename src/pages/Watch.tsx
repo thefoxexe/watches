@@ -1,8 +1,9 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { A, go, useApp, useData } from '../lib/app';
+import { A, go, useApp, useData, useHead } from '../lib/app';
 import { POST, WHO, db, get, type Post, type Watch, type Who } from '../lib/db';
 import { ago, plural } from '../lib/util';
-import { catalog, find, keyOf, made } from '../lib/watches';
+import { catalog } from '../lib/catalog';
+import { find, keyOf, made } from '../lib/watches';
 import { Census, Which, members, modelPath, same, type Sort } from '../models';
 import { Picker, Slides, sendPics, usePics } from '../pics';
 import { By, Feed, Icon, Missing, Remove, Report, Share, Wait } from '../ui';
@@ -37,6 +38,7 @@ export const Dial = ({ w }: { w: Pick<Watch, 'photos' | 'brand' | 'model'> }) =>
 
 export function WatchPage({ id }: { id: string }) {
   const { me, brandName } = useApp(), q = useData(() => get<(Watch & { created_at: string; who: Who }) | null>(db.from('watches').select(`*,who:profiles!owner(${WHO})`).eq('id', id).maybeSingle()), [id]), form = useWatchForm(q.load, q.data ?? undefined), m = useData(async () => (q.data ? find(await catalog(), q.data.brand, q.data.ref) : undefined), [q.data?.brand, q.data?.ref]).data;
+  useHead(q.data ? `${brandName(q.data.brand)} ${q.data.model} de @${q.data.who.handle} | 10-10` : undefined, undefined, true);
   if (q.data === undefined) return <Wait error={q.error} />; const w = q.data; if (!w) return <Missing what="Cette montre" />;
   const mine = me?.id === w.who.id, brand = brandName(w.brand), facts = [['Année', w.year], ['Diamètre', m?.mm && `${m.mm.replace('.', ',')} mm`], ['Calibre', m?.cal], ['Production', m && made(m.years)]].filter(([, v]) => v);
   return <><div className="photo watch"><figure>{w.photos.length ? <Slides list={w.photos} label={`${brand} ${w.model}, montre de @${w.who.handle}`} first /> : <span className="blank" aria-hidden="true">{brand}</span>}</figure>

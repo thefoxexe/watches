@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { A, useApp, useData } from './lib/app';
 import { WHO, db, get, type Watch, type Who } from './lib/db';
 import { plural } from './lib/util';
-import { catalog, find, flat, idOf, keyOf, line, made, search, type Model } from './lib/watches';
+import { catalog } from './lib/catalog';
+import { find, flat, idOf, keyOf, line, made, search, type Model } from './lib/watches';
 import { Avatar, BrandSelect, By, Icon } from './ui';
 
 /** Ce que l'on retient d'une montre : marque, modèle, référence. */
