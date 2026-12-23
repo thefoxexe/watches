@@ -41,7 +41,7 @@ function Page() {
 }
 function Shell() {
   const path = usePath(), { me, ready, gate, unseen } = useApp(), cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? ('page' as const) : undefined;
-  const publish = () => gate('Créez un compte pour publier vos photos') && go('/publier');
+  const publish = () => (!ready || gate('Créez un compte pour publier vos photos')) && go('/publier');
   const mine = me ? `/m/${me.handle}` : '/compte';
   const NAV = [['/', 'Fil'], ['/explorer', 'Explorer'], ['/salons', 'Salons'], ['/concours', 'Concours'], ['/marketplace', 'Marketplace']];
   return <>

@@ -64,7 +64,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const id = s?.user.id ?? null;
       if (ev === 'PASSWORD_RECOVERY') setTimeout(() => go('/compte/mot-de-passe'));
       if (id === uid.current && ev !== 'INITIAL_SESSION') return;
-      uid.current = id; setTimeout(() => loadUser(id)); // hors du verrou d'authentification
+      uid.current = id; if (id) setReady(false); setTimeout(() => loadUser(id)); // hors du verrou d'authentification
     });
     return () => data.subscription.unsubscribe();
   }, [loadUser, reloadBrands]);
@@ -81,7 +81,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     brandName: (s) => brands.find((b) => b.slug === s)?.name ?? s,
     reloadMe: () => loadUser(uid.current),
     has: (k, id) => mine[k].has(id), list: (k) => [...mine[k]],
-    gate: (w) => { if (me) return true; setWhy(w); return false; },
+    gate: (w) => { if (me) return true; if (uid.current) setMsg('Un instant, votre profil se charge.'); else setWhy(w); return false; },
     attempt: async (f, ok) => { try { await f(); if (ok) setMsg(ok); return true; } catch (e) { setMsg((e as Error).message); return false; } },
     /** Bascule immédiatement à l'écran, puis enregistre ; revient en arrière si l'envoi échoue. Rend +1, -1 ou 0. */
     toggle: async (k, id) => {
