@@ -251,7 +251,7 @@ function Digital({ label }: { label?: string }) {
       <path d="M70 92L74 0H126L130 92ZM70 168L74 260H126L130 168Z" fill="#1c1d21" />
       <rect x="48" y="80" width="104" height="100" rx="16" fill="#2a2c31" /><rect x="58" y="96" width="84" height="66" rx="5" fill="#17181c" />
       <rect x="66" y="108" width="68" height="42" rx="3" fill="#b9c4b4" />
-      <text x="100" y="138" textAnchor="middle" fontSize="25" fontWeight="600" letterSpacing="1" fill="#1c211b" fontFamily="ui-monospace, Menlo, monospace">10:08</text>
+      <text x="100" y="138" textAnchor="middle" fontSize="24" fontWeight="600" textLength="56" lengthAdjust="spacingAndGlyphs" fill="#1c211b" fontFamily="ui-monospace, Menlo, monospace">10:08</text>
     </svg>
   );
 }
