@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { A, go, useApp } from '../lib/app';
 import { db, explain, get } from '../lib/db';
 import { HANDLE, shrink } from '../lib/util';
@@ -8,9 +8,10 @@ import { LANGS, tr, type Lang } from '../lib/i18n';
 
 const back = () => location.origin + '/compte/mot-de-passe';
 export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' | 'mot-de-passe' }) {
-  const { toast } = useApp(), [err, setErr] = useState(''), [busy, setBusy] = useState(false), [sent, setSent] = useState(''), [handle, setHandle] = useState('');
+  const { toast, me } = useApp(), tried = useRef(false), [err, setErr] = useState(''), [busy, setBusy] = useState(false), [sent, setSent] = useState(''), [handle, setHandle] = useState('');
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault(); if (busy) return; setErr(''); setBusy(true);
+    tried.current = true;
     const f = new FormData(e.currentTarget), s = (k: string) => String(f.get(k) ?? '').trim(), email = s('email'), password = String(f.get('password') ?? '');
     try {
       const ok = (r: { error: { message: string; code?: string } | null }) => { if (r.error) throw new Error(explain(r.error)); };
@@ -25,6 +26,7 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
     } catch (x) { setErr((x as Error).message); }
     setBusy(false);
   };
+  useEffect(() => { if (me && !tried.current && (mode === 'connexion' || mode === 'inscription')) go(`/m/${me.handle}`, true); }, [me, mode]); // déjà connecté : rien à faire ici
   const T = { connexion: [tr('Bon retour'), tr('Se connecter')], inscription: [tr('Rejoindre 10-10'), tr('Créer mon compte')], oubli: [tr('Mot de passe oublié'), tr('Recevoir un lien')], 'mot-de-passe': [tr('Nouveau mot de passe'), tr('Enregistrer')] }[mode];
   return <div className="sign"><figure><img src="/photos/site/connexion.jpg" alt="" /></figure><div><img src="/marque/aiguilles.webp" width={104} height={42} alt="" />
     {sent ? <><h1>{tr('Regardez vos e-mails')}</h1><p className="lead">{sent}</p><p className="mut">{tr('Rien reçu ? Vérifiez les courriers indésirables.')}</p></> : <form className="fields" onSubmit={submit} key={mode}>

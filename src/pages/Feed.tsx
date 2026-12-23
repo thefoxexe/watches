@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { A, go, useApp, useData } from '../lib/app';
 import { POST, THREAD, db, get, type Post, type Thread, type Who, WHO } from '../lib/db';
 import { fr, plural } from '../lib/util';
 import { nav } from '../lib/nav';
 import { Ink, usePull } from '../motion';
 import { Houses, coverOf } from '../shots';
-import { Avatar, Feed, Follow } from '../ui';
+import { Avatar, Feed, Follow, Icon } from '../ui';
 import { Nudge } from '../install';
 import { Tongue } from './Account';
 import { Models } from './Model';
@@ -14,6 +14,24 @@ import { tr } from '../lib/i18n';
 
 type Tab = 'tout' | 'suivi';
 let kept: Tab = 'tout'; // on retrouve son filtre en revenant d'un profil
+/** Le fil affiché, dans un menu déroulant : tout le monde, ou seulement ses abonnements. */
+function Which({ value, pick }: { value: Tab; pick: (k: Tab) => void }) {
+  const [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null), btn = useRef<HTMLButtonElement>(null);
+  const L: [Tab, string, string][] = [['tout', tr('Tout le monde'), tr('Toutes les publications')], ['suivi', tr('Abonnements'), tr('Les membres et les marques que vous suivez')]];
+  useEffect(() => {
+    if (!open) return;
+    box.current?.querySelector<HTMLElement>('[aria-checked=true]')?.focus({ preventScroll: true });
+    const out = (e: Event) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setOpen(false); btn.current?.focus(); }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const all = [...box.current!.querySelectorAll<HTMLElement>('[role=menuitemradio]')]; all[(all.indexOf(document.activeElement as HTMLElement) + 1) % all.length]?.focus(); }
+    };
+    addEventListener('pointerdown', out); addEventListener('focusin', out); addEventListener('keydown', key);
+    return () => { removeEventListener('pointerdown', out); removeEventListener('focusin', out); removeEventListener('keydown', key); };
+  }, [open]);
+  return <div className="filter home" ref={box}><button ref={btn} type="button" className="which" aria-haspopup="menu" aria-expanded={open} aria-label={`${tr('Choisir le fil')} : ${L.find(([k]) => k === value)![1]}`} onClick={() => setOpen(!open)}>{L.find(([k]) => k === value)![1]}<Icon n="right" /></button>
+    {open && <div className="which-list" role="menu" aria-label={tr('Choisir le fil')}>{L.map(([k, l, d]) => <button key={k} type="button" role="menuitemradio" aria-checked={value === k} onClick={() => { setOpen(false); btn.current?.focus({ preventScroll: true }); pick(k); }}><span><b>{l}</b><small>{d}</small></span>{value === k && <Icon n="check" />}</button>)}</div>}</div>;
+}
 export function Home() {
   const { me, gate, list } = useApp(), [tab, setTab] = useState<Tab>(kept), shown = me ? tab : 'tout', none = !list('follows').length && !list('brand_follows').length;
   const pick = (k: Tab) => { if (k === 'suivi' && !gate(tr('Créez un compte pour vous abonner à des membres'))) return; nav.back = false; kept = k; setTab(k); scrollTo(0, 0); };
@@ -28,7 +46,7 @@ export function Home() {
   };
   return <>
     <h1 className="skip">{tr('10-10, le réseau des passionnés d’horlogerie')}</h1>
-    <div className="filter home" role="group" aria-label={tr('Choisir le fil')}>{([['tout', tr('Tous')], ['suivi', tr('Suivis')]] as [Tab, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={shown === k} onClick={() => pick(k)}>{l}</button>)}<Ink /></div>
+    <Which value={shown} pick={pick} />
     {pull.hint}<div className="insta" ref={pull.body}><div><Moments fresh={fresh} /><Nudge home />{shown === 'suivi' ? <Feed big fresh={fresh} key="s" k={`s${none}`} query={followed} empty={<Suggest />} />
       : <Feed big fresh={fresh} key="t" k="t" empty={<First />} query={(before, n) => { let q = db.from('posts').select(POST).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}</div><Side /></div>
   </>;
