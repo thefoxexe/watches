@@ -1,6 +1,6 @@
 titre: Cartier : Tank, Santos, Panthère, les montres à formes
 resume: Rectangle, carré, ovale : l’histoire des grandes montres Cartier, et comment choisir entre elles.
-image: couchant
+image: coffret
 date: 2026-12-23
 cache: oui
 
