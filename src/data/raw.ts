@@ -50,7 +50,7 @@ Datejust|1601|1959|1977|36|Acier|Habillée|r,f,#d9d6cd,b,D,b||2.2,2.6,3.2,3.6,5.
 Day-Date 40|228238|2015||40|Or jaune|Habillée|r,f,#d7b468,r,Y,b|34|,29,29.5,30,45,37.5,37,46
 Day-Date 40|228206|2015||40|Platine|Habillée|r,p,#a9cfdc,r,Y,b|59|,47,46,46,72,54,50,58
 Day-Date 36|18238|1988|2000|36|Or jaune|Habillée|r,f,#d7b468,b,Y,b||10,10.5,11.5,12.5,19,17,18,25
-Oyster Perpetual 41 « Turquoise »|124300|2020||41|Acier|Sport|r,p,#76c5c4,b,0,b|5.9|,,,,27,15.5,12.6,13
+Oyster Perpetual 41|124300|2020||41|Acier|Sport|r,p,#76c5c4,b,0,b|5.9|,,,,27,15.5,12.6,13
 Oyster Perpetual 36|126000|2020||36|Acier|Sport|r,p,#2f6b4c,b,0,b|5.4|,,,,10.8,7.8,6.9,7
 Milgauss|116400GV|2007|2023|40|Acier|Sport|r,p,#26548f,b,0,b||5.6,6,6.8,7.6,11.8,9.6,9.4,9.8
 Air-King|126900|2022||40|Acier|Aviation|r,p,#121317,a,0,b|7|,,,,,7.6,6.9,7
