@@ -34,7 +34,7 @@ Une photo prise sur le moment (`src/camera.tsx`, page `/now`), jamais importée,
 
 ## Journal et référencement
 
-- `src/journal/*.md` : un fichier par article (titre, résumé, image de `public/photos/journal`, date, puis le texte). L’ajouter suffit : la page, la liste et le plan du site suivent. Un test refuse les liens morts.
+- `src/journal/*.md` : un fichier par article (titre, résumé, image de `public/photos/journal`, date, puis le texte). L’ajouter suffit : la page, la liste et le plan du site suivent. Un test refuse les liens morts. Avec la ligne `cache: oui` dans l’en-tête, l’article garde sa page et sa place dans le plan du site, mais n’apparaît ni dans le Journal ni ailleurs dans l’application ; retirez la ligne pour le montrer.
 - `seo.ts` : à la construction, une page HTML complète par article, par marque et par référence connue, avec `sitemap.xml` et `robots.txt`.
 - `api/page.js` : titre, texte et photo des publications, sujets et membres, pour Google et les aperçus de partage. `api/membres.js` les liste dans le plan du site.
 - L’adresse officielle vient de Vercel (`VERCEL_PROJECT_PRODUCTION_URL`) : elle change toute seule quand le domaine est relié, à la mise en ligne suivante.
