@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { go, useApp, useData } from '../lib/app';
+import { A, go, useApp, useData } from '../lib/app';
 import { db, get, type Watch } from '../lib/db';
 import { Picker, sendPics, usePics } from '../pics';
 import { Which } from '../models';
@@ -21,7 +21,7 @@ export function Publish() {
     setBusy(false);
   };
   return <form className="wrap page publish" onSubmit={send}>
-    <h1>Nouvelle publication</h1><Picker s={s} />
+    <header className="between"><h1>Nouvelle publication</h1><A className="text" href="/now">Watch you wearing? En direct, 24 h</A></header><Picker s={s} />
     <div className="fields">
       {!!mine.length && <label>Dans votre collection<select id="f-watch" value={pick} onChange={(e) => setPick(e.target.value)}><option value="">Une autre montre</option>{mine.map((x) => <option key={x.id} value={x.id}>{brandName(x.brand)} {x.model}</option>)}</select></label>}
       {!w && <Which optional />}

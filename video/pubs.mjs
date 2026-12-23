@@ -7,7 +7,7 @@ const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', (e) 
 const from = (d, u) => fs.readdirSync(d).filter((f) => f.endsWith('.jpg')).map((f) => [f.slice(0, -4), `/${u}/${f}`]), list = [...from(still, 'fixe'), ...from(`${here}/ecrans`, 'ecran')];
 await p.evaluate((l) => load(l), list);
 fs.mkdirSync(out, { recursive: true });
-for (const n of only ? only.split('+') : ['lancement', 'debat']) {
+for (const n of only ? only.split('+') : ['lancement', 'debat', 'wearing']) {
   const { d, cues } = await p.evaluate((n) => ({ d: PUBS[n].d, cues: PUBS[n].cues }), n); fs.writeFileSync(`${out}/${n}.json`, JSON.stringify({ d, cues }));
   const grab = async (t) => Buffer.from((await p.evaluate(([n, t]) => { draw(n, t); return c.toDataURL('image/jpeg', .95); }, [n, t])).slice(23), 'base64');
   if (at) { for (const t of at.split(',')) fs.writeFileSync(`${out}/${n}-${t}.jpg`, await grab(+t)); continue; }

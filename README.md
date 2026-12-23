@@ -26,6 +26,10 @@ npm run test:sql             # droits d’accès, sur un PostgreSQL local
 
 `src/data/montres.txt` (une référence par ligne : modèle, diamètre, calibre, production, surnoms) et `src/data/lignes.txt` (les lignes de plus de 350 marques) alimentent le champ qui propose les montres. Une montre absente se saisit à la main, puis elle est proposée aux autres membres. Une nouvelle marque s’ajoute dans `lignes.txt` et dans la table `brands`, avec `salon` à faux si elle n’a pas de discussion.
 
+## « Watch you wearing? »
+
+Une photo prise sur le moment (`src/camera.tsx`, page `/now`), jamais importée, visible 24 heures. Les fichiers sont dans l’espace privé `moments` : la base ne délivre de lien que pendant ces 24 heures (`0008_direct.sql`), puis le site efface ceux du membre à sa visite suivante. L’interface ne propose aucun import, mais aucun site ne peut prouver qu’une photo sort bien de l’appareil : la règle reste contournable par quelqu’un de très outillé.
+
 ## Journal et référencement
 
 - `src/journal/*.md` : un fichier par article (titre, résumé, image de `public/photos/journal`, date, puis le texte). L’ajouter suffit : la page, la liste et le plan du site suivent. Un test refuse les liens morts.

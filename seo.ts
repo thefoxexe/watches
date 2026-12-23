@@ -54,7 +54,7 @@ export function seo(): Plugin {
     const xml = (tag: string, l: string[]) => `<?xml version="1.0" encoding="UTF-8"?>\n<${tag} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${l.join('\n')}\n</${tag}>\n`;
     fs.writeFileSync(`${out}/pages.xml`, xml('urlset', list.map((p) => `<url><loc>${SITE}${p.url}</loc>${p.date ? `<lastmod>${p.date}</lastmod>` : ''}</url>`)));
     fs.writeFileSync(`${out}/sitemap.xml`, xml('sitemapindex', ['pages.xml', 'membres.xml'].map((f) => `<sitemap><loc>${SITE}/${f}</loc></sitemap>`)));
-    fs.writeFileSync(`${out}/robots.txt`, `User-agent: *\nDisallow: /compte/reglages\nDisallow: /activite\nDisallow: /moderation\nDisallow: /publier\n\nSitemap: ${SITE}/sitemap.xml\n`);
+    fs.writeFileSync(`${out}/robots.txt`, `User-agent: *\nDisallow: /compte/reglages\nDisallow: /activite\nDisallow: /moderation\nDisallow: /publier\nDisallow: /now\n\nSitemap: ${SITE}/sitemap.xml\n`);
     console.log(`${list.length} pages pour les moteurs de recherche`);
   } };
 }

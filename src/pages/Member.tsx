@@ -3,13 +3,14 @@ import { A, useApp, useData, useHead } from '../lib/app';
 import { POST, WHO, db, get, photoUrl, type Post, type Profile, type Watch, type Who } from '../lib/db';
 import { ago } from '../lib/util';
 import { Avatar, By, Feed, Follow, Icon, Missing, Remove, Report, Share, Wait } from '../ui';
+import { SAY as WEAR, Viewer, useMoments } from './Moment';
 import { Dial, useWatchForm } from './Watch';
 
 type Tab = 'photos' | 'collection' | 'reposts' | 'saves';
 export function Member({ handle }: { handle: string }) {
   const { me, brandName, has, toggle, gate, attempt, reloadMe } = useApp(), [tab, setTab] = useState<Tab>('photos'), [d, setD] = useState(0), [ppl, setPpl] = useState<'followers' | 'following' | null>(null);
   const q = useData(async () => { const p = await get<Profile | null>(db.from('profiles').select('*').eq('handle', handle).maybeSingle()); return { p, watches: p ? await get<Watch[]>(db.from('watches').select('*').eq('owner', p.id).order('created_at', { ascending: false }).limit(200)) : [] }; }, [handle, !!me]);
-  const form = useWatchForm(q.load);
+  const form = useWatchForm(q.load), now = useMoments(q.data?.p?.id, !q.data?.p), [look, setLook] = useState(false);
   useHead(q.data?.p ? `@${handle} | 10-10` : undefined);
   if (!q.data) return <Wait error={q.error} />;
   const { p, watches } = q.data; if (!p) return <Missing what="Ce membre" />;
@@ -18,7 +19,7 @@ export function Member({ handle }: { handle: string }) {
   const flip = () => attempt(async () => { await get(db.from('profiles').update({ closed: !p.closed }).eq('id', p.id)); await Promise.all([q.load(), reloadMe()]); }, p.closed ? 'Votre collection est publique.' : 'Votre collection est privée.');
   const kept = (rows: { post: Post }[]) => rows.map((x) => x.post);
   return <div className="me">
-    <header className="card-me"><Avatar who={p} size={150} /><div className="top"><h1>@{p.handle}</h1>
+    <header className="card-me">{now.data?.length && !blocked ? <button type="button" className="live" onClick={() => setLook(true)} aria-label={`${WEAR} Voir la photo de @${p.handle}`}><Avatar who={p} size={150} /><span>24h</span></button> : <Avatar who={p} size={150} />}<div className="top"><h1>@{p.handle}</h1>
       <p className="do">{mine ? <><A className="btn line" href="/compte/reglages">Modifier le profil</A><Share path={`/m/${p.handle}`}>Partager</Share>{p.role === 'equipe' && <A className="btn line" href="/moderation">À valider</A>}</> : <><Follow kind="follows" id={p.id} onChange={(n) => setD((x) => x + n)} /><Share path={`/m/${p.handle}`}>Partager</Share></>}</p></div>
       <p className="nums"><span>{few(p.posts, 'publication')}</span><button type="button" onClick={() => people('followers')}>{few(Math.max(0, p.followers + d), 'abonné')}</button><button type="button" onClick={() => people('following')}>{few(p.following, 'abonnement')}</button></p>
       <div className="bio">{(p.city || p.role === 'equipe') && <p className="at">{[p.city, p.role === 'equipe' && 'Équipe 10-10'].filter(Boolean).join(', ')}</p>}{p.bio && <p className="body">{p.bio}</p>}</div></header>
@@ -30,7 +31,7 @@ export function Member({ handle }: { handle: string }) {
     : tab === 'reposts' ? <Feed even key="r" k={'r' + p.id} empty={<p>Aucun repost pour l’instant.</p>} query={async (b) => (b ? [] : kept(await get(db.from('reposts').select(`post:posts!post(${POST})`).eq('member', p.id).order('created_at', { ascending: false }).limit(200))))} />
     : <Feed even key={p.id} k={p.id} empty={mine ? <><h2>Partagez votre première photo</h2><A className="btn" href="/publier">Publier</A></> : <p>Aucune publication pour l’instant.</p>} query={(before, n) => { let x = db.from('posts').select(POST).eq('author', p.id).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} />}
     {!mine && <p className="tools foot"><button type="button" className="text" onClick={() => gate('Créez un compte pour masquer un membre') && toggle('blocks', p.id)}>{blocked ? 'Ne plus masquer' : 'Masquer ce membre'}</button><Report kind="profiles" id={p.id} /></p>}
-    {form.dialog}{ppl && <People kind={ppl} p={p} mine={mine} close={() => { setPpl(null); }} changed={q.load} />}
+    {look && !!now.data?.length && <Viewer all={now.data} start={0} close={() => setLook(false)} changed={now.load} />}{form.dialog}{ppl && <People kind={ppl} p={p} mine={mine} close={() => { setPpl(null); }} changed={q.load} />}
   </div>;
 }
 /** Abonnés ou abonnements, dans une fenêtre. */
@@ -59,5 +60,5 @@ export function Moderation() {
     if (await attempt(() => get(db.rpc('open_salon', { request: r.id, title })), `Le salon ${title} est ouvert.`)) await Promise.all([q.load(), reloadBrands()]); setBusy(false); };
   return <div className="wrap page narrow"><h1>À valider</h1>
     <h2>Salons proposés</h2>{salons.length ? <ul className="notes">{salons.map((r) => <li key={r.id}><form className="ask" onSubmit={(e) => accept(e, r)}><label>Proposé par @{r.member.handle}, {ago(r.created_at)}<input name="title" defaultValue={r.name} required minLength={2} maxLength={40} /></label>{r.why && <p className="body mut">{r.why}</p>}<p className="row"><button className="btn" disabled={busy}>Accepter</button><Remove what="Refuser" run={async () => { await get(db.from('salon_requests').delete().eq('id', r.id)); await q.load(); }} /></p></form></li>)}</ul> : <p className="mut">Aucune proposition en attente.</p>}
-    <h2 style={{ marginTop: 56 }}>Signalements</h2>{reports.length ? <ul className="notes">{reports.map((r) => <li key={r.id}><b>{{ posts: 'Photo', comments: 'Commentaire', threads: 'Sujet', replies: 'Réponse', profiles: 'Membre', watches: 'Montre' }[r.kind]}</b><p className="body">{r.reason}</p><p className="row"><A className="btn line" href={r.path}>Ouvrir</A><Remove what="Classer" run={async () => { await get(db.from('reports').delete().eq('id', r.id)); await q.load(); }} /></p></li>)}</ul> : <p className="mut">Aucun signalement.</p>}</div>;
+    <h2 style={{ marginTop: 56 }}>Signalements</h2>{reports.length ? <ul className="notes">{reports.map((r) => <li key={r.id}><b>{{ posts: 'Photo', comments: 'Commentaire', threads: 'Sujet', replies: 'Réponse', profiles: 'Membre', watches: 'Montre', moments: 'Watch you wearing?' }[r.kind]}</b><p className="body">{r.reason}</p><p className="row"><A className="btn line" href={r.path}>Ouvrir</A><Remove what="Classer" run={async () => { await get(db.from('reports').delete().eq('id', r.id)); await q.load(); }} /></p></li>)}</ul> : <p className="mut">Aucun signalement.</p>}</div>;
 }

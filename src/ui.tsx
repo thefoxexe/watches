@@ -7,6 +7,7 @@ import { Slides } from './pics';
 const PATHS = {
   heart: 'M12 20.500S3.500 15.500 3.500 9.300A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8.500 2.600c0 6.200-8.500 11.200-8.500 11.200Z',
   chat: 'M20.500 11.800c0 4.200-3.800 7.500-8.500 7.500-1.300 0-2.500-.2-3.600-.7L3.500 20l1.500-4a7 7 0 0 1-1.500-4.200c0-4.200 3.800-7.500 8.500-7.500s8.500 3.300 8.500 7.500Z',
+  camera: 'M4 7.500h3.500L9.300 5h5.400l1.800 2.500H20v11.500H4zM12 16.200a3.400 3.400 0 1 0 0-6.800 3.400 3.400 0 0 0 0 6.800Z', flip: 'M4.500 10.500A8 8 0 0 1 19 8.500M19.500 4.500v4.200h-4.200M19.500 13.500A8 8 0 0 1 5 15.500M4.500 19.500v-4.200h4.200', bolt: 'M13 3.500 5.500 13.500H11l-1 7 7.500-10H12z', spin: 'M7.500 9.500h9v10h-9zM4.500 9A7.500 7.500 0 0 1 12 3.500M9.800 1.500 12 3.500 9.800 5.500', crop: 'M7 3v14h14M3 7h14v14',
   save: 'M6 3.500h12v17l-6-4.500-6 4.500z', plus: 'M12 4v16M4 12h16', x: 'M5 5l14 14M19 5L5 19', home: 'M4 10.500 12 4l8 6.500V20h-5.500v-6h-5v6H4z',
   bell: 'M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500h4',
   find: 'M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13Zm5-1.500L20.500 20.500', bag: 'M5 8h14l1 12.500H4zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500', grid: 'M4 4h16v16H4zM4 9.330h16M4 14.670h16M9.330 4v16M14.670 4v16', stack: 'M8.500 8.500H20V20H8.500zM15.500 8.500V4H4v11.500h4.500', lock: 'M5.500 10.500h13V20h-13zM8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500', watch: 'M12 17.500a5.500 5.500 0 1 0 0-11 5.500 5.500 0 0 0 0 11ZM12 9.500V12l1.700 1.200M9 6.800 9.700 3h4.600l.7 3.800M9 17.200l.7 3.800h4.600l.7-3.800', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7.500 8.500c.5-4 3.500-6 7.500-6s7 2 7.500 6',
@@ -79,13 +80,13 @@ export function Follow({ kind, id, onChange, slim }: { slim?: boolean; kind: 'fo
   if (me?.id === id) return null;
   return <button type="button" className={slim ? 'sub' : on ? 'btn line' : 'btn'} aria-pressed={on} onClick={async () => { if (gate(kind === 'follows' ? 'Créez un compte pour vous abonner à ce membre' : 'Créez un compte pour vous abonner à ce salon')) onChange?.(await toggle(kind, id)); }}>{on ? 'Abonné' : 'S’abonner'}</button>;
 }
-export function Report({ kind, id }: { kind: string; id: string }) {
+export function Report({ kind, id, path }: { kind: string; id: string; path?: string }) {
   const { gate, attempt } = useApp(), ref = useRef<HTMLDialogElement>(null);
   return <>
     <button type="button" className="text" onClick={() => gate('Créez un compte pour signaler un contenu') && ref.current?.showModal()}>Signaler</button>
     <dialog ref={ref} aria-label="Signaler">
       <form onSubmit={async (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); const f = e.currentTarget, reason = String(new FormData(f).get('reason'));
-        if (await attempt(() => get(db.from('reports').insert({ kind, target: id, path: location.pathname, reason })), 'Merci. L’équipe va regarder.')) { f.reset(); ref.current?.close(); } }}>
+        if (await attempt(() => get(db.from('reports').insert({ kind, target: id, path: path ?? location.pathname, reason })), 'Merci. L’équipe va regarder.')) { f.reset(); ref.current?.close(); } }}>
         <h2>Signaler</h2>
         <label>Que se passe-t-il ?<textarea name="reason" required minLength={3} maxLength={500} rows={4} placeholder="Photo volée, contrefaçon, propos déplacés…" /></label>
         <button className="btn">Envoyer</button><button type="button" className="text" onClick={() => ref.current?.close()}>Annuler</button>

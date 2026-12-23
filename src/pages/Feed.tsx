@@ -4,6 +4,7 @@ import { POST, THREAD, db, get, type Post, type Thread, type Who, WHO } from '..
 import { fr, plural } from '../lib/util';
 import { Avatar, Feed, Follow } from '../ui';
 import { Models } from './Model';
+import { Moments } from './Moment';
 
 type Tab = 'tout' | 'suivi';
 let kept: Tab = 'tout'; // on retrouve son filtre en revenant d'un profil
@@ -20,7 +21,7 @@ export function Home() {
   return <>
     <h1 className="skip">10-10, le réseau des passionnés d’horlogerie</h1>
     <div className="filter home" role="group" aria-label="Choisir le fil">{([['tout', 'Tout le monde'], ['suivi', 'Abonnements']] as [Tab, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={shown === k} onClick={() => pick(k)}>{l}</button>)}</div>
-    <div className="insta"><div>{shown === 'suivi' ? <Feed big key="s" k={`s${none}`} query={followed} empty={<Suggest />} />
+    <div className="insta"><div><Moments />{shown === 'suivi' ? <Feed big key="s" k={`s${none}`} query={followed} empty={<Suggest />} />
       : <Feed big key="t" k="t" empty={<First />} query={(before, n) => { let q = db.from('posts').select(POST).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}</div><Side /></div>
   </>;
 }

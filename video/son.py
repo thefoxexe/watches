@@ -20,6 +20,8 @@ for c in cue['cut']:
     if c > .6: put(whoosh(.45), c - .45, rng.uniform(-.4, .4), .30)
     t = np.arange(int(.9 * SR)) / SR; put(np.sin(2 * np.pi * 41 * t) * np.exp(-t * 5), c, 0, .45)
 for i, c in enumerate(cue['pop']): t = np.arange(int(.25 * SR)) / SR; put(np.sin(2 * np.pi * [660, 740, 880][i % 3] * t) * np.exp(-t * 26), c, 0, .22)
+for c in cue.get('snap', []):  # déclencheur : le miroir, puis le rideau
+    for d, f, v in ((0, 1900, 1.0), (.075, 1300, .8)): t = np.arange(int(.09 * SR)) / SR; put(band(rng.normal(size=len(t)), 700, 6500) * np.exp(-t * 75) * 1.1 + np.sin(2 * np.pi * f * t) * np.exp(-t * 120) * .5, c + d, 0, v)
 t = np.arange(int(4.5 * SR)) / SR
 for f, v, k in ((220, 1, .9), (440, .55, 1.2), (607, .42, 1.6), (880, .34, 1.9), (1188, .25, 2.6), (1912, .12, 3.6)): put(np.sin(2 * np.pi * f * t) * np.exp(-t * k) * np.minimum(1, t * 900), ring, rng.uniform(-.3, .3), v * .20)
 wet = np.zeros_like(mix)  # petite salle

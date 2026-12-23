@@ -1,0 +1,88 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Camera, type Shot } from '../camera';
+import { A, go, useApp, useData } from '../lib/app';
+import { WHO, db, get, type Watch, type Who } from '../lib/db';
+import { ago } from '../lib/util';
+import { Avatar, Icon, Remove, Report } from '../ui';
+
+/** « Watch you wearing? » : prise sur le moment, jamais importée, visible 24 heures. */
+export const SAY = 'Watch you wearing?';
+const DAY = 86400e3, box = () => db.storage.from('moments');
+export interface Moment { id: string; photo: string; brand: string | null; model: string; line: string; created_at: string; author: Who; url: string }
+
+const read = (): string[] => { try { return JSON.parse(localStorage.vus ?? '[]'); } catch { return []; } };
+const saw = (id: string) => { try { const l = read(); if (!l.includes(id)) localStorage.vus = JSON.stringify([...l, id].slice(-400)); } catch { /* navigation privée */ } };
+
+/** Les photos du moment, par membre : soi, puis ceux qu'on suit, puis les autres. */
+export function useMoments(only?: string, off = false) {
+  const { me, list, has } = useApp();
+  return useData(async () => {
+    if (off) return [];
+    const since = new Date(Date.now() - DAY).toISOString(); let q = db.from('moments').select(`id,photo,brand,model,line,created_at,author:profiles!author(${WHO})`).gt('created_at', since).order('created_at', { ascending: false }).limit(200); if (only) q = q.eq('author', only);
+    const rows = (await get<Moment[]>(q)).filter((x) => !has('blocks', x.author.id)).reverse(); if (!rows.length) return [];
+    const { data } = await box().createSignedUrls(rows.map((x) => x.photo), 3600), urls = new Map((data ?? []).map((x) => [x.path, x.signedUrl])), by = new Map<string, Moment[]>();
+    for (const r of rows) { const url = urls.get(r.photo); if (url) by.set(r.author.id, [...(by.get(r.author.id) ?? []), { ...r, url }]); }
+    const follows = list('follows'), rank = (g: Moment[]) => (g[0].author.id === me?.id ? 0 : follows.includes(g[0].author.id) ? 1 : 2);
+    return [...by.values()].sort((a, b) => rank(a) - rank(b) || b.at(-1)!.created_at.localeCompare(a.at(-1)!.created_at));
+  }, [only, off, me?.id]);
+}
+/** Efface pour de bon les siennes une fois passées. */
+async function sweep(id: string) {
+  const old = await get<{ id: string; photo: string }[]>(db.from('moments').select('id,photo').eq('author', id).lt('created_at', new Date(Date.now() - DAY).toISOString()).limit(100)); if (!old.length) return;
+  const r = await box().remove(old.map((x) => x.photo)); if (!r.error) await get(db.from('moments').delete().in('id', old.map((x) => x.id)));
+}
+
+export function Moments() {
+  const { me, gate } = useApp(), q = useMoments(), [at, setAt] = useState(-1), [, again] = useState(0), all = q.data ?? [], mine = all.find((g) => g[0].author.id === me?.id), others = all.filter((g) => g !== mine), seen = read(), shoot = () => gate('Créez un compte pour montrer ce que vous portez') && go('/now');
+  useEffect(() => { if (me) sweep(me.id).catch(() => {}); }, [me?.id]);
+  const ring = (g: Moment[]) => g.some((x) => !seen.includes(x.id));
+  return <section className="now" aria-label={SAY}>
+    <ul>
+      <li className="self">{mine ? <button type="button" onClick={() => setAt(all.indexOf(mine))} aria-label="Voir la vôtre"><span className="halo" data-new={ring(mine)}><img src={mine.at(-1)!.url} alt="" /></span>Vous</button> : <button type="button" onClick={shoot} aria-label="Prendre la vôtre"><span className="halo empty-halo">{me ? <Avatar who={me} size={66} /> : <Icon n="camera" />}</span>Vous</button>}<button type="button" className="plus" onClick={shoot} aria-label={SAY}><Icon n="plus" /></button></li>
+      {others.map((g) => <li key={g[0].author.id}><button type="button" onClick={() => setAt(all.indexOf(g))}><span className="halo" data-new={ring(g)}><img src={g.at(-1)!.url} alt="" /></span>@{g[0].author.handle}</button></li>)}
+      {q.data && others.length < 3 && <li className="ask-now"><button type="button" onClick={shoot}><b>{SAY}</b><span>Votre montre, en direct. Pas d’import, 24 heures.</span></button></li>}
+    </ul>
+    {at >= 0 && all[at] && <Viewer all={all} start={at} close={() => { setAt(-1); again((n) => n + 1); }} changed={q.load} />}
+  </section>;
+}
+
+/** Plein écran : on touche à droite ou à gauche, on garde le doigt pour arrêter. */
+export function Viewer({ all, start, close, changed }: { all: Moment[][]; start: number; close: () => void; changed: () => Promise<unknown> }) {
+  const { me, brandName } = useApp(), dlg = useRef<HTMLDialogElement>(null), firstNew = (g: Moment[]) => { const s = read(), i = g.findIndex((x) => !s.includes(x.id)); return i < 0 ? 0 : i; };
+  const [pos, setPos] = useState(() => [start, firstNew(all[start])]), [hold, setHold] = useState(false), [ready, setReady] = useState(false), down = useRef(0), g = all[pos[0]], x = g?.[Math.min(pos[1], g.length - 1)];
+  useEffect(() => { dlg.current?.showModal(); dlg.current?.focus(); }, []);
+  useEffect(() => { if (x) saw(x.id); setReady(false); setHold(false); }, [x?.id]);
+  if (!x) return null;
+  const step = (d: number) => { const [i, j] = pos; if (g[j + d]) setPos([i, j + d]); else if (all[i + d]) setPos([i + d, d > 0 ? firstNew(all[i + d]) : all[i + d].length - 1]); else if (d > 0) dlg.current?.close(); };
+  const tap = (d: number) => ({ onPointerDown: () => { down.current = Date.now(); setHold(true); }, onPointerUp: () => setHold(false), onPointerLeave: () => setHold(false), onPointerCancel: () => setHold(false), onContextMenu: (e: React.MouseEvent) => e.preventDefault(), onClick: () => { if (Date.now() - down.current < 350 || !down.current) step(d); down.current = 0; } });
+  return <dialog ref={dlg} tabIndex={-1} className="viewer" aria-label={`${SAY} @${x.author.handle}`} onClose={(e) => e.target === e.currentTarget && close()} onKeyDown={(e) => { if (e.target instanceof HTMLTextAreaElement) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); }}>
+    <div className="frame"><img key={x.id} src={x.url} alt={`Montre de @${x.author.handle}${x.brand ? `, ${brandName(x.brand)} ${x.model}` : ''}`} onLoad={() => setReady(true)} onError={() => setReady(true)} draggable={false} />
+      <button type="button" className="tap" aria-label="Précédente" {...tap(-1)} /><button type="button" className="tap next" aria-label="Suivante" {...tap(1)} />
+      <div className="over-v"><p className="bars" aria-hidden="true">{g.map((m, i) => <i key={m.id} data-past={i < pos[1]}>{i === pos[1] && <b key={x.id} style={{ animationPlayState: hold || !ready ? 'paused' : 'running' }} onAnimationEnd={() => step(1)} />}</i>)}</p>
+        <div className="between"><A className="by" href={`/m/${x.author.handle}`}><Avatar who={x.author} size={36} /><span><b>@{x.author.handle}</b><small>{ago(x.created_at)}</small></span></A><button type="button" className="shut-v" onClick={() => dlg.current?.close()} aria-label="Fermer"><Icon n="x" /></button></div></div>
+      <div className="under-v">{x.brand && <A href={`/salons/${x.brand}`}><b>{brandName(x.brand)}</b> {x.model}</A>}{x.line && <p>{x.line}</p>}
+        <p className="tools" onClickCapture={() => setHold(true)}>{(x.author.id === me?.id || me?.role === 'equipe') && <Remove run={async () => { const r = await box().remove([x.photo]); if (r.error) throw new Error('La photo n’a pas pu être effacée.'); await get(db.from('moments').delete().eq('id', x.id)); await changed(); dlg.current?.close(); }} />}{x.author.id !== me?.id && <Report kind="moments" id={x.id} path={`/m/${x.author.handle}`} />}</p></div>
+    </div></dialog>;
+}
+
+/** Prendre la sienne : appareil photo d'abord, le reste est facultatif. */
+export function MomentPage() {
+  const { me, attempt, toast, brandName } = useApp(), [cam, setCam] = useState(true), [shot, setShot] = useState<(Shot & { url: string }) | null>(null), [busy, setBusy] = useState(false);
+  const mine = useData(() => get<Watch[]>(db.from('watches').select('*').eq('owner', me!.id).order('created_at', { ascending: false })), []).data ?? [];
+  useEffect(() => () => { if (shot) URL.revokeObjectURL(shot.url); }, [shot]);
+  const send = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault(); if (!shot || busy) return; setBusy(true); const f = new FormData(e.currentTarget), w = mine.find((x) => x.id === f.get('watch')), photo = `${me!.id}/${crypto.randomUUID()}.jpg`;
+    if (await attempt(async () => {
+      const up = await box().upload(photo, shot.blob, { contentType: 'image/jpeg' }); if (up.error) throw new Error('La photo n’a pas pu être envoyée. Réessayez.');
+      try { await get(db.from('moments').insert({ photo, w: shot.w, h: shot.h, line: String(f.get('line') ?? '').trim(), ...(w ? { brand: w.brand, model: w.model } : {}) })); } catch (err) { await box().remove([photo]); throw err; }
+    })) { toast('C’est en ligne pour 24 heures.'); go('/', true); }
+    setBusy(false);
+  };
+  return <div className="wrap page narrow moment"><h1>{SAY}</h1>
+    {shot ? <form className="fields" onSubmit={send}><img src={shot.url} alt="Votre photo" width={shot.w} height={shot.h} />
+      <div className="fields">{!!mine.length && <label>À votre poignet<select id="n-watch" name="watch"><option value="">Ne pas préciser</option>{mine.map((x) => <option key={x.id} value={x.id}>{brandName(x.brand)} {x.model}</option>)}</select></label>}
+        <label>Un mot<input id="n-line" name="line" maxLength={120} placeholder="Facultatif" autoComplete="off" /></label>
+        <p className="row"><button className="btn" disabled={busy}>{busy ? 'Un instant…' : 'Publier pour 24 heures'}</button><button type="button" className="btn line" disabled={busy} onClick={() => setCam(true)}>Reprendre</button></p></div></form>
+    : <><p className="lede">Ce que vous portez, maintenant. La photo se prend ici, sans passer par votre galerie, et disparaît après 24 heures.</p><p className="row"><button type="button" className="btn" onClick={() => setCam(true)}><Icon n="camera" />Ouvrir l’appareil photo</button></p></>}
+    {cam && <Camera ratio={9 / 16} title={SAY} done={(s) => { setShot({ ...s, url: URL.createObjectURL(s.blob) }); setCam(false); }} close={() => setCam(false)} />}</div>;
+}

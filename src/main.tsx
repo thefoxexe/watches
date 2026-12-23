@@ -10,6 +10,7 @@ import { Account, Charter, Settings } from './pages/Account';
 import { Home, Search } from './pages/Feed';
 import { Market } from './pages/Market';
 import { Activity, Member, Moderation } from './pages/Member';
+import { MomentPage } from './pages/Moment';
 import { ModelPage } from './pages/Model';
 import { PhotoPage } from './pages/Photo';
 import { Publish } from './pages/Publish';
@@ -18,7 +19,7 @@ import { WatchPage } from './pages/Watch';
 
 const Journal = lazy(() => import('./pages/Journal'));
 const UUID = /^[0-9a-f-]{36}$/;
-const TITLES: Record<string, string> = { marketplace: 'Marketplace', explorer: 'Explorer les photos de montres', publier: 'Publier', activite: 'Activité', compte: 'Compte', charte: 'Charte', moderation: 'À valider' }; // les autres pages se nomment elles-mêmes
+const TITLES: Record<string, string> = { marketplace: 'Marketplace', explorer: 'Explorer les photos de montres', publier: 'Publier', now: 'Watch you wearing?', activite: 'Activité', compte: 'Compte', charte: 'Charte', moderation: 'À valider' }; // les autres pages se nomment elles-mêmes
 function Page() {
   const [, a = '', b = '', c = ''] = usePath().split('/'), { me, ready } = useApp();
   useHead(a ? TITLES[a] && `${TITLES[a]} | 10-10` : '10-10, le réseau social des passionnés de montres', a ? undefined : 'Publiez vos montres, ajoutez votre collection, retrouvez les membres qui ont la même et discutez marque par marque. Gratuit, de Citizen à Patek Philippe.');
@@ -38,6 +39,7 @@ function Page() {
     case 'explorer': return <Search />;
     case 'charte': return <Charter />;
     case 'publier': return member(<Publish />);
+    case 'now': return member(<MomentPage />);
     case 'activite': return member(<Activity />);
     case 'moderation': return member(me?.role === 'equipe' ? <Moderation /> : <Missing />);
     case 'compte': return b === 'reglages' ? member(<Settings />) : b === 'mot-de-passe' ? member(<Account mode="mot-de-passe" />) : b === 'inscription' || b === 'oubli' ? <Account mode={b} /> : b ? <Missing /> : <Account mode="connexion" />;
