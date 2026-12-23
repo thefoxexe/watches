@@ -28,6 +28,8 @@ npm run test:sql             # droits d’accès, sur un PostgreSQL local
 
 ## « What are you wearing? »
 
+Sur téléphone, le bouton ouvre le vrai appareil photo (mise au point, pleine résolution) ; une photo de plus de dix minutes est refusée. Sur ordinateur, c’est la caméra dans la page. Les photos au poignet de la publicité (`video/ecrans/w-*.jpg`) sont générées par IA.
+
 Une photo prise sur le moment (`src/camera.tsx`, page `/now`), jamais importée, visible 24 heures. Les fichiers sont dans l’espace privé `moments` : la base ne délivre de lien que pendant ces 24 heures (`0008_direct.sql`), puis le site efface ceux du membre à sa visite suivante. L’interface ne propose aucun import, mais aucun site ne peut prouver qu’une photo sort bien de l’appareil : la règle reste contournable par quelqu’un de très outillé.
 
 ## Journal et référencement
