@@ -4,3 +4,4 @@ dist
 .env.local
 video/out
 video/jost.ttf
+__pycache__

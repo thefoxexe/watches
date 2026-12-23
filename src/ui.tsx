@@ -12,7 +12,7 @@ const PATHS = {
   up: 'M12 4.500 20 13h-4.500v6.500h-7V13H4z', down: 'M12 19.500 4 11h4.500V4.500h7V11H20z', left: 'M15 4.500 7.500 12l7.500 7.500', right: 'M9 4.500l7.500 7.500L9 19.500', repost: 'M7 7.500h10.500a2 2 0 0 1 2 2V13M17 16.500H6.500a2 2 0 0 1-2-2V11M9.500 4.500l-3 3 3 3M14.500 13.500l3 3-3 3', link: 'M10 14a4 4 0 0 0 5.700 0l3.500-3.500a4 4 0 0 0-5.700-5.700L12 6.300M14 10a4 4 0 0 0-5.700 0l-3.500 3.500a4 4 0 0 0 5.700 5.700L12 17.700',
 };
 export function Icon({ n, fill }: { n: keyof typeof PATHS; fill?: boolean }) {
-  return <svg className="i" viewBox="0 0 24 24" aria-hidden="true" fill={fill ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.250" strokeLinecap="round" strokeLinejoin="round"><path d={PATHS[n]} /></svg>;
+  return <svg className="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill={fill ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.250" strokeLinecap="round" strokeLinejoin="round"><path d={PATHS[n]} /></svg>;
 }
 export function Avatar({ who, size = 40 }: { who: Pick<Who, 'handle' | 'avatar'>; size?: number }) {
   const [bad, setBad] = useState(false);

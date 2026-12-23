@@ -1,15 +1,14 @@
 <!doctype html><meta charset="utf-8"><style>@font-face{font-family:J;src:url(/font.woff2);font-weight:100 900}@font-face{font-family:D;src:url(/titre.woff2)}body{margin:0;background:#000}</style><canvas id="c" width="1080" height="1920"></canvas>
 <script>
-// Les trois publicités 10-10. Tout est dessiné image par image : draw(pub, t) rend la seconde t.
-const W = 1080, H = 1920, INK = '#f8f1ec', MUT = '#d3babb', RED = '#ead0a0', g = c.getContext('2d'), P = {}, FPS = 24;
+// Les publicités 10-10. Tout est dessiné image par image : draw(pub, t) rend la seconde t.
+const W = 1080, H = 1920, INK = '#f8f1ec', RED = '#ead0a0', g = c.getContext('2d'), P = {}, FPS = 24;
 const cl = (x) => Math.min(1, Math.max(0, x)), out = (x) => 1 - (1 - cl(x)) ** 4, io = (x) => ((x = cl(x)), x < .5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2), seg = (t, a, d) => cl((t - a) / d), mix = (a, b, x) => a + (b - a) * x;
 const spring = (x) => (x <= 0 ? 0 : 1 - Math.exp(-6.5 * x) * Math.cos(9 * x));
 async function load(list) { await document.fonts.load('50px D'); await document.fonts.load('400 50px J'); await document.fonts.load('300 50px J'); await document.fonts.load('500 50px J'); await Promise.all(list.map(async ([k, u]) => { const i = new Image(); i.src = u; await i.decode(); P[k] = i; })); }
 function pic(k, z = 1, dx = 0, dy = 0, box = [0, 0, W, H], fy = .5) { const i = P[k], [x, y, w, h] = box, s = Math.max(w / i.width, h / i.height) * z, iw = i.width * s, ih = i.height * s; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.drawImage(i, x + (w - iw) / 2 + dx, y + (h - ih) * fy + dy, iw, ih); g.restore(); }
-const shot = (n, x) => pic(`${n}${Math.min(59, Math.max(0, Math.round(x)))}`);
 const fill = (c, a = 1) => { g.globalAlpha = a; g.fillStyle = c; g.fillRect(0, 0, W, H); g.globalAlpha = 1; };
-/** La laque bordeaux du site. */
-function wine() { const q = g.createRadialGradient(540, -190, 0, 540, -190, 1900); q.addColorStop(0, '#7a1a29'); q.addColorStop(1, '#2a060d'); g.fillStyle = q; g.fillRect(0, 0, W, H); }
+/** Le noir du site, avec une lueur dorée. */
+function night(x = 540, y = 300, a = .22) { g.fillStyle = '#0a0908'; g.fillRect(0, 0, W, H); const q = g.createRadialGradient(x, y, 0, x, y, 1250); q.addColorStop(0, `rgba(227,191,130,${a})`); q.addColorStop(1, 'rgba(227,191,130,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H); }
 /** Fondu sombre en bas ou en haut, pour que le texte se lise. */
 function shade(from, to, a = .8) { const q = g.createLinearGradient(0, from, 0, to); q.addColorStop(0, 'rgba(5,5,6,0)'); q.addColorStop(1, `rgba(5,5,6,${a})`); g.fillStyle = q; g.fillRect(0, Math.min(from, to), W, Math.abs(to - from)); if (to < H && to > from) { g.fillStyle = `rgba(5,5,6,${a})`; g.fillRect(0, to, W, H - to); } }
 /** Voile local : sombre au niveau du texte, sans toucher au reste. */
@@ -19,53 +18,58 @@ function line(s, x, y, size, t, a, b = 99, o = {}) {
   const i = out(seg(t, a, .6)), e = io(seg(t, b - .3, .3)); if (i <= 0 || e >= 1) return; if (size >= 70) size *= 1.16;
   g.save(); g.font = size < 70 ? `${o.w ?? 400} ${size}px J` : `${size}px D`; g.letterSpacing = `${(o.ls ?? -.012) * size}px`; g.textAlign = o.al ?? 'left'; g.fillStyle = o.c ?? INK; g.beginPath(); g.rect(0, y - size, W, size * 1.32); g.clip(); g.fillText(s, x, y + (1 - i) * size * 1.3 - e * size * 1.35); g.restore();
 }
-/** Minuterie : soixante traits qui se posent l'un après l'autre. */
-function track(x, y, r, p, o = {}) { g.save(); g.translate(x, y); g.strokeStyle = o.c ?? INK; for (let i = 0; i < 60; i++) { const q = cl(p * 60 - i); if (q <= 0) continue; g.save(); g.rotate(i * Math.PI / 30); const big = i % 5 === 0, L = r * (big ? .115 : .06) * q; g.lineWidth = r * (big ? .017 : .007); g.globalAlpha = (big ? 1 : .6) * (o.a ?? 1); g.beginPath(); g.moveTo(0, -r); g.lineTo(0, -r + L); g.stroke(); g.restore(); } g.restore(); }
-/** Ouverture ronde, bordée d'une minuterie, vers la scène suivante. */
-function iris(p, next) { if (p <= 0) return; const r = mix(0, 1240, io(p)); g.save(); g.beginPath(); g.arc(W / 2, H / 2, r, 0, 7); g.clip(); next(); g.restore(); if (p < 1) track(W / 2, H / 2, r * 1.12 + 1, 1); }
 function end(t, say) { pic('cadran', mix(1.14, 1, out(seg(t, 0, 2.6)))); const x = mix(-900, 1900, io(seg(t, .3, 1.7))), q = g.createLinearGradient(x, 0, x + 520, 140); q.addColorStop(0, '#ffe9c800'); q.addColorStop(.5, '#ffe9c85e'); q.addColorStop(1, '#ffe9c800'); g.globalCompositeOperation = 'screen'; g.fillStyle = q; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
   line(say, 540, 1420, 48, t, .9, 99, { al: 'center', ls: 0 }); line('10-10.watch', 540, 1560, 96, t, 1.2, 99, { al: 'center', c: RED }); }
-const IC = { heart: 'M12 20.5S3.5 15.5 3.5 9.3A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.500 2.600c0 6.200-8.500 11.200-8.500 11.200Z', chat: 'M20.500 11.800c0 4.200-3.800 7.500-8.500 7.500-1.300 0-2.500-.2-3.600-.7L3.500 20l1.500-4a7 7 0 0 1-1.500-4.200c0-4.200 3.800-7.500 8.500-7.500s8.500 3.300 8.500 7.500Z', repost: 'M7 7.500h10.500a2 2 0 0 1 2 2V13M17 16.500H6.500a2 2 0 0 1-2-2V11M9.500 4.500l-3 3 3 3M14.500 13.500l3 3-3 3', save: 'M6 3.500h12v17l-6-4.500-6 4.500z', trophy: 'M7.500 4h9v6a4.500 4.500 0 0 1-9 0zM7.500 6H4c0 3 1.500 5 4 5m8.500-5H20c0 3-1.500 5-4 5M12 14.500V19m-4 1h8' };
-function icon(n, x, y, s, c = INK, f = false, z = 1) { g.save(); g.translate(x, y); g.scale(s / 24 * z, s / 24 * z); g.translate(-12, -12); const p = new Path2D(IC[n]); g.lineWidth = 1.4; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = g.fillStyle = c; if (f) g.fill(p); g.stroke(p); g.restore(); }
+const HEART = new Path2D('M12 20.5S3.5 15.5 3.5 9.3A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.500 2.600c0 6.200-8.500 11.200-8.500 11.200Z');
+function heart(x, y, s, a = 1, r = 0) { g.save(); g.translate(x, y); g.rotate(r); g.scale(s / 24, s / 24); g.translate(-12, -12); g.globalAlpha = cl(a); g.fillStyle = '#f0cf96'; g.fill(HEART); g.restore(); }
+const box = (x, y, w, h, r, c) => { g.beginPath(); g.roundRect(x, y, w, h, r); if (c) { g.fillStyle = c; g.fill(); } };
 const txt = (s, x, y, z, c = INK, w = 400, al = 'left') => { g.font = `${w} ${z}px J`; g.letterSpacing = '0px'; g.textAlign = al; g.fillStyle = c; g.fillText(s, x, y); };
-const beat = (t, a) => 1 + .35 * Math.sin(Math.PI * seg(t, a, .3));
-const CUT = ['plongee', 'habillee-or', 'chronographe', 'verte', 'pilote', 'saumon', 'macro-chrono', 'bordeaux'];
+/** Titre doré, en grand, mot après mot. */
+function gold(s, y, size, t, a, b = 99) { const i = spring(seg(t, a, .7)), e = io(seg(t, b - .25, .25)); if (t < a || e >= 1) return; g.save(); g.translate(540, y - e * 80); g.scale(mix(1.5, 1, i), mix(1.5, 1, i)); g.globalAlpha = cl(seg(t, a, .12)) * (1 - e); g.font = `${size}px D`; g.textAlign = 'center'; g.letterSpacing = `${-.015 * size}px`; const q = g.createLinearGradient(0, -size * .8, 0, size * .15); q.addColorStop(0, '#fff3d8'); q.addColorStop(.55, '#e3bf82'); q.addColorStop(1, '#a97b3c'); g.fillStyle = q; g.fillText(s, 0, 0); g.restore(); }
+/** Le téléphone, avec la vraie application dedans. `inside` dessine en points d'écran (390 × 844). */
+function phone(x, y, w, rot, inside) { const k = w / 390, h = 844 * k; g.save(); g.translate(x, y); g.rotate(rot); g.shadowColor = '#000000cc'; g.shadowBlur = 120; g.shadowOffsetY = 50; box(-w / 2 - 18, -h / 2 - 18, w + 36, h + 36, 92, '#14120f'); g.shadowColor = 'transparent'; const q = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); q.addColorStop(0, '#f6dfb4'); q.addColorStop(.35, '#6e5530'); q.addColorStop(.65, '#c79a57'); q.addColorStop(1, '#4a3920'); g.strokeStyle = q; g.lineWidth = 5; g.stroke(); box(-w / 2, -h / 2, w, h, 74); g.clip(); g.scale(k, k); g.translate(-195, -422); g.fillStyle = '#0a0908'; g.fillRect(0, 0, 390, 844); inside(); g.restore(); }
+const img = (k, y = 0) => g.drawImage(P[k], 0, y, 390, P[k].height / 2);
+/** Un écran : la page qui défile, la barre du haut et celle du bas toujours en place. */
+function screen(k, y, top, low) { img(k, 26 - y); g.fillStyle = '#0a0908'; g.fillRect(0, 0, 390, 26); img(top, 26); img(low, 788); }
+/** Une notification qui surgit à côté du téléphone. */
+function note(who, say, pic_, y, side, t, a, b) { if (t < a || t > b) return; const p = spring(seg(t, a, .6)), e = io(seg(t, b - .25, .25)); g.font = '600 38px J'; g.letterSpacing = '0px'; const w1 = g.measureText(who).width; g.font = '400 38px J'; const w = 150 + Math.max(w1, g.measureText(say).width) + 44, x = side < 0 ? mix(-w, 44, p) - e * W : mix(W, W - w - 44, p) + e * W; g.save(); g.shadowColor = '#000000b0'; g.shadowBlur = 50; g.shadowOffsetY = 16; box(x, y, w, 144, 30, '#211d16'); g.shadowColor = 'transparent'; g.strokeStyle = '#e3bf82'; g.lineWidth = 2.5; g.stroke(); g.save(); g.beginPath(); g.arc(x + 76, y + 72, 46, 0, 7); g.clip(); pic(pic_, 1, 0, 0, [x + 30, y + 26, 92, 92], .46); g.restore(); txt(who, x + 146, y + 62, 38, '#f6dfb4', 600); txt(say, x + 146, y + 110, 38, INK); g.restore(); }
+/** Bulle de messagerie. */
+function bubble(s, y, t, a, who) { const p = spring(seg(t, a, .45)); if (t < a) return; g.save(); g.translate(70, y); g.scale(p, p); g.font = '400 46px J'; const w = g.measureText(s).width + 72; txt(who, 34, -14, 30, '#8d8d92', 500); box(0, 0, w, 96, 44, '#2a2a2d'); txt(s, 36, 63, 46, '#f2f2f2'); g.restore(); }
+function chat(t) {
+  g.fillStyle = '#101011'; g.fillRect(0, 0, W, H); line('Vos amis s’en foutent', 70, 250, 100, t, -.5); line('de votre montre.', 70, 370, 100, t, -.3);
+  const p = spring(seg(t, .15, .5)); if (t >= .15) { g.save(); g.translate(1010, 480); g.scale(p, p); box(-520, 0, 520, 650, 44); g.save(); g.clip(); pic('plongee', 1, 0, 0, [-520, 0, 520, 650], .46); g.restore(); box(-520, 672, 520, 96, 44, '#4a4a50'); txt('Regardez ma montre !!', -484, 735, 46, '#fff'); g.restore(); }
+  bubble('ok', 1330, t, 1.5, 'Kevin'); bubble('on mange où ?', 1488, t, 2, 'Sam'); bubble('elle donne l’heure au moins ?', 1646, t, 2.5, 'Max');
+}
+const rain = (t, n = 26) => { for (let i = 0; i < n; i++) { const a = i * .11, q = seg(t, a, 2.4); if (q <= 0 || q >= 1) continue; const x = 90 + ((i * 397) % 900) + Math.sin(q * 6 + i) * 36; heart(x, 1980 - q * 1750, 54 + (i * 37) % 70, (1 - q) * .95, Math.sin(q * 5 + i) * .3); } };
 const PUBS = {
-  lancement: { d: 16.5, cues: { cut: [2.6, 4.2, 8.2, 12.9], pop: [9.3, 10.2, 11.1], ring: 13.2 }, f(t) {
-    if (t < 2.6) { shot('bleue', t * 22); shade(1120, 1600, .85); fill('#000', 1 - seg(t, 0, .5)); line('Vous venez de regarder', 80, 1430, 84, t, .35, 2.6); line('votre montre.', 80, 1532, 84, t, .55, 2.6); }
-    else if (t < 4.2) { wine(); line('Vous n’avez pas', 80, 930, 128, t, 2.6, 4.2); line('vu l’heure.', 80, 1070, 128, t, 2.8, 4.2); const x = seg(t, 3.0, .9); g.fillStyle = RED; g.fillRect(80, 1130, 560 * io(x) * (1 - io(seg(t, 3.9, .3))), 5); }
-    else if (t < 8.2) { const i = Math.min(7, Math.floor((t - 4.2) / .5)), p = (t - 4.2) / .5 - i, d = i % 2 ? 1 : -1; pic(CUT[i], mix(1.16, 1.05, out(p)), d * mix(46, 0, out(p)), 0); shade(1180, 1620, .8); line('Ici,', 80, 1500, 120, t, 4.3, 6.2); line('on vous comprend.', 80, 1500, 104, t, 6.2, 8.2); }
-    else { feed(t - 8.2); iris(seg(t, 12.7, .7), () => end(t - 13.0, 'Le réseau des passionnés d’horlogerie')); } } },
-  concours: { d: 14, cues: { cut: [2.6, 4.4, 8.6, 10.3], pop: [5.4, 6.3, 7.2], ring: 10.8 }, f(t) {
-    if (t < 2.6) { shot('chrono', t * 22); shade(1120, 1600, .85); fill('#000', 1 - seg(t, 0, .4)); line('Un thème.', 80, 1500, 120, t, .3, 1.45); line('Une photo.', 80, 1500, 120, t, 1.45, 2.6); }
-    else if (t < 4.4) { wine(); track(540, 960, mix(380, 470, out(seg(t, 2.6, 1.8))), io(seg(t, 2.6, 1)), { a: .9 }); line('Un vote', 540, 950, 150, t, 2.75, 4.4, { al: 'center' }); line('chacun.', 540, 1100, 150, t, 2.95, 4.4, { al: 'center' }); }
-    else if (t < 8.6) rank(t - 4.4);
-    else { pic('macro-bleue', mix(1.12, 1.02, out(seg(t, 8.6, 2)))); shade(1060, 1580, .85); line('La plus belle', 80, 1410, 124, t, 8.7); line('gagne.', 80, 1545, 124, t, 8.9); iris(seg(t, 10.3, .7), () => end(t - 10.6, 'Participez aux concours photo')); } } },
-  salons: { d: 14.5, cues: { cut: [0, 1, 2, 3, 4, 5, 6, 8.6, 10.9], pop: [9.0, 9.5, 10.0], ring: 11.3 }, f(t) {
+  lancement: { d: 17, cues: { cut: [3.5, 5, 8.5, 10.5, 13], pop: [1.5, 2, 2.5, 6.4, 6.9, 7.4, 7.9, 9.2, 9.8, 11.3], ring: 13.5 }, f(t) {
+    if (t < 3.5) chat(t);
+    else if (t < 5) { night(540, 960, mix(.38, .16, seg(t, 3.5, 1.2))); gold('Pas nous.', 1010, 250, t, 3.5); }
+    else if (t < 13.6) {
+      night(540, 900, .17); const q = t - 5, enter = spring(seg(q, 0, 1)), w = 690, tilt = mix(.16, 0, enter) + Math.sin(t * .8) * .012, x = 540, y = mix(2500, 1165, enter);
+      phone(x, y, w, tilt, () => {
+        const like = seg(q, 1.4, .01), go1 = io(seg(q, 3.25, .45)), go2 = io(seg(q, 5.3, .45));
+        const slide = (n, d) => { g.save(); g.translate(n * 390, 0); d(); g.restore(); };
+        if (go1 < 1) slide(-go1, () => { screen('fil', 0, 'haut', 'bas'); const s = 640 * io(seg(q, 2.1, 1)); if (like) { g.save(); g.beginPath(); g.rect(0, 80, 390, 708); g.clip(); img('fil', 26 - s); if (s < 640) { g.drawImage(P.fil2, 0, 1231, 780, 93, 0, 26 - s + 615.5, 390, 46.5); } g.restore(); } const h = seg(q, 1.35, .9); if (h > 0 && h < 1) heart(195, 390 - s, 150 * spring(h * 1.5), h > .6 ? 1 - (h - .6) / .4 : 1); });
+        if (go1 > 0 && go2 < 1) slide(1 - go1 - go2, () => screen('profil', 0, 'profil-haut', 'profil-bas'));
+        if (go2 > 0) slide(1 - go2, () => screen('salons', 180 * io(seg(q, 6.4, 1.4)), 'salons-haut', 'salons-bas'));
+      });
+      const T = [['Le réseau social', 'des passionnés de montres', 5.1, 8.4], ['Montrez vos montres.', 'Soyez suivi.', 8.5, 10.4], ['Posez vos questions.', 'Débattez.', 10.5, 13.6]]; const s = g.createLinearGradient(0, 0, 0, 480); s.addColorStop(0, '#0a0908'); s.addColorStop(.78, '#0a0908e8'); s.addColorStop(1, '#0a090800'); g.fillStyle = s; g.fillRect(0, 0, W, 480);
+      for (const [a, b, i, o] of T) { line(a, 540, 205, 84, t, i, o, { al: 'center', c: '#f0d3a0' }); line(b, 540, 325, 78, t, i + .15, o, { al: 'center' }); }
+      note('@the-diver', 'aime votre photo', 'verte', 1360, -1, t, 6.9, 8.4); note('@jo-vintage', 'vous suit', 'habillee-or', 780, 1, t, 7.4, 8.4); note('@atelier-nord', 'Quel cadran. C’est laquelle ?', 'romaine', 1560, 1, t, 7.9, 8.5);
+      note('@clara-m', 'vous suit', 'saumon', 1640, -1, t, 9.2, 10.4); note('@nico-hr', 'vous suit', 'macro-chrono', 1290, 1, t, 9.8, 10.4); note('@lea-watch', 'vous a répondu', 'bordeaux', 1540, 1, t, 11.3, 12.9);
+      if (t > 6.4 && t < 9) rain(t - 6.4, 14);
+      const o = io(seg(t, 13, .5)); if (o > 0) { g.save(); g.beginPath(); g.arc(540, 960, o * 1240, 0, 7); g.clip(); end(t - 13.1, 'Le réseau social des passionnés de montres'); g.restore(); }
+    } else end(t - 13.1, 'Le réseau social des passionnés de montres'); } },
+  debat: { d: 14.5, cues: { cut: [0, 1, 2, 3, 4, 5, 6, 11], pop: [7.1, 7.7, 8.3, 9], ring: 11.5 }, f(t) {
     if (t < 6) { const D = [['saumon', 'Cuir', 'verte', 'ou acier ?'], ['chronographe', 'Chrono', 'romaine', 'ou trois aiguilles ?'], ['habillee-or', 'Or', 'pilote', 'ou noir ?']], i = Math.floor(t / 2), q = t - i * 2, [a, la, b, lb] = D[i];
       fill('#000'); const s = out(seg(q, 0, .45)), r = out(seg(q, 1, .45)); pic(a, mix(1.12, 1.02, out(q / 2)), (1 - s) * -W, 0, [0, 0, W, mix(H, H / 2 - 3, r)], mix(.46, .56, r)); if (r > 0) pic(b, mix(1.12, 1.02, out((q - 1) / 2)), (1 - r) * W, 0, [0, H / 2 + 3, W, H / 2 - 3], .33);
       const y = mix(1500, 870, r); veil(y - 330, y + 90, .86 * out(seg(q, .1, .4))); if (r > 0) { const q2 = g.createLinearGradient(0, H / 2, 0, H / 2 + 330); q2.addColorStop(0, `rgba(5,5,6,${.9 * r})`); q2.addColorStop(.45, `rgba(5,5,6,${.7 * r})`); q2.addColorStop(1, 'rgba(5,5,6,0)'); g.fillStyle = q2; g.fillRect(0, H / 2 + 3, W, 330); } line(la, 80, y, 124, q, .1); line(lb, 80, 1100, lb.length > 14 ? 104 : 124, q, 1.1); }
-    else if (t < 8.6) { shot('or', (t - 6) * 22); shade(1120, 1600, .85); line('Ici, on en parle', 80, 1420, 104, t, 6.1, 8.6); line('des heures.', 80, 1540, 104, t, 6.5, 8.6); }
-    else { talk(t - 8.6); iris(seg(t, 10.9, .7), () => end(t - 11.2, 'Un salon de discussion par marque')); } } },
+    else { night(540, 900, .17); const q = t - 6, p = spring(seg(q, 0, 1)); phone(540, mix(2500, 1165, p), 690, mix(-.16, 0, p) + Math.sin(t * .8) * .012, () => { const s = 330 * io(seg(q, 2.2, 1.4)); screen('sujet', s, 'salons-haut', 'salons-bas'); });
+      const s = g.createLinearGradient(0, 0, 0, 480); s.addColorStop(0, '#0a0908'); s.addColorStop(.78, '#0a0908e8'); s.addColorStop(1, '#0a090800'); g.fillStyle = s; g.fillRect(0, 0, W, 480);
+      line('Lancez le débat.', 540, 205, 92, t, 6.1, 8.7, { al: 'center', c: '#f0d3a0' }); line('Ici, tout le monde a un avis.', 540, 325, 70, t, 6.3, 8.7, { al: 'center' }); line('Le réseau social', 540, 205, 84, t, 8.8, 99, { al: 'center', c: '#f0d3a0' }); line('des passionnés de montres', 540, 325, 78, t, 8.95, 99, { al: 'center' });
+      note('@the-diver', 'Acier, sans hésiter.', 'plongee', 1320, 1, t, 7.1, 8.6); note('@clara-m', 'Cuir, toujours.', 'saumon', 1500, -1, t, 7.7, 8.6); note('@nico-hr', 'vote pour votre sujet', 'macro-chrono', 700, -1, t, 9, 10.9);
+      const o = io(seg(t, 11, .5)); if (o > 0) { g.save(); g.beginPath(); g.arc(540, 960, o * 1240, 0, 7); g.clip(); end(t - 11.1, 'Le réseau social des passionnés de montres'); g.restore(); } } } },
 };
-/** L'interface : une publication, un j'aime, un commentaire, un repost. */
-function feed(t) {
-  wine(); const y = mix(1100, 0, out(seg(t, 0, .7))), like = seg(t, 1.1, .01), com = seg(t, 2, .01), rep = seg(t, 2.9, .01);
-  const V = ['Publiez.', 'Aimez.', 'Commentez.', 'Repostez.'], A = [.1, 1.05, 1.95, 2.85, 9]; V.forEach((v, i) => line(v, 80, 330, 130, t, A[i], A[i + 1]));
-  g.save(); g.translate(0, y); g.beginPath(); g.arc(120, 460, 40, 0, 7); g.save(); g.clip(); pic('verte', 1, 0, 0, [80, 420, 80, 80]); g.restore(); txt('Votre pseudo', 184, 455, 38, INK, 500); txt('à l’instant', 184, 497, 30, MUT); txt('Salon plongée', 1000, 472, 34, MUT, 400, 'right');
-  pic('plongee', mix(1.0, 1.05, seg(t, 0, 4.6)), 0, 0, [80, 540, 920, 960]);
-  const h = seg(t, 1.05, .8); if (h > 0 && h < 1) { g.globalAlpha = h > .6 ? 1 - (h - .6) / .4 : 1; icon('heart', 540, 1020, 300, INK, true, spring(h * 1.4)); g.globalAlpha = 1; }
-  icon('heart', 112, 1570, 66, like ? RED : INK, !!like, beat(t, 1.1)); txt(like ? '1' : '', 160, 1583, 40, INK, 500); icon('chat', 262, 1570, 66, INK, false, beat(t, 2)); txt(com ? '1' : '', 310, 1583, 40, INK, 500); icon('repost', 412, 1570, 66, rep ? RED : INK, false, beat(t, 2.9)); txt(rep ? '1' : '', 462, 1583, 40, INK, 500); icon('save', 968, 1570, 66);
-  const s = 'Superbe lunette. Quelle année ?', n = Math.floor(s.length * seg(t, 2, .7)); if (com) txt(s.slice(0, n) + (n < s.length && Math.floor(t * 6) % 2 ? '|' : ''), 80, 1670, 40, INK); g.restore();
-}
-/** Le classement : exemple de votes qui montent et de places qui s'échangent. */
-function rank(t) {
-  wine(); line('Votez.', 80, 330, 130, t, .05); const T = [['bordeaux', [0, 12, 21, 28]], ['saumon', [0, 7, 24, 41]], ['pilote', [0, 9, 15, 19]]], K = [0, 1, 1.9, 2.8], val = (v) => { let r = v[0]; for (let i = 1; i < 4; i++) r = mix(r, v[i], io(seg(t, K[i] - .1, .6))); return r; }, now = T.map(([, v]) => val(v));
-  T.forEach(([k], i) => { const pos = now.reduce((s, v, j) => s + (j === i ? 0 : cl((v - now[i]) / 3 + .5)), 0), pl = t < .9 ? i : pos, y = 440 + pl * 400 + (1 - out(seg(t, .1 + i * .12, .7))) * 900, first = cl(1 - pl); pic(k, 1.25, 0, 0, [80, y, 340, 360], .46); txt(String(Math.round(pl) + 1), 480, y + 130, 120, INK, 300); g.fillStyle = '#ffffff2e'; g.fillRect(480, y + 230, 520, 6); g.fillStyle = first > .5 ? RED : INK; g.fillRect(480, y + 230, 520 * now[i] / 41, 6); txt(`${Math.round(now[i])} votes`, 480, y + 310, 48, MUT); if (first > .5) icon('trophy', 960, y + 95, 84); });
-}
-function talk(t) {
-  wine(); line('Un salon', 80, 330, 130, t, 0); line('par marque.', 80, 470, 130, t, .15);
-  ['Avec ou sans date ?', 'Verre plexi ou saphir ?', 'Votre première montre ?', 'Réviser, tous les combien ?', 'Neuve ou vintage ?'].forEach((a, i) => { const p = out(seg(t, .4 + i * .3, .6)), y = 720 + i * 180; g.globalAlpha = p; const x = 80 + (1 - p) * 120; g.fillStyle = '#ffffff2e'; g.fillRect(x, y - 90, 920, 2); txt(a, x, y, 62); icon('chat', x + 890, y - 10, 56, MUT); g.globalAlpha = 1; });
-}
 function draw(n, t) { g.globalAlpha = 1; PUBS[n].f(t); }
 </script>
