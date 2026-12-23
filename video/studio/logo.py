@@ -1,4 +1,4 @@
-# Logo 10-10 en or sur cadran soleillé. python logo.py <sortie> <noir|vert|bordeaux|bleu|argent> <largeur> <échantillons> <x|large|haut|seul|icone>
+# Logo 10-10 en or sur cadran soleillé. python logo.py <sortie> <noir|vert|bordeaux|bleu|argent> <largeur> <échantillons> <x|large|haut|seul|icone|barre|pied|nu>
 import bpy,sys,math,re
 from mathutils import Vector
 out,look,W,SP,mode=sys.argv[-5],sys.argv[-4],int(sys.argv[-3]),int(sys.argv[-2]),sys.argv[-1]
@@ -40,7 +40,7 @@ facet([(0,18),(-5.5,0),(0,-18),(5.5,0)],[(0,0,.045)],(4*q,wy),90,z=.16)
 for rr,h,z in((8.5,.16,.38),(4,.1,.48)):
     bpy.ops.mesh.primitive_cylinder_add(radius=rr*q,depth=h,location=(0,py,z),vertices=96); o=bpy.context.object; o.data.materials.append(gold); mo=o.modifiers.new('b','BEVEL'); mo.width=.03; mo.segments=3
 # cadran
-bpy.ops.mesh.primitive_plane_add(size=60); d=bpy.context.object; m,b=mat('cadran',L['d'],.75 if look!='argent' else .6,.30); nt=m.node_tree; d.data.materials.append(m)
+bpy.ops.mesh.primitive_plane_add(size=240); d=bpy.context.object; m,b=mat('cadran',L['d'],.75 if look!='argent' else .6,.30); nt=m.node_tree; d.data.materials.append(m)
 tc=nt.nodes.new('ShaderNodeTexCoord'); 
 def math_(op,a,v=None):
     n=nt.nodes.new('ShaderNodeMath'); n.operation=op; nt.links.new(a,n.inputs[0]); 
@@ -76,6 +76,21 @@ R=sc.render
 if mode=='large': R.resolution_x,R.resolution_y=W,int(W*.6); cam.lens=66
 if mode=='haut': R.resolution_x,R.resolution_y=W,int(W*1.95); cam.sensor_fit='HORIZONTAL'; cam.lens=88
 if mode=='seul': d.visible_camera=False; R.film_transparent=True; R.image_settings.file_format='PNG'; R.image_settings.color_mode='RGBA'; cam.lens=100; sc.view_settings.exposure=.7; w.node_tree.nodes['Background'].inputs[0].default_value=(.10,.085,.06,1)
+def cache(f):
+    for o in sc.objects:
+        if o.type in('CURVE','MESH') and o is not d and f(o): o.hide_render=True
+def droit(h,larg,T):
+    R.resolution_y=h; cam.type='ORTHO'; cam.ortho_scale=larg; co.location=Vector(T)+Vector((0,-6.5,21)); co.rotation_euler=(Vector(T)-co.location).to_track_quat('-Z','Y').to_euler()
+def soleil(e):
+    for o in [o for o in sc.objects if o.type=='LIGHT' and o.light_linking.receiver_collection==CD]: bpy.data.objects.remove(o)
+    for x,y,k in((-.5,1,1),(.55,-1,.55),(.9,.5,.3),(-1,-.25,.35)):
+        l=bpy.data.lights.new('s','SUN'); l.energy=e*k; l.angle=math.radians(38); l.color=(1,.95,.92); o=bpy.data.objects.new('s',l); sc.collection.objects.link(o); o.rotation_euler=Vector((-x,-y,-1.1)).to_track_quat('-Z','Y').to_euler(); o.light_linking.receiver_collection=CD
+    n=set(sc.objects); area(0,6.5,17,18,4.6,620,(1,.96,.9))
+    for o in set(sc.objects)-n: o.light_linking.receiver_collection=CM
+if mode in('barre','pied'): soleil(1.700)
+if mode=='barre': cache(lambda o:o.type=='MESH' and abs(o.location.y-py)<.01); droit(int(W*.04),W/int(W*.04)*4.3,(0,wy,0));
+if mode=='pied': droit(int(W*.32),18.5,(0,wy+.75,0))
+if mode=='nu': cache(lambda o:True); R.resolution_y=W
 if mode=='icone':
     for o in obs: o.hide_render=True
     for o in sc.objects:

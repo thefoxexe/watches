@@ -1,29 +1,33 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { A, useApp, useData } from '../lib/app';
-import { POST, WHO, db, get, type Post, type Profile, type Watch, type Who } from '../lib/db';
+import { POST, WHO, db, get, photoUrl, type Post, type Profile, type Watch, type Who } from '../lib/db';
 import { ago } from '../lib/util';
-import { Avatar, BrandSelect, Count, Feed, Follow, Missing, Remove, Report, Wait } from '../ui';
+import { Avatar, BrandSelect, Feed, Follow, Missing, Remove, Report, Wait } from '../ui';
 
 export function Member({ handle }: { handle: string }) {
   const { me, brandName, attempt, has, toggle, gate } = useApp(), [tab, setTab] = useState<'photos' | 'coffret' | 'reposts' | 'saves'>('photos'), [d, setD] = useState(0), [add, setAdd] = useState(false);
-  const q = useData(async () => { const p = await get<Profile | null>(db.from('profiles').select('*').eq('handle', handle).maybeSingle()); return { p, watches: p ? await get<Watch[]>(db.from('watches').select('*').eq('owner', p.id).order('created_at', { ascending: false }).limit(200)) : [] }; }, [handle]);
+  const q = useData(async () => { const p = await get<Profile | null>(db.from('profiles').select('*').eq('handle', handle).maybeSingle()); return { p, ...(p ? await Promise.all([get<Watch[]>(db.from('watches').select('*').eq('owner', p.id).order('created_at', { ascending: false }).limit(200)), get<{ photo: string } | null>(db.from('posts').select('photo').eq('author', p.id).order('likes', { ascending: false }).order('created_at', { ascending: false }).limit(1).maybeSingle())]).then(([watches, best]) => ({ watches, best })) : { watches: [], best: null }) }; }, [handle]);
   useEffect(() => { setTab('photos'); setD(0); }, [handle]);
   if (!q.data) return <Wait error={q.error} />;
-  const { p, watches } = q.data; if (!p) return <Missing what="Ce membre" />;
+  const { p, watches, best } = q.data; if (!p) return <Missing what="Ce membre" />;
   const mine = me?.id === p.id, blocked = has('blocks', p.id);
   const save = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); const f = new FormData(e.currentTarget); attempt(async () => { await get(db.from('watches').insert({ brand: f.get('brand'), model: String(f.get('model')).trim(), year: Number(f.get('year')) || null, note: String(f.get('note')).trim() })); setAdd(false); await q.load(); }, 'Ajoutée au coffret.'); };
-  return <div className="wrap page">
-    <header className="me"><Avatar who={p} size={132} /><div><h1>{p.name}</h1><p className="mut">@{p.handle}{p.city && `, ${p.city}`}{p.role === 'equipe' && ', équipe 10-10'}</p><p><Count n={p.posts} one="photo" /><Count n={p.followers + d} one="abonné" /><Count n={p.following} one="abonnement" /><Count n={watches.length} one="montre" /></p>{p.bio && <p className="body">{p.bio}</p>}
-      <p className="row">{mine ? <><A className="btn line" href="/compte/reglages">Modifier mon profil</A>{p.role === 'equipe' && <A className="btn line" href="/moderation">À valider</A>}</> : <><Follow kind="follows" id={p.id} onChange={(n) => setD((x) => x + n)} /><button type="button" className="text" onClick={() => gate('Créez un compte pour masquer un membre') && toggle('blocks', p.id)}>{blocked ? 'Ne plus masquer' : 'Masquer ce membre'}</button><Report kind="profiles" id={p.id} /></>}</p></div></header>
-    <div className="tabs" role="group" aria-label="Contenu du profil">{([['photos', 'Photos'], ['coffret', 'Coffret'], ['reposts', 'Reposts'], ...(mine ? [['saves', 'Enregistrées']] : [])] as [typeof tab, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>
+  const nums: [number, string][] = [[p.posts, 'photo'], [Math.max(0, p.followers + d), 'abonné'], [p.following, 'abonnement'], [watches.length, 'montre']];
+  return <>
+    <header className="hero"><img className="cover" src={best && !blocked ? photoUrl(best.photo) : '/marque/soleil.webp'} alt="" />
+      <div className="who"><span className="ring"><Avatar who={p} size={148} /></span><h1>{p.name}</h1><p className="at">@{p.handle}{p.city && `, ${p.city}`}{p.role === 'equipe' && ', équipe 10-10'}</p>{p.bio && <p className="body">{p.bio}</p>}
+        <dl className="nums">{nums.map(([n, l]) => <div key={l}><dt>{n > 1 ? l + 's' : l}</dt><dd>{n.toLocaleString('fr-CH')}</dd></div>)}</dl>
+        <p className="row">{mine ? <><A className="btn" href="/compte/reglages">Modifier mon profil</A>{p.role === 'equipe' && <A className="btn line" href="/moderation">À valider</A>}</> : <><Follow kind="follows" id={p.id} onChange={(n) => setD((x) => x + n)} /><button type="button" className="text" onClick={() => gate('Créez un compte pour masquer un membre') && toggle('blocks', p.id)}>{blocked ? 'Ne plus masquer' : 'Masquer'}</button><Report kind="profiles" id={p.id} /></>}</p></div></header>
+    <div className="wrap shelf">
+    <div className="filter" role="group" aria-label="Contenu du profil">{([['photos', 'Photos'], ['coffret', 'Coffret'], ['reposts', 'Reposts'], ...(mine ? [['saves', 'Enregistrées']] : [])] as [typeof tab, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>
     {tab === 'coffret' ? <>
       <ul className="box">{watches.map((w) => <li key={w.id}><b>{brandName(w.brand)}</b><span>{w.model}</span><small>{[w.year, w.note].filter(Boolean).join(', ')}</small>{mine && <Remove what="Retirer" run={async () => { await get(db.from('watches').delete().eq('id', w.id)); await q.load(); }} />}</li>)}</ul>
       {!watches.length && <div className="empty"><h3>Le coffret est vide</h3>{mine && <p>Rangez-y les montres que vous possédez. Il est visible par tout le monde.</p>}</div>}
       {mine && (add ? <form className="fields" onSubmit={save}><label>Marque<BrandSelect /></label><label>Modèle<input name="model" required maxLength={60} /></label><label>Année<input name="year" type="number" min={1700} max={2100} inputMode="numeric" /></label><label>Un mot<input name="note" maxLength={200} placeholder="Reçue de mon grand-père" /></label><button className="btn">Ajouter</button></form> : <button type="button" className="btn" onClick={() => setAdd(true)}>Ajouter une montre</button>)}
-    </> : tab === 'saves' && mine ? <Feed key="s" k="saves" empty={<p>Rien d’enregistré. Le marque-page sous une photo la range ici, à l’abri des regards.</p>} query={async (b) => (b ? [] : (await get<{ post: Post }[]>(db.from('saves').select(`post:posts!post(${POST})`).order('created_at', { ascending: false }).limit(200))).map((x) => x.post))} />
-      : tab === 'reposts' ? <Feed key="r" k={'r' + p.id} empty={<p>Aucun repost pour l’instant.</p>} query={async (b) => (b ? [] : (await get<{ post: Post }[]>(db.from('reposts').select(`post:posts!post(${POST})`).eq('member', p.id).order('created_at', { ascending: false }).limit(200))).map((x) => x.post))} />
-      : blocked ? <div className="empty"><p>Vous avez masqué ce membre.</p></div> : <Feed key={p.id} k={p.id} empty={mine ? <><h3>Votre première photo vous attend</h3><A className="btn" href="/publier">Publier</A></> : <p>Aucune photo pour l’instant.</p>} query={(before, n) => { let x = db.from('posts').select(POST).eq('author', p.id).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} />}
-  </div>;
+    </> : tab === 'saves' && mine ? <Feed even key="s" k="saves" empty={<p>Rien d’enregistré. Le marque-page sous une photo la range ici, à l’abri des regards.</p>} query={async (b) => (b ? [] : (await get<{ post: Post }[]>(db.from('saves').select(`post:posts!post(${POST})`).order('created_at', { ascending: false }).limit(200))).map((x) => x.post))} />
+      : tab === 'reposts' ? <Feed even key="r" k={'r' + p.id} empty={<p>Aucun repost pour l’instant.</p>} query={async (b) => (b ? [] : (await get<{ post: Post }[]>(db.from('reposts').select(`post:posts!post(${POST})`).eq('member', p.id).order('created_at', { ascending: false }).limit(200))).map((x) => x.post))} />
+      : blocked ? <div className="empty"><p>Vous avez masqué ce membre.</p></div> : <Feed even key={p.id} k={p.id} empty={mine ? <><h3>Votre première photo vous attend</h3><A className="btn" href="/publier">Publier</A></> : <p>Aucune photo pour l’instant.</p>} query={(before, n) => { let x = db.from('posts').select(POST).eq('author', p.id).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} />}
+  </div></>;
 }
 interface Notif { id: number; kind: string; post: string | null; thread: string | null; brand: string | null; seen: boolean; created_at: string; actor: Who }
 const SAY: Record<string, string> = { like: 'aime votre photo', repost: 'a reposté votre photo', comment: 'a commenté votre photo', follow: 'vous suit', reply: 'a répondu à votre sujet', vote: 'a voté pour votre photo', salon: 'a ouvert le salon que vous proposiez', demande: 'propose un nouveau salon' };

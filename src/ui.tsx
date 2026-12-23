@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { A, go, useApp } from './lib/app';
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { A, useApp } from './lib/app';
 import { db, get, photoUrl, type Post, type Who } from './lib/db';
 import { ago, columns, plural, ratio } from './lib/util';
 
@@ -14,7 +14,6 @@ const PATHS = {
 export function Icon({ n, fill }: { n: keyof typeof PATHS; fill?: boolean }) {
   return <svg className="i" viewBox="0 0 24 24" aria-hidden="true" fill={fill ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.250" strokeLinecap="round" strokeLinejoin="round"><path d={PATHS[n]} /></svg>;
 }
-/** Le logo : deux aiguilles à 10 h 10. Au survol, elles donnent l'heure qu'il est. */
 export function Avatar({ who, size = 40 }: { who: Pick<Who, 'name' | 'avatar'>; size?: number }) {
   const [bad, setBad] = useState(false);
   return <span className="av" style={{ width: size, height: size, fontSize: size * 0.42 }} aria-hidden="true">{who.avatar && !bad ? <img src={photoUrl(who.avatar)} alt="" onError={() => setBad(true)} /> : who.name.slice(0, 1).toUpperCase()}</span>;
@@ -50,7 +49,7 @@ export function Full({ p, slot }: { p: Post; slot: number }) {
     <article className="full" data-s={slot}>
       {p.by && <A className="via" href={`/m/${p.by.handle}`}><Icon n="repost" />Reposté par {p.by.name}</A>}
       <figure onDoubleClick={onDoubleClick}><A href={`/photo/${p.id}`} tabIndex={-1}><img src={photoUrl(p.photo)} alt={alt(p, brand)} width={p.w} height={p.h} loading={slot < 2 ? 'eager' : 'lazy'} decoding="async" /></A>{pop}</figure>
-      <header><A className="by" href={`/m/${p.author.handle}`}><Avatar who={p.author} size={26} /><span><b>{p.author.name}</b><small>{ago(p.created_at)}</small></span></A></header>
+      <header><A className="by" href={`/m/${p.author.handle}`}><Avatar who={p.author} size={46} /><span><b>{p.author.name}</b><small>@{p.author.handle}, {ago(p.created_at)}</small></span></A><Follow slim kind="follows" id={p.author.id} /></header>
       <div className="cap"><h2><A href={`/salons/${p.brand}`}>{brand}</A> <A href={`/photo/${p.id}`}>{p.model}</A></h2>{p.caption && <p className="body">{p.caption}</p>}<Acts p={p} /></div>
     </article>
   );
@@ -65,10 +64,10 @@ export function Save({ id }: { id: string }) {
   const { has, toggle, gate } = useApp(), on = has('saves', id);
   return <button type="button" className="act" aria-pressed={on} aria-label="Enregistrer" onClick={() => gate('Créez un compte pour garder cette photo') && toggle('saves', id)}><Icon n="save" fill={on} /></button>;
 }
-export function Follow({ kind, id, onChange }: { kind: 'follows' | 'brand_follows'; id: string; onChange?: (n: number) => void }) {
+export function Follow({ kind, id, onChange, slim }: { slim?: boolean; kind: 'follows' | 'brand_follows'; id: string; onChange?: (n: number) => void }) {
   const { me, has, toggle, gate } = useApp(), on = has(kind, id);
   if (me?.id === id) return null;
-  return <button type="button" className={on ? 'btn line' : 'btn'} aria-pressed={on} onClick={async () => { if (gate(kind === 'follows' ? 'Créez un compte pour suivre ce membre' : 'Créez un compte pour suivre ce salon')) { const n = await toggle(kind, id); onChange?.(n); } }}>{on ? 'Suivi' : 'Suivre'}</button>;
+  return <button type="button" className={slim ? 'sub' : on ? 'btn line' : 'btn'} aria-pressed={on} onClick={async () => { if (gate(kind === 'follows' ? 'Créez un compte pour vous abonner à ce membre' : 'Créez un compte pour vous abonner à ce salon')) { const n = await toggle(kind, id); onChange?.(n); } }}>{on ? 'Abonné' : 'S’abonner'}</button>;
 }
 export function Report({ kind, id }: { kind: string; id: string }) {
   const { gate, attempt } = useApp(), ref = useRef<HTMLDialogElement>(null);
@@ -97,7 +96,7 @@ export function Card({ p }: { p: Post }) {
 }
 const PAGE = 24;
 /** Mosaïque qui se prolonge quand on descend. « query » rend une page de photos plus anciennes que la date donnée. */
-export function Feed({ query, k, empty, big, between }: { between?: (i: number) => ReactNode; query: (before: string | null, n: number) => Promise<Post[]>; k: string; empty: ReactNode; big?: boolean }) {
+export function Feed({ query, k, empty, big, even }: { even?: boolean; query: (before: string | null, n: number) => Promise<Post[]>; k: string; empty: ReactNode; big?: boolean }) {
   const [posts, setPosts] = useState<Post[]>([]), [state, setState] = useState<'load' | 'more' | 'end' | 'error'>('load'), [n, setN] = useState(1);
   const box = useRef<HTMLDivElement>(null), end = useRef<HTMLDivElement>(null), run = useRef(0), { list } = useApp();
   const more = async (from: Post[], id: number) => {
@@ -106,39 +105,15 @@ export function Feed({ query, k, empty, big, between }: { between?: (i: number) 
     catch { if (id === run.current) setState('error'); }
   };
   useEffect(() => { const id = ++run.current; setPosts([]); more([], id); return () => { run.current++; }; }, [k]); // eslint-disable-line
-  useEffect(() => { const o = new ResizeObserver(([e]) => { const w = e.contentRect.width; setN(big ? 1 : w < 700 ? 2 : w < 1250 ? 3 : 4); }); o.observe(box.current!); return () => o.disconnect(); }, []);
+  useEffect(() => { const o = new ResizeObserver(([e]) => { const w = e.contentRect.width; setN(big ? 1 : even ? 3 : w < 700 ? 2 : w < 1250 ? 3 : 4); }); o.observe(box.current!); return () => o.disconnect(); }, []);
   useEffect(() => { if (state !== 'more') return; const o = new IntersectionObserver(([e]) => e.isIntersecting && more(posts, run.current), { rootMargin: '800px' }); o.observe(end.current!); return () => o.disconnect(); }, [state, posts]); // eslint-disable-line
-  const blocked = list('blocks').join(), cols = useMemo(() => columns(posts.filter((p) => !blocked.includes(p.author.id)), n), [posts, n, blocked]);
+  const blocked = list('blocks').join(), cols = useMemo(() => { const l = posts.filter((p) => !blocked.includes(p.author.id)); return even ? [l] : columns(l, n); }, [posts, n, blocked, even]);
   return <>
-    <div ref={box} className={big ? 'spread' : 'feed'} style={{ gridTemplateColumns: big ? undefined : `repeat(${n}, minmax(0, 1fr))` }}>{big ? cols.flat().map((p, i) => <Fragment key={p.id}><Full p={p} slot={i % 5} />{between?.(i)}</Fragment>) : cols.map((c, i) => <div key={i}>{c.map((p) => <Card key={p.id} p={p} />)}</div>)}</div>
+    <div ref={box} className={big ? 'spread' : even ? 'feed even' : 'feed'} style={{ gridTemplateColumns: big ? undefined : `repeat(${n}, minmax(0, 1fr))` }}>{big ? cols.flat().map((p, i) => <Full key={p.id} p={p} slot={i % 5} />) : even ? cols[0].map((p) => <Card key={p.id} p={p} />) : cols.map((c, i) => <div key={i}>{c.map((p) => <Card key={p.id} p={p} />)}</div>)}</div>
     <div ref={end} />
     {state === 'load' && <Sweep />}
     {state === 'error' && <p className="wait">Les photos n’ont pas pu être chargées. <button type="button" className="text" onClick={() => more(posts, run.current)}>Réessayer</button></p>}
     {state === 'end' && !posts.length && <div className="empty">{empty}</div>}
-  </>;
-}
-/** Qui a posté : un cadran par membre, puis ses dernières photos en plein écran, l'une après l'autre. */
-export function Wrists({ people }: { people: Post[][] }) {
-  const { brandName, gate } = useApp(), [[who, at], setAt] = useState<[number, number]>([-1, 0]), [seen, setSeen] = useState<string[]>([]), ref = useRef<HTMLDialogElement>(null), [hold, setHold] = useState(false);
-  const mine = people[who], p = mine?.[at];
-  const move = (d: number) => { if (at + d >= 0 && at + d < mine.length) setAt([who, at + d]); else if (d < 0) setAt(who ? [who - 1, 0] : [0, 0]); else if (people[who + 1]) setAt([who + 1, 0]); else ref.current?.close(); };
-  useEffect(() => { if (mine) setSeen((s) => [...s, mine[0].author.id]); }, [who]); // eslint-disable-line
-  useEffect(() => { if (who < 0 || hold || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const t = setTimeout(() => move(1), 5000); return () => clearTimeout(t); }, [who, at, hold]); // eslint-disable-line
-  return <>
-    <ul className="wrists" aria-label="Dernières publications par membre">
-      <li><button type="button" onClick={() => gate('Créez un compte pour publier vos photos') && go('/publier')}><span className="dial"><Icon n="plus" /></span><span>Votre montre<small>Publier</small></span></button></li>
-      {people.map((x, i) => <li key={x[0].author.id} data-seen={seen.includes(x[0].author.id)}><button type="button" className="who" onClick={() => { setAt([i, 0]); ref.current?.showModal(); }}><span className="dial"><img src={photoUrl(x[0].photo)} alt="" /></span><span>{x[0].author.name}<small>{ago(x[0].created_at)}</small></span></button></li>)}
-    </ul>
-    <dialog ref={ref} className="story" aria-label="Dernières publications" onClose={() => setAt([-1, 0])} onKeyDown={(e) => { if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); }}>
-      {p && <>
-        <div className="bars" aria-hidden="true">{mine.map((x, i) => <i key={x.id} data-s={i < at ? 'done' : i === at ? (hold ? 'hold' : 'now') : ''} />)}</div>
-        <img key={p.id} src={photoUrl(p.photo)} alt={alt(p, brandName(p.brand))} onPointerDown={() => setHold(true)} onPointerUp={() => setHold(false)} onPointerLeave={() => setHold(false)} />
-        <button type="button" className="round x" aria-label="Fermer" onClick={() => ref.current?.close()}><Icon n="x" /></button>
-        <button type="button" className="round l" aria-label="Précédente" onClick={() => move(-1)}><Icon n="left" /></button>
-        <button type="button" className="round r" aria-label="Suivante" onClick={() => move(1)}><Icon n="right" /></button>
-        <div className="foot"><span><b>{brandName(p.brand)} {p.model}</b><small>{p.author.name}, {ago(p.created_at)}</small></span><button type="button" className="btn" onClick={() => { ref.current?.close(); go(`/photo/${p.id}`); }}>Voir la photo</button></div>
-      </>}
-    </dialog>
   </>;
 }
 /** Attente : une trotteuse. */
