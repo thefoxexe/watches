@@ -1,12 +1,15 @@
 import { WatchArt } from './WatchArt';
-import type { Watch } from '../data/watches';
+import { isReal, type Watch } from '../data/watches';
 import { useStore } from '../lib/store';
 import { askLogin } from '../lib/nav';
 import { money, pct } from '../lib/value';
 
-export const last = (w: Watch) => w.points[w.points.length - 1].v;
-/** Évolution entre les deux derniers relevés. */
-export const trend = (w: Watch) => (w.points.length > 1 ? last(w) / w.points[w.points.length - 2].v - 1 : null);
+export const last = (w: Watch): number | null => w.points[w.points.length - 1]?.v ?? null;
+/** Évolution entre les deux derniers points de même nature (deux relevés ou deux estimations). */
+export const trend = (w: Watch) => {
+  const [a, b] = w.points.slice(-2);
+  return b && !a.source === !b.source ? b.v / a.v - 1 : null;
+};
 
 export function FavButton({ w, back, text = false }: { w: Watch; back: string; text?: boolean }) {
   const s = useStore(), on = s.data.favs.includes(w.id) && !!s.session;
@@ -20,7 +23,7 @@ export function FavButton({ w, back, text = false }: { w: Watch; back: string; t
 }
 
 export function WatchCard({ w, back }: { w: Watch; back: string }) {
-  const t = trend(w);
+  const t = trend(w), v = last(w);
   return (
     <article className="card">
       <a href={`#montre-${w.id}`}>
@@ -28,7 +31,8 @@ export function WatchCard({ w, back }: { w: Watch; back: string }) {
         <p className="brand">{w.brand}</p>
         <h3>{w.model}</h3>
         <p className="ref">{w.ref}</p>
-        <p className="price"><b>{money(last(w))}</b>{t !== null && <span>{pct(t)}</span>}</p>
+        <p className="price"><b>{v === null ? 'Valeur à renseigner' : money(v)}</b>{t !== null && <span>{pct(t)}</span>}</p>
+        {v !== null && <p className={isReal(w) ? 'tag real' : 'tag'}>{isReal(w) ? 'Prix relevé' : 'Estimation'}</p>}
       </a>
       <FavButton w={w} back={back} />
     </article>

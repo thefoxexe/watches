@@ -5,8 +5,9 @@ import { WatchArt } from '../components/WatchArt';
 import { WatchCard } from '../components/WatchCard';
 import { example } from '../data/example';
 import { findWatch } from '../data/watches';
+import { currency, rate } from '../lib/currency';
 import { newId, supabase, useStore } from '../lib/store';
-import { currentValue, dateLabel, money, pct, portfolioSeries, signed, type Owned } from '../lib/value';
+import { currentValue, dateLabel, money, paidLabel, pct, portfolioSeries, signed, type Owned } from '../lib/value';
 
 const NEUTRAL = 'r,p,#dcdcd9,b,0,l:#33363b';
 const PERIODS = [['Tout', 0], ['5 ans', 5], ['1 an', 1]] as const;
@@ -32,7 +33,7 @@ export function Vault() {
   const copy = async () => {
     // Guillemets doublés, et apostrophe devant = + - @ pour qu'un tableur n'y lise pas une formule.
     const c = (x: string | number) => { const t = String(x); return `"${(typeof x === 'string' && /^[=+\-@]/.test(t) ? `'${t}` : t).replace(/"/g, '""')}"`; };
-    const csv = [['Marque', 'Modèle', 'Référence', 'Date d’achat', 'Prix payé CHF', 'Valeur estimée CHF', 'Note'], ...rows.map(({ o, v }) => [o.brand, o.model, o.ref, o.purchaseDate, o.purchasePrice, Math.round(v), o.note])].map((r) => r.map(c).join(';')).join('\n');
+    const csv = [['Marque', 'Modèle', 'Référence', 'Date d’achat', `Prix payé ${currency()}`, `Valeur estimée ${currency()}`, 'Note'], ...rows.map(({ o, v }) => [o.brand, o.model, o.ref, o.purchaseDate, Math.round(o.purchasePrice * rate()), Math.round(v * rate()), o.note])].map((r) => r.map(c).join(';')).join('\n');
     try { await navigator.clipboard.writeText(csv); setCopied('Liste copiée, prête à coller dans un tableur.'); } catch { setCopied('Le navigateur a refusé la copie.'); }
   };
 
@@ -67,9 +68,9 @@ export function Vault() {
               const d = v - o.purchasePrice;
               return (
                 <li key={o.id}>
-                  <span className="mini"><WatchArt art={w?.art ?? NEUTRAL} metal={w?.metal} /></span>
+                  <span className="mini">{o.photo ? <img src={o.photo} alt="" /> : <WatchArt art={w?.art ?? NEUTRAL} metal={w?.metal} />}</span>
                   <div className="who"><p className="brand">{o.brand}</p><h3>{w ? <a href={`#montre-${w.id}`}>{o.model}</a> : o.model}</h3><p className="ref">{o.ref || 'Hors catalogue'}{o.note && `, ${o.note}`}</p></div>
-                  <p className="buy">Achetée le {dateLabel(o.purchaseDate)}<br />{money(o.purchasePrice)}</p>
+                  <p className="buy">Achetée le {dateLabel(o.purchaseDate)}<br />{paidLabel(o)}</p>
                   <p className="val2"><b>{money(v)}</b><span className={d < 0 ? 'down' : 'up'}>{signed(d)}{o.purchasePrice > 0 && ` (${pct(d / o.purchasePrice)})`}</span></p>
                   <div className="acts">
                     {ask === o.id ? <><span>Supprimer ?</span><button type="button" className="link" onClick={() => { s.removeOwned(o.id); setAsk(null); }}>Oui, supprimer</button><button type="button" className="link" onClick={() => setAsk(null)}>Garder</button></>

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/instrument-sans';
 import './styles.css';
 import { StoreProvider, useStore } from './lib/store';
+import { CURRENCIES, refreshRates, setCurrency, useCurrency } from './lib/currency';
 import { askLogin, go, useRoute } from './lib/nav';
 import { Home } from './pages/Home';
 import { Catalogue } from './pages/Catalogue';
@@ -12,7 +13,7 @@ import { Vault } from './pages/Vault';
 import { Method } from './pages/Method';
 
 function App() {
-  const route = useRoute(), s = useStore();
+  const route = useRoute(), s = useStore(), cur = useCurrency(); // changer de devise redessine toute la page
   const locked = route === 'coffre' && s.ready && !s.session;
   useEffect(() => { if (locked) askLogin('coffre'); }, [locked]);
   useEffect(() => { if (s.recovering) go('connexion'); }, [s.recovering]);
@@ -25,10 +26,12 @@ function App() {
       <header className={`nav band${home ? ' on' : ''}`}>
         <a className="logo" href="#accueil">La Cote</a>
         <nav aria-label="Principale"><a href="#montres" aria-current={route === 'montres' ? 'page' : undefined}>Montres</a><a href="#methode" aria-current={route === 'methode' ? 'page' : undefined}>Méthode</a><a href="#coffre" aria-current={route === 'coffre' ? 'page' : undefined}>Mon coffre</a></nav>
+        <select id="currency" aria-label="Devise" value={cur} onChange={(e) => setCurrency(e.target.value)}>{CURRENCIES.map((c) => <option key={c}>{c}</option>)}</select>
       </header>
       <main>{page}</main>
-      <footer className="band"><p className="logo">La Cote</p><nav aria-label="Pied de page"><a href="#montres">Montres</a><a href="#coffre">Mon coffre</a><a href="#methode">Méthode</a></nav><p>Valeurs indicatives en francs suisses. Sans affiliation avec les maisons citées.</p></footer>
+      <footer className="band"><p className="logo">La Cote</p><nav aria-label="Pied de page"><a href="#montres">Montres</a><a href="#coffre">Mon coffre</a><a href="#methode">Méthode</a></nav><p>Valeurs indicatives. Sans affiliation avec les maisons citées.</p></footer>
     </>
   );
 }
+void refreshRates();
 createRoot(document.getElementById('root')!).render(<StrictMode><StoreProvider><App /></StoreProvider></StrictMode>);

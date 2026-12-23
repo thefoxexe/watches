@@ -1,7 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { approx, money, tLabel } from '../lib/value';
+import { rate } from '../lib/currency';
+import { approx as approxChf, money as moneyChf, tLabel } from '../lib/value';
 
-type P = { t: number; v: number; paid?: number };
+type P = { t: number; v: number; paid?: number; source?: string; n?: number };
 const nice = (max: number, min: number) => {
   const raw = (max - min || max || 1) / 4, p = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 2.5, 5, 10].map((m) => m * p).find((s) => s >= raw)!;
@@ -13,7 +14,10 @@ const nice = (max: number, min: number) => {
 const short = (n: number) => (n >= 1e6 ? `${+(n / 1e6).toFixed(2)} mio` : n >= 1000 ? `${+(n / 1000).toFixed(2)}k` : `${Math.round(n)}`).replace('.', ',');
 
 /** Courbe de valeur, avec repère au survol, au doigt et au clavier. */
-export function LineChart({ points, label, dots = false, zero = false, height = 320 }: { points: P[]; label: string; dots?: boolean; zero?: boolean; height?: number }) {
+export function LineChart({ points: chf, label, dots = false, zero = false, height = 320 }: { points: P[]; label: string; dots?: boolean; zero?: boolean; height?: number }) {
+  // Tout est stocké en francs : on convertit ici, pour que l'axe tombe sur des nombres ronds.
+  const r = rate();
+  const points = useMemo(() => chf.map((p) => ({ ...p, v: p.v * r, paid: p.paid === undefined ? undefined : p.paid * r })), [chf, r]);
   const ref = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(640);
   const [on, setOn] = useState<number | null>(null);
@@ -50,10 +54,15 @@ export function LineChart({ points, label, dots = false, zero = false, height = 
     points.forEach((p, i) => { if (Math.abs(g.x(p.t) - px) < Math.abs(g.x(points[best].t) - px)) best = i; });
     setOn(best);
   };
+  // Avant le premier relevé, la courbe n'est qu'une estimation : trait interrompu.
+  const cutAt = points.findIndex((p) => p.source), mixed = cutAt > 0;
+  const seg = (ps: P[]) => ps.map((p, i) => `${i ? 'L' : 'M'}${g.x(p.t).toFixed(1)} ${g.y(p.v).toFixed(1)}`).join('');
+  const money = (n: number) => moneyChf(n / r), approx = (n: number) => approxChf(n / r);
   const cur = on === null ? null : points[on];
   return (
     <div className="chart" ref={ref}>
       {hasPaid && <p className="legend"><span><i />Valeur estimée</span><span><i className="dash" />Prix payé</span></p>}
+      {mixed && <p className="legend"><span><i className="dash est" />Estimation</span><span><i />Prix relevé</span></p>}
       <svg
         width={w} height={height} role="img" tabIndex={0}
         aria-label={`${label}. De ${money(points[0].v)} (${tLabel(points[0].t)}) à ${money(points[points.length - 1].v)} (${tLabel(points[points.length - 1].t)}). Flèches gauche et droite pour parcourir.`}
@@ -68,13 +77,14 @@ export function LineChart({ points, label, dots = false, zero = false, height = 
         {g.years.map((t) => <text key={t} x={g.x(t)} y={height - 6} textAnchor="middle">{t}</text>)}
         <path d={`${line}L${g.x(points[points.length - 1].t)} ${base}L${g.x(points[0].t)} ${base}Z`} fill={`url(#${gid})`} />
         {hasPaid && <path d={path('paid')} fill="none" stroke="currentColor" strokeOpacity=".65" strokeWidth="1.500" strokeDasharray="5 4" />}
-        <path d={line} fill="none" stroke="var(--line)" strokeWidth="2.250" strokeLinejoin="round" />
-        {dots && points.map((p) => <circle key={p.t} cx={g.x(p.t)} cy={g.y(p.v)} r="4" fill="var(--line)" stroke="var(--under)" strokeWidth="2" />)}
+        {mixed ? <><path d={seg(points.slice(0, cutAt + 1))} fill="none" stroke="var(--line)" strokeWidth="1.750" strokeDasharray="6 5" /><path d={seg(points.slice(cutAt))} fill="none" stroke="var(--line)" strokeWidth="2.500" /></>
+          : <path d={line} fill="none" stroke="var(--line)" strokeWidth="2.250" strokeLinejoin="round" />}
+        {dots && points.map((p) => <circle key={p.t} cx={g.x(p.t)} cy={g.y(p.v)} r="4" fill={mixed && !p.source ? 'var(--under)' : 'var(--line)'} stroke={mixed && !p.source ? 'var(--line)' : 'var(--under)'} strokeWidth="2" />)}
         {cur && <g><path d={`M${g.x(cur.t)} ${T}V${base}`} stroke="currentColor" strokeOpacity=".5" /><circle cx={g.x(cur.t)} cy={g.y(cur.v)} r="5.500" fill="var(--line)" stroke="var(--under)" strokeWidth="2" /></g>}
       </svg>
       {cur && (
         <div className="tip" style={{ left: Math.max(0, Math.min(w - 172, g.x(cur.t) - 86)) }} aria-live="polite">
-          <span>{tLabel(cur.t)}</span><b>{hasPaid ? approx(cur.v) : money(cur.v)}</b>{hasPaid && <span>Payé {money(cur.paid!)}</span>}
+          <span>{tLabel(cur.t)}</span><b>{hasPaid ? approx(cur.v) : money(cur.v)}</b>{!hasPaid && <span>{cur.source ? `Relevé${cur.n ? `, ${cur.n} annonces ou plus` : ''}` : 'Estimation'}</span>}{hasPaid && <span>Payé {money(cur.paid!)}</span>}
         </div>
       )}
     </div>

@@ -8,6 +8,8 @@ create table public.owned_watches (
   ref text not null default '' check (char_length(ref) <= 60),
   purchase_date date not null,
   purchase_price numeric(12, 2) not null check (purchase_price >= 0),
+  paid jsonb check (jsonb_typeof(paid) = 'object'),
+  photo text check (photo like 'data:image/jpeg;base64,%' and char_length(photo) <= 400000),
   valuations jsonb not null default '[]' check (jsonb_typeof(valuations) = 'array'),
   note text not null default '' check (char_length(note) <= 1000),
   created_at timestamptz not null default now()

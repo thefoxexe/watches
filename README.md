@@ -12,9 +12,18 @@ npm run build    # site statique dans dist/
 ## Données de prix
 
 `src/data/raw.ts` contient le catalogue et, pour chaque référence, jusqu'à huit valeurs entre 2012 et mi-2026.
-**Ce sont des ordres de grandeur rédigés à la main, pas des transactions relevées**, et le site l'indique. À remplacer avant tout usage commercial.
+**Ce sont des ordres de grandeur rédigés à la main, pas des transactions relevées**, et le site l'indique.
 
-Pour brancher de vrais relevés, remplir la table `watch_prices` (`watch_id`, `date`, `value` en CHF, `source`) côté serveur avec la clé secrète. Dès qu'une référence y a des lignes, elles remplacent ses estimations sur le site. `watch_id` est l'identifiant visible dans l'adresse de la fiche : `#montre-rolex-126610ln` donne `rolex-126610ln`.
+`src/data/prices.json` contient de vrais prix : la médiane mensuelle des prix demandés, par référence Rolex, publiée par [Timepiece Hunter](https://github.com/timepiecehunter/used-rolex-prices) sous licence CC BY 4.0 (attribution obligatoire). Ils complètent les estimations, ou les remplacent si elles s'en écartent trop. Mise à jour mensuelle, gratuite :
+
+```sh
+git clone --depth 1 https://github.com/timepiecehunter/used-rolex-prices /tmp/rolex
+node scripts/update-prices.mjs /tmp/rolex
+```
+
+Les montants sont stockés en CHF. Le taux du jour vient de `@fawazahmed0/currency-api` (CC0, via jsDelivr) ; à défaut, le site utilise les taux embarqués.
+
+Pour brancher d'autres relevés, remplir la table `watch_prices` (`watch_id`, `date`, `value` en CHF, `source`) côté serveur avec la clé secrète. Dès qu'une référence y a des lignes, elles remplacent ses estimations sur le site. `watch_id` est l'identifiant visible dans l'adresse de la fiche : `#montre-rolex-126610ln` donne `rolex-126610ln`.
 
 Sources payantes repérées : [WatchCharts](https://watchcharts.com/api) (API, abonnement Professional) et ALT/FNDATA (ventes aux enchères, AWS Marketplace). Vérifier leurs droits de réaffichage.
 

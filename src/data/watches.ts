@@ -66,7 +66,7 @@ export const WATCHES: Watch[] = [...curated.slice(0, split), ...extra, ...curate
 
 export const BRANDS = Object.keys(RAW);
 export const CATEGORIES = [...new Set(WATCHES.map((w) => w.cat))].sort((a, b) => a.localeCompare(b, 'fr'));
-export const isReal = (w: Watch) => !!w.points[w.points.length - 1].source;
+export const isReal = (w: Watch) => !!w.points[w.points.length - 1]?.source;
 export const REAL_COUNT = WATCHES.filter(isReal).length;
 
 const byId = new Map(WATCHES.map((w) => [w.id, w]));

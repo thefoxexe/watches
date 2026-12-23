@@ -3,7 +3,7 @@ import { findWatch } from './watches';
 
 const mk = (watchId: string, purchaseDate: string, purchasePrice: number): Omit<Owned, 'id'> => {
   const w = findWatch(watchId)!;
-  return { watchId, brand: w.brand, model: w.model, ref: w.ref, purchaseDate, purchasePrice, valuations: [], note: 'Exemple' };
+  return { watchId, brand: w.brand, model: w.model, ref: w.ref, purchaseDate, purchasePrice, paid: null, photo: null, valuations: [], note: 'Exemple' };
 };
 /** Collection fictive, pour montrer le coffre rempli. */
 export const example = () => [

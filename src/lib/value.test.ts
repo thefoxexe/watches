@@ -2,20 +2,32 @@ import { describe, expect, it } from 'vitest';
 import { WATCHES, dateToT } from '../data/watches';
 import { currentValue, ownedPoints, portfolioSeries, valueAt, type Owned } from './value';
 
-const base: Owned = { id: '1', watchId: null, brand: 'X', model: 'Y', ref: '', purchaseDate: '2020-01-01', purchasePrice: 1000, valuations: [], note: '' };
+const base: Owned = { id: '1', watchId: null, brand: 'X', model: 'Y', ref: '', purchaseDate: '2020-01-01', purchasePrice: 1000, paid: null, photo: null, valuations: [], note: '' };
 
 describe('catalogue', () => {
   it('a des identifiants uniques et des lignes complètes', () => {
     expect(new Set(WATCHES.map((w) => w.id)).size).toBe(WATCHES.length);
     for (const w of WATCHES) {
       expect(w.id, w.id).toMatch(/^[a-z0-9-]+$/);
-      expect(w.points.length, w.id).toBeGreaterThan(0);
       expect(w.art.split(',').length, w.id).toBe(6);
-      for (const p of w.points) { expect(p.v, w.id).toBeGreaterThan(0); expect(p.t, `${w.id} ${p.t}`).toBeGreaterThanOrEqual(w.from); }
+      for (const p of w.points) { expect(p.v, w.id).toBeGreaterThan(0); expect(p.t, `${w.id} ${p.t}`).toBeGreaterThanOrEqual(w.from ?? 0); }
       if (w.launch !== null) expect(w.launch, w.id).toBeGreaterThan(0);
-      if (w.to) expect(w.to).toBeGreaterThanOrEqual(w.from);
+      if (w.to) expect(w.to).toBeGreaterThanOrEqual(w.from!);
     }
   });
+});
+
+describe('relevés', () => {
+  const get = (ref: string) => WATCHES.find((w) => w.brand === 'Rolex' && w.ref === ref)!;
+  it('terminent la courbe, triés, après les estimations', () => {
+    for (const w of WATCHES) {
+      expect(w.points.every((p, i) => !i || p.t > w.points[i - 1].t), w.id).toBe(true);
+      const i = w.points.findIndex((p) => p.source);
+      if (i >= 0) expect(w.points.slice(i).every((p) => p.source), w.id).toBe(true);
+    }
+    expect(get('126610LN').points.some((p) => !p.source)).toBe(true);
+  });
+  it('écartent les estimations qu’ils contredisent', () => expect(get('126508').points.every((p) => p.source)).toBe(true));
 });
 
 describe('valorisation', () => {

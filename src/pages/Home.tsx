@@ -2,10 +2,11 @@ import { useMemo, useState } from 'react';
 import { HeroWatch } from '../components/HeroWatch';
 import { LineChart } from '../components/LineChart';
 import { WatchArt } from '../components/WatchArt';
-import { BRANDS, WATCHES, findWatch } from '../data/watches';
+import { BRANDS, REAL_COUNT, WATCHES, findWatch } from '../data/watches';
+import { OTHER_BRANDS } from '../data/brands';
 import { example } from '../data/example';
 import { goBrand } from '../lib/nav';
-import { money, pct, portfolioSeries } from '../lib/value';
+import { money, pct, portfolioSeries, tLabel } from '../lib/value';
 
 const ICONS = ['rolex-116500ln', 'patek-philippe-5711-1a-010', 'audemars-piguet-15202st', 'omega-145-022', 'cartier-wgta0011', 'f-p-journe-cb'];
 
@@ -21,7 +22,7 @@ export function Home() {
       <section className="hero band">
         <div className="copy">
           <h1>La valeur de vos montres, année après année</h1>
-          <p>Retrouvez vos références, inscrivez ce que vous les avez payées et suivez l’évolution de votre collection en francs suisses.</p>
+          <p>Retrouvez vos références, inscrivez ce que vous les avez payées et suivez l’évolution de votre collection, dans votre devise.</p>
           <div className="row"><a className="btn" href="#coffre">Ouvrir mon coffre</a><a className="btn ghost" href="#montres">Parcourir les montres</a></div>
         </div>
         <HeroWatch />
@@ -34,7 +35,7 @@ export function Home() {
         </div>
         <div className="story">
           <dl>
-            <div><dt>Mi-2026</dt><dd>{money(end.v)}</dd></div>
+            <div><dt>{tLabel(end.t)}</dt><dd>{money(end.v)}</dd></div>
             <div><dt>Au plus haut</dt><dd>{money(peak.v)}</dd></div>
             <div><dt>Écart depuis le sommet</dt><dd>{peak === end ? 'Au sommet' : pct(end.v / peak.v - 1)}</dd></div>
             <a className="link" href={`#montre-${id}`}>Fiche de la {w.ref}</a>
@@ -44,8 +45,9 @@ export function Home() {
       </section>
 
       <section className="band houses">
-        <div className="head"><h2>{WATCHES.length} références, {BRANDS.length} maisons</h2><p>Une montre manque ? Ajoutez-la vous-même à votre coffre, avec vos propres estimations.</p></div>
+        <div className="head"><h2>{WATCHES.length} références, {BRANDS.length} maisons</h2><p>{REAL_COUNT} références suivent les prix réels demandés par les marchands, relevés chaque mois. Une montre manque ? Ajoutez-la vous-même, avec sa photo.</p></div>
         <ul>{BRANDS.map((b) => <li key={b}><button type="button" onClick={() => goBrand(b)}>{b}<span>{WATCHES.filter((x) => x.brand === b).length}</span></button></li>)}</ul>
+        <p className="others"><b>Et aussi, pour vos propres ajouts :</b> {OTHER_BRANDS.join(', ')}.</p>
       </section>
 
       <section className="band vault">

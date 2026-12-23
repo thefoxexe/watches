@@ -16,7 +16,11 @@ const KEY = 'lacote.v1';
 const read = (): { open: boolean; data: Data } => {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? 'null');
-    if (s && Array.isArray(s.data?.owned) && Array.isArray(s.data?.favs)) return s;
+    if (s && Array.isArray(s.data?.owned) && Array.isArray(s.data?.favs)) {
+      // Coffres enregistrés avant l'ajout des devises et des photos.
+      s.data.owned = s.data.owned.map((o: Owned) => ({ ...o, paid: o.paid ?? null, photo: o.photo ?? null }));
+      return s;
+    }
   } catch { /* stockage absent ou illisible */ }
   return { open: false, data: EMPTY };
 };
@@ -27,15 +31,15 @@ const write = (open: boolean, data: Data) => {
 
 type Row = {
   id: string; watch_id: string | null; brand: string; model: string; ref: string;
-  purchase_date: string; purchase_price: number; valuations: Owned['valuations']; note: string;
+  purchase_date: string; purchase_price: number; valuations: Owned['valuations']; note: string; paid: Owned['paid']; photo: string | null;
 };
 const toRow = (o: Owned): Row => ({
   id: o.id, watch_id: o.watchId, brand: o.brand, model: o.model, ref: o.ref,
-  purchase_date: o.purchaseDate, purchase_price: o.purchasePrice, valuations: o.valuations, note: o.note,
+  purchase_date: o.purchaseDate, purchase_price: o.purchasePrice, valuations: o.valuations, note: o.note, paid: o.paid, photo: o.photo,
 });
 const fromRow = (r: Row): Owned => ({
   id: r.id, watchId: r.watch_id, brand: r.brand, model: r.model, ref: r.ref,
-  purchaseDate: r.purchase_date, purchasePrice: Number(r.purchase_price), valuations: r.valuations ?? [], note: r.note ?? '',
+  purchaseDate: r.purchase_date, purchasePrice: Number(r.purchase_price), valuations: r.valuations ?? [], note: r.note ?? '', paid: r.paid ?? null, photo: r.photo ?? null,
 });
 
 function useStoreValue() {
@@ -86,7 +90,7 @@ function useStoreValue() {
   const commit = useCallback((next: Data, remote: (db: SupabaseClient, uid: string) => PromiseLike<{ error: unknown }>) => {
     setData(next); setError('');
     if (!supabase) {
-      if (!write(true, next)) setError('Ce navigateur refuse l’enregistrement : vos ajouts seront perdus en quittant la page.');
+      if (!write(true, next)) setError('Ce navigateur refuse l’enregistrement (stockage plein ou bloqué) : ce changement sera perdu en quittant la page.');
     } else if (uid) {
       void Promise.resolve(remote(supabase, uid)).then(async ({ error: e }) => {
         if (e) { await load(); setError('La modification n’a pas pu être enregistrée. Réessayez.'); }

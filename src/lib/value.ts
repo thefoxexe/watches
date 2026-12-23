@@ -1,3 +1,4 @@
+import { currency, rate } from './currency';
 import { dateToT, findWatch, type Point } from '../data/watches';
 
 export type Valuation = { date: string; value: number };
@@ -5,7 +6,11 @@ export type Owned = {
   id: string;
   watchId: string | null; // null : montre hors catalogue
   brand: string; model: string; ref: string;
-  purchaseDate: string; purchasePrice: number;
+  purchaseDate: string;
+  purchasePrice: number; // en CHF, sert à tous les calculs
+  paid: { amount: number; currency: string } | null; // montant tel que saisi
+  photo: string | null; // photo du propriétaire, en data: URI
+
   valuations: Valuation[]; note: string;
 };
 
@@ -42,6 +47,9 @@ export function ownedPoints(o: Owned): Point[] {
 
 export const currentValue = (o: Owned, t = dateToT(todayISO())) => valueAt(ownedPoints(o), t) ?? o.purchasePrice;
 
+/** Prix payé tel que saisi si la devise affichée est la même, sinon converti. */
+export const paidLabel = (o: Owned) => (o.paid?.currency === currency() ? plain(o.paid.amount, currency()) : money(o.purchasePrice));
+
 export type PortfolioPoint = { t: number; v: number; paid: number };
 
 /** Valeur totale de la collection, échantillonnée chaque mois et à chaque achat. */
@@ -65,11 +73,13 @@ export function portfolioSeries(items: Owned[], end = dateToT(todayISO())): Port
   });
 }
 
-const chf = new Intl.NumberFormat('de-CH', { maximumFractionDigits: 0 });
-export const money = (n: number) => `CHF\u00a0${chf.format(Math.round(n))}`;
+const num = new Intl.NumberFormat('de-CH', { maximumFractionDigits: 0 });
+/** Affiche un montant en francs dans la devise choisie. */
+export const money = (chf: number) => plain(chf * rate(), currency());
+export const plain = (n: number, code: string) => `${code}\u00a0${num.format(Math.round(n))}`;
 /** Trois chiffres significatifs : une valeur interpolée n'est pas connue au franc près. */
-export const approx = (n: number) => `env. ${money(+n.toPrecision(3))}`;
-export const signed = (n: number) => `${n < 0 ? '−' : '+'}\u00a0${chf.format(Math.abs(Math.round(n)))}`;
+export const approx = (chf: number) => `env. ${plain(+(chf * rate()).toPrecision(3), currency())}`;
+export const signed = (chf: number) => `${chf < 0 ? '−' : '+'}\u00a0${num.format(Math.abs(Math.round(chf * rate())))}`;
 export const pct = (n: number) => `${n < 0 ? '−' : '+'}\u00a0${Math.abs(n * 100).toFixed(Math.abs(n) < 0.1 ? 1 : 0).replace('.', ',')}\u00a0%`;
 const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 export const tLabel = (t: number) => {
