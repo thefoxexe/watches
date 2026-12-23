@@ -6,7 +6,6 @@ import './styles.css';
 import { A, AppProvider, go, useApp, usePath } from './lib/app';
 import { configured } from './lib/db';
 import { Avatar, Icon, Missing, Wait } from './ui';
-import { Logo } from './logo';
 import { Account, Charter, Settings } from './pages/Account';
 import { ContestPage, Contests, Market } from './pages/Contests';
 import { Home, Search } from './pages/Feed';
@@ -48,7 +47,7 @@ function Shell() {
   return <>
     <a className="skip" href="#main">Aller au contenu</a>
     <header className="rail">
-      <A className="brand" href="/" aria-label="10-10, accueil"><Logo /></A>
+      <A className="brand" href="/" aria-label="10-10, accueil"><img className="logo" src="/marque/logo.webp" width={122} height={83} alt="" /></A>
       <nav aria-label="Navigation principale">{NAV.map(([h, l]) => <A key={h} href={h} aria-current={cur(h)}>{l}{h === '/marketplace' && <small>bientôt</small>}</A>)}</nav>
       <div className="end">{me ? <><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? `Activité, ${unseen} nouvelles` : 'Activité'}>Activité{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label="Mon profil" aria-current={cur(mine)}><Avatar who={me} size={28} /></A></> : ready && <A className="in" href="/compte">Connexion</A>}<button type="button" className="btn" onClick={publish}>Publier</button></div>
     </header>

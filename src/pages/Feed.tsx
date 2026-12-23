@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { A, useApp, useData } from '../lib/app';
 import { POST, db, get, photoUrl, type Contest, type Post, type Thread, type Who, WHO } from '../lib/db';
 import { plural } from '../lib/util';
-import { Logo } from '../logo';
 import { Avatar, Countdown, Feed, Wrists } from '../ui';
 
 export const THREAD = `id,brand,title,body,replies,last_at,created_at,author:profiles!author(${WHO})`;
@@ -33,7 +32,7 @@ export function Home() {
       {me && <div className="tabs" role="group" aria-label="Choisir le fil">{([['tout', 'Tout le monde'], ['suivi', 'Abonnements']] as [typeof tab, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>}</div>
     {tab === 'suivi' && me ? <Feed big key="s" k="s" query={followed} empty={<><h2>Ce fil est à vous de composer</h2><p>Suivez des membres et des salons : leurs photos et leurs reposts arrivent ici.</p><A className="btn" href="/salons">Choisir des salons</A></>} />
       : <Feed big key="t" k="t" between={band} empty={<h2>Aucune photo pour l’instant</h2>} query={(before, n) => { let q = db.from('posts').select(POST).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}
-    <footer className="legal"><Logo /><p><A href="/concours">Concours</A><A href="/salons">Salons</A><A href="/marketplace">Marketplace, bientôt</A><A href="/charte">Charte et données</A></p><small style={{ color: 'inherit' }}>10-10 est indépendant des marques.</small></footer>
+    <footer className="legal"><picture style={{ width: '100%' }}><source media="(max-width: 700px)" srcSet="/marque/cadran-haut.webp" /><img src="/marque/cadran.webp" alt="10-10" loading="lazy" /></picture><p><A href="/concours">Concours</A><A href="/salons">Salons</A><A href="/marketplace">Marketplace, bientôt</A><A href="/charte">Charte et données</A></p><small style={{ color: 'inherit' }}>10-10 est indépendant des marques.</small></footer>
   </>;
 }
 export function Search() {

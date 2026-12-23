@@ -39,5 +39,3 @@ export async function shrink(file: File, max = 1600): Promise<{ blob: Blob; w: n
   if (!blob) throw new Error('La photo n’a pas pu être préparée.');
   return { blob, w: c.width, h: c.height };
 }
-/** Angles des aiguilles, heure et minute, à cet instant. */
-export const hands = (): [number, number] => { const d = new Date(), m = d.getMinutes() + d.getSeconds() / 60; return [((d.getHours() % 12) + m / 60) * 30, m * 6]; };
