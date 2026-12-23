@@ -19,7 +19,7 @@ import { WatchPage } from './pages/Watch';
 
 const Journal = lazy(() => import('./pages/Journal'));
 const UUID = /^[0-9a-f-]{36}$/;
-const TITLES: Record<string, string> = { marketplace: 'Marketplace', explorer: 'Explorer les photos de montres', publier: 'Publier', now: 'Watch you wearing?', activite: 'Activité', compte: 'Compte', charte: 'Charte', moderation: 'À valider' }; // les autres pages se nomment elles-mêmes
+const TITLES: Record<string, string> = { marketplace: 'Marketplace', explorer: 'Explorer les photos de montres', publier: 'Publier', now: 'What are you wearing?', activite: 'Activité', compte: 'Compte', charte: 'Charte', moderation: 'À valider' }; // les autres pages se nomment elles-mêmes
 function Page() {
   const [, a = '', b = '', c = ''] = usePath().split('/'), { me, ready } = useApp();
   useHead(a ? TITLES[a] && `${TITLES[a]} | 10-10` : '10-10, le réseau social des passionnés de montres', a ? undefined : 'Publiez vos montres, ajoutez votre collection, retrouvez les membres qui ont la même et discutez marque par marque. Gratuit, de Citizen à Patek Philippe.');

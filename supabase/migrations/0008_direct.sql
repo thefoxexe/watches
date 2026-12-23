@@ -1,4 +1,4 @@
--- « Watch you wearing? » : une photo prise sur le moment, visible 24 heures.
+-- « What are you wearing? » : une photo prise sur le moment, visible 24 heures.
 create table public.moments (
   id uuid primary key default gen_random_uuid(),
   author uuid not null default auth.uid() references public.profiles on delete cascade,

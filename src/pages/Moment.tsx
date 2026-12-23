@@ -5,8 +5,8 @@ import { WHO, db, get, type Watch, type Who } from '../lib/db';
 import { ago } from '../lib/util';
 import { Avatar, Icon, Remove, Report } from '../ui';
 
-/** « Watch you wearing? » : prise sur le moment, jamais importée, visible 24 heures. */
-export const SAY = 'Watch you wearing?';
+/** « What are you wearing? » : prise sur le moment, jamais importée, visible 24 heures. */
+export const SAY = 'What are you wearing?';
 const DAY = 86400e3, box = () => db.storage.from('moments');
 export interface Moment { id: string; photo: string; brand: string | null; model: string; line: string; created_at: string; author: Who; url: string }
 
