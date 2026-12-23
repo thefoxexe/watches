@@ -23,7 +23,7 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
     } catch (x) { setErr((x as Error).message); }
     setBusy(false);
   };
-  const T = { connexion: ['Content de vous revoir', 'Se connecter'], inscription: ['Rejoindre 10-10', 'Créer mon compte'], oubli: ['Mot de passe oublié', 'Recevoir un lien'], 'mot-de-passe': ['Nouveau mot de passe', 'Enregistrer'] }[mode];
+  const T = { connexion: ['Bon retour', 'Se connecter'], inscription: ['Rejoindre 10-10', 'Créer mon compte'], oubli: ['Mot de passe oublié', 'Recevoir un lien'], 'mot-de-passe': ['Nouveau mot de passe', 'Enregistrer'] }[mode];
   return <div className="sign"><img src="/photos/site/studio-compte.jpg" alt="" /><div>
     {sent ? <><h1>Regardez vos e-mails</h1><p className="lead">{sent}</p><p className="mut">Rien reçu ? Vérifiez les courriers indésirables.</p></> : <form className="fields" onSubmit={submit} key={mode}>
       <h1>{T[0]}</h1>

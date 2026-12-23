@@ -9,7 +9,7 @@ React, Vite, Supabase (base de données, comptes, stockage des photos). Aucun au
 1. **Base de données.** Créer un projet sur supabase.com, puis exécuter dans l’éditeur SQL, dans l’ordre, `supabase/migrations/0001_schema.sql` et `0002_depart.sql`. Le premier crée les tables, les droits et le stockage ; le second ajoute les marques, les comptes officiels, leurs photos, les premiers sujets et deux concours. **Vérifier les dates des concours** à la fin de `0002_depart.sql` avant de lancer.
 2. **Adresse du site.** Dans Supabase, Authentication › URL Configuration : `https://10-10.watch` en Site URL, et `https://10-10.watch/**` dans les adresses de redirection.
 3. **E-mails.** L’envoi intégré de Supabase est limité à quelques messages par heure : brancher un service SMTP avant d’ouvrir les inscriptions (Authentication › Emails).
-4. **Hébergement.** Relier ce dépôt à Vercel et renseigner `VITE_SUPABASE_URL` et `VITE_SUPABASE_KEY` (clé publiable, jamais la clé secrète). `vercel.json` fait le reste.
+4. **Hébergement.** Relier ce dépôt à Vercel, sans rien à remplir : l’adresse et la clé publiable de la base sont dans `.env.production` (jamais la clé secrète), et `vercel.json` fait le reste. Chaque envoi sur la branche principale met le site à jour.
 5. **Compte d’administration.** S’inscrire sur le site, puis exécuter : `update public.profiles set role = 'equipe' where handle = 'votre-pseudo';` Ce rôle permet de créer des concours et de supprimer un contenu signalé (page `/moderation`).
 
 ## Développer

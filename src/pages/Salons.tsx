@@ -1,20 +1,19 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { A, go, useApp, useData } from '../lib/app';
-import { POST, WHO, db, get, photoUrl, type Note, type Post, type Thread } from '../lib/db';
+import { POST, WHO, db, get, photoUrl, type Brand, type Note, type Post, type Thread } from '../lib/db';
 import { ago, plural } from '../lib/util';
 import { By, Count, Feed, Follow, Icon, Missing, Remove, Report, Wait } from '../ui';
 import { THREAD } from './Feed';
 
 export function Salons() {
-  const { brands } = useApp(), [q, setQ] = useState('');
+  const { brands, brandName } = useApp(), [q, setQ] = useState(''), [over, setOver] = useState('');
   const covers = useData(async () => { const r = await get<Post[]>(db.from('posts').select(POST).order('created_at', { ascending: false }).limit(120)); const m: Record<string, string> = {}; for (const p of r) m[p.brand] ??= p.photo; return m; }, []).data ?? {};
-  const live = [...brands].filter((b) => covers[b.slug]).sort((a, b) => b.posts + b.threads - a.posts - a.threads), found = brands.filter((b) => b.name.toLowerCase().includes(q.trim().toLowerCase()));
-  return <div className="wrap page">
-    <h1>Les salons</h1><p className="lead">Une porte par marque. On y parle modèles, révisions, trouvailles et regrets.</p>
-    <ul className="tiles">{live.slice(0, 8).map((b) => <li key={b.slug}><A href={`/salons/${b.slug}`}><img src={photoUrl(covers[b.slug])} alt="" loading="lazy" /><span><b>{b.name}</b><small>{[b.posts && plural(b.posts, 'photo'), b.threads && plural(b.threads, 'sujet')].filter(Boolean).join(', ')}</small></span></A></li>)}</ul>
-    <div className="head"><h2>Toutes les marques</h2><input id="b-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Trouver une marque" aria-label="Trouver une marque" /></div>
-    <ul className="dir">{found.map((b) => <li key={b.slug}><A href={`/salons/${b.slug}`}>{b.name}<small>{b.threads + b.posts || ''}</small></A></li>)}</ul>
-    {!found.length && <p>Cette marque n’a pas encore de salon. <A href="/salons/autres">Parlez-en dans « Autres marques »</A>.</p>}
+  const live = (b: Brand) => b.posts + b.threads, found = brands.filter((b) => b.name.toLowerCase().includes(q.trim().toLowerCase())).sort((a, b) => live(b) - live(a) || a.name.localeCompare(b.name, 'fr')), shown = covers[over] ? over : (found.find((b) => covers[b.slug])?.slug ?? Object.keys(covers)[0]);
+  return <div className="wrap page houses">
+    <div><div className="head"><h1>Salons</h1><input id="b-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Trouver une marque" aria-label="Trouver une marque" /></div>
+      <ul className="dir">{found.map((b) => <li key={b.slug}><A href={`/salons/${b.slug}`} data-live={live(b) > 0} onPointerEnter={() => setOver(b.slug)} onFocus={() => setOver(b.slug)}>{b.name}<small>{[b.posts && plural(b.posts, 'photo'), b.threads && plural(b.threads, 'sujet')].filter(Boolean).join(', ')}</small></A></li>)}</ul>
+      {!found.length && <p>Cette marque n’a pas encore de salon. <A className="text" href="/salons/autres">Parlez-en dans « Autres marques »</A></p>}</div>
+    <figure aria-hidden="true">{Object.entries(covers).map(([s, p]) => <img key={s} src={photoUrl(p)} alt="" data-on={s === shown} />)}{shown && <figcaption>{brandName(shown)}</figcaption>}</figure>
   </div>;
 }
 export function Salon({ slug }: { slug: string }) {

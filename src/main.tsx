@@ -1,6 +1,6 @@
 import { Component, StrictMode, useEffect, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/jost';
+import '@fontsource-variable/inter-tight';
 import './styles.css';
 import { A, AppProvider, go, useApp, usePath } from './lib/app';
 import { configured } from './lib/db';
@@ -42,17 +42,16 @@ function Shell() {
   const path = usePath(), { me, ready, gate, unseen } = useApp(), cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? ('page' as const) : undefined;
   const publish = () => gate('Créez un compte pour publier vos photos') && go('/publier');
   const mine = me ? `/m/${me.handle}` : '/compte';
-  const NAV: [string, string, Parameters<typeof Icon>[0]['n']][] = [['/', 'Fil', 'home'], ['/explorer', 'Explorer', 'find'], ['/salons', 'Salons', 'chat'], ['/concours', 'Concours', 'trophy'], ['/marketplace', 'Marketplace', 'box']];
-  const bell = me && <A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? `Activité, ${unseen} nouvelles` : 'Activité'}><span className="ic"><Icon n="bell" />{unseen > 0 && <i>{unseen > 9 ? '9+' : unseen}</i>}</span><span>Activité</span></A>;
+  const NAV = [['/', 'Fil'], ['/explorer', 'Explorer'], ['/salons', 'Salons'], ['/concours', 'Concours'], ['/marketplace', 'Marketplace']];
   return <>
     <a className="skip" href="#main">Aller au contenu</a>
     <header className="rail">
       <A className="brand" href="/" aria-label="10-10, accueil"><Logo /></A>
-      <nav aria-label="Navigation principale">{NAV.map(([h, l, n]) => <A key={h} href={h} aria-current={cur(h)}><Icon n={n} /><span>{l}{n === 'box' && <small>bientôt</small>}</span></A>)}{bell}{me && <A href={mine} aria-current={cur(mine)}><Avatar who={me} size={26} /><span>Profil</span></A>}</nav>
-      <div className="end"><button type="button" className="btn" onClick={publish}><Icon n="plus" /><span>Publier</span></button>{ready && !me && <A className="in" href="/compte">Se connecter</A>}</div>
+      <nav aria-label="Navigation principale">{NAV.map(([h, l]) => <A key={h} href={h} aria-current={cur(h)}>{l}{h === '/marketplace' && <small>bientôt</small>}</A>)}</nav>
+      <div className="end">{me ? <><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? `Activité, ${unseen} nouvelles` : 'Activité'}>Activité{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label="Mon profil" aria-current={cur(mine)}><Avatar who={me} size={28} /></A></> : ready && <A className="in" href="/compte">Se connecter</A>}<button type="button" className="btn" onClick={publish}>Publier</button></div>
     </header>
     <main id="main" tabIndex={-1}><Page /></main>
-    <nav className="bar" aria-label="Navigation mobile"><A href="/" aria-label="Fil" aria-current={cur('/')}><Icon n="home" /></A><A href="/explorer" aria-label="Explorer" aria-current={cur('/explorer')}><Icon n="find" /></A><button type="button" onClick={publish} aria-label="Publier"><Icon n="plus" /></button><A href="/salons" aria-label="Salons" aria-current={cur('/salons')}><Icon n="chat" /></A><A href={mine} aria-label="Profil" aria-current={cur(mine)}>{me ? <Avatar who={me} size={28} /> : <Icon n="user" />}</A></nav>
+    <nav className="bar" aria-label="Navigation mobile"><A href="/" aria-label="Fil" aria-current={cur('/')}><Icon n="home" /></A><A href="/explorer" aria-label="Explorer" aria-current={cur('/explorer')}><Icon n="find" /></A><button type="button" onClick={publish} aria-label="Publier"><Icon n="plus" /></button><A href="/salons" aria-label="Salons" aria-current={cur('/salons')}><Icon n="chat" /></A><A href={mine} aria-label="Profil" aria-current={cur(mine)}>{me ? <Avatar who={me} size={26} /> : <Icon n="user" />}</A></nav>
   </>;
 }
 class Guard extends Component<{ children: ReactNode }, { bad: boolean }> {
