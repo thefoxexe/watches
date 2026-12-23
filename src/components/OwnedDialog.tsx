@@ -5,7 +5,7 @@ import { approx, dateLabel, money, todayISO, valueAt, type Owned } from '../lib/
 import { ALL_BRANDS } from '../data/brands';
 import { currency, rate } from '../lib/currency';
 import { shrink } from '../lib/photo';
-import { WatchArt } from './WatchArt';
+import { WatchImage } from './Photo';
 
 export const search = (list: Watch[], q: string) => {
   const words = slug(q).split('-').filter(Boolean);
@@ -59,7 +59,7 @@ export function OwnedDialog({ watch, owned, custom, onClose, onSaved }: { watch?
             <label htmlFor="pick">Marque, modèle ou référence</label>
             <input id="pick" type="search" autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Submariner 126610LN" />
             <ul className="pick">
-              {found.map((x) => <li key={x.id}><button type="button" onClick={() => setO(blank(x))}><span className="mini"><WatchArt art={x.art} metal={x.metal} /></span><span><b>{x.brand}</b> {x.model}<small>{x.ref}</small></span></button></li>)}
+              {found.map((x) => <li key={x.id}><button type="button" onClick={() => setO(blank(x))}><span className="mini"><WatchImage w={x} /></span><span><b>{x.brand}</b> {x.model}<small>{x.ref}</small></span></button></li>)}
               {!found.length && <li className="hint">Aucune référence ne correspond.</li>}
             </ul>
             <button type="button" className="btn ghost" onClick={() => setO({ ...blank(null), model: q })}>Saisir une montre hors catalogue</button>
@@ -67,7 +67,7 @@ export function OwnedDialog({ watch, owned, custom, onClose, onSaved }: { watch?
         ) : (
           <form onSubmit={submit}>
             {w ? (
-              <div className="chosen"><span className="mini"><WatchArt art={w.art} metal={w.metal} /></span><span><b>{w.brand}</b> {w.model}<small>{w.ref}</small></span></div>
+              <div className="chosen"><span className="mini"><WatchImage w={w} /></span><span><b>{w.brand}</b> {w.model}<small>{w.ref}</small></span></div>
             ) : (
               <div className="two">
                 <div><label htmlFor="o-brand">Marque</label><input id="o-brand" list="brands" required maxLength={80} value={o.brand} onChange={(e) => setO({ ...o, brand: e.target.value })} /></div>

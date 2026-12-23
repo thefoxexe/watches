@@ -1,6 +1,6 @@
 export function Method() {
   return (
-    <section className="band method">
+    <section className="band page method">
       <h1>Comment lire ces valeurs</h1>
       <div>
         <h2>Prix relevés : le marché réel</h2>
@@ -13,8 +13,8 @@ export function Method() {
         <p>Année exacte, cadran, polissage, boîte et papiers peuvent déplacer le prix fortement, surtout pour une pièce ancienne. Une estimation que vous saisissez dans votre coffre prime toujours sur celle du catalogue.</p>
         <h2>Devises</h2>
         <p>Les montants sont conservés en francs suisses, puis convertis au taux du jour dans la devise choisie en haut de page, y compris pour les dates passées. L’inflation n’est pas corrigée. Les prix publics au lancement sont approximatifs.</p>
-        <h2>Les illustrations</h2>
-        <p>Ce sont des dessins schématiques, pas des photographies. La Cote n’est affiliée à aucune des maisons citées.</p>
+        <h2>Les images</h2>
+        <p>Les photos viennent de Wikimedia Commons ; faute de photo libre de la référence exacte, la page montre le même modèle et le signale, ou un dessin. <a href="#credits">Voir les crédits</a>. La Cote n’est affiliée à aucune des maisons citées.</p>
         <a className="btn" href="#montres">Parcourir les montres</a>
       </div>
     </section>

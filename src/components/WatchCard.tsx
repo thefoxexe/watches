@@ -1,4 +1,5 @@
-import { WatchArt } from './WatchArt';
+import { WatchImage } from './Photo';
+import { photoOf } from '../data/photos';
 import { isReal, type Watch } from '../data/watches';
 import { useStore } from '../lib/store';
 import { askLogin } from '../lib/nav';
@@ -27,7 +28,7 @@ export function WatchCard({ w, back }: { w: Watch; back: string }) {
   return (
     <article className="card">
       <a href={`#montre-${w.id}`}>
-        <div className="stage"><WatchArt art={w.art} metal={w.metal} /></div>
+        <div className={photoOf(w) ? 'stage photo-on' : 'stage'}><WatchImage w={w} />{photoOf(w)?.exact === false && <small>Même modèle, autre référence</small>}</div>
         <p className="brand">{w.brand}</p>
         <h3>{w.model}</h3>
         <p className="ref">{w.ref}</p>

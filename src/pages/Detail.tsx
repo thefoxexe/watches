@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { LineChart } from '../components/LineChart';
 import { OwnedDialog } from '../components/OwnedDialog';
-import { WatchArt } from '../components/WatchArt';
+import { Credit, WatchImage } from '../components/Photo';
+import { photoOf } from '../data/photos';
 import { FavButton, WatchCard, last } from '../components/WatchCard';
 import { WATCHES, findWatch, isReal } from '../data/watches';
 import { askLogin, go } from '../lib/nav';
@@ -12,12 +13,13 @@ export function Detail({ id }: { id: string }) {
   const s = useStore(), [open, setOpen] = useState(false), w = findWatch(id);
   if (!w) return <section className="band empty"><h1>Montre introuvable</h1><p>Cette référence n’est pas au catalogue.</p><a className="btn" href="#montres">Voir toutes les montres</a></section>;
   const first = w.points[0], end = w.points[w.points.length - 1], here = last(w) ?? 10000;
+  const shot = photoOf(w);
   const near = WATCHES.filter((x) => x.brand === w.brand && x.id !== w.id).sort((a, b) => Math.abs(Math.log((last(a) ?? 1) / here)) - Math.abs(Math.log((last(b) ?? 1) / here))).slice(0, 4);
   const real = isReal(w), mixed = real && !first.source;
   return (
     <>
       <section className="band detail">
-        <div className="stage big"><WatchArt art={w.art} metal={w.metal} label={`Illustration schématique : ${w.brand} ${w.model}`} /></div>
+        <figure className={shot ? 'stage big photo-on' : 'stage big'}><WatchImage w={w} eager alt={shot ? `${w.brand} ${w.model}${shot.exact ? ` ${w.ref}` : ', autre référence du même modèle'}` : `Dessin schématique : ${w.brand} ${w.model}`} />{shot ? <figcaption>{!shot.exact && <b>Même modèle, autre référence. </b>}<Credit p={shot.p} /></figcaption> : <figcaption>Dessin schématique, faute de photo libre de droits.</figcaption>}</figure>
         <div>
           <p><a className="link" href="#montres">Toutes les montres</a></p>
           <p className="brand">{w.brand}</p>

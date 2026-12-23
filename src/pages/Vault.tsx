@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { LineChart } from '../components/LineChart';
 import { OwnedDialog } from '../components/OwnedDialog';
+import { WatchImage } from '../components/Photo';
 import { WatchArt } from '../components/WatchArt';
 import { WatchCard } from '../components/WatchCard';
 import { example } from '../data/example';
@@ -68,7 +69,7 @@ export function Vault() {
               const d = v - o.purchasePrice;
               return (
                 <li key={o.id}>
-                  <span className="mini">{o.photo ? <img src={o.photo} alt="" /> : <WatchArt art={w?.art ?? NEUTRAL} metal={w?.metal} />}</span>
+                  <span className="mini">{o.photo ? <img src={o.photo} alt="" /> : w ? <WatchImage w={w} /> : <WatchArt art={NEUTRAL} />}</span>
                   <div className="who"><p className="brand">{o.brand}</p><h3>{w ? <a href={`#montre-${w.id}`}>{o.model}</a> : o.model}</h3><p className="ref">{o.ref || 'Hors catalogue'}{o.note && `, ${o.note}`}</p></div>
                   <p className="buy">Achetée le {dateLabel(o.purchaseDate)}<br />{paidLabel(o)}</p>
                   <p className="val2"><b>{money(v)}</b><span className={d < 0 ? 'down' : 'up'}>{signed(d)}{o.purchasePrice > 0 && ` (${pct(d / o.purchasePrice)})`}</span></p>

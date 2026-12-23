@@ -1,4 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { Credit, Img } from '../components/Photo';
+import { scene } from '../data/photos';
 import { WatchArt } from '../components/WatchArt';
 import { go, takeNext } from '../lib/nav';
 import { supabase, useStore } from '../lib/store';
@@ -11,7 +13,7 @@ const TEXT: Record<string, string> = {
 type Mode = 'in' | 'up' | 'reset';
 
 export function Login() {
-  const s = useStore();
+  const s = useStore(), shot = scene('login');
   const [mode, setMode] = useState<Mode>('in');
   const [email, setEmail] = useState(''), [pw, setPw] = useState('');
   const [msg, setMsg] = useState(''), [err, setErr] = useState(''), [busy, setBusy] = useState(false);
@@ -32,7 +34,7 @@ export function Login() {
   const title = s.recovering ? 'Nouveau mot de passe' : mode === 'up' ? 'Créer mon coffre' : mode === 'reset' ? 'Mot de passe oublié' : 'Ouvrir mon coffre';
   return (
     <section className="login">
-      <div className="pane" aria-hidden="true"><WatchArt art="r,f,#1f4c8f,b,D,b" /><WatchArt art="r,p,#dfa08a,a,2,l:#33363b" metal="Or gris" /><WatchArt art="o,p,#24375c,b,D,b" /></div>
+      {shot ? <figure className="pane"><Img p={shot} eager className="bg" /><Credit p={shot} /></figure> : <div className="pane" aria-hidden="true"><WatchArt art="r,f,#1f4c8f,b,D,b" /><WatchArt art="r,p,#dfa08a,a,2,l:#33363b" metal="Or gris" /><WatchArt art="o,p,#24375c,b,D,b" /></div>}
       <div className="form">
         <h1>{title}</h1>
         {!supabase ? (
