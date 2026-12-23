@@ -14,14 +14,7 @@ const PATHS = {
 export function Icon({ n, fill }: { n: keyof typeof PATHS; fill?: boolean }) {
   return <svg className="i" viewBox="0 0 24 24" aria-hidden="true" fill={fill ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.250" strokeLinecap="round" strokeLinejoin="round"><path d={PATHS[n]} /></svg>;
 }
-const hands = (): [number, number] => { const d = new Date(), m = d.getMinutes() + d.getSeconds() / 60; return [((d.getHours() % 12) + m / 60) * 30, m * 6]; };
 /** Le logo : deux aiguilles à 10 h 10. Au survol, elles donnent l'heure qu'il est. */
-export function Logo() {
-  const [[h, m], set] = useState([305, 60]);
-  useEffect(() => { if (h === 305 && m === 60) return; const t = setInterval(() => set(hands()), 1000); return () => clearInterval(t); }, [h, m]);
-  return <span className="logo" onPointerEnter={(e) => e.pointerType === 'mouse' && set(hands())} onPointerLeave={() => set([305, 60])}>
-    <svg viewBox="-20 -20 40 40" aria-hidden="true" fill="none" stroke="currentColor"><g style={{ transform: `rotate(${h}deg)` }}><path d="M0 3V-11.500" strokeWidth="1.700" /></g><g style={{ transform: `rotate(${m}deg)` }}><path d="M0 4V-18.500" strokeWidth="1.150" /></g><circle r="1.500" fill="currentColor" stroke="none" /><circle r=".75" fill="#e5322d" stroke="none" /></svg><b>10-10</b></span>;
-}
 export function Avatar({ who, size = 40 }: { who: Pick<Who, 'name' | 'avatar'>; size?: number }) {
   const [bad, setBad] = useState(false);
   return <span className="av" style={{ width: size, height: size, fontSize: size * 0.42 }} aria-hidden="true">{who.avatar && !bad ? <img src={photoUrl(who.avatar)} alt="" onError={() => setBad(true)} /> : who.name.slice(0, 1).toUpperCase()}</span>;
@@ -134,7 +127,7 @@ export function Wrists({ people }: { people: Post[][] }) {
   return <>
     <ul className="wrists" aria-label="Dernières publications par membre">
       <li><button type="button" onClick={() => gate('Créez un compte pour publier vos photos') && go('/publier')}><span className="dial"><Icon n="plus" /></span><span>Votre montre<small>Publier</small></span></button></li>
-      {people.map((x, i) => <li key={x[0].author.id} data-seen={seen.includes(x[0].author.id)}><button type="button" className="who" onClick={() => { setAt([i, 0]); ref.current?.showModal(); }}><span className="dial">{x[0].author.avatar ? <img src={photoUrl(x[0].author.avatar)} alt="" /> : <img src={photoUrl(x[0].photo)} alt="" />}</span><span>{x[0].author.name}<small>{ago(x[0].created_at)}</small></span></button></li>)}
+      {people.map((x, i) => <li key={x[0].author.id} data-seen={seen.includes(x[0].author.id)}><button type="button" className="who" onClick={() => { setAt([i, 0]); ref.current?.showModal(); }}><span className="dial"><img src={photoUrl(x[0].photo)} alt="" /></span><span>{x[0].author.name}<small>{ago(x[0].created_at)}</small></span></button></li>)}
     </ul>
     <dialog ref={ref} className="story" aria-label="Dernières publications" onClose={() => setAt([-1, 0])} onKeyDown={(e) => { if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); }}>
       {p && <>

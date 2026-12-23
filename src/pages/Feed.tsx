@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { A, useApp, useData } from '../lib/app';
 import { POST, db, get, photoUrl, type Contest, type Post, type Thread, type Who, WHO } from '../lib/db';
 import { plural } from '../lib/util';
+import { Logo } from '../logo';
 import { Avatar, Countdown, Feed, Wrists } from '../ui';
 
 export const THREAD = `id,brand,title,body,replies,last_at,created_at,author:profiles!author(${WHO})`;
@@ -28,11 +29,11 @@ export function Home() {
     : i === 4 && d?.threads.length ? <section className="talks"><div><h2>En discussion</h2><A className="text" href="/salons">Tous les salons</A></div><ul>{d.threads.map((t) => <li key={t.id}><A href={`/sujet/${t.id}`}>{t.title}<small>{brandName(t.brand)}{t.replies > 0 && `, ${plural(t.replies, 'réponse')}`}</small></A></li>)}</ul></section> : null;
   return <>
     <h1 className="skip">10-10, le réseau des passionnés d’horlogerie</h1>
-    <div className="now">{d ? <Wrists people={d.latest} /> : <span style={{ height: 46 }} />}
+    <div className="now">{d ? <Wrists people={d.latest} /> : <span style={{ height: 200 }} />}
       {me && <div className="tabs" role="group" aria-label="Choisir le fil">{([['tout', 'Tout le monde'], ['suivi', 'Abonnements']] as [typeof tab, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>}</div>
     {tab === 'suivi' && me ? <Feed big key="s" k="s" query={followed} empty={<><h2>Ce fil est à vous de composer</h2><p>Suivez des membres et des salons : leurs photos et leurs reposts arrivent ici.</p><A className="btn" href="/salons">Choisir des salons</A></>} />
       : <Feed big key="t" k="t" between={band} empty={<h2>Aucune photo pour l’instant</h2>} query={(before, n) => { let q = db.from('posts').select(POST).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}
-    <footer className="legal"><A href="/charte">Charte et données</A><A href="/marketplace">Marketplace, bientôt</A><span>10-10 est indépendant des marques.</span></footer>
+    <footer className="legal"><Logo /><p><A href="/concours">Concours</A><A href="/salons">Salons</A><A href="/marketplace">Marketplace, bientôt</A><A href="/charte">Charte et données</A></p><small style={{ color: 'inherit' }}>10-10 est indépendant des marques.</small></footer>
   </>;
 }
 export function Search() {

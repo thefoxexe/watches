@@ -1,10 +1,12 @@
 import { Component, StrictMode, useEffect, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/inter-tight';
+import '@fontsource/libre-caslon-display';
+import '@fontsource-variable/hanken-grotesk';
 import './styles.css';
 import { A, AppProvider, go, useApp, usePath } from './lib/app';
 import { configured } from './lib/db';
-import { Avatar, Icon, Logo, Missing, Wait } from './ui';
+import { Avatar, Icon, Missing, Wait } from './ui';
+import { Logo } from './logo';
 import { Account, Charter, Settings } from './pages/Account';
 import { ContestPage, Contests, Market } from './pages/Contests';
 import { Home, Search } from './pages/Feed';
@@ -48,7 +50,7 @@ function Shell() {
     <header className="rail">
       <A className="brand" href="/" aria-label="10-10, accueil"><Logo /></A>
       <nav aria-label="Navigation principale">{NAV.map(([h, l]) => <A key={h} href={h} aria-current={cur(h)}>{l}{h === '/marketplace' && <small>bientôt</small>}</A>)}</nav>
-      <div className="end">{me ? <><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? `Activité, ${unseen} nouvelles` : 'Activité'}>Activité{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label="Mon profil" aria-current={cur(mine)}><Avatar who={me} size={28} /></A></> : ready && <A className="in" href="/compte">Se connecter</A>}<button type="button" className="btn" onClick={publish}>Publier</button></div>
+      <div className="end">{me ? <><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? `Activité, ${unseen} nouvelles` : 'Activité'}>Activité{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label="Mon profil" aria-current={cur(mine)}><Avatar who={me} size={28} /></A></> : ready && <A className="in" href="/compte">Connexion</A>}<button type="button" className="btn" onClick={publish}>Publier</button></div>
     </header>
     <main id="main" tabIndex={-1}><Page /></main>
     <nav className="bar" aria-label="Navigation mobile"><A href="/" aria-label="Fil" aria-current={cur('/')}><Icon n="home" /></A><A href="/explorer" aria-label="Explorer" aria-current={cur('/explorer')}><Icon n="find" /></A><button type="button" onClick={publish} aria-label="Publier"><Icon n="plus" /></button><A href="/salons" aria-label="Salons" aria-current={cur('/salons')}><Icon n="chat" /></A><A href={mine} aria-label="Profil" aria-current={cur(mine)}>{me ? <Avatar who={me} size={26} /> : <Icon n="user" />}</A></nav>
