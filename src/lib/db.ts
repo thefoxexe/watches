@@ -1,0 +1,41 @@
+import { createClient } from '@supabase/supabase-js';
+
+const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+export const configured = !!url;
+export const db = createClient(url || 'http://localhost:1', (import.meta.env.VITE_SUPABASE_KEY as string) || 'absente');
+
+export interface Who { id: string; handle: string; name: string; avatar: string | null }
+export interface Profile extends Who { bio: string; city: string; role: string; followers: number; following: number; posts: number; created_at: string }
+export interface Brand { slug: string; name: string; followers: number; posts: number; threads: number }
+export interface Post { id: string; photo: string; w: number; h: number; brand: string; model: string; caption: string; credit: string | null; likes: number; comments: number; reposts: number; created_at: string; author: Who; by?: Who; at?: string }
+export interface Note { id: string; body: string; created_at: string; author: Who; useful?: number }
+export interface Thread { id: string; brand: string; title: string; body: string; replies: number; last_at: string; created_at: string; author: Who }
+export interface Contest { id: string; title: string; brief: string; cover: string; starts_at: string; ends_at: string }
+export interface Entry { id: string; votes: number; post: Post }
+export interface Watch { id: string; brand: string; model: string; year: number | null; note: string }
+
+export const WHO = 'id,handle,name,avatar';
+export const POST = `id,photo,w,h,brand,model,caption,credit,likes,comments,reposts,created_at,author:profiles!author(${WHO})`;
+
+/** Adresse d'une photo : « site/… » vient du site, le reste du stockage des membres. */
+export const photoUrl = (p: string) => (p.startsWith('site/') ? `/photos/${p}` : db.storage.from('photos').getPublicUrl(p).data.publicUrl);
+
+/** Déroule une réponse Supabase : données, ou erreur lisible. */
+export async function get<T>(q: PromiseLike<{ data: unknown; error: { message: string; code?: string } | null }>): Promise<T> {
+  const { data, error } = await q;
+  if (error) throw new Error(explain(error));
+  return data as T;
+}
+export function explain(e: { message: string; code?: string }): string {
+  const m = e.message;
+  if (m.includes('trop_rapide')) return 'Vous allez un peu vite. Réessayez dans une heure.';
+  if (/Invalid login/i.test(m)) return 'E-mail ou mot de passe incorrect.';
+  if (/not confirmed/i.test(m)) return 'Confirmez d’abord votre adresse avec le lien reçu par e-mail.';
+  if (/already registered/i.test(m)) return 'Un compte existe déjà avec cet e-mail.';
+  if (/rate limit/i.test(m)) return 'Trop de demandes. Réessayez dans quelques minutes.';
+  if (/Database error saving/i.test(m)) return 'Ce pseudo vient d’être pris. Choisissez-en un autre.';
+  if (e.code === '23505') return 'C’est déjà fait.';
+  if (e.code === '42501') return 'Cette action n’est pas autorisée.';
+  if (/fetch|network|load failed/i.test(m)) return 'Connexion impossible. Vérifiez votre réseau et réessayez.';
+  return 'Une erreur est survenue. Réessayez.';
+}

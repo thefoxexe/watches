@@ -1,0 +1,57 @@
+-- Règles d'accès : chaque ligne « refus » doit échouer, le reste doit passer.
+\set ON_ERROR_STOP 1
+create function pg_temp.refus(q text) returns void language plpgsql as $$ declare n int; begin
+  begin execute q; get diagnostics n = row_count; exception when others then return; end;
+  if n > 0 then raise exception 'ACCEPTÉ À TORT : %', q; end if; end $$;
+create function pg_temp.vrai(b boolean, m text) returns void language plpgsql as $$ begin if b is not true then raise exception 'FAUX : %', m; end if; end $$;
+begin;
+insert into auth.users (id, email, raw_user_meta_data) values ('aaaaaaaa-0000-4000-8000-000000000000','a@x','{"handle":"alice","name":"Alice"}'),('bbbbbbbb-0000-4000-8000-000000000000','b@x','{"handle":"bob","name":"Bob"}');
+select pg_temp.refus($$insert into auth.users (email, raw_user_meta_data) values ('c@x','{"handle":"Tricheur !","name":"C"}')$$);
+select pg_temp.refus($$insert into auth.users (email, raw_user_meta_data) values ('c@x','{"handle":"alice","name":"C"}')$$);
+set local role anon;
+select pg_temp.vrai((select count(*) > 20 from posts), 'le visiteur voit les photos');
+select pg_temp.refus($$insert into comments (post, body) select id, 'x' from posts limit 1$$);
+select pg_temp.refus($$select * from likes$$);
+select pg_temp.refus($$select * from reports$$);
+select pg_temp.refus($$select delete_me()$$);
+reset role; set local role authenticated; set local request.jwt.claim.sub = 'aaaaaaaa-0000-4000-8000-000000000000';
+insert into posts (photo,w,h,brand,model) values ('aaaaaaaa-0000-4000-8000-000000000000/1.jpg',900,900,'rolex','Test');
+select pg_temp.refus($$insert into posts (photo,w,h,brand) values ('site/skx.jpg',900,900,'rolex')$$);
+select pg_temp.refus($$insert into posts (photo,w,h,brand,likes) values ('aaaaaaaa-0000-4000-8000-000000000000/2.jpg',900,900,'rolex',999)$$);
+select pg_temp.refus($$insert into posts (author,photo,w,h,brand) values ('bbbbbbbb-0000-4000-8000-000000000000','bbbbbbbb-0000-4000-8000-000000000000/2.jpg',900,900,'rolex')$$);
+select pg_temp.refus($$update profiles set role = 'equipe'$$);
+select pg_temp.refus($$update profiles set bio = 'pirate' where handle = 'bob'$$);
+select pg_temp.refus($$update posts set likes = 50$$);
+select pg_temp.refus($$insert into contests values ('faux','x','x','x',now(),now()+interval '1 day')$$);
+select pg_temp.refus($$insert into storage.objects (bucket_id,name) values ('photos','bbbbbbbb-0000-4000-8000-000000000000/x.jpg')$$);
+insert into storage.objects (bucket_id,name) values ('photos','aaaaaaaa-0000-4000-8000-000000000000/x.jpg');
+insert into entries (contest, post) select 'reflets', id from posts where author = auth.uid();
+select pg_temp.refus($$insert into entries (contest, post) select 'reflets', id from posts where author = auth.uid()$$);
+select pg_temp.refus($$insert into entries (contest, post) select 'sous-la-manche', id from posts where author = auth.uid()$$);
+select pg_temp.refus($$insert into votes (contest, entry) select contest, id from entries$$);
+select pg_temp.refus($$insert into follows (target) values (auth.uid())$$);
+reset role; set local role authenticated; set local request.jwt.claim.sub = 'bbbbbbbb-0000-4000-8000-000000000000';
+select pg_temp.refus($$insert into entries (contest, post) select 'reflets', id from posts where model = 'Test'$$);
+insert into likes (post) select id from posts where model = 'Test';
+insert into reposts (post) select id from posts where model = 'Test';
+insert into comments (post, body) select id, 'Superbe' from posts where model = 'Test';
+insert into votes (contest, entry) select contest, id from entries;
+insert into follows (target) values ('aaaaaaaa-0000-4000-8000-000000000000');
+insert into reports (kind, target, path, reason) values ('profiles','aaaaaaaa-0000-4000-8000-000000000000','/m/alice','essai');
+select pg_temp.vrai((select count(*) = 0 from reports), 'un membre ne lit pas les signalements');
+select pg_temp.vrai((select likes = 1 and comments = 1 and reposts = 1 from posts where model = 'Test'), 'compteurs');
+select pg_temp.vrai((select votes = 1 from entries), 'votes');
+select pg_temp.vrai((select count(*) = 0 from notifications), 'Bob ne lit pas les notifications d’Alice');
+select pg_temp.refus($$delete from posts where model = 'Test'$$);
+select pg_temp.vrai((select count(*) = 1 from my_feed(null, 10)), 'fil personnel sans doublon');
+insert into threads (brand,title,body) select 'rolex','Sujet numéro '||n,'x' from generate_series(1,10) n;
+select pg_temp.refus($$insert into threads (brand,title,body) values ('rolex','Un de trop','x')$$);
+reset role; set local role authenticated; set local request.jwt.claim.sub = 'aaaaaaaa-0000-4000-8000-000000000000';
+select pg_temp.vrai((select array_agg(kind order by kind) = '{comment,follow,like,repost,vote}' from notifications), 'notifications');
+delete from posts where model = 'Test';
+select pg_temp.vrai((select posts = 0 from profiles where handle = 'alice'), 'compteur après suppression');
+select delete_me(); reset role;
+select pg_temp.vrai((select count(*) = 0 from profiles where handle = 'alice'), 'compte effacé');
+select pg_temp.vrai((select following = 0 from profiles where handle = 'bob'), 'abonnement effacé');
+rollback;
+\echo RLS OK

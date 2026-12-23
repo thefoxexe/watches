@@ -1,18 +1,17 @@
 {
-  "name": "la-cote",
+  "name": "dix-dix",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "photos": "node scripts/fetch-photos.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "build:single": "SINGLE=1 vite build --outDir dist-single",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:sql": "supabase/tests/run.sh"
   },
   "dependencies": {
-    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.1",
     "@supabase/supabase-js": "^2.121.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
@@ -23,7 +22,6 @@
     "@vitejs/plugin-react": "^6.4.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
-    "vite-plugin-singlefile": "^2.3.4",
     "vitest": "^5.1.2"
   }
 }
