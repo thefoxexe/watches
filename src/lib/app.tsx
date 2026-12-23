@@ -92,7 +92,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     document.addEventListener('visibilitychange', f); const t = setInterval(f, 90000);
     return () => { document.removeEventListener('visibilitychange', f); clearInterval(t); };
   }, []);
-  useEffect(() => { if (!msg) return; const t = setTimeout(() => setMsg(''), 4500); return () => clearTimeout(t); }, [msg]);
+  useEffect(() => { if (!msg) return; const t = setTimeout(() => setMsg(''), Math.max(4500, msg.length * 70)); return () => clearTimeout(t); }, [msg]);
   useEffect(() => { if (why) dlg.current?.showModal(); }, [why]);
 
   const v: Ctx = {

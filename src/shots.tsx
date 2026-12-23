@@ -1,14 +1,14 @@
 import raw from './data/photos.txt?raw';
 import { A, useApp, useData, useHead } from './lib/app';
 import { WHO, db, get, photoUrl, type Post, type Who } from './lib/db';
-import { cover, credit, pics, pictured, type Pic } from './lib/photos';
+import { cover, credit, under, pics, pictured, type Pic } from './lib/photos';
 import { tr } from './lib/i18n';
 
 export const PICS = pics(raw);
 export const coverOf = (brand: string) => cover(PICS, brand);
 export const pictureOf = (brand: string, name: string, ref: string) => pictured(PICS, brand, name, ref);
 /** Une photo du site, sa légende et son auteur. */
-export const Shot = ({ p, note = '', className = 'shown' }: { p: Pic; note?: string; className?: string }) => <figure className={className}><img src={p.wide} alt={p.label} width={1200} height={800} /><figcaption>{note}{p.label}. <A href="/credits">{credit(p)}</A></figcaption></figure>;
+export const Shot = ({ p, note = '', className = 'shown' }: { p: Pic; note?: string; className?: string }) => <figure className={className}><img src={p.wide} alt={p.label} width={1200} height={800} /><figcaption>{note}{p.label}.{under(p) && <> <A href="/credits">{under(p)}</A></>}</figcaption></figure>;
 export interface Face { tall: string; wide: string; label: string; by?: string; href?: string; credit: string }
 type Best = Pick<Post, 'id' | 'photo' | 'brand' | 'model'> & { author: Who };
 let best: Promise<Best[]> | undefined;
@@ -16,7 +16,7 @@ let best: Promise<Best[]> | undefined;
 export function useFaces() {
   const { list } = useApp(), blocked = list('blocks'), rows = useData(() => (best ??= get<Best[]>(db.from('posts').select(`id,photo,brand,model,author:profiles!author(${WHO})`).not('brand', 'in', '(horlogerie,autres)').order('likes', { ascending: false }).order('created_at', { ascending: false }).limit(400)).catch(() => { best = undefined; return []; })), []).data ?? [];
   return (brand: string): Face | undefined => {
-    const p = coverOf(brand); if (p) return { tall: p.tall, wide: p.wide, label: p.label, credit: credit(p) };
+    const p = coverOf(brand); if (p) return { tall: p.tall, wide: p.wide, label: p.label, credit: under(p) };
     const x = rows.find((r) => r.brand === brand && !blocked.includes(r.author.id)), u = x && photoUrl(x.photo); return x && { tall: u!, wide: u!, label: `${x.model || tr('Montre')}, ${tr('photo de @{0}', x.author.handle)}`, by: x.author.handle, href: `/photo/${x.id}`, credit: `@${x.author.handle}` };
   };
 }

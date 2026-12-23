@@ -8,7 +8,7 @@ import { configured } from './lib/db';
 import { startNav } from './lib/nav';
 import { Ink } from './motion';
 import { Avatar, Icon, Missing, Wait } from './ui';
-import { Account, Charter, Settings } from './pages/Account';
+import { Account, Charter, Notifications, Settings } from './pages/Account';
 import { Home, Search } from './pages/Feed';
 import { Market } from './pages/Market';
 import { Activity, Member, Moderation } from './pages/Member';
@@ -48,7 +48,7 @@ function Page() {
     case 'now': return member(<MomentPage />);
     case 'activite': return member(<Activity />);
     case 'moderation': return member(me?.team ? <Moderation /> : <Missing />);
-    case 'compte': return b === 'reglages' ? member(<Settings />) : b === 'mot-de-passe' ? member(<Account mode="mot-de-passe" />) : b === 'inscription' || b === 'oubli' ? <Account mode={b} /> : b ? <Missing /> : <Account mode="connexion" />;
+    case 'compte': return b === 'reglages' ? member(<Settings />) : b === 'notifications' ? member(<Notifications />) : b === 'mot-de-passe' ? member(<Account mode="mot-de-passe" />) : b === 'inscription' || b === 'oubli' ? <Account mode={b} /> : b ? <Missing /> : <Account mode="connexion" />;
     default: return <Missing />;
   }
 }

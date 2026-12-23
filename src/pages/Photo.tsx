@@ -25,7 +25,7 @@ export function PhotoPage({ id }: { id: string }) {
         {named(p) ? <h1><A href={`/salons/${p.brand}`}>{brandName(p.brand)}</A> {p.model}</h1> : <h1 className="skip">{tr('Photo de @{0}', p.author.handle)}</h1>}
         {p.own && <A className="text inline" href={`/montre/${p.own.id}`}><Icon n="watch" />{tr('Voir la montre dans la collection de @{0}', p.author.handle)}</A>}
         {p.caption && <Said kind="posts" id={p.id} field="caption" text={p.caption} />}
-        {p.credit && <p className="mut">{tr('Photo : {0}', p.credit)}</p>}
+        {p.credit && !/Unsplash$/.test(p.credit) && <p className="mut">{tr('Photo : {0}', p.credit)}</p>}
         <Acts p={p} onComment={() => (me ? document.getElementById('c-body')?.focus() : gate(tr('Créez un compte pour commenter')))} />
         <h2>{notes.length ? plural(notes.length, 'commentaire') : q.data ? tr('Aucun commentaire') : p.comments ? plural(p.comments, 'commentaire') : tr('Commentaires')}</h2>
         {q.error && <p className="mut" role="alert">{q.error}</p>}

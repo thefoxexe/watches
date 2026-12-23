@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import { sorted } from './src/lib/journal';
-import { cover, credit, pics, pictured, type Pic } from './src/lib/photos';
+import { cover, credit, under, pics, pictured, type Pic } from './src/lib/photos';
 import { idOf, made, parse, type Model } from './src/lib/watches';
 
 /** Vercel donne l'adresse de production : le jour où 10-10.watch est relié, tout suit. */
@@ -14,7 +14,7 @@ const read = (f: string) => fs.readFileSync(path.join(import.meta.dirname, f), '
 export function pages() {
   const all = parse(read('src/data/montres.txt'), read('src/data/lignes.txt')), sql = read('supabase/migrations/0002_depart.sql') + read('supabase/migrations/0007_marques.sql'), names = new Map([...sql.matchAll(/\('([a-z0-9-]+)', '((?:[^']|'')+)'(?=\)|, false\))/g)].map((m) => [m[1], m[2].replace(/''/g, "'")]));
   const list = sorted(Object.fromEntries(fs.readdirSync(path.join(import.meta.dirname, 'src/journal')).map((f) => [f, read(`src/journal/${f}`)]))), out: Page[] = [], li = (h: string, t: string) => `<li><a href="${h}">${esc(t)}</a></li>`;
-  const shots = pics(read('src/data/photos.txt')), shot = (p?: Pic, note = '') => (p ? `<figure><img src="${p.wide}" alt="${esc(p.label)}" width="1200" height="800"><figcaption>${note}${esc(p.label)}. ${esc(credit(p))}</figcaption></figure>` : '');
+  const shots = pics(read('src/data/photos.txt')), shot = (p?: Pic, note = '') => (p ? `<figure><img src="${p.wide}" alt="${esc(p.label)}" width="1200" height="800"><figcaption>${note}${esc(p.label)}. ${esc(under(p))}</figcaption></figure>` : '');
   const next = (a: (typeof list)[number]) => { const l = list.filter((x) => x.hidden), i = l.indexOf(a); return [...l, ...l].slice(i + 1, i + 4); };
   const crumb = (...l: [string, string][]) => ({ '@type': 'BreadcrumbList', itemListElement: l.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + u })) });
   const at = (m: Model) => `/modele/${m.brand}/${idOf(m)}`, full = (m: Model) => `${names.get(m.brand)} ${m.name}${m.ref && !m.name.includes(m.ref) ? ` ${m.ref}` : ''}`;

@@ -112,6 +112,7 @@ select save_push('https://fcm.googleapis.com/fcm/send/abc', repeat('A', 87), rep
 select pg_temp.refus($$select save_push('https://169.254.169.254/x', repeat('A', 87), repeat('B', 22))$$); select pg_temp.refus($$select save_push('https://pirate.ch/googleapis.com/', repeat('A', 87), repeat('B', 22))$$);
 select pg_temp.refus($$insert into push_subs (endpoint, p256dh, auth) values ('https://fcm.googleapis.com/z', repeat('A', 87), repeat('B', 22))$$);
 insert into push_prefs (likes) values (false); update push_prefs set follows = false; select pg_temp.refus($$insert into push_prefs (member, likes) values ('bbbbbbbb-0000-4000-8000-000000000000', false)$$);
+select pg_temp.vrai(push_test() is not null, 'essai autorisé'); select pg_temp.refus($$select * from private.push_tests$$);
 select pg_temp.refus($$select * from private.push_keys$$); select pg_temp.refus($$select push_job(1, 'x')$$); select pg_temp.refus($$select push_setup('x', '{}', 'https://pirate.ch')$$); select pg_temp.refus($$select push_gone('{}')$$);
 set local request.jwt.claim.sub = 'bbbbbbbb-0000-4000-8000-000000000000'; select pg_temp.vrai((select count(*) = 0 from push_subs) and (select count(*) = 0 from push_prefs), 'Bob ne voit ni les appareils ni les choix d’Alice');
 reset role; insert into private.team select id from profiles where handle = 'alice'; set local role authenticated; set local request.jwt.claim.sub = 'aaaaaaaa-0000-4000-8000-000000000000';

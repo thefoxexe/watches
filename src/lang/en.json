@@ -560,5 +560,14 @@
 "Traduction…": "Translating…",
 "Voir l’original": "See original",
 "Traduction impossible pour l’instant. Réessayez plus tard.": "Translation isn’t available right now. Try again later.",
-"Quand quelqu’un touche « Traduire », ce texte public passe par un service de traduction automatique, sans le nom de son auteur.": "When someone taps “Translate”, that public text goes through an automatic translation service, without its author’s name."
+"Quand quelqu’un touche « Traduire », ce texte public passe par un service de traduction automatique, sans le nom de son auteur.": "When someone taps “Translate”, that public text goes through an automatic translation service, without its author’s name.",
+"Brave bloque les notifications. Dans ses réglages, Confidentialité et sécurité, activez « Utiliser les services Google pour les messages push », relancez Brave, puis réessayez.": "Brave is blocking notifications. In its settings, under Privacy and security, turn on “Use Google services for push messaging”, restart Brave, then try again.",
+"Votre navigateur a refusé l’inscription. Réessayez, ou ouvrez 10-10 dans Chrome.": "Your browser refused to sign up. Try again, or open 10-10 in Chrome.",
+"Cet appareil n’est plus inscrit. Coupez puis réactivez les notifications.": "This device is no longer signed up. Turn notifications off, then on again.",
+"Envoyée. Elle arrive dans quelques secondes.": "Sent. It will arrive in a few seconds.",
+"Notifications sur cet appareil": "Notifications on this device",
+"Envoyer un essai": "Send a test",
+"Me prévenir pour": "Notify me about",
+"Application": "App",
+"Régler les notifications": "Notification settings"
 }

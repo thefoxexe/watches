@@ -24,7 +24,7 @@ const current = async () => (await navigator.serviceWorker.getRegistration())?.p
 async function enable() {
   if ((await Notification.requestPermission()) !== 'granted') throw new Error(tr('Les notifications sont bloquées. Autorisez-les pour 10-10 dans les réglages de votre appareil.'));
   const key = await get<string | null>(db.rpc('push_key')); if (!key) throw new Error(tr('Les notifications ne sont pas encore prêtes. Réessayez plus tard.'));
-  const reg = await navigator.serviceWorker.ready, sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) })), j = sub.toJSON();
+  const reg = await navigator.serviceWorker.ready, sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) }).catch(() => { throw new Error('brave' in navigator ? tr('Brave bloque les notifications. Dans ses réglages, Confidentialité et sécurité, activez « Utiliser les services Google pour les messages push », relancez Brave, puis réessayez.') : tr('Votre navigateur a refusé l’inscription. Réessayez, ou ouvrez 10-10 dans Chrome.')); })), j = sub.toJSON();
   await get(db.rpc('save_push', { e: j.endpoint, p: j.keys!.p256dh.replace(/=+$/, ''), a: j.keys!.auth.replace(/=+$/, '') }));
 }
 /** En se déconnectant, l'appareil cesse de recevoir les notifications du compte. */
@@ -46,10 +46,12 @@ const KINDS: [Pref, string, string][] = [['market', mark('Marketplace'), mark('L
 export function Alerts() {
   const { me, attempt } = useApp(), { on, busy, flip } = usePush(), [pref, setPref] = useState<Record<Pref, boolean>>();
   useEffect(() => { get<Record<Pref, boolean> | null>(db.from('push_prefs').select('market,comments,replies,follows,likes').maybeSingle()).then((p) => setPref(p ?? { market: true, comments: true, replies: true, follows: true, likes: true }), () => {}); }, []);
-  if (!can()) return <p className="mut">{ios() ? tr('Sur iPhone, installez d’abord 10-10 sur l’écran d’accueil, puis ouvrez-la : les notifications s’activent ici.') : tr('Ce navigateur ne reçoit pas les notifications. Essayez Chrome, Edge, Firefox ou Safari à jour.')}</p>;
   const set = async (k: Pref, v: boolean) => { const was = pref!, next = { ...was, [k]: v }; setPref(next); const { error } = await db.from('push_prefs').insert(next); if (error && !(await attempt(() => get(db.from('push_prefs').update(next).eq('member', me!.id))))) setPref(was); };
-  return <><label className="switch"><span><b>{tr('Notifications')}</b><small>{on ? tr('Actives sur cet appareil.') : tr('Pour ne rater ni une réponse, ni un acheteur.')}</small></span><input id="s-push" type="checkbox" role="switch" checked={!!on} disabled={on === undefined || busy} onChange={(e) => flip(e.target.checked)} /></label>
-    {on && pref && <div className="kinds">{KINDS.map(([k, l, d]) => <label key={k} className="switch"><span><b>{tr(l)}</b><small>{tr(d)}</small></span><input id={`p-${k}`} type="checkbox" role="switch" checked={pref[k]} onChange={(e) => set(k, e.target.checked)} /></label>)}</div>}</>;
+  const test = () => attempt(async () => { if (!(await get<boolean>(db.rpc('push_test')))) throw new Error(tr('Cet appareil n’est plus inscrit. Coupez puis réactivez les notifications.')); }, tr('Envoyée. Elle arrive dans quelques secondes.'));
+  return <>{can() ? <label className="switch"><span><b>{tr('Notifications sur cet appareil')}</b><small>{on ? tr('Actives sur cet appareil.') : tr('Pour ne rater ni une réponse, ni un acheteur.')}</small></span><input id="s-push" type="checkbox" role="switch" checked={!!on} disabled={on === undefined || busy} onChange={(e) => flip(e.target.checked)} /></label>
+    : <p className="mut">{ios() ? tr('Sur iPhone, installez d’abord 10-10 sur l’écran d’accueil, puis ouvrez-la : les notifications s’activent ici.') : tr('Ce navigateur ne reçoit pas les notifications. Essayez Chrome, Edge, Firefox ou Safari à jour.')}</p>}
+    {on && <p className="row"><button type="button" className="btn line" onClick={test}><Icon n="bell" />{tr('Envoyer un essai')}</button></p>}
+    {pref && <><h3 className="about">{tr('Me prévenir pour')}</h3><div className="kinds">{KINDS.map(([k, l, d]) => <label key={k} className="switch"><span><b>{tr(l)}</b><small>{tr(d)}</small></span><input id={`p-${k}`} type="checkbox" role="switch" checked={pref[k]} onChange={(e) => set(k, e.target.checked)} /></label>)}</div></>}</>;
 }
 /** Une invitation, une seule fois : installer l'appli sur téléphone (fil), activer les notifications (activité). */
 export function Nudge({ home }: { home?: boolean }) {

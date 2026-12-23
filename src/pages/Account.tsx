@@ -67,6 +67,7 @@ export function Settings() {
     await get(db.rpc('delete_me')); await db.auth.signOut({ scope: 'local' }); go('/', true);
   }, tr('Votre compte et vos photos sont effacés.'));
   return <div className="wrap page narrow settings"><h1>{tr('Réglages')}</h1>
+    <p className="row jump"><A className="btn line" href="/compte/notifications"><Icon n="bell" />{tr('Notifications')}</A></p>
     <h2>{tr('Mon profil')}</h2>
     <div className="row"><Avatar who={m} size={88} /><label className="btn line">{busy ? tr('Envoi…') : tr('Changer la photo')}<input id="s-av" className="hid" type="file" accept="image/*" disabled={busy} onChange={(e) => avatar(e.target.files?.[0])} /></label></div>
     <form className="fields" onSubmit={save}><Handle value={handle} set={setHandle} own={m.handle} />
@@ -83,6 +84,8 @@ export function Settings() {
     <div className="fields"><label>{tr('Pour confirmer, écrivez votre pseudo : {0}', m.handle)}<input id="s-del" value={word} onChange={(e) => setWord(e.target.value)} autoComplete="off" /></label><button type="button" className="btn danger" disabled={word !== m.handle} onClick={quit}>{tr('Supprimer définitivement')}</button></div>
   </div>;
 }
+/** Les notifications, sur leur propre page : l'appareil, un essai, et ce qui mérite d'être signalé. */
+export const Notifications = () => <div className="wrap page narrow settings"><A className="back" href="/activite"><Icon n="left" />{tr('Activité')}</A><h1>{tr('Notifications')}</h1><Alerts /><h2>{tr('Application')}</h2><Install /></div>;
 export const Charter = () => <div className="wrap page narrow prose"><h1>{tr('La charte')}</h1>
   <h2>{tr('Ce qu’on publie')}</h2><p>{tr('Vos photos, de vos montres. Pas de photo prise ailleurs, pas de contrefaçon, pas d’annonce de vente tant que la marketplace n’est pas ouverte.')}</p>
   <h2>{tr('Comment on se parle')}</h2><p>{tr('On peut ne pas aimer une montre et rester courtois avec la personne qui la porte. Les insultes, le harcèlement et le démarchage sont retirés.')}</p><p>{tr('Pour lancer les discussions, 10-10 anime aussi quelques comptes. Ils ne vendent rien, et leurs photos libres de droits sont créditées.')}</p>
