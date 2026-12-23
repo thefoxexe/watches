@@ -5,20 +5,25 @@ export const configured = !!url;
 export const db = createClient(url || 'http://localhost:1', (import.meta.env.VITE_SUPABASE_KEY as string) || 'absente');
 
 export interface Who { id: string; handle: string; name: string; avatar: string | null }
-export interface Profile extends Who { bio: string; city: string; role: string; followers: number; following: number; posts: number; created_at: string }
-export interface Brand { slug: string; name: string; followers: number; posts: number; threads: number }
-export interface Post { id: string; photo: string; w: number; h: number; brand: string; model: string; caption: string; credit: string | null; likes: number; comments: number; reposts: number; created_at: string; author: Who; by?: Who; at?: string }
+/** Une photo d'un carrousel : son adresse et sa taille. */
+export interface Slide { p: string; w: number; h: number }
+export interface Profile extends Who { bio: string; city: string; role: string; closed: boolean; followers: number; following: number; posts: number; created_at: string }
+export interface Brand { slug: string; name: string; salon: boolean; followers: number; posts: number; threads: number }
+export interface Post { id: string; photo: string; w: number; h: number; more: Slide[]; own: { id: string } | null; brand: string; model: string; caption: string; credit: string | null; likes: number; comments: number; reposts: number; created_at: string; author: Who; by?: Who; at?: string }
 export interface Note { id: string; body: string; created_at: string; author: Who }
 export interface Reply extends Note { parent: string | null; votes: number }
 export interface Thread { id: string; brand: string; title: string; body: string; photo: string | null; w: number | null; h: number | null; votes: number; replies: number; last_at: string; created_at: string; author: Who }
-export interface Watch { id: string; brand: string; model: string; year: number | null; note: string }
+export interface Watch { id: string; brand: string; model: string; year: number | null; ref: string; note: string; photos: Slide[] }
 
 export const WHO = 'id,handle,name,avatar';
-export const POST = `id,photo,w,h,brand,model,caption,credit,likes,comments,reposts,created_at,author:profiles!author(${WHO})`;
+export const POST = `id,photo,w,h,more,own:watches!watch(id),brand,model,caption,credit,likes,comments,reposts,created_at,author:profiles!author(${WHO})`;
 export const THREAD = `id,brand,title,body,photo,w,h,votes,replies,last_at,created_at,author:profiles!author(${WHO})`;
 
 /** Adresse d'une photo : « site/… » vient du site, le reste du stockage des membres. */
 export const photoUrl = (p: string) => (p.startsWith('site/') ? `/photos/${p}` : db.storage.from('photos').getPublicUrl(p).data.publicUrl);
+
+/** Toutes les photos d'une publication, la première en tête. */
+export const slides = (p: Post): Slide[] => [{ p: p.photo, w: p.w, h: p.h }, ...p.more];
 
 /** Déroule une réponse Supabase : données, ou erreur lisible. */
 export async function get<T>(q: PromiseLike<{ data: unknown; error: { message: string; code?: string } | null }>): Promise<T> {

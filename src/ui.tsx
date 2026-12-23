@@ -1,14 +1,15 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ChangeEvent, type ReactNode } from 'react';
 import { A, useApp, type Ballot } from './lib/app';
-import { db, get, photoUrl, type Post, type Who } from './lib/db';
+import { db, get, photoUrl, slides, type Post, type Who } from './lib/db';
 import { ago, columns, plural, ratio } from './lib/util';
+import { Slides } from './pics';
 
 const PATHS = {
   heart: 'M12 20.500S3.500 15.500 3.500 9.300A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8.500 2.600c0 6.200-8.500 11.200-8.500 11.200Z',
   chat: 'M20.500 11.800c0 4.200-3.800 7.500-8.500 7.500-1.300 0-2.500-.2-3.600-.7L3.500 20l1.500-4a7 7 0 0 1-1.500-4.200c0-4.200 3.800-7.500 8.500-7.500s8.500 3.300 8.500 7.500Z',
   save: 'M6 3.500h12v17l-6-4.500-6 4.500z', plus: 'M12 4v16M4 12h16', x: 'M5 5l14 14M19 5L5 19', home: 'M4 10.500 12 4l8 6.500V20h-5.500v-6h-5v6H4z',
-  trophy: 'M7.500 4h9v6a4.500 4.500 0 0 1-9 0zM7.500 6H4c0 3 1.500 5 4 5m8.500-5H20c0 3-1.500 5-4 5M12 14.500V19m-4 1h8', bell: 'M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500h4',
-  find: 'M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13Zm5-1.500L20.500 20.500', box: 'M4 8.500 12 4l8 4.500v7L12 20l-8-4.500zM4 8.500l8 4.500 8-4.500M12 13v7', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7.500 8.500c.5-4 3.500-6 7.500-6s7 2 7.500 6',
+  bell: 'M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500h4',
+  find: 'M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13Zm5-1.500L20.500 20.500', bag: 'M5 8h14l1 12.500H4zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500', grid: 'M4 4h16v16H4zM4 9.330h16M4 14.670h16M9.330 4v16M14.670 4v16', stack: 'M8.500 8.500H20V20H8.500zM15.500 8.500V4H4v11.500h4.500', lock: 'M5.500 10.500h13V20h-13zM8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500', watch: 'M12 17.500a5.500 5.500 0 1 0 0-11 5.500 5.500 0 0 0 0 11ZM12 9.500V12l1.700 1.200M9 6.800 9.700 3h4.600l.7 3.800M9 17.200l.7 3.800h4.600l.7-3.800', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7.500 8.500c.5-4 3.500-6 7.500-6s7 2 7.500 6',
   up: 'M12 4.500 20 13h-4.500v6.500h-7V13H4z', down: 'M12 19.500 4 11h4.500V4.500h7V11H20z', left: 'M15 4.500 7.500 12l7.500 7.500', right: 'M9 4.500l7.500 7.500L9 19.500', repost: 'M7 7.500h10.500a2 2 0 0 1 2 2V13M17 16.500H6.500a2 2 0 0 1-2-2V11M9.500 4.500l-3 3 3 3M14.500 13.500l3 3-3 3', link: 'M10 14a4 4 0 0 0 5.700 0l3.500-3.500a4 4 0 0 0-5.700-5.700L12 6.300M14 10a4 4 0 0 0-5.700 0l-3.500 3.500a4 4 0 0 0 5.700 5.700L12 17.700',
 };
 export function Icon({ n, fill }: { n: keyof typeof PATHS; fill?: boolean }) {
@@ -38,18 +39,18 @@ export function Acts({ p, onComment }: { p: Post; onComment?: () => void }) {
 }
 /** Double appui : aimer. */
 export function useDouble(id: string) {
-  const { me, has, toggle } = useApp(), [pop, setPop] = useState(0);
-  return { pop: pop > 0 && <span key={pop} className="pop" aria-hidden="true"><Icon n="heart" fill /></span>, onDoubleClick: () => { if (!me) return; setPop((n) => n + 1); if (!has('likes', id)) toggle('likes', id); } };
+  const { me, has, toggle } = useApp(), [pop, setPop] = useState(0), last = useRef(0);
+  return { pop: pop > 0 && <span key={pop} className="pop" aria-hidden="true"><Icon n="heart" fill /></span>, onClick: () => { const now = Date.now(), twice = now - last.current < 320; last.current = twice ? 0 : now; if (!twice || !me) return; setPop((n) => n + 1); if (!has('likes', id)) toggle('likes', id); } };
 }
 /** Une publication dans le fil : qui, la photo entière, les boutons, la légende, et de quoi commenter sans changer de page. */
 export function Full({ p, first }: { p: Post; first?: boolean }) {
-  const { me, brandName, attempt } = useApp(), { pop, onDoubleClick } = useDouble(p.id), brand = brandName(p.brand), [said, setSaid] = useState<string[]>([]), [body, setBody] = useState(''), [busy, setBusy] = useState(false), n = p.comments + said.length;
+  const { me, brandName, attempt } = useApp(), { pop, onClick } = useDouble(p.id), brand = brandName(p.brand), [said, setSaid] = useState<string[]>([]), [body, setBody] = useState(''), [busy, setBusy] = useState(false), n = p.comments + said.length;
   const send = async (e: FormEvent) => { e.preventDefault(); const t = body.trim(); if (!t || busy) return; setBusy(true); if (await attempt(() => get(db.from('comments').insert({ post: p.id, body: t })))) { setSaid([...said, t]); setBody(''); } setBusy(false); };
   return (
     <article className="full">
       {p.by && <A className="via" href={`/m/${p.by.handle}`}><Icon n="repost" />Reposté par @{p.by.handle}</A>}
       <header><A className="by" href={`/m/${p.author.handle}`}><Avatar who={p.author} size={42} /><span><b>@{p.author.handle}</b><small>{ago(p.created_at)}</small></span></A><Follow slim kind="follows" id={p.author.id} /></header>
-      <figure onDoubleClick={onDoubleClick}><img src={photoUrl(p.photo)} alt={alt(p, brand)} width={p.w} height={p.h} style={{ aspectRatio: `1 / ${Math.min(1.25, ratio(p))}` }} loading={first ? 'eager' : 'lazy'} decoding="async" />{pop}</figure>
+      <figure onClick={onClick}><Slides list={slides(p)} label={alt(p, brand)} shape={Math.min(1.25, ratio(p))} first={first} />{pop}</figure>
       <Acts p={{ ...p, comments: n }} />
       <div className="cap"><h2><A href={`/salons/${p.brand}`}>{brand}</A> <A href={`/photo/${p.id}`}>{p.model}</A></h2>{p.caption && <p className="body"><A href={`/m/${p.author.handle}`}><b>@{p.author.handle}</b></A> {p.caption}</p>}
         {n > 0 && <A className="all" href={`/photo/${p.id}`}>{n > 1 ? `Voir les ${n} commentaires` : 'Voir le commentaire'}</A>}
@@ -76,7 +77,7 @@ export function Save({ id }: { id: string }) {
 export function Follow({ kind, id, onChange, slim }: { slim?: boolean; kind: 'follows' | 'brand_follows'; id: string; onChange?: (n: number) => void }) {
   const { me, has, toggle, gate } = useApp(), on = has(kind, id);
   if (me?.id === id) return null;
-  return <button type="button" className={slim ? 'sub' : on ? 'btn line' : 'btn'} aria-pressed={on} onClick={async () => { if (gate(kind === 'follows' ? 'Créez un compte pour vous abonner à ce membre' : 'Créez un compte pour vous abonner à ce salon')) { const n = await toggle(kind, id); onChange?.(n); } }}>{on ? 'Abonné' : 'S’abonner'}</button>;
+  return <button type="button" className={slim ? 'sub' : on ? 'btn line' : 'btn'} aria-pressed={on} onClick={async () => { if (gate(kind === 'follows' ? 'Créez un compte pour vous abonner à ce membre' : 'Créez un compte pour vous abonner à ce salon')) onChange?.(await toggle(kind, id)); }}>{on ? 'Abonné' : 'S’abonner'}</button>;
 }
 export function Report({ kind, id }: { kind: string; id: string }) {
   const { gate, attempt } = useApp(), ref = useRef<HTMLDialogElement>(null);
@@ -101,7 +102,7 @@ export function Remove({ what = 'Supprimer', run }: { what?: string; run: () => 
 /** Une publication en vignette, dans une mosaïque. */
 export function Card({ p }: { p: Post }) {
   const { brandName } = useApp(), brand = brandName(p.brand);
-  return <article className="card"><A href={`/photo/${p.id}`}><img src={photoUrl(p.photo)} alt={alt(p, brand)} style={{ aspectRatio: `1 / ${ratio(p)}` }} loading="lazy" decoding="async" /><span className="over"><span><b>{brand} {p.model}</b>@{p.author.handle}</span><span><Icon n="heart" fill />{p.likes}<Icon n="chat" fill />{p.comments}</span></span></A></article>;
+  return <article className="card"><A href={`/photo/${p.id}`}><img src={photoUrl(p.photo)} alt={alt(p, brand)} style={{ aspectRatio: `1 / ${ratio(p)}` }} loading="lazy" decoding="async" />{p.more.length > 0 && <span className="many"><Icon n="stack" /></span>}<span className="over"><span><b>{brand} {p.model}</b>@{p.author.handle}</span><span><Icon n="heart" fill />{p.likes}<Icon n="chat" fill />{p.comments}</span></span></A></article>;
 }
 const PAGE = 24;
 /** Mosaïque qui se prolonge quand on descend. « query » rend une page de photos plus anciennes que la date donnée. */
@@ -130,7 +131,7 @@ export const Sweep = () => <p className="sweep" role="status" aria-label="Charge
 export const Wait = ({ error }: { error?: string }) => (error ? <p className="wait page" role="alert">{error}</p> : <Sweep />);
 export const Missing = ({ what = 'Cette page' }: { what?: string }) => <div className="empty page"><h1>{what} n’existe pas</h1><p>Le lien est peut-être ancien, ou le contenu a été retiré.</p><A className="btn" href="/">Revenir au fil</A></div>;
 export const Count = ({ n, one, many }: { n: number; one: string; many?: string }) => (n ? <span className="count">{plural(n, one, many)}</span> : null);
-export function BrandSelect({ value }: { value?: string }) {
-  const { brands } = useApp(), last = ['horlogerie', 'vintage', 'autres'];
-  return <select id="f-brand" name="brand" required defaultValue={value ?? ''} key={brands.length}><option value="" disabled>Choisir…</option>{brands.filter((b) => !last.includes(b.slug)).map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}<optgroup label="Hors marque">{brands.filter((b) => last.includes(b.slug)).map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}</optgroup></select>;
+export function BrandSelect({ value, set, salons }: { salons?: boolean; value?: string; set?: (slug: string) => void }) {
+  const { brands: every } = useApp(), brands = salons ? every.filter((b) => b.salon) : every, last = ['horlogerie', 'vintage', 'autres'];
+  return <select id="f-brand" name="brand" required {...(set ? { value: value ?? '', onChange: (e: ChangeEvent<HTMLSelectElement>) => set(e.target.value) } : { defaultValue: value ?? '' })} key={brands.length}><option value="" disabled>Choisir…</option>{brands.filter((b) => !last.includes(b.slug)).map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}<optgroup label="Hors marque">{brands.filter((b) => last.includes(b.slug)).map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}</optgroup></select>;
 }

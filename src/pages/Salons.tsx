@@ -34,14 +34,14 @@ function Topics({ slug, title }: { slug?: string; title?: ReactNode }) {
     <div className="head"><div className="tabs" role="group" aria-label="Trier">{([['hot', 'Populaires'], ['new', 'Récents']] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)}>{l}</button>)}</div><button type="button" className="btn" onClick={open}><Icon n="plus" />Ouvrir un sujet</button></div>
     {!t.data ? <Wait error={t.error} /> : rows.length ? rows.map((x) => <Topic key={x.id} t={x} brand={!slug} />) : <div className="empty"><h2>Personne n’a encore pris la parole</h2><p>Une question, un avis, une trouvaille : le premier sujet est pour vous.</p></div>}
     <dialog ref={dlg} className="compose" aria-labelledby="new-t"><form onSubmit={send}><h2 id="new-t">Nouveau sujet</h2>
-      <label>Où en parler ?<BrandSelect value={slug} /><small>Votre marque n’est pas dans la liste ? Prenez « Autres marques ».</small></label>
+      <label>Où en parler ?<BrandSelect salons value={slug} /><small>Votre marque n’est pas dans la liste ? Prenez « Autres marques ».</small></label>
       <label>Titre<input id="t-title" name="title" required minLength={5} maxLength={120} /></label><label>Message (facultatif)<textarea id="t-body" name="body" maxLength={5000} rows={5} /></label>
       {pic && <img src={pic.url} alt="Aperçu de votre photo" />}
       <div className="row"><button className="btn" disabled={busy}>{busy ? 'Un instant…' : 'Publier le sujet'}</button><label className="btn line">{pic ? 'Changer la photo' : 'Ajouter une photo'}<input className="hid" type="file" accept="image/*" onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ''; }} /></label><button type="button" className="text" onClick={() => dlg.current?.close()}>Annuler</button></div></form></dialog>
   </section>;
 }
 export function Salons() {
-  const { brands, gate, attempt } = useApp(), [q, setQ] = useState(''), [all, setAll] = useState(false), dlg = useRef<HTMLDialogElement>(null), [name, setName] = useState('');
+  const { brands: every, gate, attempt } = useApp(), brands = every.filter((b) => b.salon), [q, setQ] = useState(''), [all, setAll] = useState(false), dlg = useRef<HTMLDialogElement>(null), [name, setName] = useState('');
   const live = (b: Brand) => b.posts + b.threads * 2 + b.followers, s = q.trim().toLowerCase(), found = brands.filter((b) => b.name.toLowerCase().includes(s)).sort((a, b) => live(b) - live(a) || (all || s ? a.name.localeCompare(b.name, 'fr') : 0)), exists = brands.find((b) => slugify(b.name) === slugify(name));
   const TOP = ['rolex', 'omega', 'seiko', 'patek-philippe', 'audemars-piguet', 'cartier', 'tudor', 'casio', 'horlogerie', 'vintage', 'autres'], first = [...found.filter(live), ...TOP.flatMap((x) => found.filter((b) => b.slug === x && !live(b)))].slice(0, 12);
   const propose = () => { if (gate('Créez un compte pour proposer un salon')) { setName(found.length ? '' : q.trim()); dlg.current?.showModal(); } };
@@ -61,12 +61,12 @@ export function Salons() {
   </div>;
 }
 export function Salon({ slug }: { slug: string }) {
-  const { brands } = useApp(), [d, setD] = useState(0), [tab, setTab] = useState<'sujets' | 'photos'>('sujets'), b = brands.find((x) => x.slug === slug);
+  const { brands } = useApp(), [d, setD] = useState(0), [tab, setTab] = useState<'sujets' | 'photos'>('sujets'), b = brands.find((x) => x.slug === slug), show = b?.salon ? tab : 'photos';
   if (!brands.length) return <Wait />; if (!b) return <Missing what="Ce salon" />;
   return <>
     <header className="wrap house"><A className="back" href="/salons"><Icon n="left" />Discussions</A><div className="between"><h1>{b.name}</h1><Follow kind="brand_follows" id={slug} onChange={(n) => setD((x) => x + n)} /></div><p><Count n={b.threads} one="sujet" /><Count n={b.posts} one="photo" /><Count n={b.followers + d} one="abonné" /></p></header>
-    <div className="filter" role="group" aria-label="Contenu du salon">{([['sujets', 'Discussions'], ['photos', 'Photos']] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>
-    <div className="wrap end-page">{tab === 'sujets' ? <Topics slug={slug} /> : <Feed even k={slug} empty={<><h2>Pas encore de photo {b.name}</h2><p>La vôtre peut être la première.</p><A className="btn" href="/publier">Publier</A></>} query={(before, n) => { let q = db.from('posts').select(POST).eq('brand', slug).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}</div>
+    {b.salon && <div className="filter" role="group" aria-label="Contenu du salon">{([['sujets', 'Discussions'], ['photos', 'Photos']] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>}
+    <div className="wrap end-page">{show === 'sujets' ? <Topics slug={slug} /> : <Feed even k={slug} empty={<><h2>Pas encore de photo {b.name}</h2><p>La vôtre peut être la première.</p><A className="btn" href="/publier">Publier</A></>} query={(before, n) => { let q = db.from('posts').select(POST).eq('brand', slug).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}</div>
   </>;
 }
 function Write({ thread, parent, done, focus }: { thread: string; parent?: string; done: () => Promise<unknown>; focus?: boolean }) {

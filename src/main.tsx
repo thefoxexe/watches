@@ -10,14 +10,16 @@ import { Account, Charter, Settings } from './pages/Account';
 import { Home, Search } from './pages/Feed';
 import { Market } from './pages/Market';
 import { Activity, Member, Moderation } from './pages/Member';
+import { ModelPage } from './pages/Model';
 import { PhotoPage } from './pages/Photo';
 import { Publish } from './pages/Publish';
 import { Salon, Salons, ThreadPage } from './pages/Salons';
+import { WatchPage } from './pages/Watch';
 
 const UUID = /^[0-9a-f-]{36}$/;
-const TITLES: Record<string, string> = { salons: 'Discussions', marketplace: 'Marketplace', explorer: 'Explorer', publier: 'Publier', activite: 'Activité', compte: 'Compte', charte: 'Charte', moderation: 'À valider', photo: 'Photo', sujet: 'Discussion', m: 'Membre' };
+const TITLES: Record<string, string> = { salons: 'Discussions', marketplace: 'Marketplace', explorer: 'Explorer', publier: 'Publier', activite: 'Activité', compte: 'Compte', charte: 'Charte', moderation: 'À valider', photo: 'Photo', sujet: 'Discussion', montre: 'Collection', modele: 'Référence', m: 'Membre' };
 function Page() {
-  const [, a = '', b = ''] = usePath().split('/'), { me, ready } = useApp();
+  const [, a = '', b = '', c = ''] = usePath().split('/'), { me, ready } = useApp();
   useEffect(() => { document.title = a ? `${TITLES[a] ?? 'Page introuvable'}, 10-10` : '10-10, le réseau des passionnés d’horlogerie'; }, [a]);
   const member = (el: ReactNode) => (me ? el : <Account mode="connexion" />);
   if (!configured) return <div className="empty page"><h1>Base de données non reliée</h1><p>Renseignez VITE_SUPABASE_URL et VITE_SUPABASE_KEY, puis reconstruisez le site.</p></div>;
@@ -27,6 +29,8 @@ function Page() {
     case 'photo': return UUID.test(b) ? <PhotoPage key={b} id={b} /> : <Missing what="Cette photo" />;
     case 'sujet': return UUID.test(b) ? <ThreadPage key={b} id={b} /> : <Missing what="Ce sujet" />;
     case 'm': return <Member key={b} handle={b} />;
+    case 'montre': return UUID.test(b) ? <WatchPage key={b} id={b} /> : <Missing what="Cette montre" />;
+    case 'modele': return b && /^[a-z0-9-]+$/.test(c) ? <ModelPage key={b + c} brand={b} id={c} /> : <Missing what="Cette référence" />;
     case 'salons': return b ? <Salon key={b} slug={b} /> : <Salons />;
     case 'marketplace': return <Market />;
     case 'explorer': return <Search />;
@@ -42,16 +46,17 @@ function Shell() {
   const path = usePath(), { me, ready, gate, unseen } = useApp(), cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? ('page' as const) : undefined;
   const publish = () => (!ready || gate('Créez un compte pour publier vos photos')) && go('/publier');
   const mine = me ? `/m/${me.handle}` : '/compte';
-  const NAV = [['/', 'Fil', 'home'], ['/explorer', 'Explorer', 'find'], ['/salons', 'Discussions', 'chat'], ['/marketplace', 'Marketplace', 'box']] as const;
+  const NAV = [['/', 'Fil', 'home'], ['/explorer', 'Explorer', 'find'], ['/salons', 'Discussions', 'chat'], ['/marketplace', 'Marketplace', 'bag']] as const;
+  const tabOf = ([h, l, i]: (typeof NAV)[number]) => <A key={h} href={h} aria-current={cur(h)}><Icon n={i} />{l}</A>;
   return <>
     <a className="skip" href="#main">Aller au contenu</a>
     <header className="rail">
       <A className="brand" href="/" aria-label="10-10, accueil"><img src="/marque/aiguilles.webp" width={62} height={25} alt="" /></A>
-      <nav aria-label="Navigation principale">{NAV.map(([h, l, i]) => <A key={h} href={h} aria-current={cur(h)}><Icon n={i} />{l}</A>)}<button type="button" onClick={publish}><Icon n="plus" />Publier</button></nav>
-      <div className="end"><A className="mob" href="/marketplace" aria-label="Marketplace" aria-current={cur('/marketplace')}><Icon n="box" /></A>{me ? <><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? `Activité, ${unseen} nouvelles` : 'Activité'}><Icon n="bell" /><span>Activité</span>{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label="Mon profil" aria-current={cur(mine)}><Avatar who={me} size={34} /></A></> : ready && <A className="in" href="/compte"><Icon n="user" /><span>Connexion</span></A>}</div>
+      <nav aria-label="Navigation principale">{NAV.map(tabOf)}<button type="button" onClick={publish}><Icon n="plus" />Publier</button></nav>
+      <div className="end">{me ? <><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? `Activité, ${unseen} nouvelles` : 'Activité'}><Icon n="bell" /><span>Activité</span>{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label="Mon profil" aria-current={cur(mine)}><Avatar who={me} size={34} /></A></> : ready && <A className="in" href="/compte"><Icon n="user" /><span>Connexion</span></A>}</div>
     </header>
     <main id="main" tabIndex={-1}><Page /></main>
-    <nav className="bar" aria-label="Navigation mobile"><A href="/" aria-label="Fil" aria-current={cur('/')}><Icon n="home" /></A><A href="/explorer" aria-label="Explorer" aria-current={cur('/explorer')}><Icon n="find" /></A><button type="button" onClick={publish} aria-label="Publier"><Icon n="plus" /></button><A href="/salons" aria-label="Discussions" aria-current={cur('/salons')}><Icon n="chat" /></A><A href={mine} aria-label="Profil" aria-current={cur(mine)}>{me ? <Avatar who={me} size={26} /> : <Icon n="user" />}</A></nav>
+    <nav className="bar" aria-label="Navigation mobile">{NAV.slice(0, 2).map(tabOf)}<button type="button" onClick={publish}><Icon n="plus" />Publier</button>{NAV.slice(2).map(tabOf)}<A href={mine} aria-current={cur(mine)}>{me ? <Avatar who={me} size={24} /> : <Icon n="user" />}{me ? 'Profil' : 'Compte'}</A></nav>
   </>;
 }
 class Guard extends Component<{ children: ReactNode }, { bad: boolean }> {

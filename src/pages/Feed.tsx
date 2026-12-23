@@ -3,6 +3,7 @@ import { A, go, useApp, useData } from '../lib/app';
 import { POST, THREAD, db, get, type Post, type Thread, type Who, WHO } from '../lib/db';
 import { fr, plural } from '../lib/util';
 import { Avatar, Feed, Follow } from '../ui';
+import { Models } from './Model';
 
 type Tab = 'tout' | 'suivi';
 let kept: Tab = 'tout'; // on retrouve son filtre en revenant d'un profil
@@ -55,9 +56,10 @@ export function Search() {
   ])), [s]);
   const [people, threads] = r.data ?? [[], []];
   return <div className="wrap page">
-    <form className="find" role="search" onSubmit={(e) => { e.preventDefault(); setTerm(q); history.replaceState(null, '', '/explorer?q=' + encodeURIComponent(q)); }}><input id="q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Une marque, un modèle, un membre, un sujet" aria-label="Rechercher" /><button className="btn">Chercher</button></form>
+    <form className="find" role="search" onSubmit={(e) => { e.preventDefault(); setTerm(q); history.replaceState(null, '', '/explorer?q=' + encodeURIComponent(q)); }}><input id="q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Une référence, un modèle, un surnom, un membre" aria-label="Rechercher" /><button className="btn">Chercher</button></form>
     {s.length >= 2 && <>
-      {!!hit.length && <><h2>Salons</h2><nav className="chips">{hit.map((b) => <A key={b.slug} href={`/salons/${b.slug}`}>{b.name}</A>)}</nav></>}
+      <Models q={s} />
+      {!!hit.length && <><h2>Marques</h2><nav className="chips">{hit.map((b) => <A key={b.slug} href={`/salons/${b.slug}`}>{b.name}</A>)}</nav></>}
       {!!people.length && <><h2>Membres</h2><ul className="people">{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} /><span><b>@{p.handle}</b>{p.city && <small>{p.city}</small>}</span></A></li>)}</ul></>}
       {!!threads.length && <><h2>Sujets</h2><ul className="threads">{threads.map((t) => <li key={t.id}><A href={`/sujet/${t.id}`}><b>{t.title}</b><small>{plural(t.replies, 'réponse')}</small></A></li>)}</ul></>}
       <h2>Photos</h2>
