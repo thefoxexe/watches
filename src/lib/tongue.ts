@@ -11,7 +11,7 @@ const WORDS: Record<string, string> = {
 const SETS = Object.entries(WORDS).map(([l, w]) => [l, new Set(w.split(' '))] as const);
 export function guess(text: string): string {
   if (/[\p{Script=Cyrillic}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Arabic}\p{Script=Greek}\p{Script=Hebrew}\p{Script=Thai}]{2}/u.test(text)) return '?';
-  const words = text.toLowerCase().replace(/'/g, '’').match(/[\p{L}’]+/gu) ?? [], score = SETS.map(([l, s]) => [l, words.filter((w) => s.has(w) || (l === 'fr' && /^(l|d|qu|n|s|j|c)’\p{L}/u.test(w)) || (l === 'it' && /^(l|dell|un|all|nell)’\p{L}/u.test(w))).length] as const).sort((a, b) => b[1] - a[1]);
+  const words = text.toLowerCase().replace(/'/g, '’').match(/[\p{L}’]+/gu) ?? [], score = SETS.map(([l, s]) => [l, words.reduce((n, w) => n + (s.has(w) || (l === 'fr' && /^(l|d|qu|n|s|j|c)’\p{L}/u.test(w)) ? 1 : l === 'it' && /^(l|dell|un|all|nell)’\p{L}/u.test(w) ? .9 : 0), 0)] as const).sort((a, b) => b[1] - a[1]);
   const [a, b] = score; return a[1] > b[1] ? a[0] : '';
 }
 /** Faut-il proposer une traduction ? Dans le doute, seulement si le texte est assez long pour en avoir besoin. */
