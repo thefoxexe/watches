@@ -11,7 +11,7 @@ select pg_temp.refus($$insert into auth.users (email, raw_user_meta_data) values
 select pg_temp.vrai((select count(*) = 7 from profiles where id::text like '00000000-%') and (select bool_and(credit <> '') from posts) and (select count(*) = 0 from watches), 'comptes de lancement : photos créditées, aucune collection');
 delete from profiles where id::text like '00000000-%'; -- le reste de l'essai part d'un site vide
 set local role anon;
-select pg_temp.vrai((select count(*) = 0 from posts) and (select count(*) = 96 from brands where salon) and (select count(*) > 300 from brands), 'base de départ : les salons, aucun compte');
+select pg_temp.vrai((select count(*) = 0 from posts) and (select count(*) = 512 from brands where salon) and (select count(*) = 550 from brands), 'base de départ : les salons, aucun compte');
 select pg_temp.refus($$insert into comments (post, body) select id, 'x' from posts limit 1$$);
 select pg_temp.refus($$select * from likes$$);
 select pg_temp.refus($$select * from thread_votes$$);
@@ -118,8 +118,8 @@ set local request.jwt.claim.sub = 'bbbbbbbb-0000-4000-8000-000000000000'; select
 reset role; insert into private.team select id from profiles where handle = 'alice'; set local role authenticated; set local request.jwt.claim.sub = 'aaaaaaaa-0000-4000-8000-000000000000';
 insert into salon_requests (name) values ('büser & fils');
 select pg_temp.vrai(is_team(), 'elle seule le sait'); select pg_temp.refus($$select * from private.team$$); select pg_temp.vrai((select open_salon(id, 'Büser & Fils') = 'buser-fils' from salon_requests where why = 'essai'), 'salon ouvert');
-insert into salon_requests (name, why) values ('Zelos', 'petite'); select pg_temp.refus($$insert into threads (brand, title, body) values ('zelos', 'Un sujet sans salon', '')$$);
-select pg_temp.vrai((select open_salon(id, 'ZELOS') = 'zelos' from salon_requests where why = 'petite'), 'marque connue'); select pg_temp.vrai((select salon from brands where slug = 'zelos'), 'marque connue : son salon ouvre'); insert into threads (brand, title, body) values ('zelos', 'Un sujet avec salon', ''); delete from threads where brand = 'zelos';
+insert into salon_requests (name, why) values ('Samsung', 'petite'); select pg_temp.refus($$insert into threads (brand, title, body) values ('samsung', 'Un sujet sans salon', '')$$);
+select pg_temp.vrai((select open_salon(id, 'SAMSUNG') = 'samsung' from salon_requests where why = 'petite'), 'marque connue'); select pg_temp.vrai((select salon from brands where slug = 'samsung'), 'marque connue : son salon ouvre'); insert into threads (brand, title, body) values ('samsung', 'Un sujet avec salon', ''); delete from threads where brand = 'samsung';
 select pg_temp.vrai((select count(*) = 0 from salon_requests), 'demandes closes');
 reset role; select pg_temp.vrai((select followers = 2 from brands where slug = 'buser-fils'), 'auteurs abonnés');
 select pg_temp.vrai((select count(*) = 1 from notifications where kind = 'salon' and brand = 'buser-fils' and actor = member), 'auteur prévenu');

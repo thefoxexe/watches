@@ -12,7 +12,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const read = (f: string) => fs.readFileSync(path.join(import.meta.dirname, f), 'utf8');
 
 export function pages() {
-  const all = parse(read('src/data/montres.txt'), read('src/data/lignes.txt')), sql = read('supabase/migrations/0002_depart.sql') + read('supabase/migrations/0007_marques.sql'), names = new Map([...sql.matchAll(/\('([a-z0-9-]+)', '((?:[^']|'')+)'(?=\)|, false\))/g)].map((m) => [m[1], m[2].replace(/''/g, "'")]));
+  const all = parse(read('src/data/montres.txt'), read('src/data/lignes.txt')), sql = read('supabase/migrations/0002_depart.sql') + read('supabase/migrations/0007_marques.sql') + read('supabase/migrations/0014_marques_de_niche.sql'), names = new Map([...sql.matchAll(/\('([a-z0-9-]+)', '((?:[^']|'')+)'(?=\)|, false\))/g)].map((m) => [m[1], m[2].replace(/''/g, "'")]));
   const list = sorted(Object.fromEntries(fs.readdirSync(path.join(import.meta.dirname, 'src/journal')).map((f) => [f, read(`src/journal/${f}`)]))), out: Page[] = [], li = (h: string, t: string) => `<li><a href="${h}">${esc(t)}</a></li>`;
   const shots = pics(read('src/data/photos.txt')), shot = (p?: Pic, note = '') => (p ? `<figure><img src="${p.wide}" alt="${esc(p.label)}" width="1200" height="800"><figcaption>${note}${esc(p.label)}. ${esc(under(p))}</figcaption></figure>` : '');
   const next = (a: (typeof list)[number]) => { const l = list.filter((x) => x.hidden), i = l.indexOf(a); return [...l, ...l].slice(i + 1, i + 4); };

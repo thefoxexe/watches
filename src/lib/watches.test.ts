@@ -1,20 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import depart from '../../supabase/migrations/0002_depart.sql?raw';
 import marques from '../../supabase/migrations/0007_marques.sql?raw';
+import niche from '../../supabase/migrations/0014_marques_de_niche.sql?raw';
 import lignes from '../data/lignes.txt?raw';
 import montres from '../data/montres.txt?raw';
 import { find, made, parse, search, range } from './watches';
 const all = parse(montres, lignes), first = (q: string) => { const m = search(all, q)[0]; return m && `${m.brand} ${m.ref}`; };
 describe('catalogue', () => {
   it('ne contient ni ligne cassée ni marque inconnue', () => {
-    const sql = depart + marques;
+    const sql = depart + marques + niche;
     for (const m of all) { expect(m.name, m.ref).toBeTruthy(); expect(m.mm).toMatch(/^(\d\d(\.\d)?)?$/); expect(m.years).toMatch(/^(\d{4}(-(\d{4})?)?)?$/); expect(sql, m.brand).toContain(`'${m.brand}'`); }
   });
   it('trouve par référence, surnom, ou marque et modèle', () => {
     expect(first('5711')).toBe('patek-philippe 5711/1A'); expect(first('hulk')).toBe('rolex 116610LV'); expect(first('126610 ln')).toBe('rolex 126610LN'); expect(first('moonwatch')).toMatch(/^omega 310/); expect(first('casioak')).toMatch(/^casio G/); expect(first('Rolex batman')).toMatch(/BLNR$/); expect(first('skx007')).toBe('seiko SKX007'); expect(search(all, 'zzzz')).toEqual([]);
   });
   it('connaît les petites marques autant que les grandes', () => {
-    expect(new Set(all.map((m) => m.brand)).size).toBeGreaterThan(330); expect(first('tsuyosa')).toMatch(/^citizen/); expect(search(all, 'citizen promaster')[0].name).toBe('Promaster Diver'); expect(first('f91w')).toBe('casio F-91W'); expect(first('ga-400')).toBe('casio GA-400'); expect(search(all, 'venezianico nereide')[0].name).toBe('Nereide'); expect(search(all, 'himalaya')[0].brand).toBe('lip'); expect(search(all, 'amphibia')[0].brand).toBe('vostok');
+    expect(new Set(all.map((m) => m.brand)).size).toBeGreaterThan(460); expect(first('tsuyosa')).toMatch(/^citizen/); expect(search(all, 'citizen promaster')[0].name).toBe('Promaster Diver'); expect(first('f91w')).toBe('casio F-91W'); expect(first('ga-400')).toBe('casio GA-400'); expect(search(all, 'venezianico nereide')[0].name).toBe('Nereide'); expect(search(all, 'himalaya')[0].brand).toBe('lip'); expect(search(all, 'favre leuba bivouac')[0].name).toBe('Bivouac'); expect(search(all, 'joker')[0].brand).toBe('konstantin-chaykin'); expect(search(all, 'amphibia')[0].brand).toBe('vostok');
   });
   it('reconnaît une référence avec suffixe, sans en confondre deux', () => { expect(find(all, 'rolex', '126334-0001')?.ref).toBe('126334'); expect(find(all, 'rolex', '116610LV')?.nick).toContain('Hulk'); expect(find(all, 'rolex', '10160')).toBeUndefined(); expect(find(all, 'rolex', '16610LN')?.ref).toBe('16610'); });
   it('dit la période', () => { expect(made('2010-2020')).toBe('2010 à 2020'); expect(made('2020-')).toBe('depuis 2020'); expect(made('')).toBe(''); });

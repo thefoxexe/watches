@@ -60,7 +60,7 @@ export function Salons() {
     <Topics title={<><h1>{tr('Discussions')}</h1><Houses /></>} />
     <aside data-open={all || !!s}><input id="b-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('Trouver une marque')} aria-label={tr('Trouver une marque')} />
       <ul className="dir">{(all || s ? found : first).map((b) => <li key={b.slug}><A href={`/salons/${b.slug}`}>{b.name}<small>{b.threads ? plural(b.threads, 'sujet') : ''}</small></A></li>)}</ul>
-      {!s && <button type="button" className="text" onClick={() => setAll(!all)}>{all ? tr('Réduire la liste') : tr('Voir les {0} salons', brands.length)}</button>}
+      {!s && <button type="button" className="text" onClick={() => setAll(!all)}>{all ? tr('Réduire la liste') : tr('Voir toutes les marques')}</button>}
       {!found.length && <p className="mut">{tr('Pas encore de salon « {0} ».', q.trim())}</p>}
       <div className="propose"><p className="mut">{tr('Une marque manque ? Proposez-la.')}</p><button type="button" className="btn line" onClick={propose}>{tr('Proposer un salon')}</button></div></aside>
     <dialog ref={dlg} aria-labelledby="prop-t"><form onSubmit={send}><h2 id="prop-t">{tr('Proposer un salon')}</h2>
