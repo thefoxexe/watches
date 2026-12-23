@@ -36,8 +36,9 @@ export function fill(shell, x, url) {
 let shell;
 export default async function page(req, res) {
   const { kind = '', id = '' } = req.query;
-  shell ??= await fetch(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL && process.env.VERCEL_ENV === 'production' ? process.env.VERCEL_PROJECT_PRODUCTION_URL : req.headers.host}/app.html`).then((r) => (r.ok ? r.text() : undefined));
-  if (!shell) return res.redirect(302, '/');
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL && process.env.VERCEL_ENV === 'production' ? process.env.VERCEL_PROJECT_PRODUCTION_URL : req.headers.host;
+  for (let i = 0; i < 3 && !shell; i++) shell = await fetch(`https://${host}/app.html`, { signal: AbortSignal.timeout(3000) }).then((r) => (r.ok ? r.text() : undefined)).catch(() => undefined);
+  if (!shell) { res.setHeader('content-type', 'text/html; charset=utf-8'); res.setHeader('cache-control', 'no-store'); res.setHeader('retry-after', '2'); return res.status(503).send('<!doctype html><meta http-equiv="refresh" content="2"><title>10-10</title><body style="background:#0a0908">'); } // pendant une mise en ligne : on réessaie tout seul
   let x, code = 200, html = shell; // la base ne répond pas : le site s'ouvre quand même
   try { x = await describe(String(kind), String(id)); code = x ? 200 : 404; html = fill(shell, x, `/${kind}/${id}`); } catch (e) { console.error(e); }
   res.setHeader('content-type', 'text/html; charset=utf-8'); res.setHeader('cache-control', 'public, max-age=0, s-maxage=120, stale-while-revalidate=600'); res.status(code).send(html);

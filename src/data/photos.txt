@@ -50,3 +50,6 @@ cartier~Cartier Tank Française Chronoflex~EMore98~https://commons.wikimedia.org
 longines~Longines HydroConquest, cadran bleu~I khushi~https://commons.wikimedia.org/wiki/File:Longines_HydroConquest_Automatic_Blue.jpg~CC BY-SA 3.0~longines~^HydroConquest
 royal-oak~Audemars Piguet Royal Oak au poignet~OpaleHorse~https://commons.wikimedia.org/wiki/File:Audemars_Piguet_Royal_Oak_ref._15202.jpg~CC BY-SA 4.0~audemars-piguet~^Royal Oak 1[56]202ST
 patek~Patek Philippe, quantième perpétuel à phases de lune~Rama~https://commons.wikimedia.org/wiki/File:Patek-Philippe_MG_2580.jpg~CC BY-SA 2.0 fr~patek-philippe~
+iwc~IWC Portugieser Automatic~Ferengi~https://commons.wikimedia.org/wiki/File:IWC_Portuguese_Automatic.JPG~CC BY-SA 3.0~iwc~^Portugieser Automatic
+reverso~Jaeger-LeCoultre Reverso au poignet~Tiberido~https://commons.wikimedia.org/wiki/File:Jaeger-LeCoultre-Reverso.jpg~CC BY-SA 4.0~jaeger-lecoultre~^Reverso
+panerai~Panerai Luminor en titane, cadran tabac~Russ~https://commons.wikimedia.org/wiki/File:Panerai_55c_titanium_tobacco_dial_(27565749983).jpg~CC BY 2.0~panerai~^Luminor
