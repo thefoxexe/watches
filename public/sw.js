@@ -5,7 +5,7 @@ addEventListener('activate', (e) => { e.waitUntil(clients.claim()); });
 addEventListener('fetch', (e) => { if (e.request.mode === 'navigate') e.respondWith(fetch(e.request).catch(() => caches.match(OFF).then((r) => r || Response.error()))); });
 addEventListener('push', (e) => {
   let d = {}; try { d = e.data.json(); } catch { /* message vide */ }
-  e.waitUntil(Promise.all([registration.showNotification(d.title || '10-10', { body: d.body || '', icon: '/marque/icone-192.png', badge: '/marque/icone-badge.png', tag: d.tag, data: d.url || '/activite' }), d.unread && navigator.setAppBadge ? navigator.setAppBadge(d.unread).catch(() => {}) : 0]));
+  e.waitUntil(Promise.all([registration.showNotification(d.title || '10-10', { body: d.body || '', icon: '/marque/favicon-192.png', badge: '/marque/icone-badge.png', tag: d.tag, data: d.url || '/activite' }), d.unread && navigator.setAppBadge ? navigator.setAppBadge(d.unread).catch(() => {}) : 0]));
 });
 addEventListener('notificationclick', (e) => {
   e.notification.close(); const url = new URL(e.notification.data || '/', location.origin).href;

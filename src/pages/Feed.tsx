@@ -28,7 +28,7 @@ export function Home() {
   };
   return <>
     <h1 className="skip">{tr('10-10, le réseau des passionnés d’horlogerie')}</h1>
-    <div className="filter home" role="group" aria-label={tr('Choisir le fil')}>{([['tout', tr('Tout le monde')], ['suivi', tr('Abonnements')]] as [Tab, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={shown === k} onClick={() => pick(k)}>{l}</button>)}<Ink /></div>
+    <div className="filter home" role="group" aria-label={tr('Choisir le fil')}>{([['tout', tr('Tous')], ['suivi', tr('Suivis')]] as [Tab, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={shown === k} onClick={() => pick(k)}>{l}</button>)}<Ink /></div>
     {pull.hint}<div className="insta" ref={pull.body}><div><Moments fresh={fresh} /><Nudge home />{shown === 'suivi' ? <Feed big fresh={fresh} key="s" k={`s${none}`} query={followed} empty={<Suggest />} />
       : <Feed big fresh={fresh} key="t" k="t" empty={<First />} query={(before, n) => { let q = db.from('posts').select(POST).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}</div><Side /></div>
   </>;
