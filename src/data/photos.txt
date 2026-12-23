@@ -44,4 +44,5 @@ bracelet-cuir~Un chronographe sur cuir brun~~https://images.unsplash.com/photo-1
 couchant~Une montre face à la mer~~https://images.unsplash.com/photo-1533139502658-0198f920d8e8~Unsplash~~
 tudor-pelagos~Tudor Pelagos bleue, édition du Carolina Watch Club~OpaleHorse~https://commons.wikimedia.org/wiki/File:Tudor_Pelagos_for_Carolina_Watch_Club_Limited_Edition.jpg~CC BY-SA 4.0~tudor~^Pelagos M25600TB$
 zenith~Zenith El Primero, hommage à Charles Vermot~Zenith El Primero~https://commons.wikimedia.org/wiki/File:Zenith_El_Primero_36000_VpH_Tribute_to_Charles_Vermot_01.jpg~CC BY-SA 3.0~zenith~
-trois-ponts~Montre de poche en or, mouvement aux trois ponts~Pierre EmD~https://commons.wikimedia.org/wiki/File:Trois_Ponts.jpg~CC BY-SA 3.0~girard-perregaux~
+trois-ponts~Girard-Perregaux, chronomètre de poche à tourbillon sous trois ponts, vers 1860~Pierre EmD~https://commons.wikimedia.org/wiki/File:Trois_Ponts.jpg~CC BY-SA 3.0~girard-perregaux~
+grand-seiko~Grand Seiko SBGA011 « Snowflake », Spring Drive~Faustine seiko~https://commons.wikimedia.org/wiki/File:Grand_Seiko_SBGA011.jpg~CC BY-SA 3.0~grand-seiko~SBGA(011|211)$

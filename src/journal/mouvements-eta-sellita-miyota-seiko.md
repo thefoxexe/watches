@@ -1,6 +1,6 @@
 titre: ETA, Sellita, Miyota, Seiko : quel mouvement dans votre montre ?
 resume: Les mêmes calibres battent dans des centaines de marques. Comment les reconnaître, et ce qu’ils valent vraiment.
-image: zenith
+image: seiko-5
 date: 2026-12-23
 cache: oui
 
