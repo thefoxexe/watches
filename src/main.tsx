@@ -14,7 +14,7 @@ import { Publish } from './pages/Publish';
 import { Salon, Salons, ThreadPage } from './pages/Salons';
 
 const UUID = /^[0-9a-f-]{36}$/;
-const TITLES: Record<string, string> = { salons: 'Salons', concours: 'Concours', marketplace: 'Marketplace', explorer: 'Explorer', publier: 'Publier', activite: 'Activité', compte: 'Compte', charte: 'Charte', moderation: 'Modération', photo: 'Photo', sujet: 'Discussion', m: 'Membre' };
+const TITLES: Record<string, string> = { salons: 'Salons', concours: 'Concours', marketplace: 'Marketplace', explorer: 'Explorer', publier: 'Publier', activite: 'Activité', compte: 'Compte', charte: 'Charte', moderation: 'À valider', photo: 'Photo', sujet: 'Discussion', m: 'Membre' };
 function Page() {
   const [, a = '', b = ''] = usePath().split('/'), { me, ready } = useApp();
   useEffect(() => { document.title = a ? `${TITLES[a] ?? 'Page introuvable'}, 10-10` : '10-10, le réseau des passionnés d’horlogerie'; }, [a]);

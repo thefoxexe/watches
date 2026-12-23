@@ -1,18 +1,25 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { A, go, useApp, useData } from '../lib/app';
 import { POST, WHO, db, get, photoUrl, type Brand, type Note, type Post, type Thread } from '../lib/db';
-import { ago, plural } from '../lib/util';
+import { ago, plural, slugify } from '../lib/util';
 import { By, Count, Feed, Follow, Icon, Missing, Remove, Report, Wait } from '../ui';
 import { THREAD } from './Feed';
 
 export function Salons() {
-  const { brands, brandName } = useApp(), [q, setQ] = useState(''), [over, setOver] = useState('');
+  const { brands, brandName, gate, attempt } = useApp(), [q, setQ] = useState(''), [over, setOver] = useState(''), dlg = useRef<HTMLDialogElement>(null), [name, setName] = useState('');
   const covers = useData(async () => { const r = await get<Post[]>(db.from('posts').select(POST).order('created_at', { ascending: false }).limit(120)); const m: Record<string, string> = {}; for (const p of r) m[p.brand] ??= p.photo; return m; }, []).data ?? {};
   const live = (b: Brand) => b.posts + b.threads, found = brands.filter((b) => b.name.toLowerCase().includes(q.trim().toLowerCase())).sort((a, b) => live(b) - live(a) || a.name.localeCompare(b.name, 'fr')), shown = covers[over] ? over : (found.find((b) => covers[b.slug])?.slug ?? Object.keys(covers)[0]);
+  const exists = brands.find((b) => slugify(b.name) === slugify(name)), propose = () => { if (gate('Créez un compte pour proposer un salon')) { setName(found.length ? '' : q.trim()); dlg.current?.showModal(); } };
+  const send = async (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); if (exists) return; const why = String(new FormData(e.currentTarget).get('why')).trim(), f = e.currentTarget; if (await attempt(() => get(db.from('salon_requests').insert({ name: name.trim(), why })), 'Proposition envoyée. Vous serez prévenu si le salon ouvre.')) { f.reset(); dlg.current?.close(); } };
   return <div className="wrap page houses">
     <div><div className="head"><h1>Salons</h1><input id="b-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Trouver une marque" aria-label="Trouver une marque" /></div>
       <ul className="dir">{found.map((b) => <li key={b.slug}><A href={`/salons/${b.slug}`} data-live={live(b) > 0} onPointerEnter={() => setOver(b.slug)} onFocus={() => setOver(b.slug)}>{b.name}<small>{[b.posts && plural(b.posts, 'photo'), b.threads && plural(b.threads, 'sujet')].filter(Boolean).join(', ')}</small></A></li>)}</ul>
-      {!found.length && <p>Cette marque n’a pas encore de salon. <A className="text" href="/salons/autres">Parlez-en dans « Autres marques »</A></p>}</div>
+      <div className="propose"><h2>{found.length || !q ? 'Il manque un salon ?' : `Pas encore de salon « ${q.trim()} »`}</h2><p className="mut">Une marque, un style, un sujet : proposez-le, l’équipe valide chaque demande.</p><button type="button" className="btn line" onClick={propose}>Proposer un salon</button></div></div>
+    <dialog ref={dlg} aria-labelledby="prop-t"><form onSubmit={send}><h2 id="prop-t">Proposer un salon</h2>
+      <label>Nom du salon<input name="name" value={name} onChange={(e) => setName(e.target.value)} required minLength={2} maxLength={40} pattern=".*[A-Za-zÀ-ÿ0-9].*" /></label>
+      {exists && <p>Ce salon existe déjà : <A className="text" href={`/salons/${exists.slug}`}>{exists.name}</A></p>}
+      <label>Pourquoi l’ouvrir ? (facultatif)<textarea name="why" rows={3} maxLength={300} /></label>
+      <div className="row"><button className="btn" disabled={!!exists}>Envoyer</button><button type="button" className="text" onClick={() => dlg.current?.close()}>Annuler</button></div></form></dialog>
     <figure aria-hidden="true">{Object.entries(covers).map(([s, p]) => <img key={s} src={photoUrl(p)} alt="" data-on={s === shown} />)}{shown && <figcaption>{brandName(shown)}</figcaption>}</figure>
   </div>;
 }

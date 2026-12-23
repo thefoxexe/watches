@@ -31,7 +31,7 @@ type Kind = 'likes' | 'reposts' | 'saves' | 'follows' | 'brand_follows' | 'block
 const KEY: Record<Kind, string> = { likes: 'post', reposts: 'post', saves: 'post', follows: 'target', brand_follows: 'brand', blocks: 'target', useful: 'reply' };
 const NONE = () => Object.fromEntries(Object.keys(KEY).map((k) => [k, new Set<string>()])) as Record<Kind, Set<string>>;
 interface Ctx {
-  ready: boolean; me: Profile | null; reloadMe: () => Promise<void>; brands: Brand[]; brandName: (s: string) => string;
+  ready: boolean; me: Profile | null; reloadMe: () => Promise<void>; brands: Brand[]; reloadBrands: () => Promise<void>; brandName: (s: string) => string;
   has: (k: Kind, id: string) => boolean; list: (k: Kind) => string[]; toggle: (k: Kind, id: string) => Promise<number>;
   gate: (why: string) => boolean; toast: (m: string) => void; attempt: (f: () => Promise<unknown>, ok?: string) => Promise<boolean>; unseen: number; setUnseen: (n: number) => void;
 }
@@ -56,9 +56,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     } catch (e) { setMsg((e as Error).message); }
     setReady(true);
   }, []);
+  const reloadBrands = useCallback(() => get<Brand[]>(db.from('brands').select('*').order('name')).then(setBrands, () => {}), []);
   useEffect(() => {
     if (!configured) { setReady(true); return; }
-    get<Brand[]>(db.from('brands').select('*').order('name')).then(setBrands, () => {});
+    reloadBrands();
     const { data } = db.auth.onAuthStateChange((ev, s) => {
       const id = s?.user.id ?? null;
       if (ev === 'PASSWORD_RECOVERY') setTimeout(() => go('/compte/mot-de-passe'));
@@ -66,7 +67,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       uid.current = id; setTimeout(() => loadUser(id)); // hors du verrou d'authentification
     });
     return () => data.subscription.unsubscribe();
-  }, [loadUser]);
+  }, [loadUser, reloadBrands]);
   useEffect(() => { // nouvelles activités au retour sur l'onglet
     const f = () => { if (!document.hidden && uid.current) db.from('notifications').select('id', { count: 'exact', head: true }).eq('seen', false).then((r) => setUnseen(r.count ?? 0)); };
     document.addEventListener('visibilitychange', f); const t = setInterval(f, 90000);
@@ -76,7 +77,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => { if (why) dlg.current?.showModal(); }, [why]);
 
   const v: Ctx = {
-    ready, me, brands, unseen, setUnseen, toast: setMsg,
+    ready, me, brands, reloadBrands, unseen, setUnseen, toast: setMsg,
     brandName: (s) => brands.find((b) => b.slug === s)?.name ?? s,
     reloadMe: () => loadUser(uid.current),
     has: (k, id) => mine[k].has(id), list: (k) => [...mine[k]],
