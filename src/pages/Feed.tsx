@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { A, useApp, useData } from '../lib/app';
-import { POST, db, get, type Post, type Thread, type Who, WHO } from '../lib/db';
-import { plural } from '../lib/util';
+import { A, go, useApp, useData } from '../lib/app';
+import { POST, THREAD, db, get, type Post, type Thread, type Who, WHO } from '../lib/db';
+import { fr, plural } from '../lib/util';
 import { Avatar, Feed, Follow } from '../ui';
 
-export const THREAD = `id,brand,title,body,replies,last_at,created_at,author:profiles!author(${WHO})`;
 type Tab = 'tout' | 'suivi';
 let kept: Tab = 'tout'; // on retrouve son filtre en revenant d'un profil
 export function Home() {
@@ -19,22 +18,39 @@ export function Home() {
   };
   return <>
     <h1 className="skip">10-10, le réseau des passionnés d’horlogerie</h1>
-    <div className="filter" role="group" aria-label="Choisir le fil">{([['tout', 'Tout le monde'], ['suivi', 'Abonnements']] as [Tab, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={shown === k} onClick={() => pick(k)}>{l}</button>)}</div>
-    {shown === 'suivi' ? <Feed big key="s" k={`s${none}`} query={followed} empty={<Suggest />} />
-      : <Feed big key="t" k="t" empty={<h2>Aucune photo pour l’instant</h2>} query={(before, n) => { let q = db.from('posts').select(POST).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}
-    <footer className="legal"><p><A href="/concours">Concours</A><A href="/salons">Salons</A><A href="/marketplace">Marketplace, bientôt</A><A href="/charte">Charte et données</A></p><small style={{ color: 'inherit' }}>10-10 est indépendant des marques.</small></footer>
+    <div className="filter home" role="group" aria-label="Choisir le fil">{([['tout', 'Tout le monde'], ['suivi', 'Abonnements']] as [Tab, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={shown === k} onClick={() => pick(k)}>{l}</button>)}</div>
+    <div className="insta"><div>{shown === 'suivi' ? <Feed big key="s" k={`s${none}`} query={followed} empty={<Suggest />} />
+      : <Feed big key="t" k="t" empty={<First />} query={(before, n) => { let q = db.from('posts').select(POST).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}</div><Side /></div>
   </>;
+}
+/** À droite du fil : soi, des membres et des salons à suivre, les discussions du moment. */
+function Side() {
+  const { me, brands } = useApp(), d = useData(() => Promise.all([
+    get<Who[]>(db.from('profiles').select(WHO).gt('posts', 0).order('followers', { ascending: false }).limit(6)), get<Thread[]>(db.from('threads').select(THREAD).order('last_at', { ascending: false }).limit(4)),
+  ]), []).data, people = (d?.[0] ?? []).filter((p) => p.id !== me?.id).slice(0, 5), salons = ['rolex', 'omega', 'seiko', 'cartier', 'vintage'].flatMap((s) => brands.filter((b) => b.slug === s));
+  return <aside className="side">
+    {me ? <A className="by" href={`/m/${me.handle}`}><Avatar who={me} size={52} /><span><b>@{me.handle}</b><small>Voir mon profil</small></span></A> : <div className="hello"><h2>Rejoignez 10-10</h2><p>Montrez vos montres, suivez celles des autres.</p><A className="btn" href="/compte/inscription">Créer un compte</A></div>}
+    {!!people.length && <><h3>Membres à suivre</h3><ul>{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={38} /><b>@{p.handle}</b></A><Follow slim kind="follows" id={p.id} /></li>)}</ul></>}
+    {!!d?.[1].length && <><h3>Ça discute</h3><ul>{d[1].map((t) => <li key={t.id}><A className="hot" href={`/sujet/${t.id}`}>{fr(t.title)}<small>{t.replies ? plural(t.replies, 'réponse') : 'Soyez le premier à répondre'}</small></A></li>)}</ul></>}
+    <h3>Salons à suivre</h3><ul>{salons.map((b) => <li key={b.slug}><A className="by" href={`/salons/${b.slug}`}><span className="av" style={{ width: 38, height: 38 }}>{b.name[0]}</span><b>{b.name}</b></A><Follow slim kind="brand_follows" id={b.slug} /></li>)}</ul>
+    <p className="legal"><A href="/charte">Charte et données</A><span>10-10 est indépendant des marques.</span></p>
+  </aside>;
+}
+/** Personne n'a encore publié : une invitation, pas une page blanche. */
+function First() {
+  const { gate } = useApp();
+  return <section className="first"><img src="/photos/site/ouverture.jpg" alt="" /><div><h2>La première photo sera la vôtre.</h2><p>10-10 est le réseau social des passionnés de montres. Publiez ce que vous avez au poignet, les autres vous suivent.</p><p className="row"><button type="button" className="btn" onClick={() => gate('Créez un compte pour publier vos photos') && go('/publier')}>Publier une photo</button><A className="btn line" href="/salons">Ouvrir une discussion</A></p></div></section>;
 }
 /** Fil des abonnements encore vide : des membres à suivre, tout de suite. */
 function Suggest() {
   const { me } = useApp(), r = useData(() => get<(Who & { posts: number })[]>(db.from('profiles').select(`${WHO},posts`).neq('id', me!.id).gt('posts', 0).order('followers', { ascending: false }).order('posts', { ascending: false }).limit(6)), []);
-  return <><h2>Abonnez-vous à quelqu’un</h2><p>Ici, vous ne verrez que les membres et les salons auxquels vous êtes abonné, avec leurs reposts.</p><ul className="people suggest">{r.data?.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={52} /><span><b>{p.name}</b><small>{plural(p.posts, 'photo')}</small></span></A><Follow kind="follows" id={p.id} /></li>)}</ul></>;
+  return <><h2>Abonnez-vous à quelqu’un</h2><p>Ici, vous ne verrez que les membres et les salons auxquels vous êtes abonné, avec leurs reposts.</p><ul className="people suggest">{r.data?.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={48} /><span><b>@{p.handle}</b><small>{plural(p.posts, 'photo')}</small></span></A><Follow kind="follows" id={p.id} /></li>)}</ul></>;
 }
 export function Search() {
   const { brands } = useApp(), [sort, setSort] = useState<'new' | 'top'>('new'), [q, setQ] = useState(new URLSearchParams(location.search).get('q') ?? ''), [term, setTerm] = useState(q);
   const s = term.trim().replace(/[%_,()\\"*:]/g, ' ').trim(), like = `%${s}%`, hit = brands.filter((b) => s && b.name.toLowerCase().includes(s.toLowerCase()));
   const r = useData(async () => (s.length < 2 ? null : Promise.all([
-    get<{ id: string; handle: string; name: string; avatar: string | null; city: string }[]>(db.from('profiles').select('id,handle,name,avatar,city').or(`handle.ilike."${like}",name.ilike."${like}"`).limit(12)),
+    get<{ id: string; handle: string; name: string; avatar: string | null; city: string }[]>(db.from('profiles').select('id,handle,name,avatar,city').ilike('handle', like.replace('%@', '%')).limit(12)),
     get<Thread[]>(db.from('threads').select(THREAD).ilike('title', like).order('last_at', { ascending: false }).limit(12)),
   ])), [s]);
   const [people, threads] = r.data ?? [[], []];
@@ -42,7 +58,7 @@ export function Search() {
     <form className="find" role="search" onSubmit={(e) => { e.preventDefault(); setTerm(q); history.replaceState(null, '', '/explorer?q=' + encodeURIComponent(q)); }}><input id="q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Une marque, un modèle, un membre, un sujet" aria-label="Rechercher" /><button className="btn">Chercher</button></form>
     {s.length >= 2 && <>
       {!!hit.length && <><h2>Salons</h2><nav className="chips">{hit.map((b) => <A key={b.slug} href={`/salons/${b.slug}`}>{b.name}</A>)}</nav></>}
-      {!!people.length && <><h2>Membres</h2><ul className="people">{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} /><span><b>{p.name}</b><small>@{p.handle}{p.city && `, ${p.city}`}</small></span></A></li>)}</ul></>}
+      {!!people.length && <><h2>Membres</h2><ul className="people">{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} /><span><b>@{p.handle}</b>{p.city && <small>{p.city}</small>}</span></A></li>)}</ul></>}
       {!!threads.length && <><h2>Sujets</h2><ul className="threads">{threads.map((t) => <li key={t.id}><A href={`/sujet/${t.id}`}><b>{t.title}</b><small>{plural(t.replies, 'réponse')}</small></A></li>)}</ul></>}
       <h2>Photos</h2>
       <Feed k={s} empty={<p>Aucune photo pour « {s} ».</p>} query={(before, n) => { let x = db.from('posts').select(POST).or([`model.ilike."${like}"`, `caption.ilike."${like}"`, hit.length && `brand.in.(${hit.map((b) => b.slug)})`].filter(Boolean).join(',')).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} />

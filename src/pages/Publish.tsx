@@ -1,12 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { go, useApp, useData } from '../lib/app';
-import { db, get, type Contest } from '../lib/db';
+import { go, useApp } from '../lib/app';
+import { db, get } from '../lib/db';
 import { shrink } from '../lib/util';
 import { BrandSelect, Icon } from '../ui';
 
 export function Publish() {
   const { me, attempt, toast, reloadMe } = useApp(), [pic, setPic] = useState<{ blob: Blob; w: number; h: number; url: string } | null>(null), [busy, setBusy] = useState(''), [over, setOver] = useState(false);
-  const c = useData(async () => { const now = new Date().toISOString(); const [open, mine] = await Promise.all([get<Contest[]>(db.from('contests').select('*').lte('starts_at', now).gte('ends_at', now)), get<{ contest: string }[]>(db.from('entries').select('contest').eq('author', me!.id))]); return open.filter((x) => !mine.some((m) => m.contest === x.id)); }, [me!.id]);
   useEffect(() => () => { if (pic) URL.revokeObjectURL(pic.url); }, [pic]);
   const pick = (f?: File | null) => { if (f) { setBusy('Préparation de la photo…'); attempt(async () => { const s = await shrink(f); setPic({ ...s, url: URL.createObjectURL(s.blob) }); }).then(() => setBusy('')); } };
   const send = async (e: FormEvent<HTMLFormElement>) => {
@@ -20,11 +19,7 @@ export function Publish() {
       catch (x) { await db.storage.from('photos').remove([path]); throw x; }
     });
     if (ok) {
-      const extra = await Promise.all([
-        s('contest') && attempt(() => get(db.from('entries').insert({ contest: s('contest'), post: id }))),
-        s('own') && s('model') && attempt(() => get(db.from('watches').insert({ brand: s('brand'), model: s('model') }))),
-      ]);
-      if (!extra.includes(false)) toast('C’est en ligne.');
+      if (!s('own') || !s('model') || (await attempt(() => get(db.from('watches').insert({ brand: s('brand'), model: s('model') }))))) toast('C’est en ligne.');
       reloadMe(); go(`/photo/${id}`, true);
     }
     setBusy('');
@@ -40,7 +35,6 @@ export function Publish() {
         <label>Marque<BrandSelect /></label>
         <label>Modèle<input id="f-model" name="model" maxLength={60} placeholder="Submariner Date, Tank, SKX007…" /></label>
         <label>Légende<textarea id="f-cap" name="caption" rows={4} maxLength={1000} placeholder="Son histoire, votre journée, un détail du cadran" /></label>
-        {!!c.data?.length && <label>Concours<select name="contest" id="f-contest" defaultValue=""><option value="">Ne pas participer</option>{c.data.map((x) => <option key={x.id} value={x.id}>{x.title}</option>)}</select></label>}
         <label className="check"><input type="checkbox" name="own" />Ajouter cette montre à mon coffret</label>
         <label className="check"><input type="checkbox" required />C’est ma photo et ma montre</label>
         <button className="btn" disabled={!!busy}>{busy || 'Publier'}</button>

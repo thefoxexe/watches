@@ -27,10 +27,12 @@ export function useData<T>(fn: () => Promise<T>, deps: unknown[]) {
   return { ...s, load, set: (f: (d: T) => T) => set((o) => (o.data === undefined ? o : { data: f(o.data) })) };
 }
 
-type Kind = 'likes' | 'reposts' | 'saves' | 'follows' | 'brand_follows' | 'blocks' | 'useful';
-const KEY: Record<Kind, string> = { likes: 'post', reposts: 'post', saves: 'post', follows: 'target', brand_follows: 'brand', blocks: 'target', useful: 'reply' };
+type Kind = 'likes' | 'reposts' | 'saves' | 'follows' | 'brand_follows' | 'blocks';
+const KEY: Record<Kind, string> = { likes: 'post', reposts: 'post', saves: 'post', follows: 'target', brand_follows: 'brand', blocks: 'target' };
 const NONE = () => Object.fromEntries(Object.keys(KEY).map((k) => [k, new Set<string>()])) as Record<Kind, Set<string>>;
+export type Ballot = 'thread_votes' | 'reply_votes';
 interface Ctx {
+  vote: (k: Ballot, id: string) => number; cast: (k: Ballot, id: string, v: 1 | -1) => Promise<void>;
   ready: boolean; me: Profile | null; reloadMe: () => Promise<void>; brands: Brand[]; reloadBrands: () => Promise<void>; brandName: (s: string) => string;
   has: (k: Kind, id: string) => boolean; list: (k: Kind) => string[]; toggle: (k: Kind, id: string) => Promise<number>;
   gate: (why: string) => boolean; toast: (m: string) => void; attempt: (f: () => Promise<unknown>, ok?: string) => Promise<boolean>; unseen: number; setUnseen: (n: number) => void;
@@ -40,19 +42,20 @@ export const useApp = () => useContext(C);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [me, setMe] = useState<Profile | null>(null), [ready, setReady] = useState(false), [brands, setBrands] = useState<Brand[]>([]);
-  const [mine, setMine] = useState(NONE), [msg, setMsg] = useState(''), [why, setWhy] = useState(''), [unseen, setUnseen] = useState(0);
+  const [mine, setMine] = useState(NONE), [ballots, setBallots] = useState<Record<string, number>>({}), [msg, setMsg] = useState(''), [why, setWhy] = useState(''), [unseen, setUnseen] = useState(0);
   const busy = useRef(new Set<string>()), uid = useRef<string | null>(null), dlg = useRef<HTMLDialogElement>(null);
 
   const loadUser = useCallback(async (id: string | null) => {
-    if (!id) { setMe(null); setMine(NONE()); setUnseen(0); setReady(true); return; }
+    if (!id) { setMe(null); setMine(NONE()); setBallots({}); setUnseen(0); setReady(true); return; }
     try {
-      const [p, n, ...sets] = await Promise.all([
+      const [p, n, v, ...sets] = await Promise.all([
         get<Profile | null>(db.from('profiles').select('*').eq('id', id).maybeSingle()),
         db.from('notifications').select('id', { count: 'exact', head: true }).eq('seen', false),
+        Promise.all((['thread_votes', 'reply_votes'] as Ballot[]).map((k) => get<{ target: string; value: number }[]>(db.from(k).select('target,value').limit(5000)).then((r) => r.map((x) => [k + x.target, x.value] as const)))),
         ...(Object.keys(KEY) as Kind[]).map((k) => get<Record<string, string>[]>(db.from(k).select(KEY[k]).eq('member', id).limit(5000)).then((r) => [k, new Set(r.map((x) => x[KEY[k]]))] as const)),
       ]);
       if (uid.current !== id) return;
-      setMe(p); setUnseen(n.count ?? 0); setMine({ ...NONE(), ...Object.fromEntries(sets) });
+      setMe(p); setUnseen(n.count ?? 0); setBallots(Object.fromEntries(v.flat())); setMine({ ...NONE(), ...Object.fromEntries(sets) });
     } catch (e) { setMsg((e as Error).message); }
     setReady(true);
   }, []);
@@ -83,6 +86,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     has: (k, id) => mine[k].has(id), list: (k) => [...mine[k]],
     gate: (w) => { if (me) return true; if (uid.current) setMsg('Un instant, votre profil se charge.'); else setWhy(w); return false; },
     attempt: async (f, ok) => { try { await f(); if (ok) setMsg(ok); return true; } catch (e) { setMsg((e as Error).message); return false; } },
+    vote: (k, id) => ballots[k + id] ?? 0,
+    /** Vote pour ou contre un sujet ou une réponse ; revoter pareil retire le vote. */
+    cast: async (k, id, x) => {
+      const key = k + id, was = ballots[key] ?? 0, now = was === x ? 0 : x; if (busy.current.has(key)) return; busy.current.add(key);
+      setBallots((b) => ({ ...b, [key]: now }));
+      const row = () => db.from(k), { error } = !now ? await row().delete().eq('member', me!.id).eq('target', id) : was ? await row().update({ value: now }).eq('member', me!.id).eq('target', id) : await row().insert({ target: id, value: now });
+      busy.current.delete(key); if (error) { setBallots((b) => ({ ...b, [key]: was })); setMsg(explain(error)); }
+    },
     /** Bascule immédiatement à l'écran, puis enregistre ; revient en arrière si l'envoi échoue. Rend +1, -1 ou 0. */
     toggle: async (k, id) => {
       const lock = k + id; if (busy.current.has(lock)) return 0; busy.current.add(lock);

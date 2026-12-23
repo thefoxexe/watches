@@ -1,4 +1,4 @@
-# Logo 10-10 en or sur cadran soleillé. python logo.py <sortie> <noir|vert|bordeaux|bleu|argent> <largeur> <échantillons> <x|large|haut|seul|icone|barre|pied|nu>
+# Logo 10-10 en or sur cadran soleillé. python logo.py <sortie> <noir|vert|bordeaux|bleu|argent> <largeur> <échantillons> <x|large|haut|seul|icone|barre|pied|nu|aiguilles>
 import bpy,sys,math,re
 from mathutils import Vector
 out,look,W,SP,mode=sys.argv[-5],sys.argv[-4],int(sys.argv[-3]),int(sys.argv[-2]),sys.argv[-1]
@@ -90,6 +90,8 @@ def soleil(e):
 if mode in('barre','pied'): soleil(1.700)
 if mode=='barre': cache(lambda o:o.type=='MESH' and abs(o.location.y-py)<.01); droit(int(W*.04),W/int(W*.04)*4.3,(0,wy,0));
 if mode=='pied': droit(int(W*.32),18.5,(0,wy+.75,0))
+if mode=='aiguilles':
+    cache(lambda o:o.type=='CURVE' or abs(o.location.y-py)>.01); d.visible_camera=False; R.film_transparent=True; R.image_settings.file_format='PNG'; R.image_settings.color_mode='RGBA'; soleil(1); droit(int(W*.7),4.4,(.3,py+.55,0))
 if mode=='nu': cache(lambda o:True); R.resolution_y=W
 if mode=='icone':
     for o in obs: o.hide_render=True

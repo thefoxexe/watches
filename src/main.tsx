@@ -7,15 +7,15 @@ import { A, AppProvider, go, useApp, usePath } from './lib/app';
 import { configured } from './lib/db';
 import { Avatar, Icon, Missing, Wait } from './ui';
 import { Account, Charter, Settings } from './pages/Account';
-import { ContestPage, Contests, Market } from './pages/Contests';
 import { Home, Search } from './pages/Feed';
+import { Market } from './pages/Market';
 import { Activity, Member, Moderation } from './pages/Member';
 import { PhotoPage } from './pages/Photo';
 import { Publish } from './pages/Publish';
 import { Salon, Salons, ThreadPage } from './pages/Salons';
 
 const UUID = /^[0-9a-f-]{36}$/;
-const TITLES: Record<string, string> = { salons: 'Salons', concours: 'Concours', marketplace: 'Marketplace', explorer: 'Explorer', publier: 'Publier', activite: 'Activité', compte: 'Compte', charte: 'Charte', moderation: 'À valider', photo: 'Photo', sujet: 'Discussion', m: 'Membre' };
+const TITLES: Record<string, string> = { salons: 'Discussions', marketplace: 'Marketplace', explorer: 'Explorer', publier: 'Publier', activite: 'Activité', compte: 'Compte', charte: 'Charte', moderation: 'À valider', photo: 'Photo', sujet: 'Discussion', m: 'Membre' };
 function Page() {
   const [, a = '', b = ''] = usePath().split('/'), { me, ready } = useApp();
   useEffect(() => { document.title = a ? `${TITLES[a] ?? 'Page introuvable'}, 10-10` : '10-10, le réseau des passionnés d’horlogerie'; }, [a]);
@@ -28,7 +28,6 @@ function Page() {
     case 'sujet': return UUID.test(b) ? <ThreadPage key={b} id={b} /> : <Missing what="Ce sujet" />;
     case 'm': return <Member key={b} handle={b} />;
     case 'salons': return b ? <Salon key={b} slug={b} /> : <Salons />;
-    case 'concours': return b ? <ContestPage key={b} id={b} /> : <Contests />;
     case 'marketplace': return <Market />;
     case 'explorer': return <Search />;
     case 'charte': return <Charter />;
@@ -43,16 +42,16 @@ function Shell() {
   const path = usePath(), { me, ready, gate, unseen } = useApp(), cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? ('page' as const) : undefined;
   const publish = () => (!ready || gate('Créez un compte pour publier vos photos')) && go('/publier');
   const mine = me ? `/m/${me.handle}` : '/compte';
-  const NAV = [['/', 'Fil'], ['/explorer', 'Explorer'], ['/salons', 'Salons'], ['/concours', 'Concours'], ['/marketplace', 'Marketplace']];
+  const NAV = [['/', 'Fil', 'home'], ['/explorer', 'Explorer', 'find'], ['/salons', 'Discussions', 'chat'], ['/marketplace', 'Marketplace', 'box']] as const;
   return <>
     <a className="skip" href="#main">Aller au contenu</a>
     <header className="rail">
-      <A className="brand" href="/" aria-label="10-10, accueil" />
-      <nav aria-label="Navigation principale">{NAV.map(([h, l]) => <A key={h} href={h} aria-current={cur(h)}>{l}{h === '/marketplace' && <small>bientôt</small>}</A>)}</nav>
-      <div className="end">{me ? <><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? `Activité, ${unseen} nouvelles` : 'Activité'}>Activité{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label="Mon profil" aria-current={cur(mine)}><Avatar who={me} size={28} /></A></> : ready && <A className="in" href="/compte">Connexion</A>}<button type="button" className="btn" onClick={publish}>Publier</button></div>
+      <A className="brand" href="/" aria-label="10-10, accueil"><img src="/marque/aiguilles.webp" width={62} height={25} alt="" /></A>
+      <nav aria-label="Navigation principale">{NAV.map(([h, l, i]) => <A key={h} href={h} aria-current={cur(h)}><Icon n={i} />{l}</A>)}<button type="button" onClick={publish}><Icon n="plus" />Publier</button></nav>
+      <div className="end"><A className="mob" href="/marketplace" aria-label="Marketplace" aria-current={cur('/marketplace')}><Icon n="box" /></A>{me ? <><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? `Activité, ${unseen} nouvelles` : 'Activité'}><Icon n="bell" /><span>Activité</span>{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label="Mon profil" aria-current={cur(mine)}><Avatar who={me} size={34} /></A></> : ready && <A className="in" href="/compte"><Icon n="user" /><span>Connexion</span></A>}</div>
     </header>
     <main id="main" tabIndex={-1}><Page /></main>
-    <nav className="bar" aria-label="Navigation mobile"><A href="/" aria-label="Fil" aria-current={cur('/')}><Icon n="home" /></A><A href="/explorer" aria-label="Explorer" aria-current={cur('/explorer')}><Icon n="find" /></A><button type="button" onClick={publish} aria-label="Publier"><Icon n="plus" /></button><A href="/salons" aria-label="Salons" aria-current={cur('/salons')}><Icon n="chat" /></A><A href={mine} aria-label="Profil" aria-current={cur(mine)}>{me ? <Avatar who={me} size={26} /> : <Icon n="user" />}</A></nav>
+    <nav className="bar" aria-label="Navigation mobile"><A href="/" aria-label="Fil" aria-current={cur('/')}><Icon n="home" /></A><A href="/explorer" aria-label="Explorer" aria-current={cur('/explorer')}><Icon n="find" /></A><button type="button" onClick={publish} aria-label="Publier"><Icon n="plus" /></button><A href="/salons" aria-label="Discussions" aria-current={cur('/salons')}><Icon n="chat" /></A><A href={mine} aria-label="Profil" aria-current={cur(mine)}>{me ? <Avatar who={me} size={26} /> : <Icon n="user" />}</A></nav>
   </>;
 }
 class Guard extends Component<{ children: ReactNode }, { bad: boolean }> {

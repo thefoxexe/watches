@@ -1,5 +1,3 @@
-import type { Contest } from './db';
-
 export const slugify = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const HANDLE = /^[a-z0-9][a-z0-9-]{1,18}[a-z0-9]$/;
 export const plural = (n: number, one: string, many = one + 's') => `${n.toLocaleString('fr-CH')} ${n < 2 ? one : many}`;
@@ -12,12 +10,14 @@ export function ago(iso: string, now = Date.now()): string {
   if (s < 604800) return `il y a ${Math.floor(s / 86400)} j`;
   return new Date(iso).toLocaleDateString('fr-CH', { day: 'numeric', month: 'long', year: 'numeric' });
 }
-export const phase = (c: Pick<Contest, 'starts_at' | 'ends_at'>, now = Date.now()): 'avant' | 'ouvert' | 'fini' =>
-  now < Date.parse(c.starts_at) ? 'avant' : now > Date.parse(c.ends_at) ? 'fini' : 'ouvert';
-export function left(iso: string, now = Date.now()): string {
-  const m = Math.max(0, Math.floor((Date.parse(iso) - now) / 60000));
-  const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
-  return d ? `${plural(d, 'jour')}${h ? ` et ${h} h` : ''}` : h ? `${h} h ${m % 60} min` : `${m} min`;
+/** Chaleur d'un sujet : l'engagement compte de moins en moins à mesure qu'il vieillit. */
+export const heat = (t: { votes: number; replies: number; created_at: string }) => { const n = t.votes + t.replies; return Math.sign(n) * Math.log10(Math.max(1, Math.abs(n))) + Date.parse(t.created_at) / 45e6; };
+export type Node<T> = T & { kids: Node<T>[] };
+/** Range les réponses sous celle à laquelle elles répondent, en gardant leur ordre. */
+export function tree<T extends { id: string; parent: string | null }>(list: T[]): Node<T>[] {
+  const all = new Map(list.map((x) => [x.id, { ...x, kids: [] } as Node<T>])), top: Node<T>[] = [];
+  for (const n of all.values()) (n.parent && all.has(n.parent) ? all.get(n.parent)!.kids : top).push(n);
+  return top;
 }
 /** Répartit les photos dans la colonne la plus courte, sans déplacer celles déjà posées. */
 export function columns<T extends { w: number; h: number }>(items: T[], n: number, extra = 0): T[][] {
@@ -39,3 +39,6 @@ export async function shrink(file: File, max = 1600): Promise<{ blob: Blob; w: n
   if (!blob) throw new Error('La photo n’a pas pu être préparée.');
   return { blob, w: c.width, h: c.height };
 }
+
+/** Espace insécable devant la ponctuation double : jamais un « ? » seul à la ligne. */
+export const fr = (s: string) => s.replace(/ ([:;?!»])/g, '\u00a0$1');

@@ -196,7 +196,7 @@ def build(c):
             prism('i',P,D+.002,D+.035,ind,parent=root,rot=h*30,loc=(x,y),ridge=.022)
     ty=.74 if not any(s[1]>.4 for s in subs) else .98
     if not any(s[1]>.4 for s in subs):
-        text('10-10',.20,0,ty,D+.002,ink,root,ext=.004,sp=1.05)
+        if os.environ.get('W_NOM','10-10'): text('10-10',.20,0,ty,D+.002,ink,root,ext=.004,sp=1.05)
     if g('sub1'): text(g('sub1'),.085,0,-.62,D+.002,ink,root,ext=.002,sp=1.25)
     if g('date'):
         x=ro-.16; prism('df',[(-.20,-.145),(.20,-.145),(.20,.145),(-.20,.145)],D,D+.022,ind,.008,root,loc=(x,0)); prism('dw',[(-.165,-.11),(.165,-.11),(.165,.11),(-.165,.11)],D+.022,D+.0225,mat('disque',(.86,.86,.84),0,.5),0,root,loc=(x,0)); text(str(g('date')),.20,x,0,D+.0235,mat('noirci',(.01,.01,.01),0,.5),root,ext=.001)

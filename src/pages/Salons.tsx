@@ -1,59 +1,98 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { A, go, useApp, useData } from '../lib/app';
-import { POST, WHO, db, get, photoUrl, type Brand, type Note, type Post, type Thread } from '../lib/db';
-import { ago, plural, slugify } from '../lib/util';
-import { By, Count, Feed, Follow, Icon, Missing, Remove, Report, Wait } from '../ui';
-import { THREAD } from './Feed';
+import { POST, THREAD, WHO, db, get, photoUrl, type Brand, type Post, type Reply, type Thread } from '../lib/db';
+import { ago, fr, heat, plural, shrink, slugify, tree, type Node } from '../lib/util';
+import { BrandSelect, By, Count, Feed, Follow, Icon, Missing, Remove, Report, Share, Vote, Wait } from '../ui';
 
+/** Un sujet dans la liste : votes à gauche, contenu à droite. */
+export function Topic({ t, brand = true }: { t: Thread; brand?: boolean }) {
+  const { brandName } = useApp();
+  return <article className="topic"><Vote kind="thread_votes" id={t.id} n={t.votes} />
+    <div><p className="meta">{brand && <A className="in" href={`/salons/${t.brand}`}>{brandName(t.brand)}</A>}<A href={`/m/${t.author.handle}`}>@{t.author.handle}</A><span>{ago(t.created_at)}</span></p>
+      <h2><A href={`/sujet/${t.id}`}>{fr(t.title)}</A></h2>
+      {t.photo ? <A className="pic" href={`/sujet/${t.id}`} tabIndex={-1}><img src={photoUrl(t.photo)} alt="" width={t.w!} height={t.h!} loading="lazy" /></A> : t.body && <p className="body cut">{t.body}</p>}
+      <p className="acts"><A className="act" href={`/sujet/${t.id}`}><Icon n="chat" />{t.replies ? plural(t.replies, 'réponse') : 'Répondre'}</A><Share path={`/sujet/${t.id}`}>Partager</Share></p></div></article>;
+}
+/** Liste de sujets, d'une marque ou de toutes, avec tri et ouverture d'un sujet. */
+function Topics({ slug, title }: { slug?: string; title?: ReactNode }) {
+  const { gate, attempt, list } = useApp(), [sort, setSort] = useState<'hot' | 'new'>('hot'), dlg = useRef<HTMLDialogElement>(null), [busy, setBusy] = useState(false), [pic, setPic] = useState<{ blob: Blob; w: number; h: number; url: string } | null>(null), { me } = useApp();
+  const t = useData(() => { let q = db.from('threads').select(THREAD).order('last_at', { ascending: false }).limit(150); if (slug) q = q.eq('brand', slug); return get<Thread[]>(q); }, [slug]);
+  useEffect(() => () => { if (pic) URL.revokeObjectURL(pic.url); }, [pic]);
+  const open = () => gate('Créez un compte pour ouvrir un sujet') && dlg.current?.showModal(), blocked = list('blocks');
+  const pick = (f?: File) => f && attempt(async () => { const s = await shrink(f); setPic({ ...s, url: URL.createObjectURL(s.blob) }); });
+  const send = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault(); if (busy) return; const f = new FormData(e.currentTarget), s = (k: string) => String(f.get(k) ?? '').trim(); setBusy(true);
+    await attempt(async () => {
+      const photo = pic && `${me!.id}/${crypto.randomUUID()}.jpg`;
+      if (photo && (await db.storage.from('photos').upload(photo, pic.blob, { contentType: 'image/jpeg', cacheControl: '31536000' })).error) throw new Error('La photo n’a pas pu être envoyée. Réessayez.');
+      try { const r = await get<{ id: string }>(db.from('threads').insert({ brand: s('brand'), title: s('title'), body: s('body'), ...(photo ? { photo, w: pic.w, h: pic.h } : {}) }).select('id').single()); dlg.current?.close(); go(`/sujet/${r.id}`); }
+      catch (x) { if (photo) await db.storage.from('photos').remove([photo]); throw x; }
+    }); setBusy(false);
+  };
+  const rows = (t.data ?? []).filter((x) => !blocked.includes(x.author.id)).sort((a, b) => (sort === 'hot' ? heat(b) - heat(a) : Date.parse(b.created_at) - Date.parse(a.created_at)));
+  return <section className="topics">{title}
+    <div className="head"><div className="tabs" role="group" aria-label="Trier">{([['hot', 'Populaires'], ['new', 'Récents']] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)}>{l}</button>)}</div><button type="button" className="btn" onClick={open}><Icon n="plus" />Ouvrir un sujet</button></div>
+    {!t.data ? <Wait error={t.error} /> : rows.length ? rows.map((x) => <Topic key={x.id} t={x} brand={!slug} />) : <div className="empty"><h2>Personne n’a encore pris la parole</h2><p>Une question, un avis, une trouvaille : le premier sujet est pour vous.</p></div>}
+    <dialog ref={dlg} className="compose" aria-labelledby="new-t"><form onSubmit={send}><h2 id="new-t">Nouveau sujet</h2>
+      <label>Où en parler ?<BrandSelect value={slug} /><small>Votre marque n’est pas dans la liste ? Prenez « Autres marques ».</small></label>
+      <label>Titre<input id="t-title" name="title" required minLength={5} maxLength={120} /></label><label>Message (facultatif)<textarea id="t-body" name="body" maxLength={5000} rows={5} /></label>
+      {pic && <img src={pic.url} alt="Aperçu de votre photo" />}
+      <div className="row"><button className="btn" disabled={busy}>{busy ? 'Un instant…' : 'Publier le sujet'}</button><label className="btn line">{pic ? 'Changer la photo' : 'Ajouter une photo'}<input className="hid" type="file" accept="image/*" onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ''; }} /></label><button type="button" className="text" onClick={() => dlg.current?.close()}>Annuler</button></div></form></dialog>
+  </section>;
+}
 export function Salons() {
-  const { brands, brandName, gate, attempt } = useApp(), [q, setQ] = useState(''), [over, setOver] = useState(''), dlg = useRef<HTMLDialogElement>(null), [name, setName] = useState('');
-  const covers = useData(async () => { const r = await get<Post[]>(db.from('posts').select(POST).order('created_at', { ascending: false }).limit(120)); const m: Record<string, string> = {}; for (const p of r) m[p.brand] ??= p.photo; return m; }, []).data ?? {};
-  const live = (b: Brand) => b.posts + b.threads, found = brands.filter((b) => b.name.toLowerCase().includes(q.trim().toLowerCase())).sort((a, b) => live(b) - live(a) || a.name.localeCompare(b.name, 'fr')), shown = covers[over] ? over : (found.find((b) => covers[b.slug])?.slug ?? Object.keys(covers)[0]);
-  const exists = brands.find((b) => slugify(b.name) === slugify(name)), propose = () => { if (gate('Créez un compte pour proposer un salon')) { setName(found.length ? '' : q.trim()); dlg.current?.showModal(); } };
-  const send = async (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); if (exists) return; const why = String(new FormData(e.currentTarget).get('why')).trim(), f = e.currentTarget; if (await attempt(() => get(db.from('salon_requests').insert({ name: name.trim(), why })), 'Proposition envoyée. Vous serez prévenu si le salon ouvre.')) { f.reset(); dlg.current?.close(); } };
-  return <div className="wrap page houses">
-    <div><div className="head"><h1>Salons</h1><input id="b-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Trouver une marque" aria-label="Trouver une marque" /></div>
-      <ul className="dir">{found.map((b) => <li key={b.slug}><A href={`/salons/${b.slug}`} data-live={live(b) > 0} onPointerEnter={() => setOver(b.slug)} onFocus={() => setOver(b.slug)}>{b.name}<small>{[b.posts && plural(b.posts, 'photo'), b.threads && plural(b.threads, 'sujet')].filter(Boolean).join(', ')}</small></A></li>)}</ul>
-      <div className="propose"><h2>{found.length || !q ? 'Il manque un salon ?' : `Pas encore de salon « ${q.trim()} »`}</h2><p className="mut">Une marque, un style, un sujet : proposez-le, l’équipe valide chaque demande.</p><button type="button" className="btn line" onClick={propose}>Proposer un salon</button></div></div>
+  const { brands, gate, attempt } = useApp(), [q, setQ] = useState(''), [all, setAll] = useState(false), dlg = useRef<HTMLDialogElement>(null), [name, setName] = useState('');
+  const live = (b: Brand) => b.posts + b.threads * 2 + b.followers, s = q.trim().toLowerCase(), found = brands.filter((b) => b.name.toLowerCase().includes(s)).sort((a, b) => live(b) - live(a) || (all || s ? a.name.localeCompare(b.name, 'fr') : 0)), exists = brands.find((b) => slugify(b.name) === slugify(name));
+  const TOP = ['rolex', 'omega', 'seiko', 'patek-philippe', 'audemars-piguet', 'cartier', 'tudor', 'casio', 'horlogerie', 'vintage', 'autres'], first = [...found.filter(live), ...TOP.flatMap((x) => found.filter((b) => b.slug === x && !live(b)))].slice(0, 12);
+  const propose = () => { if (gate('Créez un compte pour proposer un salon')) { setName(found.length ? '' : q.trim()); dlg.current?.showModal(); } };
+  const send = async (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); if (exists) return; const f = e.currentTarget, why = String(new FormData(f).get('why')).trim(); if (await attempt(() => get(db.from('salon_requests').insert({ name: name.trim(), why })), 'Proposition envoyée. Vous serez prévenu si le salon ouvre.')) { f.reset(); dlg.current?.close(); } };
+  return <div className="wrap page forum">
+    <Topics title={<h1>Discussions</h1>} />
+    <aside data-open={all || !!s}><input id="b-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Trouver une marque" aria-label="Trouver une marque" />
+      <ul className="dir">{(all || s ? found : first).map((b) => <li key={b.slug}><A href={`/salons/${b.slug}`}>{b.name}<small>{b.threads ? plural(b.threads, 'sujet') : ''}</small></A></li>)}</ul>
+      {!s && <button type="button" className="text" onClick={() => setAll(!all)}>{all ? 'Réduire la liste' : `Voir les ${brands.length} salons`}</button>}
+      {!found.length && <p className="mut">Pas encore de salon « {q.trim()} ».</p>}
+      <div className="propose"><p className="mut">Une marque manque ? Proposez-la.</p><button type="button" className="btn line" onClick={propose}>Proposer un salon</button></div></aside>
     <dialog ref={dlg} aria-labelledby="prop-t"><form onSubmit={send}><h2 id="prop-t">Proposer un salon</h2>
       <label>Nom du salon<input name="name" value={name} onChange={(e) => setName(e.target.value)} required minLength={2} maxLength={40} pattern=".*[A-Za-zÀ-ÿ0-9].*" /></label>
       {exists && <p>Ce salon existe déjà : <A className="text" href={`/salons/${exists.slug}`}>{exists.name}</A></p>}
       <label>Pourquoi l’ouvrir ? (facultatif)<textarea name="why" rows={3} maxLength={300} /></label>
       <div className="row"><button className="btn" disabled={!!exists}>Envoyer</button><button type="button" className="text" onClick={() => dlg.current?.close()}>Annuler</button></div></form></dialog>
-    <figure aria-hidden="true">{Object.entries(covers).map(([s, p]) => <img key={s} src={photoUrl(p)} alt="" data-on={s === shown} />)}{shown && <figcaption>{brandName(shown)}</figcaption>}</figure>
   </div>;
 }
 export function Salon({ slug }: { slug: string }) {
-  const { brands, gate, attempt } = useApp(), dlg = useRef<HTMLDialogElement>(null), [d, setD] = useState(0), [busy, setBusy] = useState(false), b = brands.find((x) => x.slug === slug);
-  const t = useData(() => get<Thread[]>(db.from('threads').select(THREAD).eq('brand', slug).order('last_at', { ascending: false }).limit(100)), [slug]);
-  const cover = useData(() => get<Post | null>(db.from('posts').select(POST).eq('brand', slug).order('likes', { ascending: false }).order('created_at', { ascending: false }).limit(1).maybeSingle()), [slug]).data;
+  const { brands } = useApp(), [d, setD] = useState(0), [tab, setTab] = useState<'sujets' | 'photos'>('sujets'), b = brands.find((x) => x.slug === slug);
   if (!brands.length) return <Wait />; if (!b) return <Missing what="Ce salon" />;
-  const send = async (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); if (busy) return; const f = new FormData(e.currentTarget); setBusy(true); await attempt(async () => { const r = await get<{ id: string }>(db.from('threads').insert({ brand: slug, title: String(f.get('title')).trim(), body: String(f.get('body')).trim() }).select('id').single()); dlg.current?.close(); go(`/sujet/${r.id}`); }); setBusy(false); };
   return <>
-    <header className="banner">{cover && <img src={photoUrl(cover.photo)} alt="" />}<div className="wrap"><h1>{b.name}</h1><p><Count n={b.posts} one="photo" /><Count n={b.threads} one="sujet" /><Count n={b.followers + d} one="abonné" /></p><Follow kind="brand_follows" id={slug} onChange={(n) => setD((x) => x + n)} /></div></header>
-    <div className="wrap salon">
-      <section><div className="head"><h2>Discussions</h2><button type="button" className="btn" onClick={() => gate('Créez un compte pour ouvrir un sujet') && dlg.current?.showModal()}>Ouvrir un sujet</button></div>
-        {t.error && <p>{t.error}</p>}
-        <ul className="threads">{t.data?.map((x) => <li key={x.id}><A href={`/sujet/${x.id}`}><b>{x.title}</b><small>{x.author.name}, {ago(x.last_at)}</small>{x.replies > 0 && <span className="n"><Icon n="chat" />{x.replies}</span>}</A></li>)}</ul>
-        {t.data?.length === 0 && <div className="empty"><h3>Personne n’a encore pris la parole</h3><p>Une question, un avis, une trouvaille : à vous l’honneur.</p></div>}
-      </section>
-      <section><h2>Photos</h2><Feed k={slug} empty={<><h3>Pas encore de photo {b.name}</h3><p>La vôtre peut être la première.</p><A className="btn" href="/publier">Publier</A></>} query={(before, n) => { let q = db.from('posts').select(POST).eq('brand', slug).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} /></section>
-    </div>
-    <dialog ref={dlg} aria-label="Ouvrir un sujet"><form onSubmit={send}><h2>Nouveau sujet, salon {b.name}</h2><label>Titre<input id="t-title" name="title" required minLength={5} maxLength={120} /></label><label>Message<textarea id="t-body" name="body" required maxLength={5000} rows={7} /></label><button className="btn" disabled={busy}>Publier le sujet</button><button type="button" className="text" onClick={() => dlg.current?.close()}>Annuler</button></form></dialog>
+    <header className="wrap house"><A className="back" href="/salons"><Icon n="left" />Discussions</A><div className="between"><h1>{b.name}</h1><Follow kind="brand_follows" id={slug} onChange={(n) => setD((x) => x + n)} /></div><p><Count n={b.threads} one="sujet" /><Count n={b.posts} one="photo" /><Count n={b.followers + d} one="abonné" /></p></header>
+    <div className="filter" role="group" aria-label="Contenu du salon">{([['sujets', 'Discussions'], ['photos', 'Photos']] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>
+    <div className="wrap end-page">{tab === 'sujets' ? <Topics slug={slug} /> : <Feed even k={slug} empty={<><h2>Pas encore de photo {b.name}</h2><p>La vôtre peut être la première.</p><A className="btn" href="/publier">Publier</A></>} query={(before, n) => { let q = db.from('posts').select(POST).eq('brand', slug).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}</div>
   </>;
 }
+function Write({ thread, parent, done, focus }: { thread: string; parent?: string; done: () => Promise<unknown>; focus?: boolean }) {
+  const { me, gate, attempt } = useApp(), [body, setBody] = useState(''), [busy, setBusy] = useState(false);
+  const send = async (e: FormEvent) => { e.preventDefault(); if (busy || !gate('Créez un compte pour répondre') || !body.trim()) return; setBusy(true); if (await attempt(() => get(db.from('replies').insert({ thread, body: body.trim(), ...(parent ? { parent } : {}) })))) { setBody(''); await done(); } setBusy(false); };
+  return <form className="write" onSubmit={send}><textarea id={parent ? undefined : 'r-body'} autoFocus={focus} aria-label="Votre réponse" rows={parent ? 2 : 3} maxLength={5000} value={body} placeholder="Votre réponse" onChange={(e) => setBody(e.target.value)} onFocus={(e) => { if (!me) { e.target.blur(); gate('Créez un compte pour répondre'); } }} /><button className="btn" disabled={busy}>Répondre</button></form>;
+}
+function Branch({ n, thread, load, deep = 0 }: { n: Node<Reply>; thread: string; load: () => Promise<unknown>; deep?: number }) {
+  const { me, gate, list } = useApp(), [open, setOpen] = useState(false), hidden = list('blocks').includes(n.author.id);
+  return <li className="branch"><By who={n.author} size={30}>{ago(n.created_at)}</By>{hidden ? <p className="mut">Réponse d’un membre masqué.</p> : <p className="body">{n.body}</p>}
+    <div className="tools"><Vote kind="reply_votes" id={n.id} n={n.votes} /><button type="button" className="text" onClick={() => gate('Créez un compte pour répondre') && setOpen(!open)}>Répondre</button>{me?.id === n.author.id || me?.role === 'equipe' ? <Remove run={async () => { await get(db.from('replies').delete().eq('id', n.id)); await load(); }} /> : <Report kind="replies" id={n.id} />}</div>
+    {open && <Write focus thread={thread} parent={n.id} done={async () => { setOpen(false); await load(); }} />}
+    {!!n.kids.length && <ul data-flat={deep > 3}>{n.kids.map((k) => <Branch key={k.id} n={k} thread={thread} load={load} deep={deep + 1} />)}</ul>}</li>;
+}
 export function ThreadPage({ id }: { id: string }) {
-  const { me, brandName, gate, attempt, has, toggle, list } = useApp(), [body, setBody] = useState(''), [busy, setBusy] = useState(false), [d, setD] = useState<Record<string, number>>({});
-  const q = useData(() => Promise.all([get<Thread | null>(db.from('threads').select(THREAD).eq('id', id).maybeSingle()), get<(Note & { useful: number })[]>(db.from('replies').select(`id,body,useful,created_at,author:profiles!author(${WHO})`).eq('thread', id).order('created_at').limit(500))]), [id]);
+  const { me, brandName } = useApp();
+  const q = useData(() => Promise.all([get<Thread | null>(db.from('threads').select(THREAD).eq('id', id).maybeSingle()), get<Reply[]>(db.from('replies').select(`id,parent,body,votes,created_at,author:profiles!author(${WHO})`).eq('thread', id).order('votes', { ascending: false }).order('created_at').limit(500))]), [id]);
   if (!q.data) return <Wait error={q.error} />;
-  const [t, notes] = q.data, team = me?.role === 'equipe', blocked = list('blocks'); if (!t) return <Missing what="Ce sujet" />;
-  const send = async (e: FormEvent) => { e.preventDefault(); if (busy || !gate('Créez un compte pour répondre') || !body.trim()) return; setBusy(true); if (await attempt(() => get(db.from('replies').insert({ thread: id, body: body.trim() })))) { setBody(''); await q.load(); setD({}); } setBusy(false); };
-  return <article className="wrap page thread">
-    <A className="back" href={`/salons/${t.brand}`}><Icon n="left" />Salon {brandName(t.brand)}</A>
-    <h1>{t.title}</h1><By who={t.author}>{ago(t.created_at)}</By><p className="body big">{t.body}</p>
-    <p className="tools">{me?.id === t.author.id || team ? <Remove what="Supprimer le sujet" run={async () => { await get(db.from('threads').delete().eq('id', id)); go(`/salons/${t.brand}`); }} /> : <Report kind="threads" id={id} />}</p>
+  const [t, notes] = q.data; if (!t) return <Missing what="Ce sujet" />;
+  return <div className="wrap page thread">
+    <A className="back" href={`/salons/${t.brand}`}><Icon n="left" />{brandName(t.brand)}</A>
+    <article className="topic solo"><Vote kind="thread_votes" id={t.id} n={t.votes} /><div>
+      <By who={t.author}>{ago(t.created_at)}</By><h1>{fr(t.title)}</h1>{t.photo && <img className="shot" src={photoUrl(t.photo)} alt={`Photo de @${t.author.handle}`} width={t.w!} height={t.h!} />}{t.body && <p className="body big">{t.body}</p>}
+      <p className="tools"><Share path={`/sujet/${id}`}>Partager</Share>{me?.id === t.author.id || me?.role === 'equipe' ? <Remove what="Supprimer le sujet" run={async () => { await get(db.from('threads').delete().eq('id', id)); if (t.photo) await db.storage.from('photos').remove([t.photo]); go(`/salons/${t.brand}`); }} /> : <Report kind="threads" id={id} />}</p></div></article>
+    <Write thread={id} done={q.load} />
     <h2>{notes.length ? plural(notes.length, 'réponse') : 'Soyez la première réponse'}</h2>
-    <ul className="notes">{notes.filter((n) => !blocked.includes(n.author.id)).map((n) => <li key={n.id}><By who={n.author}>{ago(n.created_at)}</By><p className="body">{n.body}</p><p className="tools"><button type="button" className="text" aria-pressed={has('useful', n.id)} onClick={async () => { if (gate('Créez un compte pour remercier ce membre')) { const x = await toggle('useful', n.id); setD((o) => ({ ...o, [n.id]: (o[n.id] ?? 0) + x })); } }}>Utile{n.useful + (d[n.id] ?? 0) > 0 && ` (${n.useful + (d[n.id] ?? 0)})`}</button>{me?.id === n.author.id || team ? <Remove run={async () => { await get(db.from('replies').delete().eq('id', n.id)); await q.load(); }} /> : <Report kind="replies" id={n.id} />}</p></li>)}</ul>
-    <form className="write" onSubmit={send}><textarea id="r-body" aria-label="Votre réponse" rows={4} maxLength={5000} value={body} placeholder="Votre réponse" onChange={(e) => setBody(e.target.value)} onFocus={(e) => { if (!me) { e.target.blur(); gate('Créez un compte pour répondre'); } }} /><button className="btn" disabled={busy}>Répondre</button></form>
-  </article>;
+    <ul className="notes">{tree(notes).map((n) => <Branch key={n.id} n={n} thread={id} load={q.load} />)}</ul>
+  </div>;
 }
