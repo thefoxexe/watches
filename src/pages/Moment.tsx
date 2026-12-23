@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent, type PointerEvent } from 'react';
 import { Camera, Crop, justNow, native, takePhoto, type Shot } from '../camera';
 import { A, go, useApp, useData } from '../lib/app';
 import { WHO, db, get, type Watch, type Who } from '../lib/db';
 import { ago } from '../lib/util';
+import { calm, launch } from '../motion';
 import { Avatar, Icon, Remove, Report } from '../ui';
 
 /** « What are you wearing? » : prise sur le moment, jamais importée, visible 24 heures. */
@@ -34,36 +35,47 @@ async function sweep(id: string) {
 }
 
 let fresh: File | null = null; // la photo prise depuis le fil, en route vers la page de publication
-export function Moments() {
-  const { me, gate, toast } = useApp(), q = useMoments(), [at, setAt] = useState(-1), [, again] = useState(0), all = q.data ?? [], mine = all.find((g) => g[0].author.id === me?.id), others = all.filter((g) => g !== mine), seen = read(), shoot = async () => { if (!gate('Créez un compte pour montrer ce que vous portez')) return; if (native()) { const f = await takePhoto(); if (!f) return; if (!justNow(f)) return toast(LATE); fresh = f; } go('/now'); };
+export function Moments({ fresh: turn = 0 }: { fresh?: number }) {
+  const { me, gate, toast } = useApp(), q = useMoments(), [at, setAt] = useState(-1), [from, setFrom] = useState<Point>(), [, again] = useState(0), all = q.data ?? [], mine = all.find((g) => g[0].author.id === me?.id), others = all.filter((g) => g !== mine), seen = read(), shoot = async () => { if (!gate('Créez un compte pour montrer ce que vous portez')) return; if (native()) { const f = await takePhoto(); if (!f) return; if (!justNow(f)) return toast(LATE); fresh = f; } go('/now'); };
   useEffect(() => { if (me) sweep(me.id).catch(() => {}); }, [me?.id]);
+  useEffect(() => { if (turn) q.load(); }, [turn]); // eslint-disable-line
+  const open = (e: MouseEvent<HTMLElement>, g: Moment[]) => { setFrom(middle(e.currentTarget.querySelector('.halo')!)); setAt(all.indexOf(g)); };
   const ring = (g: Moment[]) => g.some((x) => !seen.includes(x.id));
   return <section className="now" aria-label={SAY}>
     <ul>
-      <li className="self">{mine ? <button type="button" onClick={() => setAt(all.indexOf(mine))} aria-label="Voir la vôtre"><span className="halo" data-new={ring(mine)}><img src={mine.at(-1)!.url} alt="" /></span>Vous</button> : <button type="button" onClick={shoot} aria-label="Prendre la vôtre"><span className="halo empty-halo">{me ? <Avatar who={me} size={66} /> : <Icon n="camera" />}</span>Vous</button>}<button type="button" className="plus" onClick={shoot} aria-label={SAY}><Icon n="plus" /></button></li>
-      {others.map((g) => <li key={g[0].author.id}><button type="button" onClick={() => setAt(all.indexOf(g))}><span className="halo" data-new={ring(g)}><img src={g.at(-1)!.url} alt="" /></span>@{g[0].author.handle}</button></li>)}
+      <li className="self">{mine ? <button type="button" onClick={(e) => open(e, mine)} aria-label="Voir la vôtre"><span className="halo" data-new={ring(mine)}><img src={mine.at(-1)!.url} alt="" /></span>Vous</button> : <button type="button" onClick={shoot} aria-label="Prendre la vôtre"><span className="halo empty-halo">{me ? <Avatar who={me} size={66} /> : <Icon n="camera" />}</span>Vous</button>}<button type="button" className="plus" onClick={shoot} aria-label={SAY}><Icon n="plus" /></button></li>
+      {others.map((g) => <li key={g[0].author.id}><button type="button" onClick={(e) => open(e, g)}><span className="halo" data-new={ring(g)}><img src={g.at(-1)!.url} alt="" /></span>@{g[0].author.handle}</button></li>)}
       {q.data && others.length < 3 && <li className="ask-now"><button type="button" onClick={shoot}><b>{SAY}</b><span>Votre montre, en direct. Pas d’import, 24 heures.</span></button></li>}
     </ul>
-    {at >= 0 && all[at] && <Viewer all={all} start={at} close={() => { setAt(-1); again((n) => n + 1); }} changed={q.load} />}
+    {at >= 0 && all[at] && <Viewer all={all} start={at} from={from} close={() => { setAt(-1); again((n) => n + 1); }} changed={q.load} />}
   </section>;
 }
 
-/** Plein écran : on touche à droite ou à gauche, on garde le doigt pour arrêter. */
-export function Viewer({ all, start, close, changed }: { all: Moment[][]; start: number; close: () => void; changed: () => Promise<unknown> }) {
+type Point = [number, number];
+export const middle = (e: Element): Point => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+/** Plein écran, ouvert depuis le rond touché : à droite ou à gauche pour avancer, doigt posé pour arrêter, vers le bas pour fermer. */
+export function Viewer({ all, start, from, close, changed }: { all: Moment[][]; start: number; from?: Point; close: () => void; changed: () => Promise<unknown> }) {
   const { me, brandName } = useApp(), dlg = useRef<HTMLDialogElement>(null), firstNew = (g: Moment[]) => { const s = read(), i = g.findIndex((x) => !s.includes(x.id)); return i < 0 ? 0 : i; };
-  const [pos, setPos] = useState(() => [start, firstNew(all[start])]), [hold, setHold] = useState(false), [ready, setReady] = useState(false), down = useRef(0), g = all[pos[0]], x = g?.[Math.min(pos[1], g.length - 1)];
+  const [pos, setPos] = useState(() => [start, firstNew(all[start])]), [hold, setHold] = useState(false), [ready, setReady] = useState(false), down = useRef(0), dir = useRef(0), p0 = useRef<Point>([0, 0]), drag = useRef<Point>([0, 0]), g = all[pos[0]], x = g?.[Math.min(pos[1], g.length - 1)];
   useEffect(() => { dlg.current?.showModal(); dlg.current?.focus(); }, []);
   useEffect(() => { if (x) saw(x.id); setReady(false); setHold(false); }, [x?.id]);
   if (!x) return null;
-  const step = (d: number) => { const [i, j] = pos; if (g[j + d]) setPos([i, j + d]); else if (all[i + d]) setPos([i + d, d > 0 ? firstNew(all[i + d]) : all[i + d].length - 1]); else if (d > 0) dlg.current?.close(); };
-  const tap = (d: number) => ({ onPointerDown: () => { down.current = Date.now(); setHold(true); }, onPointerUp: () => setHold(false), onPointerLeave: () => setHold(false), onPointerCancel: () => setHold(false), onContextMenu: (e: React.MouseEvent) => e.preventDefault(), onClick: () => { if (Date.now() - down.current < 350 || !down.current) step(d); down.current = 0; } });
-  return <dialog ref={dlg} tabIndex={-1} className="viewer" aria-label={`${SAY} @${x.author.handle}`} onClose={(e) => e.target === e.currentTarget && close()} onKeyDown={(e) => { if (e.target instanceof HTMLTextAreaElement) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); }}>
-    <div className="frame"><img key={x.id} src={x.url} alt={`Montre de @${x.author.handle}${x.brand ? `, ${brandName(x.brand)} ${x.model}` : ''}`} onLoad={() => setReady(true)} onError={() => setReady(true)} draggable={false} />
+  const quit = () => { const d = dlg.current; if (!d || 'bye' in d.dataset) return; d.dataset.bye = ''; setTimeout(() => d.close(), calm() ? 0 : 300); };
+  const step = (d: number) => { const [i, j] = pos; if (g[j + d]) setPos([i, j + d]); else hop(d, d > 0 ? undefined : -1); };
+  const hop = (d: number, last?: number) => { const i = pos[0] + d, to = all[i]; if (to) { dir.current = d; setPos([i, last ? to.length - 1 : firstNew(to)]); } else if (d > 0) quit(); };
+  const slide = (e: PointerEvent<HTMLElement>, on: boolean) => { const f = e.currentTarget.closest<HTMLElement>('.frame')!, y = on ? Math.max(0, drag.current[1]) : 0; f.style.transition = on ? 'none' : 'transform .35s var(--out), border-radius .35s'; f.style.transform = y ? `translateY(${y}px) scale(${1 - y / 1600})` : ''; f.style.borderRadius = y ? '18px' : ''; };
+  const tap = (d: number) => ({
+    onPointerDown: (e: PointerEvent<HTMLElement>) => { down.current = Date.now(); p0.current = [e.clientX, e.clientY]; drag.current = [0, 0]; setHold(true); },
+    onPointerMove: (e: PointerEvent<HTMLElement>) => { if (!hold || e.pointerType === 'mouse') return; const [x, y] = drag.current = [e.clientX - p0.current[0], e.clientY - p0.current[1]]; if (y > 10 && y > Math.abs(x)) slide(e, true); },
+    onPointerUp: (e: PointerEvent<HTMLElement>) => { const [x, y] = drag.current; setHold(false); if (Math.max(Math.abs(x), Math.abs(y)) < 12) return; down.current = 1; if (y > 110 && y > Math.abs(x)) return quit(); slide(e, false); if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y)) hop(x < 0 ? 1 : -1); },
+    onPointerLeave: () => setHold(false), onPointerCancel: (e: PointerEvent<HTMLElement>) => { setHold(false); slide(e, false); }, onContextMenu: (e: MouseEvent) => e.preventDefault(), onClick: () => { if (Date.now() - down.current < 350 || !down.current) step(d); down.current = 0; } });
+  return <dialog ref={dlg} tabIndex={-1} className="viewer" aria-label={`${SAY} @${x.author.handle}`} style={from && { '--ox': `${from[0]}px`, '--oy': `${from[1]}px` } as CSSProperties} onCancel={(e) => { if (e.target === e.currentTarget) { e.preventDefault(); quit(); } }} onClose={(e) => e.target === e.currentTarget && close()} onKeyDown={(e) => { if (e.target instanceof HTMLTextAreaElement) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); }}>
+    <div className="frame" key={x.author.id} data-dir={dir.current}><img key={x.id} style={{ animationPlayState: hold || !ready ? 'paused' : 'running' }} src={x.url} alt={`Montre de @${x.author.handle}${x.brand ? `, ${brandName(x.brand)} ${x.model}` : ''}`} onLoad={() => setReady(true)} onError={() => setReady(true)} draggable={false} />
       <button type="button" className="tap" aria-label="Précédente" {...tap(-1)} /><button type="button" className="tap next" aria-label="Suivante" {...tap(1)} />
       <div className="over-v"><p className="bars" aria-hidden="true">{g.map((m, i) => <i key={m.id} data-past={i < pos[1]}>{i === pos[1] && <b key={x.id} style={{ animationPlayState: hold || !ready ? 'paused' : 'running' }} onAnimationEnd={() => step(1)} />}</i>)}</p>
-        <div className="between"><A className="by" href={`/m/${x.author.handle}`}><Avatar who={x.author} size={36} /><span><b>@{x.author.handle}</b><small>{ago(x.created_at)}</small></span></A><button type="button" className="shut-v" onClick={() => dlg.current?.close()} aria-label="Fermer"><Icon n="x" /></button></div></div>
+        <div className="between"><A className="by" href={`/m/${x.author.handle}`}><Avatar who={x.author} size={36} /><span><b>@{x.author.handle}</b><small>{ago(x.created_at)}</small></span></A><button type="button" className="shut-v" onClick={quit} aria-label="Fermer"><Icon n="x" /></button></div></div>
       <div className="under-v">{x.brand && <A href={`/salons/${x.brand}`}><b>{brandName(x.brand)}</b> {x.model}</A>}{x.line && <p>{x.line}</p>}
-        <p className="tools" onClickCapture={() => setHold(true)}>{(x.author.id === me?.id || me?.team) && <Remove run={async () => { const r = await box().remove([x.photo]); if (r.error) throw new Error('La photo n’a pas pu être effacée.'); await get(db.from('moments').delete().eq('id', x.id)); await changed(); dlg.current?.close(); }} />}{x.author.id !== me?.id && <Report kind="moments" id={x.id} path={`/m/${x.author.handle}`} />}</p></div>
+        <p className="tools" onClickCapture={() => setHold(true)}>{(x.author.id === me?.id || me?.team) && <Remove run={async () => { const r = await box().remove([x.photo]); if (r.error) throw new Error('La photo n’a pas pu être effacée.'); await get(db.from('moments').delete().eq('id', x.id)); await changed(); quit(); }} />}{x.author.id !== me?.id && <Report kind="moments" id={x.id} path={`/m/${x.author.handle}`} />}</p></div>
     </div></dialog>;
 }
 
@@ -77,10 +89,10 @@ export function MomentPage() {
   const keep = (s: Shot) => setShot({ ...s, url: URL.createObjectURL(s.blob) });
   const send = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault(); if (!shot || busy) return; setBusy(true); const f = new FormData(e.currentTarget), w = mine.find((x) => x.id === f.get('watch')), photo = `${me!.id}/${crypto.randomUUID()}.jpg`;
-    if (await attempt(async () => {
+    if (await launch({ img: shot.url, ticks: 24, wait: 'Un instant…', ok: 'En ligne pour 24 heures.', sub: w ? `${brandName(w.brand)} ${w.model}` : undefined }, () => attempt(async () => {
       const up = await box().upload(photo, shot.blob, { contentType: 'image/jpeg' }); if (up.error) throw new Error('La photo n’a pas pu être envoyée. Réessayez.');
       try { await get(db.from('moments').insert({ photo, w: shot.w, h: shot.h, line: String(f.get('line') ?? '').trim(), ...(w ? { brand: w.brand, model: w.model } : {}) })); } catch (err) { await box().remove([photo]); throw err; }
-    })) { toast('C’est en ligne pour 24 heures.'); go('/', true); }
+    }))) go('/', true);
     setBusy(false);
   };
   return <div className="wrap page narrow moment"><h1>{SAY}</h1>

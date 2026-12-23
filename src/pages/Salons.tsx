@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { A, go, useApp, useData, useHead } from '../lib/app';
 import { POST, THREAD, WHO, db, get, photoUrl, type Brand, type Post, type Reply, type Thread } from '../lib/db';
 import { ago, fr, heat, plural, shrink, slugify, tree, type Node } from '../lib/util';
+import { nav } from '../lib/nav';
+import { Ink, calm } from '../motion';
 import { BrandSelect, By, Count, Feed, Follow, Icon, Missing, Remove, Report, Share, Vote, Wait } from '../ui';
 
 /** Un sujet dans la liste : votes à gauche, contenu à droite. */
@@ -31,7 +33,7 @@ function Topics({ slug, title }: { slug?: string; title?: ReactNode }) {
   };
   const rows = (t.data ?? []).filter((x) => !blocked.includes(x.author.id)).sort((a, b) => (sort === 'hot' ? heat(b) - heat(a) : Date.parse(b.created_at) - Date.parse(a.created_at)));
   return <section className="topics">{title}
-    <div className="head"><div className="tabs" role="group" aria-label="Trier">{([['hot', 'Populaires'], ['new', 'Récents']] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)}>{l}</button>)}</div><button type="button" className="btn" onClick={open}><Icon n="plus" />Ouvrir un sujet</button></div>
+    <div className="head"><div className="tabs" role="group" aria-label="Trier">{([['hot', 'Populaires'], ['new', 'Récents']] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)}>{l}</button>)}<Ink /></div><button type="button" className="btn" onClick={open}><Icon n="plus" />Ouvrir un sujet</button></div>
     {!t.data ? <Wait error={t.error} /> : rows.length ? rows.map((x) => <Topic key={x.id} t={x} brand={!slug} />) : <div className="empty"><h2>Personne n’a encore pris la parole</h2><p>Une question, un avis, une trouvaille : le premier sujet est pour vous.</p></div>}
     <dialog ref={dlg} className="compose" aria-labelledby="new-t"><form onSubmit={send}><h2 id="new-t">Nouveau sujet</h2>
       <label>Où en parler ?<BrandSelect salons value={slug} /><small>Votre marque n’est pas dans la liste ? Prenez « Autres marques ».</small></label>
@@ -67,35 +69,37 @@ export function Salon({ slug }: { slug: string }) {
   if (!brands.length) return <Wait />; if (!b) return <Missing what="Ce salon" />;
   return <>
     <header className="wrap house"><A className="back" href="/salons"><Icon n="left" />Discussions</A><div className="between"><h1>{b.name}</h1><Follow kind="brand_follows" id={slug} onChange={(n) => setD((x) => x + n)} /></div><p><Count n={b.threads} one="sujet" /><Count n={b.posts} one="photo" /><Count n={b.followers + d} one="abonné" /></p></header>
-    {b.salon && <div className="filter" role="group" aria-label="Contenu du salon">{([['sujets', 'Discussions'], ['photos', 'Photos']] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>}
+    {b.salon && <div className="filter" role="group" aria-label="Contenu du salon">{([['sujets', 'Discussions'], ['photos', 'Photos']] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => { nav.back = false; setTab(k); }}>{l}</button>)}<Ink /></div>}
     <div className="wrap end-page">{show === 'sujets' ? <Topics slug={slug} /> : <Feed even k={slug} empty={<><h2>Pas encore de photo {b.name}</h2><p>La vôtre peut être la première.</p><A className="btn" href="/publier">Publier</A></>} query={(before, n) => { let q = db.from('posts').select(POST).eq('brand', slug).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}</div>
   </>;
 }
-function Write({ thread, parent, done, focus }: { thread: string; parent?: string; done: () => Promise<unknown>; focus?: boolean }) {
+function Write({ thread, parent, done, focus }: { thread: string; parent?: string; done: (id: string) => Promise<unknown>; focus?: boolean }) {
   const { me, gate, attempt } = useApp(), [body, setBody] = useState(''), [busy, setBusy] = useState(false);
-  const send = async (e: FormEvent) => { e.preventDefault(); if (busy || !gate('Créez un compte pour répondre') || !body.trim()) return; setBusy(true); if (await attempt(() => get(db.from('replies').insert({ thread, body: body.trim(), ...(parent ? { parent } : {}) })))) { setBody(''); await done(); } setBusy(false); };
+  const send = async (e: FormEvent) => { e.preventDefault(); if (busy || !gate('Créez un compte pour répondre') || !body.trim()) return; setBusy(true); let id = ''; if (await attempt(async () => { id = (await get<{ id: string }>(db.from('replies').insert({ thread, body: body.trim(), ...(parent ? { parent } : {}) }).select('id').single())).id; })) { setBody(''); await done(id); } setBusy(false); };
   return <form className="write" onSubmit={send}><textarea id={parent ? undefined : 'r-body'} autoFocus={focus} aria-label="Votre réponse" rows={parent ? 2 : 3} maxLength={5000} value={body} placeholder="Votre réponse" onChange={(e) => setBody(e.target.value)} onFocus={(e) => { if (!me) { e.target.blur(); gate('Créez un compte pour répondre'); } }} /><button className="btn" disabled={busy}>Répondre</button></form>;
 }
-function Branch({ n, thread, load, deep = 0 }: { n: Node<Reply>; thread: string; load: () => Promise<unknown>; deep?: number }) {
-  const { me, gate, list } = useApp(), [open, setOpen] = useState(false), hidden = list('blocks').includes(n.author.id);
-  return <li className="branch"><By who={n.author} size={30}>{ago(n.created_at)}</By>{hidden ? <p className="mut">Réponse d’un membre masqué.</p> : <p className="body">{n.body}</p>}
+function Branch({ n, thread, load, born, deep = 0 }: { n: Node<Reply>; thread: string; load: (id?: string) => Promise<unknown>; born: string; deep?: number }) {
+  const { me, gate, list } = useApp(), [open, setOpen] = useState(false), hidden = list('blocks').includes(n.author.id), row = useRef<HTMLLIElement>(null);
+  useEffect(() => { if (n.id === born) row.current?.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }); }, [born, n.id]); // la réponse qu'on vient d'écrire
+  return <li ref={row} className="branch" data-born={n.id === born}><By who={n.author} size={30}>{ago(n.created_at)}</By>{hidden ? <p className="mut">Réponse d’un membre masqué.</p> : <p className="body">{n.body}</p>}
     <div className="tools"><Vote kind="reply_votes" id={n.id} n={n.votes} /><button type="button" className="text" onClick={() => gate('Créez un compte pour répondre') && setOpen(!open)}>Répondre</button>{me?.id === n.author.id || me?.team ? <Remove run={async () => { await get(db.from('replies').delete().eq('id', n.id)); await load(); }} /> : <Report kind="replies" id={n.id} />}</div>
-    {open && <Write focus thread={thread} parent={n.id} done={async () => { setOpen(false); await load(); }} />}
-    {!!n.kids.length && <ul data-flat={deep > 3}>{n.kids.map((k) => <Branch key={k.id} n={k} thread={thread} load={load} deep={deep + 1} />)}</ul>}</li>;
+    {open && <Write focus thread={thread} parent={n.id} done={async (id) => { setOpen(false); await load(id); }} />}
+    {!!n.kids.length && <ul data-flat={deep > 3}>{n.kids.map((k) => <Branch key={k.id} n={k} thread={thread} load={load} born={born} deep={deep + 1} />)}</ul>}</li>;
 }
 export function ThreadPage({ id }: { id: string }) {
-  const { me, brandName } = useApp();
+  const { me, brandName } = useApp(), born = useRef('');
   const q = useData(() => Promise.all([get<Thread | null>(db.from('threads').select(THREAD).eq('id', id).maybeSingle()), get<Reply[]>(db.from('replies').select(`id,parent,body,votes,created_at,author:profiles!author(${WHO})`).eq('thread', id).order('votes', { ascending: false }).order('created_at').limit(500))]), [id]);
   const topic = q.data?.[0]; useHead(topic ? `${topic.title} | ${brandName(topic.brand)} | 10-10` : undefined, topic?.body.slice(0, 155) || undefined);
   if (!q.data) return <Wait error={q.error} />;
+  const load = (x = '') => { born.current = x; return q.load(); };
   const [t, notes] = q.data; if (!t) return <Missing what="Ce sujet" />;
   return <div className="wrap page thread">
     <A className="back" href={`/salons/${t.brand}`}><Icon n="left" />{brandName(t.brand)}</A>
     <article className="topic solo"><Vote kind="thread_votes" id={t.id} n={t.votes} /><div>
       <By who={t.author}>{ago(t.created_at)}</By><h1>{fr(t.title)}</h1>{t.photo && <img className="shot" src={photoUrl(t.photo)} alt={`Photo de @${t.author.handle}`} width={t.w!} height={t.h!} />}{t.body && <p className="body big">{t.body}</p>}
       <p className="tools"><Share path={`/sujet/${id}`}>Partager</Share>{me?.id === t.author.id || me?.team ? <Remove what="Supprimer le sujet" run={async () => { await get(db.from('threads').delete().eq('id', id)); if (t.photo) await db.storage.from('photos').remove([t.photo]); go(`/salons/${t.brand}`); }} /> : <Report kind="threads" id={id} />}</p></div></article>
-    <Write thread={id} done={q.load} />
+    <Write thread={id} done={load} />
     <h2>{notes.length ? plural(notes.length, 'réponse') : 'Soyez la première réponse'}</h2>
-    <ul className="notes">{tree(notes).map((n) => <Branch key={n.id} n={n} thread={id} load={q.load} />)}</ul>
+    <ul className="notes">{tree(notes).map((n) => <Branch key={n.id} n={n} thread={id} load={load} born={born.current} />)}</ul>
   </div>;
 }

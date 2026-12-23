@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { A, go, useApp, useData } from '../lib/app';
 import { POST, THREAD, db, get, type Post, type Thread, type Who, WHO } from '../lib/db';
 import { fr, plural } from '../lib/util';
+import { nav } from '../lib/nav';
+import { Ink, usePull } from '../motion';
 import { Avatar, Feed, Follow } from '../ui';
 import { Models } from './Model';
 import { Moments } from './Moment';
@@ -10,7 +12,9 @@ type Tab = 'tout' | 'suivi';
 let kept: Tab = 'tout'; // on retrouve son filtre en revenant d'un profil
 export function Home() {
   const { me, gate, list } = useApp(), [tab, setTab] = useState<Tab>(kept), shown = me ? tab : 'tout', none = !list('follows').length && !list('brand_follows').length;
-  const pick = (k: Tab) => { if (k === 'suivi' && !gate('Créez un compte pour vous abonner à des membres')) return; kept = k; setTab(k); scrollTo(0, 0); };
+  const pick = (k: Tab) => { if (k === 'suivi' && !gate('Créez un compte pour vous abonner à des membres')) return; nav.back = false; kept = k; setTab(k); scrollTo(0, 0); };
+  const [fresh, setFresh] = useState(0), again = useCallback(() => setFresh((n) => n + 1), []), pull = usePull(again);
+  useEffect(() => { addEventListener('encore', again); return () => removeEventListener('encore', again); }, [again]);
   const followed = async (before: string | null, n: number) => {
     const rows = await get<{ post: string; reposter: string | null; at: string }[]>(db.rpc('my_feed', { before, n }));
     if (!rows.length) return [];
@@ -20,9 +24,9 @@ export function Home() {
   };
   return <>
     <h1 className="skip">10-10, le réseau des passionnés d’horlogerie</h1>
-    <div className="filter home" role="group" aria-label="Choisir le fil">{([['tout', 'Tout le monde'], ['suivi', 'Abonnements']] as [Tab, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={shown === k} onClick={() => pick(k)}>{l}</button>)}</div>
-    <div className="insta"><div><Moments />{shown === 'suivi' ? <Feed big key="s" k={`s${none}`} query={followed} empty={<Suggest />} />
-      : <Feed big key="t" k="t" empty={<First />} query={(before, n) => { let q = db.from('posts').select(POST).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}</div><Side /></div>
+    <div className="filter home" role="group" aria-label="Choisir le fil">{([['tout', 'Tout le monde'], ['suivi', 'Abonnements']] as [Tab, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={shown === k} onClick={() => pick(k)}>{l}</button>)}<Ink /></div>
+    {pull.hint}<div className="insta" ref={pull.body}><div><Moments fresh={fresh} />{shown === 'suivi' ? <Feed big fresh={fresh} key="s" k={`s${none}`} query={followed} empty={<Suggest />} />
+      : <Feed big fresh={fresh} key="t" k="t" empty={<First />} query={(before, n) => { let q = db.from('posts').select(POST).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}</div><Side /></div>
   </>;
 }
 /** À droite du fil : soi, des membres et des salons à suivre, les discussions du moment. */
@@ -57,7 +61,7 @@ export function Search() {
   ])), [s]);
   const [people, threads] = r.data ?? [[], []];
   return <div className="wrap page">
-    <form className="find" role="search" onSubmit={(e) => { e.preventDefault(); setTerm(q); history.replaceState(null, '', '/explorer?q=' + encodeURIComponent(q)); }}><input id="q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Une référence, un modèle, un surnom, un membre" aria-label="Rechercher" /><button className="btn">Chercher</button></form>
+    <form className="find" role="search" onSubmit={(e) => { e.preventDefault(); setTerm(q); history.replaceState(history.state, '', '/explorer?q=' + encodeURIComponent(q)); }}><input id="q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Une référence, un modèle, un surnom, un membre" aria-label="Rechercher" /><button className="btn">Chercher</button></form>
     {s.length >= 2 && <>
       <Models q={s} />
       {!!hit.length && <><h2>Marques</h2><nav className="chips">{hit.map((b) => <A key={b.slug} href={`/salons/${b.slug}`}>{b.name}</A>)}</nav></>}
@@ -67,7 +71,7 @@ export function Search() {
       <Feed k={s} empty={<p>Aucune photo pour « {s} ».</p>} query={(before, n) => { let x = db.from('posts').select(POST).or([`model.ilike."${like}"`, `caption.ilike."${like}"`, hit.length && `brand.in.(${hit.map((b) => b.slug)})`].filter(Boolean).join(',')).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} />
     </>}
     {s.length < 2 && <>
-      <div className="head"><nav className="chips" aria-label="Marques"><A href="/journal">Le Journal</A>{[...brands].filter((b) => b.posts).sort((a, b) => b.posts - a.posts).slice(0, 12).map((b) => <A key={b.slug} href={`/salons/${b.slug}`}>{b.name}</A>)}</nav><div className="tabs" role="group" aria-label="Trier">{([['new', 'Récentes'], ['top', 'Les plus aimées']] as [typeof sort, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)}>{l}</button>)}</div></div>
+      <div className="head"><nav className="chips" aria-label="Marques"><A href="/journal">Le Journal</A>{[...brands].filter((b) => b.posts).sort((a, b) => b.posts - a.posts).slice(0, 12).map((b) => <A key={b.slug} href={`/salons/${b.slug}`}>{b.name}</A>)}</nav><div className="tabs" role="group" aria-label="Trier">{([['new', 'Récentes'], ['top', 'Les plus aimées']] as [typeof sort, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => { nav.back = false; setSort(k); }}>{l}</button>)}<Ink /></div></div>
       <Feed key={sort} k={sort} empty={<p>Aucune photo pour l’instant.</p>} query={async (before, n) => { let x = db.from('posts').select(POST); if (sort === 'top') { if (before) return []; return get<Post[]>(x.order('likes', { ascending: false }).order('created_at', { ascending: false }).limit(80)); } if (before) x = x.lt('created_at', before); return get<Post[]>(x.order('created_at', { ascending: false }).limit(n)); }} />
     </>}
   </div>;

@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { A, useApp, useData, useHead } from '../lib/app';
 import { POST, WHO, db, get, photoUrl, type Post, type Profile, type Watch, type Who } from '../lib/db';
+import { nav } from '../lib/nav';
 import { ago } from '../lib/util';
+import { Ink, Roll } from '../motion';
 import { Avatar, By, Feed, Follow, Icon, Missing, Remove, Report, Share, Wait } from '../ui';
 import { SAY as WEAR, Viewer, useMoments } from './Moment';
 import { Dial, useWatchForm } from './Watch';
@@ -15,7 +17,7 @@ export function Member({ handle }: { handle: string }) {
   if (!q.data) return <Wait error={q.error} />;
   const { p, watches } = q.data; if (!p) return <Missing what="Ce membre" />;
   const mine = me?.id === p.id, blocked = has('blocks', p.id), hidden = p.closed && !mine, TABS: [Tab, string, 'grid' | 'watch' | 'repost' | 'save'][] = [['photos', 'Publications', 'grid'], ['collection', 'Collection', 'watch'], ['reposts', 'Reposts', 'repost'], ...(mine ? [['saves', 'Enregistrées', 'save'] as [Tab, string, 'save']] : [])];
-  const people = (k: 'followers' | 'following') => { if (gate('Créez un compte pour voir les abonnés')) setPpl(k); }, few = (n: number, l: string) => <><b>{n.toLocaleString('fr-CH')}</b> {n > 1 ? l + 's' : l}</>;
+  const people = (k: 'followers' | 'following') => { if (gate('Créez un compte pour voir les abonnés')) setPpl(k); }, few = (n: number, l: string) => <><b><Roll n={n} /></b> {n > 1 ? l + 's' : l}</>;
   const flip = () => attempt(async () => { await get(db.from('profiles').update({ closed: !p.closed }).eq('id', p.id)); await Promise.all([q.load(), reloadMe()]); }, p.closed ? 'Votre collection est publique.' : 'Votre collection est privée.');
   const kept = (rows: { post: Post }[]) => rows.map((x) => x.post);
   return <div className="me">
@@ -24,7 +26,7 @@ export function Member({ handle }: { handle: string }) {
       <p className="nums"><span>{few(p.posts, 'publication')}</span><button type="button" onClick={() => people('followers')}>{few(Math.max(0, p.followers + d), 'abonné')}</button><button type="button" onClick={() => people('following')}>{few(p.following, 'abonnement')}</button></p>
       <div className="bio">{p.city && <p className="at">{p.city}</p>}{p.bio && <p className="body">{p.bio}</p>}</div></header>
     {!blocked && (mine || watches.length > 0) && <ul className="reel" aria-label="Collection">{mine && <li><button type="button" onClick={form.open}><span className="disc add"><Icon n="plus" /></span>Ajouter</button></li>}{watches.map((w) => <li key={w.id}><A href={`/montre/${w.id}`}><span className="disc">{w.photos[0] ? <img src={photoUrl(w.photos[0].p)} alt="" loading="lazy" /> : <i>{brandName(w.brand)[0]}</i>}</span>{w.model}</A></li>)}</ul>}
-    <div className="filter icons" role="group" aria-label="Contenu du profil">{TABS.map(([k, l, i]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)}><Icon n={i} /><span>{l}</span></button>)}</div>
+    <div className="filter icons" role="group" aria-label="Contenu du profil">{TABS.map(([k, l, i]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => { nav.back = false; setTab(k); }}><Icon n={i} /><span>{l}</span></button>)}<Ink /></div>
     {blocked ? <div className="empty shut"><p>Vous avez masqué ce membre.</p></div>
     : tab === 'collection' ? (hidden ? <div className="empty shut"><span className="disc"><Icon n="lock" /></span><h2>Collection privée</h2><p>@{p.handle} garde sa collection pour soi.</p></div> : watches.length ? <>{mine && <p className="only"><Icon n={p.closed ? 'lock' : 'user'} />{p.closed ? 'Personne d’autre ne voit votre collection.' : 'Tout le monde voit votre collection.'} <button type="button" onClick={flip}>{p.closed ? 'La rendre publique' : 'La rendre privée'}</button></p>}<ul className="box">{watches.map((w) => <li key={w.id}><A href={`/montre/${w.id}`}><Dial w={w} /><b>{brandName(w.brand)}</b><span>{w.model}</span><small>{[w.year, w.ref].filter(Boolean).join(', ')}</small></A></li>)}</ul></> : <div className="empty shut"><span className="disc"><Icon n="watch" /></span><h2>{mine ? 'Votre collection' : 'Pas encore de montre'}</h2>{mine && <><p>Une fiche par montre : photos, année, référence, histoire.</p><button type="button" className="btn" onClick={form.open}>Ajouter une montre</button></>}</div>)
     : tab === 'saves' && mine ? <Feed even key="s" k="saves" empty={<p>Rien d’enregistré. Le marque-page sous une photo la range ici, à l’abri des regards.</p>} query={async (b) => (b ? [] : kept(await get(db.from('saves').select(`post:posts!post(${POST})`).order('created_at', { ascending: false }).limit(200))))} />

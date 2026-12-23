@@ -1,10 +1,12 @@
-import { Component, StrictMode, Suspense, lazy, type ReactNode } from 'react';
+import { Component, StrictMode, Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource/libre-caslon-display';
 import '@fontsource-variable/hanken-grotesk';
 import './styles.css';
 import { A, AppProvider, go, useApp, useHead, usePath } from './lib/app';
 import { configured } from './lib/db';
+import { startNav } from './lib/nav';
+import { Ink } from './motion';
 import { Avatar, Icon, Missing, Wait } from './ui';
 import { Account, Charter, Settings } from './pages/Account';
 import { Home, Search } from './pages/Feed';
@@ -19,7 +21,7 @@ import { WatchPage } from './pages/Watch';
 
 const Journal = lazy(() => import('./pages/Journal'));
 const UUID = /^[0-9a-f-]{36}$/;
-const TITLES: Record<string, string> = { marketplace: 'Marketplace', explorer: 'Explorer les photos de montres', publier: 'Publier', now: 'What are you wearing?', activite: 'Activité', compte: 'Compte', charte: 'Charte', moderation: 'À valider' }; // les autres pages se nomment elles-mêmes
+const TITLES: Record<string, string> = { explorer: 'Explorer les photos de montres', publier: 'Publier', now: 'What are you wearing?', activite: 'Activité', compte: 'Compte', charte: 'Charte', moderation: 'À valider' }; // les autres pages se nomment elles-mêmes
 function Page() {
   const [, a = '', b = '', c = ''] = usePath().split('/'), { me, ready } = useApp();
   useHead(a ? TITLES[a] && `${TITLES[a]} | 10-10` : '10-10, le réseau social des passionnés de montres', a ? undefined : 'Publiez vos montres, ajoutez votre collection, retrouvez les membres qui ont la même et discutez marque par marque. Gratuit, de Citizen à Patek Philippe.');
@@ -46,7 +48,10 @@ function Page() {
     default: return <Missing />;
   }
 }
+/** Deux fois par jour, il est 10 h 10. */
+const tenTen = () => { const d = new Date(); return d.getHours() % 12 === 10 && d.getMinutes() === 10; };
 function Shell() {
+  const [ten, setTen] = useState(tenTen); useEffect(() => { const t = setInterval(() => setTen(tenTen()), 5000); return () => clearInterval(t); }, []);
   const path = usePath(), { me, ready, gate, unseen } = useApp(), cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? ('page' as const) : undefined;
   const publish = () => (!ready || gate('Créez un compte pour publier vos photos')) && go('/publier');
   const mine = me ? `/m/${me.handle}` : '/compte';
@@ -55,12 +60,12 @@ function Shell() {
   return <>
     <a className="skip" href="#main">Aller au contenu</a>
     <header className="rail">
-      <A className="brand" href="/" aria-label="10-10, accueil"><img src="/marque/aiguilles.webp" width={62} height={25} alt="" /></A>
-      <nav aria-label="Navigation principale">{NAV.map(tabOf)}<button type="button" onClick={publish}><Icon n="plus" />Publier</button></nav>
+      <A className="brand" href="/" data-ten={ten} title={ten ? 'Il est 10 h 10.' : undefined} aria-label="10-10, accueil"><img src="/marque/aiguilles.webp" width={62} height={25} alt="" /></A>
+      <nav aria-label="Navigation principale">{NAV.map(tabOf)}<button type="button" onClick={publish}><Icon n="plus" />Publier</button><Ink /></nav>
       <div className="end">{me ? <><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? `Activité, ${unseen} nouvelles` : 'Activité'}><Icon n="bell" /><span>Activité</span>{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label="Mon profil" aria-current={cur(mine)}><Avatar who={me} size={34} /></A></> : ready && <A className="in" href="/compte"><Icon n="user" /><span>Connexion</span></A>}</div>
     </header>
     <main id="main" tabIndex={-1}><Page /></main>
-    <nav className="bar" aria-label="Navigation mobile">{NAV.slice(0, 2).map(tabOf)}<button type="button" onClick={publish}><Icon n="plus" />Publier</button>{NAV.slice(2).map(tabOf)}<A href={mine} aria-current={cur(mine)}>{me ? <Avatar who={me} size={24} /> : <Icon n="user" />}{me ? 'Profil' : 'Compte'}</A></nav>
+    <nav className="bar" aria-label="Navigation mobile">{NAV.slice(0, 2).map(tabOf)}<button type="button" onClick={publish}><Icon n="plus" />Publier</button>{NAV.slice(2).map(tabOf)}<A href={mine} aria-current={cur(mine)}>{me ? <Avatar who={me} size={24} /> : <Icon n="user" />}{me ? 'Profil' : 'Compte'}</A><Ink /></nav>
   </>;
 }
 class Guard extends Component<{ children: ReactNode }, { bad: boolean }> {
@@ -68,4 +73,5 @@ class Guard extends Component<{ children: ReactNode }, { bad: boolean }> {
   static getDerivedStateFromError() { return { bad: true }; }
   render() { return this.state.bad ? <div className="empty page"><h1>La page s’est arrêtée</h1><p>Rechargez-la, vos publications ne sont pas perdues.</p><button className="btn" onClick={() => location.reload()}>Recharger</button></div> : this.props.children; }
 }
+startNav();
 createRoot(document.getElementById('root')!).render(<StrictMode><Guard><AppProvider><Shell /></AppProvider></Guard></StrictMode>);

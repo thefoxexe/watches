@@ -3,14 +3,15 @@ import { useApp } from './lib/app';
 import { db, photoUrl, type Slide } from './lib/db';
 import { shrink } from './lib/util';
 import { Camera, Crop, native, takePhoto, type Shot } from './camera';
+import { soft } from './motion';
 import { Icon } from './ui';
 
 /** Une ou plusieurs photos : on glisse du doigt, ou on clique sur les flèches. */
-export function Slides({ list, label, shape, first, src = photoUrl, onAt, children }: { onAt?: (i: number) => void;  list: Slide[]; label: string; shape?: number; first?: boolean; src?: (p: string) => string; children?: ReactNode }) {
+export function Slides({ hero, list, label, shape, first, src = photoUrl, onAt, children }: { hero?: string; onAt?: (i: number) => void; list: Slide[]; label: string; shape?: number; first?: boolean; src?: (p: string) => string; children?: ReactNode }) {
   const [at, setAt] = useState(0), box = useRef<HTMLDivElement>(null), n = list.length, i = Math.min(at, n - 1);
   const to = (e: MouseEvent, k: number) => { e.preventDefault(); e.stopPropagation(); box.current?.scrollTo({ left: k * box.current.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   return <div className="slides" data-many={n > 1} role={n > 1 ? 'group' : undefined} aria-label={n > 1 ? `${label}, ${n} photos` : undefined}>
-    <div ref={box} className="track" onScroll={(e) => { const k = Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth); setAt(k); onAt?.(k); }}>{list.map((x, k) => <img key={x.p} src={src(x.p)} alt={k ? `${label}, photo ${k + 1}` : label} width={x.w} height={x.h} style={shape ? { aspectRatio: `1 / ${shape}` } : undefined} loading={first && !k ? 'eager' : 'lazy'} decoding="async" draggable={false} />)}</div>
+    <div ref={box} className="track" onScroll={(e) => { const k = Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth); setAt(k); onAt?.(k); }}>{list.map((x, k) => <img key={x.p} {...soft} data-hero={k === i ? hero : undefined} src={src(x.p)} alt={k ? `${label}, photo ${k + 1}` : label} width={x.w} height={x.h} style={shape ? { aspectRatio: `1 / ${shape}` } : undefined} loading={first && !k ? 'eager' : 'lazy'} decoding="async" draggable={false} />)}</div>
     {n > 1 && <><span className="nth" aria-hidden="true">{i + 1}/{n}</span>
       {i > 0 && <button type="button" className="step" data-to="prev" aria-label="Photo précédente" onClick={(e) => to(e, i - 1)}><Icon n="left" /></button>}
       {i < n - 1 && <button type="button" className="step" data-to="next" aria-label="Photo suivante" onClick={(e) => to(e, i + 1)}><Icon n="right" /></button>}

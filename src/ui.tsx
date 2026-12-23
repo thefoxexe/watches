@@ -1,7 +1,10 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ChangeEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ChangeEvent, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { A, useApp, type Ballot, useHead } from './lib/app';
 import { db, get, photoUrl, slides, type Post, type Who } from './lib/db';
+import { feedOf, keepFeed } from './lib/keep';
+import { nav } from './lib/nav';
 import { ago, columns, plural, ratio } from './lib/util';
+import { Burst, Heart, Roll, buzz, soft, useHit, usePinch } from './motion';
 import { Slides } from './pics';
 
 const PATHS = {
@@ -11,7 +14,7 @@ const PATHS = {
   save: 'M6 3.500h12v17l-6-4.500-6 4.500z', plus: 'M12 4v16M4 12h16', x: 'M5 5l14 14M19 5L5 19', home: 'M4 10.500 12 4l8 6.500V20h-5.500v-6h-5v6H4z',
   bell: 'M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500h4',
   find: 'M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13Zm5-1.500L20.500 20.500', bag: 'M5 8h14l1 12.500H4zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500', grid: 'M4 4h16v16H4zM4 9.330h16M4 14.670h16M9.330 4v16M14.670 4v16', stack: 'M8.500 8.500H20V20H8.500zM15.500 8.500V4H4v11.500h4.500', lock: 'M5.500 10.500h13V20h-13zM8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500', watch: 'M12 17.500a5.500 5.500 0 1 0 0-11 5.500 5.500 0 0 0 0 11ZM12 9.500V12l1.700 1.200M9 6.800 9.700 3h4.600l.7 3.800M9 17.200l.7 3.800h4.600l.7-3.800', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7.500 8.500c.5-4 3.500-6 7.500-6s7 2 7.500 6',
-  up: 'M12 4.500 20 13h-4.500v6.500h-7V13H4z', down: 'M12 19.500 4 11h4.500V4.500h7V11H20z', left: 'M15 4.500 7.500 12l7.500 7.500', right: 'M9 4.500l7.500 7.500L9 19.500', repost: 'M7 7.500h10.500a2 2 0 0 1 2 2V13M17 16.500H6.500a2 2 0 0 1-2-2V11M9.500 4.500l-3 3 3 3M14.500 13.500l3 3-3 3', link: 'M10 14a4 4 0 0 0 5.700 0l3.500-3.500a4 4 0 0 0-5.700-5.700L12 6.300M14 10a4 4 0 0 0-5.700 0l-3.500 3.500a4 4 0 0 0 5.700 5.700L12 17.700',
+  check: 'M4.5 12.5l5 5L19.5 7', up: 'M12 4.500 20 13h-4.500v6.500h-7V13H4z', down: 'M12 19.500 4 11h4.500V4.500h7V11H20z', left: 'M15 4.500 7.500 12l7.500 7.500', right: 'M9 4.500l7.500 7.500L9 19.500', repost: 'M7 7.500h10.500a2 2 0 0 1 2 2V13M17 16.500H6.500a2 2 0 0 1-2-2V11M9.500 4.500l-3 3 3 3M14.500 13.500l3 3-3 3', link: 'M10 14a4 4 0 0 0 5.700 0l3.500-3.500a4 4 0 0 0-5.700-5.700L12 6.300M14 10a4 4 0 0 0-5.700 0l-3.500 3.500a4 4 0 0 0 5.700 5.700L12 17.700',
 };
 export function Icon({ n, fill }: { n: keyof typeof PATHS; fill?: boolean }) {
   return <svg className="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill={fill ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.250" strokeLinecap="round" strokeLinejoin="round"><path d={PATHS[n]} /></svg>;
@@ -25,37 +28,41 @@ export const alt = (p: Post, brand: string) => `${brand} ${p.model}, photo de @$
 
 /** Aimer ou reposter : le compteur affiché suit la bascule sans attendre le serveur. */
 function Tally({ kind, post, label, why, icon }: { kind: 'likes' | 'reposts'; post: Post; label: string; why: string; icon: 'heart' | 'repost' }) {
-  const { has, toggle, gate } = useApp(), on = has(kind, post.id), [start] = useState({ on, n: post[kind] }), n = Math.max(0, start.n + (on === start.on ? 0 : on ? 1 : -1));
-  return <button type="button" className="act" data-k={kind} aria-pressed={on} aria-label={`${label}, ${n}`} onClick={() => gate(why) && toggle(kind, post.id)}><Icon n={icon} fill={on && kind === 'likes'} />{n || null}</button>;
+  const { has, toggle, gate } = useApp(), on = has(kind, post.id), [start] = useState({ on, n: post[kind] }), n = Math.max(0, start.n + (on === start.on ? 0 : on ? 1 : -1)), hit = useHit(on);
+  return <button type="button" className="act" data-k={kind} data-hit={hit > 0 && on} aria-pressed={on} aria-label={`${label}, ${n}`} onClick={() => gate(why) && toggle(kind, post.id)}><span className="ico" key={hit}><Icon n={icon} fill={on && kind === 'likes'} />{hit > 0 && on && kind === 'likes' && <Burst />}</span>{n > 0 && <Roll n={n} />}</button>;
 }
 export function Acts({ p, onComment }: { p: Post; onComment?: () => void }) {
   const { ready, me } = useApp();
   return <div className="acts" key={`${ready}${me?.id}${p.likes}${p.reposts}`}>
     <Tally kind="likes" post={p} label="J’aime" why="Créez un compte pour aimer cette photo" icon="heart" />
-    {onComment ? <button type="button" className="act" onClick={onComment} aria-label={`Commenter, ${p.comments}`}><Icon n="chat" />{p.comments || null}</button> : <A className="act" href={`/photo/${p.id}`} aria-label={`Commentaires, ${p.comments}`}><Icon n="chat" />{p.comments || null}</A>}
+    {onComment ? <button type="button" className="act" onClick={onComment} aria-label={`Commenter, ${p.comments}`}><Icon n="chat" />{p.comments > 0 && <Roll n={p.comments} />}</button> : <A className="act" href={`/photo/${p.id}`} aria-label={`Commentaires, ${p.comments}`}><Icon n="chat" />{p.comments > 0 && <Roll n={p.comments} />}</A>}
     <Tally kind="reposts" post={p} label="Reposter" why="Créez un compte pour reposter cette photo" icon="repost" />
     <Share path={`/photo/${p.id}`} />
     <Save id={p.id} />
   </div>;
 }
-/** Double appui : aimer. */
+/** Double appui : aimer, là où le doigt s'est posé. Chaque appui de plus fait partir un cœur de plus, sans jamais retirer le premier. */
 export function useDouble(id: string) {
-  const { me, has, toggle } = useApp(), [pop, setPop] = useState(0), last = useRef(0);
-  return { pop: pop > 0 && <span key={pop} className="pop" aria-hidden="true"><Icon n="heart" fill /></span>, onClick: () => { const now = Date.now(), twice = now - last.current < 320; last.current = twice ? 0 : now; if (!twice || !me) return; setPop((n) => n + 1); if (!has('likes', id)) toggle('likes', id); } };
+  const { me, has, toggle, gate } = useApp(), [pops, setPops] = useState<{ k: number; x: number; y: number; r: number }[]>([]), last = useRef(0);
+  const onClick = (e: MouseEvent<HTMLElement>) => {
+    const now = Date.now(), twice = now - last.current < 340; last.current = now; if (!twice || (e.target as HTMLElement).closest('button')) return; if (!gate('Créez un compte pour aimer cette photo') || !me) { last.current = 0; return; }
+    const b = e.currentTarget.getBoundingClientRect(); buzz(16); setPops((l) => [...l.slice(-5), { k: now, x: e.clientX - b.left, y: e.clientY - b.top, r: Math.round(Math.random() * 28 - 14) }]); if (!has('likes', id)) toggle('likes', id);
+  };
+  return { onClick, pop: pops.map((p) => <span key={p.k} className="pop" aria-hidden="true" style={{ left: p.x, top: p.y, '--r': `${p.r}deg` } as CSSProperties} onAnimationEnd={(e) => e.target === e.currentTarget && setPops((l) => l.filter((x) => x.k !== p.k))}><Heart /><Burst /></span>) };
 }
 /** Une publication dans le fil : qui, la photo entière, les boutons, la légende, et de quoi commenter sans changer de page. */
 export function Full({ p, first }: { p: Post; first?: boolean }) {
-  const { me, brandName, attempt } = useApp(), { pop, onClick } = useDouble(p.id), brand = brandName(p.brand), [said, setSaid] = useState<string[]>([]), [body, setBody] = useState(''), [busy, setBusy] = useState(false), n = p.comments + said.length;
+  const { me, brandName, attempt } = useApp(), { pop, onClick } = useDouble(p.id), brand = brandName(p.brand), [said, setSaid] = useState<string[]>([]), [body, setBody] = useState(''), [busy, setBusy] = useState(false), n = p.comments + said.length, box = usePinch<HTMLElement>();
   const send = async (e: FormEvent) => { e.preventDefault(); const t = body.trim(); if (!t || busy) return; setBusy(true); if (await attempt(() => get(db.from('comments').insert({ post: p.id, body: t })))) { setSaid([...said, t]); setBody(''); } setBusy(false); };
   return (
     <article className="full">
       {p.by && <A className="via" href={`/m/${p.by.handle}`}><Icon n="repost" />Reposté par @{p.by.handle}</A>}
       <header><A className="by" href={`/m/${p.author.handle}`}><Avatar who={p.author} size={42} /><span><b>@{p.author.handle}</b><small>{ago(p.created_at)}</small></span></A><Follow slim kind="follows" id={p.author.id} /></header>
-      <figure onClick={onClick}><Slides list={slides(p)} label={alt(p, brand)} shape={Math.min(1.25, ratio(p))} first={first} />{pop}</figure>
+      <figure ref={box} onClick={onClick}><Slides hero={p.id} list={slides(p)} label={alt(p, brand)} shape={Math.min(1.25, ratio(p))} first={first} />{pop}</figure>
       <Acts p={{ ...p, comments: n }} />
       <div className="cap"><h2><A href={`/salons/${p.brand}`}>{brand}</A> <A href={`/photo/${p.id}`}>{p.model}</A></h2>{p.caption && <p className="body"><A href={`/m/${p.author.handle}`}><b>@{p.author.handle}</b></A> {p.caption}</p>}
         {n > 0 && <A className="all" href={`/photo/${p.id}`}>{n > 1 ? `Voir les ${n} commentaires` : 'Voir le commentaire'}</A>}
-        {said.map((t, i) => <p key={i} className="body"><b>@{me?.handle}</b> {t}</p>)}
+        {said.map((t, i) => <p key={i} className="body born"><b>@{me?.handle}</b> {t}</p>)}
         {me && <form className="say" onSubmit={send}><Avatar who={me} size={28} /><input value={body} maxLength={1000} onChange={(e) => setBody(e.target.value)} placeholder="Ajouter un commentaire" aria-label="Ajouter un commentaire" />{body.trim() && <button disabled={busy}>Publier</button>}</form>}</div>
     </article>
   );
@@ -68,17 +75,17 @@ export function Share({ path, children }: { path: string; children?: ReactNode }
 /** Voter pour ou contre, avec le score entre les deux. */
 export function Vote(p: { kind: Ballot; id: string; n: number }) { const { ready, me } = useApp(); return <Arrows key={`${ready}${me?.id}${p.n}`} {...p} />; }
 function Arrows({ kind, id, n }: { kind: Ballot; id: string; n: number }) {
-  const { vote, cast, gate } = useApp(), v = vote(kind, id), [start] = useState(v), score = n - start + v, go = (x: 1 | -1) => gate('Créez un compte pour voter') && cast(kind, id, x);
-  return <div className="vote" data-v={v} role="group" aria-label="Voter"><button type="button" aria-label="Pour" aria-pressed={v === 1} onClick={() => go(1)}><Icon n="up" /></button><b aria-label={plural(score, 'point')}>{score}</b><button type="button" aria-label="Contre" aria-pressed={v === -1} onClick={() => go(-1)}><Icon n="down" /></button></div>;
+  const { vote, cast, gate } = useApp(), v = vote(kind, id), [start] = useState(v), score = n - start + v, go = (x: 1 | -1) => { if (!gate('Créez un compte pour voter')) return; if (v !== x) buzz(); setHit(x); cast(kind, id, x); }, [hit, setHit] = useState(0);
+  return <div className="vote" data-v={v} data-hit={hit === v ? v : 0} role="group" aria-label="Voter"><button type="button" aria-label="Pour" aria-pressed={v === 1} onClick={() => go(1)}><Icon n="up" /></button><b aria-label={plural(score, 'point')}><Roll n={score} /></b><button type="button" aria-label="Contre" aria-pressed={v === -1} onClick={() => go(-1)}><Icon n="down" /></button></div>;
 }
 export function Save({ id }: { id: string }) {
-  const { has, toggle, gate } = useApp(), on = has('saves', id);
-  return <button type="button" className="act" aria-pressed={on} aria-label="Enregistrer" onClick={() => gate('Créez un compte pour garder cette photo') && toggle('saves', id)}><Icon n="save" fill={on} /></button>;
+  const { has, toggle, gate } = useApp(), on = has('saves', id), hit = useHit(on);
+  return <button type="button" className="act" data-k="saves" data-hit={hit > 0 && on} aria-pressed={on} aria-label="Enregistrer" onClick={() => gate('Créez un compte pour garder cette photo') && toggle('saves', id)}><Icon n="save" fill={on} /></button>;
 }
 export function Follow({ kind, id, onChange, slim }: { slim?: boolean; kind: 'follows' | 'brand_follows'; id: string; onChange?: (n: number) => void }) {
-  const { me, has, toggle, gate } = useApp(), on = has(kind, id);
+  const { me, has, toggle, gate } = useApp(), on = has(kind, id), hit = useHit(on);
   if (me?.id === id) return null;
-  return <button type="button" className={slim ? 'sub' : on ? 'btn line' : 'btn'} aria-pressed={on} onClick={async () => { if (gate(kind === 'follows' ? 'Créez un compte pour vous abonner à ce membre' : 'Créez un compte pour vous abonner à ce salon')) onChange?.(await toggle(kind, id)); }}>{on ? 'Abonné' : 'S’abonner'}</button>;
+  return <button type="button" className={slim ? 'sub' : on ? 'btn line' : 'btn'} aria-pressed={on} data-hit={hit > 0 && on} onClick={async () => { if (!gate(kind === 'follows' ? 'Créez un compte pour vous abonner à ce membre' : 'Créez un compte pour vous abonner à ce salon')) return; const n = await toggle(kind, id); onChange?.(n); }}>{on ? 'Abonné' : 'S’abonner'}{hit > 0 && on && <i key={hit} className="shine" />}</button>;
 }
 export function Report({ kind, id, path }: { kind: string; id: string; path?: string }) {
   const { gate, attempt } = useApp(), ref = useRef<HTMLDialogElement>(null);
@@ -103,19 +110,23 @@ export function Remove({ what = 'Supprimer', run }: { what?: string; run: () => 
 /** Une publication en vignette, dans une mosaïque. */
 export function Card({ p }: { p: Post }) {
   const { brandName } = useApp(), brand = brandName(p.brand);
-  return <article className="card"><A href={`/photo/${p.id}`}><img src={photoUrl(p.photo)} alt={alt(p, brand)} style={{ aspectRatio: `1 / ${ratio(p)}` }} loading="lazy" decoding="async" />{p.more.length > 0 && <span className="many"><Icon n="stack" /></span>}<span className="over"><span><b>{brand} {p.model}</b>@{p.author.handle}</span><span><Icon n="heart" fill />{p.likes}<Icon n="chat" fill />{p.comments}</span></span></A></article>;
+  return <article className="card"><A href={`/photo/${p.id}`}><img {...soft} data-hero={p.id} src={photoUrl(p.photo)} alt={alt(p, brand)} style={{ aspectRatio: `1 / ${ratio(p)}` }} loading="lazy" decoding="async" />{p.more.length > 0 && <span className="many"><Icon n="stack" /></span>}<span className="over"><span><b>{brand} {p.model}</b>@{p.author.handle}</span><span><Icon n="heart" fill />{p.likes}<Icon n="chat" fill />{p.comments}</span></span></A></article>;
 }
 const PAGE = 24;
 /** Mosaïque qui se prolonge quand on descend. « query » rend une page de photos plus anciennes que la date donnée. */
-export function Feed({ query, k, empty, big, even }: { even?: boolean; query: (before: string | null, n: number) => Promise<Post[]>; k: string; empty: ReactNode; big?: boolean }) {
-  const [posts, setPosts] = useState<Post[]>([]), [state, setState] = useState<'load' | 'more' | 'end' | 'error'>('load'), [n, setN] = useState(1);
+export function Feed({ query, k, empty, big, even, fresh = 0 }: { fresh?: number; even?: boolean; query: (before: string | null, n: number) => Promise<Post[]>; k: string; empty: ReactNode; big?: boolean }) {
+  const at = () => location.pathname + location.search + '#' + k, [kept] = useState(() => (nav.back ? feedOf(at()) : undefined)), held = useRef(kept ? k : undefined), was = useRef(k);
+  const [posts, setPosts] = useState<Post[]>(kept?.posts ?? []), [state, setState] = useState<'load' | 'more' | 'end' | 'error'>(kept?.state ?? 'load'), [n, setN] = useState(1);
   const box = useRef<HTMLDivElement>(null), end = useRef<HTMLDivElement>(null), run = useRef(0), { list } = useApp();
   const more = async (from: Post[], id: number) => {
     setState('load');
     try { const r = await query(from.at(-1)?.at ?? from.at(-1)?.created_at ?? null, PAGE); if (id !== run.current) return; const seen = new Set(from.map((p) => p.id)); setPosts([...from, ...r.filter((p) => !seen.has(p.id))]); setState(r.length < PAGE ? 'end' : 'more'); }
     catch { if (id === run.current) setState('error'); }
   };
-  useEffect(() => { const id = ++run.current; setPosts([]); more([], id); return () => { run.current++; }; }, [k]); // eslint-disable-line
+  useEffect(() => { // une nouvelle liste repart de zéro ; un fil actualisé garde ses photos à l'écran en attendant
+    const id = ++run.current, stop = () => { run.current++; }; if (held.current === k && !fresh) return stop; held.current = undefined; if (was.current !== k) { was.current = k; setPosts([]); } more([], id); return stop;
+  }, [k, fresh]); // eslint-disable-line
+  useEffect(() => { if (state === 'more' || state === 'end') keepFeed(at(), posts, state); }, [posts, state]); // eslint-disable-line
   useEffect(() => { const o = new ResizeObserver(([e]) => { const w = e.contentRect.width; setN(big ? 1 : even ? 3 : w < 700 ? 2 : w < 1250 ? 3 : 4); }); o.observe(box.current!); return () => o.disconnect(); }, []);
   useEffect(() => { if (state !== 'more') return; const o = new IntersectionObserver(([e]) => e.isIntersecting && more(posts, run.current), { rootMargin: '800px' }); o.observe(end.current!); return () => o.disconnect(); }, [state, posts]); // eslint-disable-line
   const blocked = list('blocks').join(), cols = useMemo(() => { const l = posts.filter((p) => !blocked.includes(p.author.id)); return even ? [l] : columns(l, n); }, [posts, n, blocked, even]);

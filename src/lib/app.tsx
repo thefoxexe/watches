@@ -1,11 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type AnchorHTMLAttributes, type ReactNode } from 'react';
+import { Launch } from '../motion';
 import { configured, db, explain, get, type Brand, type Profile } from './db';
+import { clear, nudge } from './keep';
+import { go } from './nav';
 
-/* Navigation : vraies adresses, partageables. */
-export function go(path: string, replace = false) {
-  history[replace ? 'replaceState' : 'pushState'](null, '', path);
-  dispatchEvent(new Event('popstate')); scrollTo(0, 0);
-}
+export { go };
 declare const __SITE__: string;
 /** Titre, description et adresse officielle de la page. Sans titre : rien (les données arrivent). */
 export function useHead(title?: string, text?: string, hide = false) {
@@ -19,7 +18,7 @@ export function useHead(title?: string, text?: string, hide = false) {
 }
 export function usePath() {
   const [p, set] = useState(location.pathname);
-  useEffect(() => { const f = () => set(location.pathname); addEventListener('popstate', f); return () => removeEventListener('popstate', f); }, []);
+  useEffect(() => { const f = () => set(location.pathname); addEventListener('voie', f); return () => removeEventListener('voie', f); }, []);
   return p;
 }
 export function A({ href = '/', onClick, ...p }: AnchorHTMLAttributes<HTMLAnchorElement>) {
@@ -80,7 +79,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const id = s?.user.id ?? null;
       if (ev === 'PASSWORD_RECOVERY') setTimeout(() => go('/compte/mot-de-passe'));
       if (id === uid.current && ev !== 'INITIAL_SESSION') return;
-      uid.current = id; if (id) setReady(false); setTimeout(() => loadUser(id)); // hors du verrou d'authentification
+      uid.current = id; clear(); if (id) setReady(false); setTimeout(() => loadUser(id)); // hors du verrou d'authentification
     });
     return () => data.subscription.unsubscribe();
   }, [loadUser, reloadBrands]);
@@ -110,11 +109,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     /** Bascule immédiatement à l'écran, puis enregistre ; revient en arrière si l'envoi échoue. Rend +1, -1 ou 0. */
     toggle: async (k, id) => {
       const lock = k + id; if (busy.current.has(lock)) return 0; busy.current.add(lock);
-      const on = mine[k].has(id), flip = (add: boolean) => setMine((m) => { const s = new Set(m[k]); if (add) s.add(id); else s.delete(id); return { ...m, [k]: s }; });
-      flip(!on);
+      const on = mine[k].has(id), flip = (add: boolean) => setMine((m) => { const s = new Set(m[k]); if (add) s.add(id); else s.delete(id); return { ...m, [k]: s }; }), step = (add: boolean) => { flip(add); nudge(id, k, add ? 1 : -1); };
+      step(!on);
       const { error } = on ? await db.from(k).delete().eq('member', me!.id).eq(KEY[k], id) : await db.from(k).insert({ [KEY[k]]: id } as never);
       busy.current.delete(lock);
-      if (error && error.code !== '23505') { flip(on); setMsg(explain(error)); return 0; }
+      if (error && error.code !== '23505') { step(on); setMsg(explain(error)); return 0; }
       return on ? -1 : 1;
     },
   };
@@ -122,6 +121,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     <C.Provider value={v}>
       {children}
       <div className="toast" role="status" data-on={!!msg}>{msg}</div>
+      <Launch />
       <dialog ref={dlg} className="gate" onClose={() => setWhy('')} aria-labelledby="gate-t">
         <h2 id="gate-t">{why}</h2>
         <p>Regarder est libre. Pour participer, il faut un compte : c’est gratuit et ça prend une minute.</p>

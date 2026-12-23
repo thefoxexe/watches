@@ -5,6 +5,7 @@ import { ago, plural } from '../lib/util';
 import { catalog } from '../lib/catalog';
 import { find, keyOf, made } from '../lib/watches';
 import { Census, Which, members, modelPath, same, type Sort } from '../models';
+import { launch } from '../motion';
 import { Picker, Slides, sendPics, usePics } from '../pics';
 import { By, Feed, Icon, Missing, Remove, Report, Share, Wait } from '../ui';
 
@@ -13,11 +14,12 @@ export function WatchForm({ w, start, done, close }: { w?: Watch; start?: Sort; 
   const { me, attempt, toast } = useApp(), s = usePics(w?.photos), [busy, setBusy] = useState(false);
   const save = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault(); if (busy || s.busy) return; const f = new FormData(e.currentTarget), v = (k: string) => String(f.get(k) ?? '').trim(); setBusy(true); const sort = { brand: v('brand'), model: v('model'), ref: v('ref') };
-    const ok = await attempt(() => sendPics(me!.id, s.pics, async (photos) => {
+    const show = !w && s.pics.length > 0, work = () => attempt(() => sendPics(me!.id, s.pics, async (photos) => {
       const row = { ...sort, year: Number(v('year')) || null, note: v('note'), photos };
       await get(w ? db.from('watches').update(row).eq('id', w.id) : db.from('watches').insert(row));
       const gone = (w?.photos ?? []).filter((x) => !photos.some((y) => y.p === x.p)).map((x) => x.p); if (gone.length) await db.storage.from('photos').remove(gone);
-    }), w ? 'Montre modifiée.' : 'Ajoutée à votre collection.');
+    }), w ? 'Montre modifiée.' : show ? undefined : 'Ajoutée à votre collection.');
+    const ok = show ? await launch({ img: s.pics[0].p, ticks: 60, wait: 'Un instant…', ok: 'Dans votre collection.', sub: sort.model }, work) : await work();
     if (ok) {
       await done(); close();
       if (!w) same(sort).then((l) => { const n = members(l).filter((x) => x.id !== me!.id).length; if (n) toast(`Ajoutée. ${plural(n, 'autre membre a', 'autres membres ont')} la même.`); }, () => {});
