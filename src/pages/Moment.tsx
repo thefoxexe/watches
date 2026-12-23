@@ -44,8 +44,8 @@ export function Moments({ fresh: turn = 0 }: { fresh?: number }) {
   return <section className="now" aria-label={SAY}>
     <ul>
       <li className="self">{mine ? <button type="button" onClick={(e) => open(e, mine)} aria-label="Voir la vôtre"><span className="halo" data-new={ring(mine)}><img src={mine.at(-1)!.url} alt="" /></span>Vous</button> : <button type="button" onClick={shoot} aria-label="Prendre la vôtre"><span className="halo empty-halo">{me ? <Avatar who={me} size={66} /> : <Icon n="camera" />}</span>Vous</button>}<button type="button" className="plus" onClick={shoot} aria-label={SAY}><Icon n="plus" /></button></li>
-      {others.map((g) => <li key={g[0].author.id}><button type="button" onClick={(e) => open(e, g)}><span className="halo" data-new={ring(g)}><img src={g.at(-1)!.url} alt="" /></span>@{g[0].author.handle}</button></li>)}
-      {q.data && others.length < 3 && <li className="ask-now"><button type="button" onClick={shoot}><b>{SAY}</b><span>Votre montre, en direct. Pas d’import, 24 heures.</span></button></li>}
+      {others.map((g) => <li key={g[0].author.id}><button type="button" onClick={(e) => open(e, g)}><span className="halo" data-new={ring(g)}><img src={g.at(-1)!.url} alt="" /></span><span className="nm">@{g[0].author.handle}</span></button></li>)}
+      {q.data && others.length < 3 && <li className="ask-now"><button type="button" onClick={shoot}><b>{SAY}</b><span>Votre montre, en direct, pour 24 heures.</span></button></li>}
     </ul>
     {at >= 0 && all[at] && <Viewer all={all} start={at} from={from} close={() => { setAt(-1); again((n) => n + 1); }} changed={q.load} />}
   </section>;
