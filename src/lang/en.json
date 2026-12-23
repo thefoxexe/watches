@@ -552,5 +552,10 @@
 "{0} photos au plus.": "{0} photos at most.",
 "photo de @{0}": "photo by @{0}",
 "Pour tout le reste, écrivez à": "For anything else, write to",
-"Pour lancer les discussions, 10-10 anime aussi quelques comptes. Ils ne vendent rien, et leurs photos libres de droits sont créditées.": "To get discussions going, 10-10 also runs a few accounts. They sell nothing, and their royalty-free photos are credited."
+"Pour lancer les discussions, 10-10 anime aussi quelques comptes. Ils ne vendent rien, et leurs photos libres de droits sont créditées.": "To get discussions going, 10-10 also runs a few accounts. They sell nothing, and their royalty-free photos are credited.",
+"Traduire": "Translate",
+"Traduction…": "Translating…",
+"Voir l’original": "See original",
+"Traduction impossible pour l’instant. Réessayez plus tard.": "Translation isn’t available right now. Try again later.",
+"Quand quelqu’un touche « Traduire », ce texte public passe par un service de traduction automatique, sans le nom de son auteur.": "When someone taps “Translate”, that public text goes through an automatic translation service, without its author’s name."
 }

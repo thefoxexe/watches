@@ -6,6 +6,7 @@ import { nav } from './lib/nav';
 import { ago, columns, plural, ratio } from './lib/util';
 import { Burst, Heart, Roll, buzz, soft, useHit, usePinch } from './motion';
 import { Slides } from './pics';
+import { foreign } from './lib/tongue';
 import { tr } from './lib/i18n';
 
 const PATHS = {
@@ -63,7 +64,7 @@ export function Full({ p, first }: { p: Post; first?: boolean }) {
       <header><A className="by" href={`/m/${p.author.handle}`}><Avatar who={p.author} size={42} /><span><b>@{p.author.handle}</b><small>{ago(p.created_at)}</small></span></A><Follow slim kind="follows" id={p.author.id} /></header>
       <figure ref={box} onClick={onClick}><Slides hero={p.id} list={slides(p)} label={alt(p, brand)} shape={Math.min(1.25, ratio(p))} first={first} />{pop}</figure>
       <Acts p={{ ...p, comments: n }} />
-      <div className="cap">{named(p) && <h2><A href={`/salons/${p.brand}`}>{brand}</A> <A href={`/photo/${p.id}`}>{p.model}</A></h2>}{p.caption && <p className="body"><A href={`/m/${p.author.handle}`}><b>@{p.author.handle}</b></A> {p.caption}</p>}
+      <div className="cap">{named(p) && <h2><A href={`/salons/${p.brand}`}>{brand}</A> <A href={`/photo/${p.id}`}>{p.model}</A></h2>}{p.caption && <Said kind="posts" id={p.id} field="caption" text={p.caption} before={<><A href={`/m/${p.author.handle}`}><b>@{p.author.handle}</b></A> </>} />}
         {n > 0 && <A className="all" href={`/photo/${p.id}`}>{n > 1 ? tr('Voir les {0} commentaires', n) : tr('Voir le commentaire')}</A>}
         {said.map((t, i) => <p key={i} className="body born"><b>@{me?.handle}</b> {t}</p>)}
         {me && <form className="say" onSubmit={send}><Avatar who={me} size={28} /><input value={body} maxLength={1000} onChange={(e) => setBody(e.target.value)} placeholder={tr('Ajouter un commentaire')} aria-label={tr('Ajouter un commentaire')} />{body.trim() && <button disabled={busy}>{tr('Publier')}</button>}</form>}</div>
@@ -155,3 +156,16 @@ export function BrandSelect({ value }: { value?: string }) {
   const brands = useApp().brands.filter((b) => b.salon), last = ['horlogerie', 'vintage', 'autres'];
   return <select id="f-brand" name="brand" required defaultValue={value ?? ''} key={brands.length}><option value="" disabled>{tr('Choisir…')}</option>{brands.filter((b) => !last.includes(b.slug)).map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}<optgroup label={tr('Hors marque')}>{brands.filter((b) => last.includes(b.slug)).map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}</optgroup></select>;
 }
+
+/** « Traduire » sous un texte écrit dans une autre langue, puis « Voir l'original ». */
+export function useSay<T extends Record<string, string>>(kind: 'threads' | 'replies' | 'comments' | 'posts', id: string, own: T) {
+  const { lang, toast } = useApp(), [got, setGot] = useState<{ to: string; t: T }>(), [on, setOn] = useState(false), [busy, setBusy] = useState(false), there = on && got?.to === lang;
+  const flip = async () => {
+    if (there) return setOn(false); if (got?.to === lang) return setOn(true); if (busy) return; setBusy(true);
+    try { const r = await fetch(`/api/traduire?kind=${kind}&id=${id}&to=${lang}`); if (!r.ok) throw 0; setGot({ to: lang, t: await r.json() }); setOn(true); } catch { toast(tr('Traduction impossible pour l’instant. Réessayez plus tard.')); } setBusy(false);
+  };
+  const text = there ? { ...own, ...got!.t } : own, all = Object.values(own).join(' ');
+  return { text, button: foreign(all, lang) && <button type="button" className="text say" aria-busy={busy} onClick={flip}>{busy ? tr('Traduction…') : there ? tr('Voir l’original') : tr('Traduire')}</button> };
+}
+/** Un texte de membre et son bouton, quand il n'y a pas d'autre rangée d'actions. */
+export const Said = ({ kind, id, field, text, before }: { kind: 'comments' | 'posts'; id: string; field: string; text: string; before?: ReactNode }) => { const s = useSay(kind, id, { [field]: text }); return <><p className="body">{before}{s.text[field]}</p>{s.button}</>; };

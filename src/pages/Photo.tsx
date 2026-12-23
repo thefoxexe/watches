@@ -4,7 +4,7 @@ import { POST, WHO, db, get, slides, type Note, type Post } from '../lib/db';
 import { forget, known } from '../lib/keep';
 import { ago, plural } from '../lib/util';
 import { Loupe, usePinch } from '../motion';
-import { Acts, By, Follow, Icon, Missing, Remove, Report, Wait, alt, named, useDouble } from '../ui';
+import { Acts, By, Follow, Icon, Missing, Remove, Report, Wait, alt, named, useDouble, Said } from '../ui';
 import { Slides } from '../pics';
 import { tr } from '../lib/i18n';
 
@@ -24,12 +24,12 @@ export function PhotoPage({ id }: { id: string }) {
         <div className="between"><By who={p.author}>{ago(p.created_at)}</By><Follow kind="follows" id={p.author.id} /></div>
         {named(p) ? <h1><A href={`/salons/${p.brand}`}>{brandName(p.brand)}</A> {p.model}</h1> : <h1 className="skip">{tr('Photo de @{0}', p.author.handle)}</h1>}
         {p.own && <A className="text inline" href={`/montre/${p.own.id}`}><Icon n="watch" />{tr('Voir la montre dans la collection de @{0}', p.author.handle)}</A>}
-        {p.caption && <p className="body">{p.caption}</p>}
+        {p.caption && <Said kind="posts" id={p.id} field="caption" text={p.caption} />}
         {p.credit && <p className="mut">{tr('Photo : {0}', p.credit)}</p>}
         <Acts p={p} onComment={() => (me ? document.getElementById('c-body')?.focus() : gate(tr('Créez un compte pour commenter')))} />
         <h2>{notes.length ? plural(notes.length, 'commentaire') : q.data ? tr('Aucun commentaire') : p.comments ? plural(p.comments, 'commentaire') : tr('Commentaires')}</h2>
         {q.error && <p className="mut" role="alert">{q.error}</p>}
-        <ul className="notes">{notes.filter((n) => !blocked.includes(n.author.id)).map((n) => <li key={n.id} data-born={n.id === born.current}><By who={n.author}>{ago(n.created_at)}</By><p className="body">{n.body}</p>{me?.id === n.author.id || team ? <Remove run={async () => { await get(db.from('comments').delete().eq('id', n.id)); await q.load(); }} /> : <Report kind="comments" id={n.id} />}</li>)}</ul>
+        <ul className="notes">{notes.filter((n) => !blocked.includes(n.author.id)).map((n) => <li key={n.id} data-born={n.id === born.current}><By who={n.author}>{ago(n.created_at)}</By><Said kind="comments" id={n.id} field="body" text={n.body} />{me?.id === n.author.id || team ? <Remove run={async () => { await get(db.from('comments').delete().eq('id', n.id)); await q.load(); }} /> : <Report kind="comments" id={n.id} />}</li>)}</ul>
         <form className="write" onSubmit={send}><textarea id="c-body" aria-label={tr('Votre commentaire')} value={body} maxLength={1000} rows={2} placeholder={notes.length ? tr('Votre commentaire') : tr('Lancez la conversation')} onChange={(e) => setBody(e.target.value)} onFocus={(e) => { if (!me) { e.target.blur(); gate(tr('Créez un compte pour commenter')); } }} /><button className="btn" disabled={sending}>{tr('Envoyer')}</button></form>
         <p className="tools">{me?.id === p.author.id || team ? <Remove what={tr('Supprimer la photo')} run={remove} /> : <Report kind="posts" id={id} />}</p>
       </div>
