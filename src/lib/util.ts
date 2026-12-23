@@ -1,14 +1,15 @@
+import { tr, word, locale } from './i18n';
 export const slugify = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const HANDLE = /^[a-z0-9][a-z0-9-]{1,18}[a-z0-9]$/;
-export const plural = (n: number, one: string, many = one + 's') => `${n.toLocaleString('fr-CH')} ${n < 2 ? one : many}`;
+export const plural = (n: number, one: string, many = one + 's') => `${n.toLocaleString(locale())} ${word(n, one, many)}`;
 
 export function ago(iso: string, now = Date.now()): string {
   const s = Math.max(0, (now - Date.parse(iso)) / 1000);
-  if (s < 60) return 'à l’instant';
-  if (s < 3600) return `il y a ${Math.floor(s / 60)} min`;
-  if (s < 86400) return `il y a ${Math.floor(s / 3600)} h`;
-  if (s < 604800) return `il y a ${Math.floor(s / 86400)} j`;
-  return new Date(iso).toLocaleDateString('fr-CH', { day: 'numeric', month: 'long', year: 'numeric' });
+  if (s < 60) return tr('à l’instant');
+  if (s < 3600) return tr('il y a {0} min', Math.floor(s / 60));
+  if (s < 86400) return tr('il y a {0} h', Math.floor(s / 3600));
+  if (s < 604800) return tr('il y a {0} j', Math.floor(s / 86400));
+  return new Date(iso).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' });
 }
 /** Chaleur d'un sujet : l'engagement compte de moins en moins à mesure qu'il vieillit. */
 export const heat = (t: { votes: number; replies: number; created_at: string }) => { const n = t.votes + t.replies; return Math.sign(n) * Math.log10(Math.max(1, Math.abs(n))) + Date.parse(t.created_at) / 45e6; };
@@ -30,13 +31,13 @@ export const ratio = (p: { w: number; h: number }) => Math.min(1.4, Math.max(0.6
 
 /** Réduit la photo et la réencode : plus légère, et sans la position GPS que les téléphones y inscrivent. */
 export async function shrink(file: Blob, max = 2048): Promise<{ blob: Blob; w: number; h: number }> {
-  const img = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => { throw new Error('Ce fichier n’est pas une photo lisible. Essayez un JPEG ou un PNG.'); });
-  if (Math.min(img.width, img.height) < 300) throw new Error('Cette photo est trop petite : il faut au moins 300 pixels de côté.');
+  const img = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => { throw new Error(tr('Ce fichier n’est pas une photo lisible. Essayez un JPEG ou un PNG.')); });
+  if (Math.min(img.width, img.height) < 300) throw new Error(tr('Cette photo est trop petite : il faut au moins 300 pixels de côté.'));
   const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
   c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
   const g = c.getContext('2d')!; g.imageSmoothingQuality = 'high'; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
   const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/jpeg', 0.9));
-  if (!blob) throw new Error('La photo n’a pas pu être préparée.');
+  if (!blob) throw new Error(tr('La photo n’a pas pu être préparée.'));
   return { blob, w: c.width, h: c.height };
 }
 

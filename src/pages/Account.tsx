@@ -1,8 +1,10 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { A, go, useApp } from '../lib/app';
 import { db, explain, get } from '../lib/db';
 import { HANDLE, shrink } from '../lib/util';
-import { Avatar } from '../ui';
+import { Alerts, Install, disable } from '../install';
+import { Avatar, Icon } from '../ui';
+import { LANGS, tr, type Lang } from '../lib/i18n';
 
 const back = () => location.origin + '/compte/mot-de-passe';
 export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' | 'mot-de-passe' }) {
@@ -14,49 +16,75 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
       const ok = (r: { error: { message: string; code?: string } | null }) => { if (r.error) throw new Error(explain(r.error)); };
       if (mode === 'connexion') { ok(await db.auth.signInWithPassword({ email, password })); go('/', true); }
       else if (mode === 'inscription') {
-        if (!HANDLE.test(handle)) throw new Error('Pseudo : 3 à 20 caractères, lettres sans accent, chiffres et tirets.');
-        if (!(await get<boolean>(db.rpc('handle_free', { h: handle })))) throw new Error('Ce pseudo est déjà pris.');
+        if (!HANDLE.test(handle)) throw new Error(tr('Pseudo : 3 à 20 caractères, lettres sans accent, chiffres et tirets.'));
+        if (!(await get<boolean>(db.rpc('handle_free', { h: handle })))) throw new Error(tr('Ce pseudo est déjà pris.'));
         const r = await db.auth.signUp({ email, password, options: { data: { handle, name: handle }, emailRedirectTo: location.origin } }); ok(r);
-        if (r.data.session) { toast('Bienvenue sur 10-10.'); go(`/m/${handle}`, true); } else setSent(`Un lien de confirmation vient de partir vers ${email}. Ouvrez-le pour activer votre compte.`);
-      } else if (mode === 'oubli') { ok(await db.auth.resetPasswordForEmail(email, { redirectTo: back() })); setSent(`Si un compte existe pour ${email}, un lien vient de partir pour choisir un nouveau mot de passe.`); }
-      else { ok(await db.auth.updateUser({ password })); toast('Mot de passe changé.'); go('/', true); }
+        if (r.data.session) { toast(tr('Bienvenue sur 10-10.')); go(`/m/${handle}`, true); } else setSent(tr('Un lien de confirmation vient de partir vers {0}. Ouvrez-le pour activer votre compte.', email));
+      } else if (mode === 'oubli') { ok(await db.auth.resetPasswordForEmail(email, { redirectTo: back() })); setSent(tr('Si un compte existe pour {0}, un lien vient de partir pour choisir un nouveau mot de passe.', email)); }
+      else { ok(await db.auth.updateUser({ password })); toast(tr('Mot de passe changé.')); go('/', true); }
     } catch (x) { setErr((x as Error).message); }
     setBusy(false);
   };
-  const T = { connexion: ['Bon retour', 'Se connecter'], inscription: ['Rejoindre 10-10', 'Créer mon compte'], oubli: ['Mot de passe oublié', 'Recevoir un lien'], 'mot-de-passe': ['Nouveau mot de passe', 'Enregistrer'] }[mode];
+  const T = { connexion: [tr('Bon retour'), tr('Se connecter')], inscription: [tr('Rejoindre 10-10'), tr('Créer mon compte')], oubli: [tr('Mot de passe oublié'), tr('Recevoir un lien')], 'mot-de-passe': [tr('Nouveau mot de passe'), tr('Enregistrer')] }[mode];
   return <div className="sign"><figure><img src="/photos/site/connexion.jpg" alt="" /></figure><div><img src="/marque/aiguilles.webp" width={104} height={42} alt="" />
-    {sent ? <><h1>Regardez vos e-mails</h1><p className="lead">{sent}</p><p className="mut">Rien reçu ? Vérifiez les courriers indésirables.</p></> : <form className="fields" onSubmit={submit} key={mode}>
+    {sent ? <><h1>{tr('Regardez vos e-mails')}</h1><p className="lead">{sent}</p><p className="mut">{tr('Rien reçu ? Vérifiez les courriers indésirables.')}</p></> : <form className="fields" onSubmit={submit} key={mode}>
       <h1>{T[0]}</h1>
-      {mode === 'inscription' && <><label>Pseudo<input id="a-handle" required value={handle} maxLength={20} autoCapitalize="none" autoComplete="username" onChange={(e) => { setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '')); }} /><small>Les autres vous verront sous @{handle || 'pseudo'}</small></label></>}
-      {mode !== 'mot-de-passe' && <label>E-mail<input id="a-email" name="email" type="email" required autoComplete="email" /></label>}
-      {mode !== 'oubli' && <label>Mot de passe<input id="a-pass" name="password" type="password" required minLength={mode === 'connexion' ? 1 : 10} autoComplete={mode === 'connexion' ? 'current-password' : 'new-password'} />{mode !== 'connexion' && <small>10 caractères au moins</small>}</label>}
-      {mode === 'inscription' && <label className="check"><input type="checkbox" required /><span>J’ai 16 ans ou plus et j’accepte la <A href="/charte">charte</A></span></label>}
+      {mode === 'inscription' && <Handle value={handle} set={setHandle} />}
+      {mode !== 'mot-de-passe' && <label>{tr('E-mail')}<input id="a-email" name="email" type="email" required autoComplete="email" /></label>}
+      {mode !== 'oubli' && <label>{tr('Mot de passe')}<input id="a-pass" name="password" type="password" required minLength={mode === 'connexion' ? 1 : 10} autoComplete={mode === 'connexion' ? 'current-password' : 'new-password'} />{mode !== 'connexion' && <small>{tr('10 caractères au moins')}</small>}</label>}
+      {mode === 'inscription' && <label className="check"><input type="checkbox" required /><span>{tr('J’ai 16 ans ou plus et j’accepte la')}{' '}<A href="/charte">{tr('charte')}</A></span></label>}
       {err && <p className="err" role="alert">{err}</p>}
-      <button className="btn" disabled={busy}>{busy ? 'Un instant…' : T[1]}</button>
-      {mode === 'connexion' ? <p><A href="/compte/inscription">Créer un compte</A><br /><A href="/compte/oubli">Mot de passe oublié</A></p> : <p><A href="/compte">J’ai déjà un compte</A></p>}
-    </form>}</div></div>;
+      <button className="btn" disabled={busy}>{busy ? tr('Un instant…') : T[1]}</button>
+      {mode === 'connexion' ? <p><A href="/compte/inscription">{tr('Créer un compte')}</A><br /><A href="/compte/oubli">{tr('Mot de passe oublié')}</A></p> : <p><A href="/compte">{tr('J’ai déjà un compte')}</A></p>}
+    </form>}<Tongue /></div></div>;
 }
+/** Le pseudo, vérifié pendant qu'on l'écrit : libre ou déjà pris. */
+function Handle({ value, set, own }: { value: string; set: (h: string) => void; own?: string }) {
+  const [free, setFree] = useState<{ h: string; ok: boolean }>(), good = HANDLE.test(value);
+  useEffect(() => { if (!good || value === own) return; let on = true; const t = setTimeout(() => get<boolean>(db.rpc('handle_free', { h: value })).then((ok) => { if (on) setFree({ h: value, ok }); }, () => {}), 300); return () => { on = false; clearTimeout(t); }; }, [value, good, own]);
+  const known = free?.h === value ? free.ok : undefined;
+  return <label>{tr('Pseudo')}<span className="at-in" data-ok={good && value !== own ? known : undefined}><i>@</i><input id="a-handle" required value={value} maxLength={20} autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="username" aria-describedby="a-say" onChange={(e) => set(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))} />{good && known && value !== own && <Icon n="check" />}</span>
+    <small id="a-say" role="status" data-bad={value !== own && known === false}>{value && !good ? tr('3 à 20 caractères : lettres sans accent, chiffres, tirets.') : value !== own && known === false ? tr('@{0} est déjà pris.', value) : value !== own && known ? tr('@{0} est libre.', value) : own ? tr('Si vous le changez, vos anciens liens ne marcheront plus.') : tr('Les autres vous verront sous ce nom.')}</small></label>;
+}
+/** Choisir sa langue, avec ou sans compte. */
+export function Tongue() { const { lang, setLang } = useApp(); return <div className="tongue" role="group" aria-label={tr('Langue')}>{(Object.entries(LANGS) as [Lang, string][]).map(([k, l]) => <button key={k} type="button" lang={k} aria-pressed={lang === k} onClick={() => setLang(k)}>{l}</button>)}</div>; }
 export function Settings() {
-  const { me, attempt, reloadMe } = useApp(), [busy, setBusy] = useState(false), [word, setWord] = useState(''), m = me!;
-  const avatar = (f?: File) => { if (!f) return; setBusy(true); attempt(async () => { const s = await shrink(f, 400), path = `${m.id}/avatar-${Date.now()}.jpg`, up = await db.storage.from('photos').upload(path, s.blob, { contentType: 'image/jpeg' }); if (up.error) throw new Error('La photo n’a pas pu être envoyée.'); await get(db.from('profiles').update({ avatar: path }).eq('id', m.id)); if (m.avatar && !m.avatar.startsWith('site/')) await db.storage.from('photos').remove([m.avatar]); await reloadMe(); }, 'Photo de profil changée.').then(() => setBusy(false)); };
-  const save = async (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); const f = new FormData(e.currentTarget), s = (k: string) => String(f.get(k)).trim(); if (await attempt(async () => { await get(db.from('profiles').update({ bio: s('bio'), city: s('city') }).eq('id', m.id)); await reloadMe(); }, 'Profil enregistré.')) go(`/m/${m.handle}`); };
+  const { me, attempt, reloadMe } = useApp(), [busy, setBusy] = useState(false), [word, setWord] = useState(''), m = me!, [handle, setHandle] = useState(m.handle);
+  const avatar = (f?: File) => { if (!f) return; setBusy(true); attempt(async () => { const s = await shrink(f, 400), path = `${m.id}/avatar-${Date.now()}.jpg`, up = await db.storage.from('photos').upload(path, s.blob, { contentType: 'image/jpeg' }); if (up.error) throw new Error(tr('La photo n’a pas pu être envoyée.')); await get(db.from('profiles').update({ avatar: path }).eq('id', m.id)); if (m.avatar && !m.avatar.startsWith('site/')) await db.storage.from('photos').remove([m.avatar]); await reloadMe(); }, tr('Photo de profil changée.')).then(() => setBusy(false)); };
+  const save = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault(); if (busy) return; const f = new FormData(e.currentTarget), s = (k: string) => String(f.get(k) ?? '').trim(); setBusy(true);
+    const ok = await attempt(async () => {
+      if (!HANDLE.test(handle)) throw new Error(tr('3 à 20 caractères : lettres sans accent, chiffres, tirets.'));
+      if (handle !== m.handle && !(await get<boolean>(db.rpc('handle_free', { h: handle })))) throw new Error(tr('@{0} est déjà pris.', handle));
+      const { error } = await db.from('profiles').update({ handle, name: s('name') || handle, city: s('city'), bio: s('bio'), dream: s('dream'), since: +s('since') || null }).eq('id', m.id);
+      if (error) throw new Error(error.code === '23505' ? tr('@{0} est déjà pris.', handle) : explain(error)); await reloadMe();
+    }, tr('Profil enregistré.')); setBusy(false); if (ok) go(`/m/${handle}`);
+  };
   const quit = () => attempt(async () => {
-    for (const b of ['photos', 'moments']) for (;;) { const { data, error } = await db.storage.from(b).list(m.id, { limit: 100 }); if (error) throw new Error(explain(error)); if (!data.length) break; const r = await db.storage.from(b).remove(data.map((x) => `${m.id}/${x.name}`)); if (r.error || !r.data?.length) throw new Error('Vos photos n’ont pas pu être effacées. Réessayez.'); }
+    for (const b of ['photos', 'moments']) for (;;) { const { data, error } = await db.storage.from(b).list(m.id, { limit: 100 }); if (error) throw new Error(explain(error)); if (!data.length) break; const r = await db.storage.from(b).remove(data.map((x) => `${m.id}/${x.name}`)); if (r.error || !r.data?.length) throw new Error(tr('Vos photos n’ont pas pu être effacées. Réessayez.')); }
     await get(db.rpc('delete_me')); await db.auth.signOut({ scope: 'local' }); go('/', true);
-  }, 'Votre compte et vos photos sont effacés.');
-  return <div className="wrap page narrow"><h1>Réglages</h1>
-    <div className="row"><Avatar who={m} size={88} /><label className="btn line">{busy ? 'Envoi…' : 'Changer la photo'}<input id="s-av" className="hid" type="file" accept="image/*" disabled={busy} onChange={(e) => avatar(e.target.files?.[0])} /></label></div>
-    <form className="fields" onSubmit={save}><label>Ville<input id="s-city" name="city" maxLength={60} defaultValue={m.city} /></label><label>Présentation<textarea id="s-bio" name="bio" rows={4} maxLength={240} defaultValue={m.bio} /></label><button className="btn">Enregistrer</button></form>
-    <h2>Confidentialité</h2><label className="switch"><span><b>Collection privée</b><small>{m.closed ? 'Personne d’autre ne voit votre collection.' : 'Tout le monde voit votre collection.'} Vos publications restent publiques.</small></span><input id="s-priv" type="checkbox" role="switch" checked={m.closed} disabled={busy} onChange={async (e) => { const closed = e.target.checked; setBusy(true); await attempt(async () => { await get(db.from('profiles').update({ closed }).eq('id', m.id)); await reloadMe(); }, closed ? 'Votre collection est privée.' : 'Votre collection est publique.'); setBusy(false); }} /></label>
-    <h2>Session</h2><p className="row"><button type="button" className="btn line" onClick={() => db.auth.signOut({ scope: 'local' }).then(() => go('/'))}>Se déconnecter</button></p>
-    <h2>Supprimer mon compte</h2><p>Vos photos, commentaires, sujets et votre collection seront effacés pour de bon.</p>
-    <div className="fields"><label>Pour confirmer, écrivez votre pseudo : {m.handle}<input id="s-del" value={word} onChange={(e) => setWord(e.target.value)} autoComplete="off" /></label><button type="button" className="btn danger" disabled={word !== m.handle} onClick={quit}>Supprimer définitivement</button></div>
+  }, tr('Votre compte et vos photos sont effacés.'));
+  return <div className="wrap page narrow settings"><h1>{tr('Réglages')}</h1>
+    <h2>{tr('Mon profil')}</h2>
+    <div className="row"><Avatar who={m} size={88} /><label className="btn line">{busy ? tr('Envoi…') : tr('Changer la photo')}<input id="s-av" className="hid" type="file" accept="image/*" disabled={busy} onChange={(e) => avatar(e.target.files?.[0])} /></label></div>
+    <form className="fields" onSubmit={save}><Handle value={handle} set={setHandle} own={m.handle} />
+      <label>{tr('Nom')}<input id="s-name" name="name" maxLength={40} defaultValue={m.name === m.handle ? '' : m.name} placeholder={tr('Facultatif')} autoComplete="name" /></label>
+      <label>{tr('Ville')}<input id="s-city" name="city" maxLength={60} defaultValue={m.city} placeholder={tr('Lausanne, Suisse')} /><small>{tr('La ville seulement, jamais votre adresse. Elle aidera les acheteurs quand vous vendrez une montre.')}</small></label>
+      <label>{tr('Biographie')}<textarea id="s-bio" name="bio" rows={4} maxLength={240} defaultValue={m.bio} placeholder={tr('Ce que vous aimez, ce que vous cherchez')} /></label>
+      <div className="two"><label>{tr('La montre de vos rêves')}<input id="s-dream" name="dream" maxLength={60} defaultValue={m.dream} placeholder={tr('Facultatif')} /></label><label>{tr('Passionné depuis')}<input id="s-since" name="since" type="number" inputMode="numeric" min={1930} max={new Date().getFullYear()} defaultValue={m.since ?? ''} placeholder={tr('Année')} /></label></div>
+      <button className="btn" disabled={busy}>{tr('Enregistrer')}</button></form>
+    <h2>{tr('Langue')}</h2><Tongue />
+    <h2 id="alertes">{tr('Application et notifications')}</h2><Install /><Alerts />
+    <h2>{tr('Confidentialité')}</h2><label className="switch"><span><b>{tr('Collection privée')}</b><small>{tr('{0} Vos publications restent publiques.', m.closed ? tr('Personne d’autre ne voit votre collection.') : tr('Tout le monde voit votre collection.'))}</small></span><input id="s-priv" type="checkbox" role="switch" checked={m.closed} disabled={busy} onChange={async (e) => { const closed = e.target.checked; setBusy(true); await attempt(async () => { await get(db.from('profiles').update({ closed }).eq('id', m.id)); await reloadMe(); }, closed ? tr('Votre collection est privée.') : tr('Votre collection est publique.')); setBusy(false); }} /></label>
+    <h2>{tr('Session')}</h2><p className="row"><button type="button" className="btn line" onClick={() => disable().catch(() => {}).then(() => db.auth.signOut({ scope: 'local' })).then(() => go('/'))}>{tr('Se déconnecter')}</button></p>
+    <h2>{tr('Supprimer mon compte')}</h2><p>{tr('Vos photos, commentaires, sujets et votre collection seront effacés pour de bon.')}</p>
+    <div className="fields"><label>{tr('Pour confirmer, écrivez votre pseudo : {0}', m.handle)}<input id="s-del" value={word} onChange={(e) => setWord(e.target.value)} autoComplete="off" /></label><button type="button" className="btn danger" disabled={word !== m.handle} onClick={quit}>{tr('Supprimer définitivement')}</button></div>
   </div>;
 }
-export const Charter = () => <div className="wrap page narrow prose"><h1>La charte</h1>
-  <h2>Ce qu’on publie</h2><p>Vos photos, de vos montres. Pas de photo prise ailleurs, pas de contrefaçon, pas d’annonce de vente tant que la marketplace n’est pas ouverte.</p>
-  <h2>Comment on se parle</h2><p>On peut ne pas aimer une montre et rester courtois avec la personne qui la porte. Les insultes, le harcèlement et le démarchage sont retirés.</p>
-  <h2>Votre sécurité</h2><p>Une collection a de la valeur. N’indiquez pas votre adresse, évitez les numéros de série visibles et les photos qui montrent où vous habitez. La position GPS est retirée de vos photos avant l’envoi.</p>
-  <h2>Vos données</h2><p>Votre e-mail sert à vous connecter et n’est jamais affiché. Votre pseudo, votre profil, vos publications, vos reposts et vos messages sont publics. Votre collection aussi, sauf si vous la passez en privé dans les réglages : personne d’autre ne la voit alors. Les membres connectés peuvent voir qui vous suivez et qui vous suit. Les photos « What are you wearing? » ne se voient que pendant 24 heures ; l’équipe peut encore ouvrir une photo signalée tant que son auteur n’est pas revenu sur le site, puis elle est effacée. Vos photos enregistrées et les membres masqués ne sont visibles que par vous. Dans les discussions, le score est public, mais personne ne voit qui a voté. Vous pouvez tout effacer depuis les réglages.</p>
-  <h2>Un problème ?</h2><p>Utilisez « Signaler » sous le contenu concerné : l’équipe le relit.</p>
-  <h2>Marques et photos</h2><p>10-10 est indépendant : les noms de marques appartiennent à leurs propriétaires et servent à classer les photos. Les photos du décor viennent de photographes qui les partagent librement : <A href="/credits">voir les crédits</A>. Rien n’est en vente dans la marketplace floutée.</p></div>;
+export const Charter = () => <div className="wrap page narrow prose"><h1>{tr('La charte')}</h1>
+  <h2>{tr('Ce qu’on publie')}</h2><p>{tr('Vos photos, de vos montres. Pas de photo prise ailleurs, pas de contrefaçon, pas d’annonce de vente tant que la marketplace n’est pas ouverte.')}</p>
+  <h2>{tr('Comment on se parle')}</h2><p>{tr('On peut ne pas aimer une montre et rester courtois avec la personne qui la porte. Les insultes, le harcèlement et le démarchage sont retirés.')}</p><p>{tr('Pour lancer les discussions, 10-10 anime aussi quelques comptes. Ils ne vendent rien, et leurs photos libres de droits sont créditées.')}</p>
+  <h2>{tr('Votre sécurité')}</h2><p>{tr('Une collection a de la valeur. N’indiquez pas votre adresse, évitez les numéros de série visibles et les photos qui montrent où vous habitez. La position GPS est retirée de vos photos avant l’envoi.')}</p>
+  <h2>{tr('Vos données')}</h2><p>{tr('Votre e-mail sert à vous connecter et n’est jamais affiché. Votre pseudo, votre profil, vos publications, vos reposts et vos messages sont publics. Votre collection aussi, sauf si vous la passez en privé dans les réglages : personne d’autre ne la voit alors. Les membres connectés peuvent voir qui vous suivez et qui vous suit. Les photos « What are you wearing? » ne se voient que pendant 24 heures ; l’équipe peut encore ouvrir une photo signalée tant que son auteur n’est pas revenu sur le site, puis elle est effacée. Vos photos enregistrées et les membres masqués ne sont visibles que par vous. Dans les discussions, le score est public, mais personne ne voit qui a voté. Vous pouvez tout effacer depuis les réglages.')}</p><p>{tr('Si vous activez les notifications, nous gardons l’adresse technique de votre appareil jusqu’à ce que vous les coupiez.')}</p>
+  <h2>{tr('Un problème ?')}</h2><p>{tr('Utilisez « Signaler » sous le contenu concerné : l’équipe le relit.')} {tr('Pour tout le reste, écrivez à')} <a href="mailto:contact@10-10.watch">contact@10-10.watch</a>.</p>
+  <h2>{tr('Marques et photos')}</h2><p>{tr('10-10 est indépendant : les noms de marques appartiennent à leurs propriétaires et servent à classer les photos. Les photos du décor viennent de photographes qui les partagent librement :')}{' '}<A href="/credits">{tr('voir les crédits')}</A>{tr('. Rien n’est en vente dans la marketplace floutée.')}</p></div>;

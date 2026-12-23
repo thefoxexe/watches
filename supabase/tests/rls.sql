@@ -8,6 +8,8 @@ begin;
 insert into auth.users (id, email, raw_user_meta_data) values ('aaaaaaaa-0000-4000-8000-000000000000','a@x','{"handle":"alice","name":"Alice"}'),('bbbbbbbb-0000-4000-8000-000000000000','b@x','{"handle":"bob","name":"Bob"}');
 select pg_temp.refus($$insert into auth.users (email, raw_user_meta_data) values ('c@x','{"handle":"Tricheur !","name":"C"}')$$);
 select pg_temp.refus($$insert into auth.users (email, raw_user_meta_data) values ('c@x','{"handle":"alice","name":"C"}')$$);
+select pg_temp.vrai((select count(*) = 7 from profiles where id::text like '00000000-%') and (select bool_and(credit <> '') from posts) and (select count(*) = 0 from watches), 'comptes de lancement : photos créditées, aucune collection');
+delete from profiles where id::text like '00000000-%'; -- le reste de l'essai part d'un site vide
 set local role anon;
 select pg_temp.vrai((select count(*) = 0 from posts) and (select count(*) = 96 from brands where salon) and (select count(*) > 300 from brands), 'base de départ : les salons, aucun compte');
 select pg_temp.refus($$insert into comments (post, body) select id, 'x' from posts limit 1$$);
@@ -99,6 +101,19 @@ select pg_temp.refus($$select open_salon(id, name) from salon_requests$$);
 select pg_temp.refus($$select private.open_salon(id, name) from salon_requests$$);
 select pg_temp.refus($$insert into brands (slug, name) values ('pirate', 'Pirate')$$);
 select pg_temp.refus($$delete from salon_requests$$);
+-- Profil : pseudo unique, jamais un nom du site ; langue connue seulement.
+set local request.jwt.claim.sub = 'aaaaaaaa-0000-4000-8000-000000000000';
+update profiles set handle = 'alice-2', name = 'Alice B', lang = 'de', dream = 'Speedmaster', since = 2015 where id = auth.uid();
+select pg_temp.refus($$update profiles set handle = 'bob' where id = auth.uid()$$); select pg_temp.refus($$update profiles set handle = 'support' where id = auth.uid()$$);
+select pg_temp.refus($$update profiles set lang = 'xx' where id = auth.uid()$$); select pg_temp.vrai(not handle_free('bob') and not handle_free('10-10') and handle_free('alice'), 'pseudo libre ou non');
+update profiles set handle = 'alice' where id = auth.uid();
+-- Notifications : chacun ses appareils, seulement les vrais services, et rien des clés.
+select save_push('https://fcm.googleapis.com/fcm/send/abc', repeat('A', 87), repeat('B', 22)); select pg_temp.vrai((select count(*) = 1 from push_subs), 'appareil inscrit');
+select pg_temp.refus($$select save_push('https://169.254.169.254/x', repeat('A', 87), repeat('B', 22))$$); select pg_temp.refus($$select save_push('https://pirate.ch/googleapis.com/', repeat('A', 87), repeat('B', 22))$$);
+select pg_temp.refus($$insert into push_subs (endpoint, p256dh, auth) values ('https://fcm.googleapis.com/z', repeat('A', 87), repeat('B', 22))$$);
+insert into push_prefs (likes) values (false); update push_prefs set follows = false; select pg_temp.refus($$insert into push_prefs (member, likes) values ('bbbbbbbb-0000-4000-8000-000000000000', false)$$);
+select pg_temp.refus($$select * from private.push_keys$$); select pg_temp.refus($$select push_job(1, 'x')$$); select pg_temp.refus($$select push_setup('x', '{}', 'https://pirate.ch')$$); select pg_temp.refus($$select push_gone('{}')$$);
+set local request.jwt.claim.sub = 'bbbbbbbb-0000-4000-8000-000000000000'; select pg_temp.vrai((select count(*) = 0 from push_subs) and (select count(*) = 0 from push_prefs), 'Bob ne voit ni les appareils ni les choix d’Alice');
 reset role; insert into private.team select id from profiles where handle = 'alice'; set local role authenticated; set local request.jwt.claim.sub = 'aaaaaaaa-0000-4000-8000-000000000000';
 insert into salon_requests (name) values ('büser & fils');
 select pg_temp.vrai(is_team(), 'elle seule le sait'); select pg_temp.refus($$select * from private.team$$); select pg_temp.vrai((select open_salon(id, 'Büser & Fils') = 'buser-fils' from salon_requests where why = 'essai'), 'salon ouvert');

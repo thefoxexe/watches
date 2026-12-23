@@ -3,7 +3,7 @@ import depart from '../../supabase/migrations/0002_depart.sql?raw';
 import marques from '../../supabase/migrations/0007_marques.sql?raw';
 import lignes from '../data/lignes.txt?raw';
 import montres from '../data/montres.txt?raw';
-import { find, made, parse, search } from './watches';
+import { find, made, parse, search, range } from './watches';
 const all = parse(montres, lignes), first = (q: string) => { const m = search(all, q)[0]; return m && `${m.brand} ${m.ref}`; };
 describe('catalogue', () => {
   it('ne contient ni ligne cassée ni marque inconnue', () => {
@@ -18,4 +18,11 @@ describe('catalogue', () => {
   });
   it('reconnaît une référence avec suffixe, sans en confondre deux', () => { expect(find(all, 'rolex', '126334-0001')?.ref).toBe('126334'); expect(find(all, 'rolex', '116610LV')?.nick).toContain('Hulk'); expect(find(all, 'rolex', '10160')).toBeUndefined(); expect(find(all, 'rolex', '16610LN')?.ref).toBe('16610'); });
   it('dit la période', () => { expect(made('2010-2020')).toBe('2010 à 2020'); expect(made('2020-')).toBe('depuis 2020'); expect(made('')).toBe(''); });
+});
+it('les modèles d’une marque rangent leurs références', () => {
+  const all = parse(montres, lignes);
+  const of = (b: string, n: string) => range(all, b).find((l) => l.name === n)!;
+  expect(of('rolex', 'Submariner Date').refs.map((m) => m.ref)).toContain('126610LV'); expect(of('rolex', 'Submariner').refs.every((m) => m.name === 'Submariner')).toBe(true);
+  expect(of('casio', 'G-Shock').refs.length).toBeGreaterThan(5); expect(of('casio', 'F-91W').refs).toHaveLength(1);
+  for (const b of new Set(all.map((m) => m.brand))) { const l = range(all, b); expect(l.reduce((n, x) => n + x.refs.length, 0)).toBe(all.filter((m) => m.brand === b && m.key).length); expect(new Set(l.map((x) => x.name)).size).toBe(l.length); }
 });

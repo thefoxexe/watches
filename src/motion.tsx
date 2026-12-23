@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type SyntheticEvent } from 'react';
+import { tr, locale } from './lib/i18n';
 
 /** Le mouvement de 10-10 : les douze index d'un cadran, des aiguilles, de l'or. Rien ne bouge si l'appareil demande le calme. */
 export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,7 +16,7 @@ export function useHit(on: boolean) {
 }
 /** Un nombre qui défile comme un guichet de date. */
 export function Roll({ n }: { n: number }) {
-  const t = (x?: number) => x?.toLocaleString('fr-CH'), [s, set] = useState<{ now: number; old?: number }>({ now: n }); if (n !== s.now) set({ now: n, old: s.now });
+  const t = (x?: number) => x?.toLocaleString(locale()), [s, set] = useState<{ now: number; old?: number }>({ now: n }); if (n !== s.now) set({ now: n, old: s.now });
   return <span key={s.now} className="roll" data-old={t(s.old)} data-dir={s.old === undefined ? undefined : s.now > s.old ? 'up' : 'down'}><span>{t(n)}</span></span>;
 }
 /** Le trait d'or qui glisse sous l'onglet choisi. À poser dans le conteneur des onglets. */
@@ -46,7 +47,7 @@ export async function launch(o: Omit<Show, 'step'>, work: () => Promise<boolean>
 export function Launch() {
   const s = useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f); }; }, () => show), ref = useRef<HTMLDialogElement>(null), on = !!s, [go, setGo] = useState(false);
   useLayoutEffect(() => { const d = ref.current!; if (!on) { if (d.open) d.close(); setGo(false); return; } if (!d.open) d.showModal(); const t = setTimeout(() => setGo(true), 40); return () => clearTimeout(t); }, [on]);
-  return <dialog ref={ref} className="launch" tabIndex={-1} aria-label="Publication" data-step={s?.step} data-go={go} onCancel={(e) => e.preventDefault()} onClick={() => skip()}>{s && <>
+  return <dialog ref={ref} className="launch" tabIndex={-1} aria-label={tr('Publication')} data-step={s?.step} data-go={go} onCancel={(e) => e.preventDefault()} onClick={() => skip()}>{s && <>
     <div className="dial-l" style={css({ '--n': s.ticks })}><img src={s.img} alt="" /><i className="ring" />
       <svg viewBox="-100 -100 200 200" aria-hidden="true"><path className="h" d="M0 9-4 0 0-42 4 0Z" /><path className="m" d="M0 11-3.300 0 0-66 3.300 0Z" /><circle r="3.400" /></svg>{s.step !== 'run' && <Burst />}</div>
     <p role="status"><b key={s.step === 'run' ? 'a' : 'b'}>{s.step === 'run' ? s.wait : s.ok}</b>{s.step !== 'run' && s.sub && <span>{s.sub}</span>}</p></>}</dialog>;

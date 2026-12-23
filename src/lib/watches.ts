@@ -1,3 +1,4 @@
+import { tr } from './i18n';
 /** Catalogue : le fichier n'est chargé qu'au premier besoin. */
 export interface Model { brand: string; ref: string; name: string; mm: string; cal: string; years: string; nick: string; key: string; hay: string }
 export const keyOf = (ref: string) => ref.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -16,6 +17,16 @@ export function parse(refs: string, lines = ''): Model[] {
 export const idOf = (m: Model) => m.key || `nom-${flat(m.name).replace(/ /g, '-')}`;
 export const line = (all: Model[], brand: string, name: string) => all.find((m) => m.brand === brand && !m.key && flat(m.name) === flat(name));
 
+/** Les modèles d'une marque, chacun avec ses références : la ligne la plus précise l'emporte. */
+export interface Line { name: string; nick: string; refs: Model[]; all: Model[] }
+export function range(all: Model[], brand: string): Line[] {
+  const mine = all.filter((m) => m.brand === brand), out = new Map<string, Line>(), base = mine.filter((m) => !m.key).map((m) => m.name).sort((a, b) => b.length - a.length);
+  const put = (name: string, m: Model) => { const l = out.get(flat(name)) ?? { name, nick: '', refs: [], all: [] }; l.all.push(m); l.nick += m.nick ? ` ${m.nick}` : ''; if (m.key) l.refs.push(m); out.set(flat(name), l); };
+  for (const m of mine) if (!m.key) put(m.name, m);
+  for (const m of mine) if (m.key) { const bare = m.name.replace(m.ref, '').trim() || m.name; put(base.find((n) => ` ${flat(bare)} `.includes(` ${flat(n)} `)) ?? bare, m); }
+  return [...out.values()];
+}
+
 /** Tous les mots doivent coller : à la référence, à la marque, au modèle ou au surnom. La référence passe devant. */
 export function search(all: Model[], q: string, n = 8): Model[] {
   const words = flat(q).split(' ').filter(Boolean), whole = keyOf(q); if (whole.length < 2) return [];
@@ -33,4 +44,4 @@ export function find(all: Model[], brand: string, ref: string): Model | undefine
   const k = keyOf(ref), mine = all.filter((m) => m.brand === brand && m.key.length > 2 && k.startsWith(m.key));
   return mine.sort((a, b) => b.key.length - a.key.length).find((m) => m.key === k || (m.key.length > 3 && !(/\d$/.test(m.key) && /^\d/.test(k.slice(m.key.length)) && !/^000/.test(k.slice(m.key.length)))));
 }
-export const made = (y: string) => { const [a, b] = y.split('-'); return !y ? '' : b === undefined ? a : b ? `${a} à ${b}` : `depuis ${a}`; };
+export const made = (y: string) => { const [a, b] = y.split('-'); return !y ? '' : b === undefined ? a : b ? tr('{0} à {1}', a, b) : tr('depuis {0}', a); };

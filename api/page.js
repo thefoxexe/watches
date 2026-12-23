@@ -3,13 +3,13 @@ const { VITE_SUPABASE_URL: DB, VITE_SUPABASE_KEY: KEY } = { VITE_SUPABASE_URL: '
 const SITE = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'watches-two-ebon.vercel.app'}`, UUID = /^[0-9a-f-]{36}$/, HANDLE = /^[a-z0-9-]{3,20}$/;
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cut = (s, n = 155) => { const t = String(s).replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1).replace(/\s\S*$/, '') + '…' : t; };
-const photo = (p) => (p ? (p.startsWith('site/') ? `${SITE}/photos/${p}` : `${DB}/storage/v1/object/public/photos/${p.split('/').map(encodeURIComponent).join('/')}`) : `${SITE}/photos/site/partage.jpg`);
+const photo = (p) => (p ? (/^(site|montres)\//.test(p) ? `${SITE}/photos/${p}` : `${DB}/storage/v1/object/public/photos/${p.split('/').map(encodeURIComponent).join('/')}`) : `${SITE}/photos/site/partage.jpg`);
 const ask = async (q) => { const r = await fetch(`${DB}/rest/v1/${q}`, { headers: { apikey: KEY }, signal: AbortSignal.timeout(4000) }); if (!r.ok) throw new Error(`base ${r.status}`); return r.json(); };
 const p = (s) => (s ? `<p>${esc(s)}</p>` : '');
 export async function describe(kind, id) {
   if (kind === 'photo' && UUID.test(id)) {
     const [x] = await ask(`posts?id=eq.${id}&select=photo,model,caption,created_at,brand,marque:brands!brand(name),author:profiles!author(handle),comments:comments!post(body,author:profiles!author(handle))&comments.limit=20`); if (!x) return null;
-    const t = [x.marque.name, x.model].filter(Boolean).join(' ');
+    const t = x.brand === 'horlogerie' && !x.model ? 'Montre' : [x.marque.name, x.model].filter(Boolean).join(' ');
     return { title: `${t}, photo de @${x.author.handle} | 10-10`, text: cut(x.caption || `La ${t} de @${x.author.handle} sur 10-10, le réseau des passionnés de montres.`), image: photo(x.photo), html: `<h1>${esc(t)}</h1><p>Par <a href="/m/${esc(x.author.handle)}">@${esc(x.author.handle)}</a></p><img src="${esc(photo(x.photo))}" alt="${esc(t)}">${p(x.caption)}${x.comments.map((c) => p(`@${c.author.handle} : ${c.body}`)).join('')}<p><a href="/salons/${esc(x.brand)}">${esc(x.marque.name)}</a></p>` };
   }
   if (kind === 'sujet' && UUID.test(id)) {

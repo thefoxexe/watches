@@ -1,8 +1,9 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type AnchorHTMLAttributes, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type AnchorHTMLAttributes, type ReactNode } from 'react';
 import { Launch } from '../motion';
 import { configured, db, explain, get, type Brand, type Profile } from './db';
 import { clear, nudge } from './keep';
 import { go } from './nav';
+import { isLang, lang as spoken, speak, tr, type Lang } from './i18n';
 
 export { go };
 declare const __SITE__: string;
@@ -45,14 +46,15 @@ interface Ctx {
   vote: (k: Ballot, id: string) => number; cast: (k: Ballot, id: string, v: 1 | -1) => Promise<void>;
   ready: boolean; me: Me | null; reloadMe: () => Promise<void>; brands: Brand[]; reloadBrands: () => Promise<void>; brandName: (s: string) => string;
   has: (k: Kind, id: string) => boolean; list: (k: Kind) => string[]; toggle: (k: Kind, id: string) => Promise<number>;
-  gate: (why: string) => boolean; toast: (m: string) => void; attempt: (f: () => Promise<unknown>, ok?: string) => Promise<boolean>; unseen: number; setUnseen: (n: number) => void;
+  gate: (why: string) => boolean; toast: (m: string) => void; attempt: (f: () => Promise<unknown>, ok?: string) => Promise<boolean>; unseen: number; setUnseen: (n: number) => void; lang: Lang; setLang: (l: Lang) => Promise<void>;
 }
 export type Me = Profile & { team: boolean };
 const C = createContext<Ctx>(null!);
 export const useApp = () => useContext(C);
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [me, setMe] = useState<Me | null>(null), [ready, setReady] = useState(false), [brands, setBrands] = useState<Brand[]>([]);
+  const [me, setMe] = useState<Me | null>(null), [ready, setReady] = useState(false), [raw, setBrands] = useState<Brand[]>([]), [lang, tell] = useState(spoken);
+  const brands = useMemo(() => raw.map((b) => (['horlogerie', 'vintage', 'autres'].includes(b.slug) ? { ...b, name: tr(b.name) } : b)), [raw, lang]); // eslint-disable-line
   const [mine, setMine] = useState(NONE), [ballots, setBallots] = useState<Record<string, number>>({}), [msg, setMsg] = useState(''), [why, setWhy] = useState(''), [unseen, setUnseen] = useState(0);
   const busy = useRef(new Set<string>()), uid = useRef<string | null>(null), dlg = useRef<HTMLDialogElement>(null);
 
@@ -67,6 +69,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         ...(Object.keys(KEY) as Kind[]).map((k) => get<Record<string, string>[]>(db.from(k).select(KEY[k]).eq('member', id).limit(5000)).then((r) => [k, new Set(r.map((x) => x[KEY[k]]))] as const)),
       ]);
       if (uid.current !== id) return;
+      // La langue du compte l'emporte ; un compte qui n'en a pas garde celle de l'écran.
+      if (p && isLang(p.lang)) { if (p.lang !== spoken()) { await speak(p.lang); tell(p.lang); } } else if (p) db.from('profiles').update({ lang: spoken() }).eq('id', id).then(() => {});
       setMe(p && { ...p, team }); setUnseen(n.count ?? 0); setBallots(Object.fromEntries(v.flat())); setMine({ ...NONE(), ...Object.fromEntries(sets) });
     } catch (e) { setMsg((e as Error).message); }
     setReady(true);
@@ -92,11 +96,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => { if (why) dlg.current?.showModal(); }, [why]);
 
   const v: Ctx = {
-    ready, me, brands, reloadBrands, unseen, setUnseen, toast: setMsg,
+    ready, me, lang, brands, reloadBrands, unseen, setUnseen, toast: setMsg,
     brandName: (s) => brands.find((b) => b.slug === s)?.name ?? s,
+    setLang: async (l) => { try { await speak(l); tell(l); if (me) { setMe({ ...me, lang: l }); await db.from('profiles').update({ lang: l }).eq('id', me.id); } } catch { setMsg(tr('Connexion impossible. Vérifiez votre réseau et réessayez.')); } },
     reloadMe: () => loadUser(uid.current),
     has: (k, id) => mine[k].has(id), list: (k) => [...mine[k]],
-    gate: (w) => { if (me) return true; if (uid.current) setMsg('Un instant, votre profil se charge.'); else setWhy(w); return false; },
+    gate: (w) => { if (me) return true; if (uid.current) setMsg(tr('Un instant, votre profil se charge.')); else setWhy(w); return false; },
     attempt: async (f, ok) => { try { await f(); if (ok) setMsg(ok); return true; } catch (e) { setMsg((e as Error).message); return false; } },
     vote: (k, id) => ballots[k + id] ?? 0,
     /** Vote pour ou contre un sujet ou une réponse ; revoter pareil retire le vote. */
@@ -124,10 +129,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       <Launch />
       <dialog ref={dlg} className="gate" onClose={() => setWhy('')} aria-labelledby="gate-t">
         <h2 id="gate-t">{why}</h2>
-        <p>Regarder est libre. Pour participer, il faut un compte : c’est gratuit et ça prend une minute.</p>
-        <button type="button" className="btn" onClick={() => { dlg.current?.close(); go('/compte/inscription'); }}>Créer un compte</button>
-        <button type="button" className="btn line" onClick={() => { dlg.current?.close(); go('/compte'); }}>J’ai déjà un compte</button>
-        <button type="button" className="text" onClick={() => dlg.current?.close()}>Continuer à regarder</button>
+        <p>{tr('Regarder est libre. Pour participer, il faut un compte : c’est gratuit et ça prend une minute.')}</p>
+        <button type="button" className="btn" onClick={() => { dlg.current?.close(); go('/compte/inscription'); }}>{tr('Créer un compte')}</button>
+        <button type="button" className="btn line" onClick={() => { dlg.current?.close(); go('/compte'); }}>{tr('J’ai déjà un compte')}</button>
+        <button type="button" className="text" onClick={() => dlg.current?.close()}>{tr('Continuer à regarder')}</button>
       </dialog>
     </C.Provider>
   );

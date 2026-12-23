@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ChangeEvent, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { A, useApp, type Ballot, useHead } from './lib/app';
 import { db, get, photoUrl, slides, type Post, type Who } from './lib/db';
 import { feedOf, keepFeed } from './lib/keep';
@@ -6,6 +6,7 @@ import { nav } from './lib/nav';
 import { ago, columns, plural, ratio } from './lib/util';
 import { Burst, Heart, Roll, buzz, soft, useHit, usePinch } from './motion';
 import { Slides } from './pics';
+import { tr } from './lib/i18n';
 
 const PATHS = {
   heart: 'M12 20.500S3.500 15.500 3.500 9.300A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8.500 2.600c0 6.200-8.500 11.200-8.500 11.200Z',
@@ -24,7 +25,9 @@ export function Avatar({ who, size = 40 }: { who: Pick<Who, 'handle' | 'avatar'>
   return <span className="av" style={{ width: size, height: size, fontSize: size * 0.42 }} aria-hidden="true">{who.avatar && !bad ? <img src={photoUrl(who.avatar)} alt="" onError={() => setBad(true)} /> : who.handle.slice(0, 1).toUpperCase()}</span>;
 }
 export const By = ({ who, children, size }: { who: Who; children?: ReactNode; size?: number }) => <A className="by" href={`/m/${who.handle}`}><Avatar who={who} size={size} /><span><b>@{who.handle}</b>{children && <small>{children}</small>}</span></A>;
-export const alt = (p: Post, brand: string) => `${brand} ${p.model}, photo de @${p.author.handle}`;
+/** Une photo publiée sans marque se range dans « horlogerie » : on n'affiche alors aucun nom. */
+export const named = (p: Pick<Post, 'brand' | 'model'>) => p.brand !== 'horlogerie' || !!p.model;
+export const alt = (p: Post, brand: string) => `${named(p) ? `${brand} ${p.model}`.trim() : tr('Montre')}, ${tr('photo de @{0}', p.author.handle)}`;
 
 /** Aimer ou reposter : le compteur affiché suit la bascule sans attendre le serveur. */
 function Tally({ kind, post, label, why, icon }: { kind: 'likes' | 'reposts'; post: Post; label: string; why: string; icon: 'heart' | 'repost' }) {
@@ -34,9 +37,9 @@ function Tally({ kind, post, label, why, icon }: { kind: 'likes' | 'reposts'; po
 export function Acts({ p, onComment }: { p: Post; onComment?: () => void }) {
   const { ready, me } = useApp();
   return <div className="acts" key={`${ready}${me?.id}${p.likes}${p.reposts}`}>
-    <Tally kind="likes" post={p} label="J’aime" why="Créez un compte pour aimer cette photo" icon="heart" />
-    {onComment ? <button type="button" className="act" onClick={onComment} aria-label={`Commenter, ${p.comments}`}><Icon n="chat" />{p.comments > 0 && <Roll n={p.comments} />}</button> : <A className="act" href={`/photo/${p.id}`} aria-label={`Commentaires, ${p.comments}`}><Icon n="chat" />{p.comments > 0 && <Roll n={p.comments} />}</A>}
-    <Tally kind="reposts" post={p} label="Reposter" why="Créez un compte pour reposter cette photo" icon="repost" />
+    <Tally kind="likes" post={p} label={tr('J’aime')} why={tr('Créez un compte pour aimer cette photo')} icon="heart" />
+    {onComment ? <button type="button" className="act" onClick={onComment} aria-label={tr('Commenter, {0}', p.comments)}><Icon n="chat" />{p.comments > 0 && <Roll n={p.comments} />}</button> : <A className="act" href={`/photo/${p.id}`} aria-label={tr('Commentaires, {0}', p.comments)}><Icon n="chat" />{p.comments > 0 && <Roll n={p.comments} />}</A>}
+    <Tally kind="reposts" post={p} label={tr('Reposter')} why={tr('Créez un compte pour reposter cette photo')} icon="repost" />
     <Share path={`/photo/${p.id}`} />
     <Save id={p.id} />
   </div>;
@@ -45,7 +48,7 @@ export function Acts({ p, onComment }: { p: Post; onComment?: () => void }) {
 export function useDouble(id: string) {
   const { me, has, toggle, gate } = useApp(), [pops, setPops] = useState<{ k: number; x: number; y: number; r: number }[]>([]), last = useRef(0);
   const onClick = (e: MouseEvent<HTMLElement>) => {
-    const now = Date.now(), twice = now - last.current < 340; last.current = now; if (!twice || (e.target as HTMLElement).closest('button')) return; if (!gate('Créez un compte pour aimer cette photo') || !me) { last.current = 0; return; }
+    const now = Date.now(), twice = now - last.current < 340; last.current = now; if (!twice || (e.target as HTMLElement).closest('button')) return; if (!gate(tr('Créez un compte pour aimer cette photo')) || !me) { last.current = 0; return; }
     const b = e.currentTarget.getBoundingClientRect(); buzz(16); setPops((l) => [...l.slice(-5), { k: now, x: e.clientX - b.left, y: e.clientY - b.top, r: Math.round(Math.random() * 28 - 14) }]); if (!has('likes', id)) toggle('likes', id);
   };
   return { onClick, pop: pops.map((p) => <span key={p.k} className="pop" aria-hidden="true" style={{ left: p.x, top: p.y, '--r': `${p.r}deg` } as CSSProperties} onAnimationEnd={(e) => e.target === e.currentTarget && setPops((l) => l.filter((x) => x.k !== p.k))}><Heart /><Burst /></span>) };
@@ -56,65 +59,70 @@ export function Full({ p, first }: { p: Post; first?: boolean }) {
   const send = async (e: FormEvent) => { e.preventDefault(); const t = body.trim(); if (!t || busy) return; setBusy(true); if (await attempt(() => get(db.from('comments').insert({ post: p.id, body: t })))) { setSaid([...said, t]); setBody(''); } setBusy(false); };
   return (
     <article className="full">
-      {p.by && <A className="via" href={`/m/${p.by.handle}`}><Icon n="repost" />Reposté par @{p.by.handle}</A>}
+      {p.by && <A className="via" href={`/m/${p.by.handle}`}><Icon n="repost" />{tr('Reposté par @{0}', p.by.handle)}</A>}
       <header><A className="by" href={`/m/${p.author.handle}`}><Avatar who={p.author} size={42} /><span><b>@{p.author.handle}</b><small>{ago(p.created_at)}</small></span></A><Follow slim kind="follows" id={p.author.id} /></header>
       <figure ref={box} onClick={onClick}><Slides hero={p.id} list={slides(p)} label={alt(p, brand)} shape={Math.min(1.25, ratio(p))} first={first} />{pop}</figure>
       <Acts p={{ ...p, comments: n }} />
-      <div className="cap"><h2><A href={`/salons/${p.brand}`}>{brand}</A> <A href={`/photo/${p.id}`}>{p.model}</A></h2>{p.caption && <p className="body"><A href={`/m/${p.author.handle}`}><b>@{p.author.handle}</b></A> {p.caption}</p>}
-        {n > 0 && <A className="all" href={`/photo/${p.id}`}>{n > 1 ? `Voir les ${n} commentaires` : 'Voir le commentaire'}</A>}
+      <div className="cap">{named(p) && <h2><A href={`/salons/${p.brand}`}>{brand}</A> <A href={`/photo/${p.id}`}>{p.model}</A></h2>}{p.caption && <p className="body"><A href={`/m/${p.author.handle}`}><b>@{p.author.handle}</b></A> {p.caption}</p>}
+        {n > 0 && <A className="all" href={`/photo/${p.id}`}>{n > 1 ? tr('Voir les {0} commentaires', n) : tr('Voir le commentaire')}</A>}
         {said.map((t, i) => <p key={i} className="body born"><b>@{me?.handle}</b> {t}</p>)}
-        {me && <form className="say" onSubmit={send}><Avatar who={me} size={28} /><input value={body} maxLength={1000} onChange={(e) => setBody(e.target.value)} placeholder="Ajouter un commentaire" aria-label="Ajouter un commentaire" />{body.trim() && <button disabled={busy}>Publier</button>}</form>}</div>
+        {me && <form className="say" onSubmit={send}><Avatar who={me} size={28} /><input value={body} maxLength={1000} onChange={(e) => setBody(e.target.value)} placeholder={tr('Ajouter un commentaire')} aria-label={tr('Ajouter un commentaire')} />{body.trim() && <button disabled={busy}>{tr('Publier')}</button>}</form>}</div>
     </article>
   );
 }
 /** Partager un lien : la feuille de partage du téléphone, sinon la copie. */
 export function Share({ path, children }: { path: string; children?: ReactNode }) {
   const { toast } = useApp(), url = location.origin + path;
-  return <button type="button" className="act" aria-label="Partager" onClick={async () => { try { if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ url }); else { await navigator.clipboard.writeText(url); toast('Lien copié.'); } } catch (e) { if ((e as Error).name !== 'AbortError') toast(url); } }}><Icon n="link" />{children}</button>;
+  return <button type="button" className="act" aria-label={tr('Partager')} onClick={async () => { try { if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ url }); else { await navigator.clipboard.writeText(url); toast(tr('Lien copié.')); } } catch (e) { if ((e as Error).name !== 'AbortError') toast(url); } }}><Icon n="link" />{children}</button>;
 }
 /** Voter pour ou contre, avec le score entre les deux. */
 export function Vote(p: { kind: Ballot; id: string; n: number }) { const { ready, me } = useApp(); return <Arrows key={`${ready}${me?.id}${p.n}`} {...p} />; }
 function Arrows({ kind, id, n }: { kind: Ballot; id: string; n: number }) {
-  const { vote, cast, gate } = useApp(), v = vote(kind, id), [start] = useState(v), score = n - start + v, go = (x: 1 | -1) => { if (!gate('Créez un compte pour voter')) return; if (v !== x) buzz(); setHit(x); cast(kind, id, x); }, [hit, setHit] = useState(0);
-  return <div className="vote" data-v={v} data-hit={hit === v ? v : 0} role="group" aria-label="Voter"><button type="button" aria-label="Pour" aria-pressed={v === 1} onClick={() => go(1)}><Icon n="up" /></button><b aria-label={plural(score, 'point')}><Roll n={score} /></b><button type="button" aria-label="Contre" aria-pressed={v === -1} onClick={() => go(-1)}><Icon n="down" /></button></div>;
+  const { vote, cast, gate } = useApp(), v = vote(kind, id), [start] = useState(v), score = n - start + v, go = (x: 1 | -1) => { if (!gate(tr('Créez un compte pour voter'))) return; if (v !== x) buzz(); setHit(x); cast(kind, id, x); }, [hit, setHit] = useState(0);
+  return <div className="vote" data-v={v} data-hit={hit === v ? v : 0} role="group" aria-label={tr('Voter')}><button type="button" aria-label={tr('Pour')} aria-pressed={v === 1} onClick={() => go(1)}><Icon n="up" /></button><b aria-label={plural(score, 'point')}><Roll n={score} /></b><button type="button" aria-label={tr('Contre')} aria-pressed={v === -1} onClick={() => go(-1)}><Icon n="down" /></button></div>;
 }
 export function Save({ id }: { id: string }) {
   const { has, toggle, gate } = useApp(), on = has('saves', id), hit = useHit(on);
-  return <button type="button" className="act" data-k="saves" data-hit={hit > 0 && on} aria-pressed={on} aria-label="Enregistrer" onClick={() => gate('Créez un compte pour garder cette photo') && toggle('saves', id)}><Icon n="save" fill={on} /></button>;
+  return <button type="button" className="act" data-k="saves" data-hit={hit > 0 && on} aria-pressed={on} aria-label={tr('Enregistrer')} onClick={() => gate(tr('Créez un compte pour garder cette photo')) && toggle('saves', id)}><Icon n="save" fill={on} /></button>;
 }
 export function Follow({ kind, id, onChange, slim }: { slim?: boolean; kind: 'follows' | 'brand_follows'; id: string; onChange?: (n: number) => void }) {
   const { me, has, toggle, gate } = useApp(), on = has(kind, id), hit = useHit(on);
   if (me?.id === id) return null;
-  return <button type="button" className={slim ? 'sub' : on ? 'btn line' : 'btn'} aria-pressed={on} data-hit={hit > 0 && on} onClick={async () => { if (!gate(kind === 'follows' ? 'Créez un compte pour vous abonner à ce membre' : 'Créez un compte pour vous abonner à ce salon')) return; const n = await toggle(kind, id); onChange?.(n); }}>{on ? 'Abonné' : 'S’abonner'}{hit > 0 && on && <i key={hit} className="shine" />}</button>;
+  return <button type="button" className={slim ? 'sub' : on ? 'btn line' : 'btn'} aria-pressed={on} data-hit={hit > 0 && on} onClick={async () => { if (!gate(kind === 'follows' ? tr('Créez un compte pour vous abonner à ce membre') : tr('Créez un compte pour vous abonner à ce salon'))) return; const n = await toggle(kind, id); onChange?.(n); }}>{on ? tr('Abonné') : tr('S’abonner')}{hit > 0 && on && <i key={hit} className="shine" />}</button>;
 }
 export function Report({ kind, id, path }: { kind: string; id: string; path?: string }) {
   const { gate, attempt } = useApp(), ref = useRef<HTMLDialogElement>(null);
   return <>
-    <button type="button" className="text" onClick={() => gate('Créez un compte pour signaler un contenu') && ref.current?.showModal()}>Signaler</button>
-    <dialog ref={ref} aria-label="Signaler">
+    <button type="button" className="text" onClick={() => gate(tr('Créez un compte pour signaler un contenu')) && ref.current?.showModal()}>{tr('Signaler')}</button>
+    <dialog ref={ref} aria-label={tr('Signaler')}>
       <form onSubmit={async (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); const f = e.currentTarget, reason = String(new FormData(f).get('reason'));
-        if (await attempt(() => get(db.from('reports').insert({ kind, target: id, path: path ?? location.pathname, reason })), 'Merci. L’équipe va regarder.')) { f.reset(); ref.current?.close(); } }}>
-        <h2>Signaler</h2>
-        <label>Que se passe-t-il ?<textarea name="reason" required minLength={3} maxLength={500} rows={4} placeholder="Photo volée, contrefaçon, propos déplacés…" /></label>
-        <button className="btn">Envoyer</button><button type="button" className="text" onClick={() => ref.current?.close()}>Annuler</button>
+        if (await attempt(() => get(db.from('reports').insert({ kind, target: id, path: path ?? location.pathname, reason })), tr('Merci. L’équipe va regarder.'))) { f.reset(); ref.current?.close(); } }}>
+        <h2>{tr('Signaler')}</h2>
+        <label>{tr('Que se passe-t-il ?')}<textarea name="reason" required minLength={3} maxLength={500} rows={4} placeholder={tr('Photo volée, contrefaçon, propos déplacés…')} /></label>
+        <button className="btn">{tr('Envoyer')}</button><button type="button" className="text" onClick={() => ref.current?.close()}>{tr('Annuler')}</button>
       </form>
     </dialog>
   </>;
 }
 /** Suppression en deux temps, sans fenêtre du navigateur. */
-export function Remove({ what = 'Supprimer', run }: { what?: string; run: () => Promise<unknown> }) {
+export function Remove({ what = tr('Supprimer'), run }: { what?: string; run: () => Promise<unknown> }) {
   const [sure, setSure] = useState(false), { attempt } = useApp();
-  return sure ? <span className="sure"><button type="button" className="text warn" onClick={() => attempt(run, 'Supprimé.')}>Oui, supprimer</button><button type="button" className="text" onClick={() => setSure(false)}>Annuler</button></span>
+  return sure ? <span className="sure"><button type="button" className="text warn" onClick={() => attempt(run, tr('Supprimé.'))}>{tr('Oui, supprimer')}</button><button type="button" className="text" onClick={() => setSure(false)}>{tr('Annuler')}</button></span>
     : <button type="button" className="text" onClick={() => setSure(true)}>{what}</button>;
+}
+/** Des photos de membres en petit, chacune signée en bas à droite. */
+export function Mosaic({ list }: { list: Post[] }) {
+  const { brandName } = useApp(); if (!list.length) return null;
+  return <ul className="mosaic" aria-label={tr('Photos des membres')}>{list.map((p) => <li key={p.id}><A href={`/photo/${p.id}`}><img {...soft} data-hero={p.id} src={photoUrl(p.photo)} alt={alt(p, brandName(p.brand))} loading="lazy" decoding="async" /><i className="sig">@{p.author.handle}</i></A></li>)}</ul>;
 }
 /** Une publication en vignette, dans une mosaïque. */
 export function Card({ p }: { p: Post }) {
   const { brandName } = useApp(), brand = brandName(p.brand);
-  return <article className="card"><A href={`/photo/${p.id}`}><img {...soft} data-hero={p.id} src={photoUrl(p.photo)} alt={alt(p, brand)} style={{ aspectRatio: `1 / ${ratio(p)}` }} loading="lazy" decoding="async" />{p.more.length > 0 && <span className="many"><Icon n="stack" /></span>}<span className="over"><span><b>{brand} {p.model}</b>@{p.author.handle}</span><span><Icon n="heart" fill />{p.likes}<Icon n="chat" fill />{p.comments}</span></span></A></article>;
+  return <article className="card"><A href={`/photo/${p.id}`}><img {...soft} data-hero={p.id} src={photoUrl(p.photo)} alt={alt(p, brand)} style={{ aspectRatio: `1 / ${ratio(p)}` }} loading="lazy" decoding="async" />{p.more.length > 0 && <span className="many"><Icon n="stack" /></span>}<i className="sig">@{p.author.handle}</i><span className="over"><span>{named(p) && <b>{brand} {p.model}</b>}@{p.author.handle}</span><span><Icon n="heart" fill />{p.likes}<Icon n="chat" fill />{p.comments}</span></span></A></article>;
 }
 const PAGE = 24;
 /** Mosaïque qui se prolonge quand on descend. « query » rend une page de photos plus anciennes que la date donnée. */
-export function Feed({ query, k, empty, big, even, fresh = 0 }: { fresh?: number; even?: boolean; query: (before: string | null, n: number) => Promise<Post[]>; k: string; empty: ReactNode; big?: boolean }) {
+export function Feed({ query, k, empty, big, even, signed, fresh = 0 }: { fresh?: number; even?: boolean; signed?: boolean; query: (before: string | null, n: number) => Promise<Post[]>; k: string; empty: ReactNode; big?: boolean }) {
   const at = () => location.pathname + location.search + '#' + k, [kept] = useState(() => (nav.back ? feedOf(at()) : undefined)), held = useRef(kept ? k : undefined), was = useRef(k);
   const [posts, setPosts] = useState<Post[]>(kept?.posts ?? []), [state, setState] = useState<'load' | 'more' | 'end' | 'error'>(kept?.state ?? 'load'), [n, setN] = useState(1);
   const box = useRef<HTMLDivElement>(null), end = useRef<HTMLDivElement>(null), run = useRef(0), { list } = useApp();
@@ -131,19 +139,19 @@ export function Feed({ query, k, empty, big, even, fresh = 0 }: { fresh?: number
   useEffect(() => { if (state !== 'more') return; const o = new IntersectionObserver(([e]) => e.isIntersecting && more(posts, run.current), { rootMargin: '800px' }); o.observe(end.current!); return () => o.disconnect(); }, [state, posts]); // eslint-disable-line
   const blocked = list('blocks').join(), cols = useMemo(() => { const l = posts.filter((p) => !blocked.includes(p.author.id)); return even ? [l] : columns(l, n); }, [posts, n, blocked, even]);
   return <>
-    <div ref={box} className={big ? 'stream' : even ? 'feed even' : 'feed'} style={{ gridTemplateColumns: big ? undefined : `repeat(${n}, minmax(0, 1fr))` }}>{big ? cols.flat().map((p, i) => <Full key={p.id} p={p} first={i < 2} />) : even ? cols[0].map((p) => <Card key={p.id} p={p} />) : cols.map((c, i) => <div key={i}>{c.map((p) => <Card key={p.id} p={p} />)}</div>)}</div>
+    <div ref={box} data-signed={signed} className={big ? 'stream' : even ? 'feed even' : 'feed'} style={{ gridTemplateColumns: big ? undefined : `repeat(${n}, minmax(0, 1fr))` }}>{big ? cols.flat().map((p, i) => <Full key={p.id} p={p} first={i < 2} />) : even ? cols[0].map((p) => <Card key={p.id} p={p} />) : cols.map((c, i) => <div key={i}>{c.map((p) => <Card key={p.id} p={p} />)}</div>)}</div>
     <div ref={end} />
     {state === 'load' && <Sweep />}
-    {state === 'error' && <p className="wait">Les photos n’ont pas pu être chargées. <button type="button" className="text" onClick={() => more(posts, run.current)}>Réessayer</button></p>}
+    {state === 'error' && <p className="wait">{tr('Les photos n’ont pas pu être chargées.')}{' '}<button type="button" className="text" onClick={() => more(posts, run.current)}>{tr('Réessayer')}</button></p>}
     {state === 'end' && !posts.length && <div className="empty">{empty}</div>}
   </>;
 }
 /** Attente : une trotteuse. */
-export const Sweep = () => <p className="sweep" role="status" aria-label="Chargement"><i /></p>;
+export const Sweep = () => <p className="sweep" role="status" aria-label={tr('Chargement')}><i /></p>;
 export const Wait = ({ error }: { error?: string }) => (error ? <p className="wait page" role="alert">{error}</p> : <Sweep />);
-export const Missing = ({ what = 'Cette page' }: { what?: string }) => { useHead('Page introuvable | 10-10', undefined, true); return <div className="empty page"><h1>{what} n’existe pas</h1><p>Le lien est peut-être ancien, ou le contenu a été retiré.</p><A className="btn" href="/">Revenir au fil</A></div>; };
+export const Missing = ({ what = tr('Cette page') }: { what?: string }) => { useHead(tr('Page introuvable | 10-10'), undefined, true); return <div className="empty page"><h1>{tr('{0} n’existe pas', what)}</h1><p>{tr('Le lien est peut-être ancien, ou le contenu a été retiré.')}</p><A className="btn" href="/">{tr('Revenir au fil')}</A></div>; };
 export const Count = ({ n, one, many }: { n: number; one: string; many?: string }) => (n ? <span className="count">{plural(n, one, many)}</span> : null);
-export function BrandSelect({ value, set, salons }: { salons?: boolean; value?: string; set?: (slug: string) => void }) {
-  const { brands: every } = useApp(), brands = salons ? every.filter((b) => b.salon) : every, last = ['horlogerie', 'vintage', 'autres'];
-  return <select id="f-brand" name="brand" required {...(set ? { value: value ?? '', onChange: (e: ChangeEvent<HTMLSelectElement>) => set(e.target.value) } : { defaultValue: value ?? '' })} key={brands.length}><option value="" disabled>Choisir…</option>{brands.filter((b) => !last.includes(b.slug)).map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}<optgroup label="Hors marque">{brands.filter((b) => last.includes(b.slug)).map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}</optgroup></select>;
+export function BrandSelect({ value }: { value?: string }) {
+  const brands = useApp().brands.filter((b) => b.salon), last = ['horlogerie', 'vintage', 'autres'];
+  return <select id="f-brand" name="brand" required defaultValue={value ?? ''} key={brands.length}><option value="" disabled>{tr('Choisir…')}</option>{brands.filter((b) => !last.includes(b.slug)).map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}<optgroup label={tr('Hors marque')}>{brands.filter((b) => last.includes(b.slug)).map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}</optgroup></select>;
 }

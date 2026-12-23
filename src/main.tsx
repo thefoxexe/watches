@@ -19,24 +19,26 @@ import { Publish } from './pages/Publish';
 import { Salon, Salons, ThreadPage } from './pages/Salons';
 import { WatchPage } from './pages/Watch';
 import { Credits } from './shots';
+import { mark, startLang, tr } from './lib/i18n';
+import { startApp } from './install';
 
 const Journal = lazy(() => import('./pages/Journal'));
 const UUID = /^[0-9a-f-]{36}$/;
-const TITLES: Record<string, string> = { explorer: 'Explorer les photos de montres', publier: 'Publier', now: 'What are you wearing?', activite: 'Activité', compte: 'Compte', charte: 'Charte', moderation: 'À valider' }; // les autres pages se nomment elles-mêmes
+const TITLES: Record<string, string> = { explorer: mark('Explorer les photos de montres'), publier: mark('Publier'), now: mark('What are you wearing?'), activite: mark('Activité'), compte: mark('Compte'), charte: mark('Charte'), moderation: mark('À valider') }; // les autres pages se nomment elles-mêmes
 function Page() {
   const [, a = '', b = '', c = ''] = usePath().split('/'), { me, ready } = useApp();
-  useHead(a ? TITLES[a] && `${TITLES[a]} | 10-10` : '10-10, le réseau social des passionnés de montres', a ? undefined : 'Publiez vos montres, ajoutez votre collection, retrouvez les membres qui ont la même et discutez marque par marque. Gratuit, de Citizen à Patek Philippe.');
+  useHead(a ? TITLES[a] && `${tr(TITLES[a])} | 10-10` : tr('10-10, le réseau social des passionnés de montres'), a ? undefined : tr('Publiez vos montres, ajoutez votre collection, retrouvez les membres qui ont la même et discutez marque par marque. Gratuit, de Citizen à Patek Philippe.'));
   const member = (el: ReactNode) => (me ? el : <Account mode="connexion" />);
   if (a === 'journal' && !c) return <Suspense fallback={<Wait />}><Journal key={b} slug={b} /></Suspense>;
-  if (!configured) return <div className="empty page"><h1>Base de données non reliée</h1><p>Renseignez VITE_SUPABASE_URL et VITE_SUPABASE_KEY, puis reconstruisez le site.</p></div>;
+  if (!configured) return <div className="empty page"><h1>{tr('Base de données non reliée')}</h1><p>{tr('Renseignez VITE_SUPABASE_URL et VITE_SUPABASE_KEY, puis reconstruisez le site.')}</p></div>;
   if (!ready) return <Wait />; // sinon un membre qui clique trop vite serait pris pour un visiteur
   switch (a) {
     case '': return <Home />;
-    case 'photo': return UUID.test(b) ? <PhotoPage key={b} id={b} /> : <Missing what="Cette photo" />;
-    case 'sujet': return UUID.test(b) ? <ThreadPage key={b} id={b} /> : <Missing what="Ce sujet" />;
+    case 'photo': return UUID.test(b) ? <PhotoPage key={b} id={b} /> : <Missing what={tr('Cette photo')} />;
+    case 'sujet': return UUID.test(b) ? <ThreadPage key={b} id={b} /> : <Missing what={tr('Ce sujet')} />;
     case 'm': return <Member key={b} handle={b} />;
-    case 'montre': return UUID.test(b) ? <WatchPage key={b} id={b} /> : <Missing what="Cette montre" />;
-    case 'modele': return b && /^[a-z0-9-]+$/.test(c) ? <ModelPage key={b + c} brand={b} id={c} /> : <Missing what="Cette référence" />;
+    case 'montre': return UUID.test(b) ? <WatchPage key={b} id={b} /> : <Missing what={tr('Cette montre')} />;
+    case 'modele': return b && /^[a-z0-9-]+$/.test(c) ? <ModelPage key={b + c} brand={b} id={c} /> : <Missing what={tr('Cette référence')} />;
     case 'salons': return b ? <Salon key={b} slug={b} /> : <Salons />;
     case 'marketplace': return <Market />;
     case 'explorer': return <Search />;
@@ -55,25 +57,27 @@ const tenTen = () => { const d = new Date(); return d.getHours() % 12 === 10 && 
 function Shell() {
   const [ten, setTen] = useState(tenTen); useEffect(() => { const t = setInterval(() => setTen(tenTen()), 5000); return () => clearInterval(t); }, []);
   const path = usePath(), { me, ready, gate, unseen } = useApp(), cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? ('page' as const) : undefined;
-  const publish = () => (!ready || gate('Créez un compte pour publier vos photos')) && go('/publier');
+  const publish = () => (!ready || gate(tr('Créez un compte pour publier vos photos'))) && go('/publier');
   const mine = me ? `/m/${me.handle}` : '/compte';
-  const NAV = [['/', 'Fil', 'home'], ['/explorer', 'Explorer', 'find'], ['/salons', 'Discussions', 'chat'], ['/marketplace', 'Marketplace', 'bag']] as const;
-  const tabOf = ([h, l, i]: (typeof NAV)[number]) => <A key={h} href={h} aria-current={cur(h)}><Icon n={i} />{l}</A>;
+  const NAV = [['/', tr('Fil'), 'home'], ['/explorer', tr('Explorer'), 'find'], ['/salons', tr('Discussions'), 'chat'], ['/marketplace', tr('Marketplace'), 'bag']] as const;
+  const tabOf = ([h, l, i]: (typeof NAV)[number]) => <A key={h} href={h} aria-current={cur(h)}><Icon n={i} /><span>{l}</span></A>;
   return <>
-    <a className="skip" href="#main">Aller au contenu</a>
+    <a className="skip" href="#main">{tr('Aller au contenu')}</a>
     <header className="rail">
-      <A className="brand" href="/" data-ten={ten} title={ten ? 'Il est 10 h 10.' : undefined} aria-label="10-10, accueil"><img src="/marque/aiguilles.webp" width={62} height={25} alt="" /></A>
-      <nav aria-label="Navigation principale">{NAV.map(tabOf)}<button type="button" onClick={publish}><Icon n="plus" />Publier</button><Ink /></nav>
-      <div className="end">{me ? <><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? `Activité, ${unseen} nouvelles` : 'Activité'}><Icon n="bell" /><span>Activité</span>{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label="Mon profil" aria-current={cur(mine)}><Avatar who={me} size={34} /></A></> : ready && <A className="in" href="/compte"><Icon n="user" /><span>Connexion</span></A>}</div>
+      <A className="brand" href="/" data-ten={ten} title={ten ? tr('Il est 10 h 10.') : undefined} aria-label={tr('10-10, accueil')}><img src="/marque/aiguilles.webp" width={62} height={25} alt="" /></A>
+      <nav aria-label={tr('Navigation principale')}>{NAV.map(tabOf)}<button type="button" onClick={publish}><Icon n="plus" />{tr('Publier')}</button><Ink /></nav>
+      <div className="end"><A className="mob" href="/marketplace" aria-current={cur('/marketplace')} aria-label={tr('Marketplace')}><Icon n="bag" /></A>{me ? <><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? tr('Activité, {0} nouvelles', unseen) : tr('Activité')}><Icon n="bell" /><span>{tr('Activité')}</span>{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label={tr('Mon profil')} aria-current={cur(mine)}><Avatar who={me} size={34} /></A></> : ready && <A className="in" href="/compte"><Icon n="user" /><span>{tr('Connexion')}</span></A>}</div>
     </header>
     <main id="main" tabIndex={-1}><Page /></main>
-    <nav className="bar" aria-label="Navigation mobile">{NAV.slice(0, 2).map(tabOf)}<button type="button" onClick={publish}><Icon n="plus" />Publier</button>{NAV.slice(2).map(tabOf)}<A href={mine} aria-current={cur(mine)}>{me ? <Avatar who={me} size={24} /> : <Icon n="user" />}{me ? 'Profil' : 'Compte'}</A><Ink /></nav>
+    <nav className="bar" aria-label={tr('Navigation mobile')}>{NAV.slice(0, 2).map(tabOf)}<button type="button" onClick={publish}><Icon n="plus" /><span>{tr('Publier')}</span></button>{NAV.slice(2, 3).map(tabOf)}<A href={mine} aria-current={cur(mine)}>{me ? <Avatar who={me} size={28} /> : <Icon n="user" />}<span>{me ? tr('Profil') : tr('Compte')}</span></A><Ink /></nav>
   </>;
 }
 class Guard extends Component<{ children: ReactNode }, { bad: boolean }> {
   state = { bad: false };
   static getDerivedStateFromError() { return { bad: true }; }
-  render() { return this.state.bad ? <div className="empty page"><h1>La page s’est arrêtée</h1><p>Rechargez-la, vos publications ne sont pas perdues.</p><button className="btn" onClick={() => location.reload()}>Recharger</button></div> : this.props.children; }
+  render() { return this.state.bad ? <div className="empty page"><h1>{tr('La page s’est arrêtée')}</h1><p>{tr('Rechargez-la, vos publications ne sont pas perdues.')}</p><button className="btn" onClick={() => location.reload()}>{tr('Recharger')}</button></div> : this.props.children; }
 }
-startNav();
-createRoot(document.getElementById('root')!).render(<StrictMode><Guard><AppProvider><Shell /></AppProvider></Guard></StrictMode>);
+/** Changer de langue redessine tout. */
+const Root = () => <Shell key={useApp().lang} />;
+startNav(); startApp();
+startLang().then(() => createRoot(document.getElementById('root')!).render(<StrictMode><Guard><AppProvider><Root /></AppProvider></Guard></StrictMode>));

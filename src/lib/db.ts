@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { tr } from './i18n';
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 export const configured = !!url;
@@ -7,7 +8,7 @@ export const db = createClient(url || 'http://localhost:1', (import.meta.env.VIT
 export interface Who { id: string; handle: string; name: string; avatar: string | null }
 /** Une photo d'un carrousel : son adresse et sa taille. */
 export interface Slide { p: string; w: number; h: number }
-export interface Profile extends Who { bio: string; city: string; closed: boolean; followers: number; following: number; posts: number; created_at: string }
+export interface Profile extends Who { bio: string; city: string; closed: boolean; lang: string | null; dream: string; since: number | null; followers: number; following: number; posts: number; created_at: string }
 export interface Brand { slug: string; name: string; salon: boolean; followers: number; posts: number; threads: number }
 export interface Post { id: string; photo: string; w: number; h: number; more: Slide[]; own: { id: string } | null; brand: string; model: string; caption: string; credit: string | null; likes: number; comments: number; reposts: number; created_at: string; author: Who; by?: Who; at?: string }
 export interface Note { id: string; body: string; created_at: string; author: Who }
@@ -19,8 +20,8 @@ export const WHO = 'id,handle,name,avatar';
 export const POST = `id,photo,w,h,more,own:watches!watch(id),brand,model,caption,credit,likes,comments,reposts,created_at,author:profiles!author(${WHO})`;
 export const THREAD = `id,brand,title,body,photo,w,h,votes,replies,last_at,created_at,author:profiles!author(${WHO})`;
 
-/** Adresse d'une photo : « site/… » vient du site, le reste du stockage des membres. */
-export const photoUrl = (p: string) => (p.startsWith('site/') ? `/photos/${p}` : db.storage.from('photos').getPublicUrl(p).data.publicUrl);
+/** Adresse d'une photo : « site/… » et « montres/… » viennent du site, le reste du stockage des membres. */
+export const photoUrl = (p: string) => (/^(site|montres)\//.test(p) ? `/photos/${p}` : db.storage.from('photos').getPublicUrl(p).data.publicUrl);
 
 /** Toutes les photos d'une publication, la première en tête. */
 export const slides = (p: Post): Slide[] => [{ p: p.photo, w: p.w, h: p.h }, ...p.more];
@@ -33,14 +34,14 @@ export async function get<T>(q: PromiseLike<{ data: unknown; error: { message: s
 }
 export function explain(e: { message: string; code?: string }): string {
   const m = e.message;
-  if (m.includes('trop_rapide')) return 'Vous allez un peu vite. Réessayez dans une heure.';
-  if (/Invalid login/i.test(m)) return 'E-mail ou mot de passe incorrect.';
-  if (/not confirmed/i.test(m)) return 'Confirmez d’abord votre adresse avec le lien reçu par e-mail.';
-  if (/already registered/i.test(m)) return 'Un compte existe déjà avec cet e-mail.';
-  if (/rate limit/i.test(m)) return 'Trop de demandes. Réessayez dans quelques minutes.';
-  if (/Database error saving/i.test(m)) return 'Ce pseudo vient d’être pris. Choisissez-en un autre.';
-  if (e.code === '23505') return 'C’est déjà fait.';
-  if (e.code === '42501') return 'Cette action n’est pas autorisée.';
-  if (/fetch|network|load failed/i.test(m)) return 'Connexion impossible. Vérifiez votre réseau et réessayez.';
-  return 'Une erreur est survenue. Réessayez.';
+  if (m.includes('trop_rapide')) return tr('Vous allez un peu vite. Réessayez dans une heure.');
+  if (/Invalid login/i.test(m)) return tr('E-mail ou mot de passe incorrect.');
+  if (/not confirmed/i.test(m)) return tr('Confirmez d’abord votre adresse avec le lien reçu par e-mail.');
+  if (/already registered/i.test(m)) return tr('Un compte existe déjà avec cet e-mail.');
+  if (/rate limit/i.test(m)) return tr('Trop de demandes. Réessayez dans quelques minutes.');
+  if (/Database error saving/i.test(m)) return tr('Ce pseudo vient d’être pris. Choisissez-en un autre.');
+  if (e.code === '23505') return tr('C’est déjà fait.');
+  if (e.code === '42501') return tr('Cette action n’est pas autorisée.');
+  if (/fetch|network|load failed/i.test(m)) return tr('Connexion impossible. Vérifiez votre réseau et réessayez.');
+  return tr('Une erreur est survenue. Réessayez.');
 }

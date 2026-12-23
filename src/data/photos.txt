@@ -46,3 +46,7 @@ tudor-pelagos~Tudor Pelagos bleue, édition du Carolina Watch Club~OpaleHorse~ht
 zenith~Zenith El Primero, hommage à Charles Vermot~Zenith El Primero~https://commons.wikimedia.org/wiki/File:Zenith_El_Primero_36000_VpH_Tribute_to_Charles_Vermot_01.jpg~CC BY-SA 3.0~zenith~
 trois-ponts~Girard-Perregaux, chronomètre de poche à tourbillon sous trois ponts, vers 1860~Pierre EmD~https://commons.wikimedia.org/wiki/File:Trois_Ponts.jpg~CC BY-SA 3.0~girard-perregaux~
 grand-seiko~Grand Seiko SBGA011 « Snowflake », Spring Drive~Faustine seiko~https://commons.wikimedia.org/wiki/File:Grand_Seiko_SBGA011.jpg~CC BY-SA 3.0~grand-seiko~SBGA(011|211)$
+cartier~Cartier Tank Française Chronoflex~EMore98~https://commons.wikimedia.org/wiki/File:Cartier_Tank_Francaise_cronografo_al_quarzo.jpg~CC BY-SA 4.0~cartier~^Tank Française
+longines~Longines HydroConquest, cadran bleu~I khushi~https://commons.wikimedia.org/wiki/File:Longines_HydroConquest_Automatic_Blue.jpg~CC BY-SA 3.0~longines~^HydroConquest
+royal-oak~Audemars Piguet Royal Oak au poignet~OpaleHorse~https://commons.wikimedia.org/wiki/File:Audemars_Piguet_Royal_Oak_ref._15202.jpg~CC BY-SA 4.0~audemars-piguet~^Royal Oak 1[56]202ST
+patek~Patek Philippe, quantième perpétuel à phases de lune~Rama~https://commons.wikimedia.org/wiki/File:Patek-Philippe_MG_2580.jpg~CC BY-SA 2.0 fr~patek-philippe~

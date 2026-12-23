@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useApp } from './lib/app';
 import { ZOOM, area, settle, type Aim } from './lib/crop';
 import { Icon } from './ui';
+import { tr, mark } from './lib/i18n';
 
 export interface Shot { blob: Blob; w: number; h: number }
 /** Téléphone ou tablette : on ouvre le vrai appareil photo (mise au point, macro, pleine résolution). Le flux vidéo d'une page web, lui, est flou de près. */
@@ -18,10 +19,10 @@ export const justNow = (f: File) => Math.abs(Date.now() - f.lastModified) < 10 *
 async function jpeg(src: CanvasImageSource, k: { x: number; y: number; w: number; h: number }, max: number): Promise<Shot> {
   const s = Math.min(1, max / Math.max(k.w, k.h)), c = document.createElement('canvas'); c.width = Math.round(k.w * s); c.height = Math.round(k.h * s);
   const g = c.getContext('2d')!; g.imageSmoothingQuality = 'high'; g.drawImage(src, k.x, k.y, k.w, k.h, 0, 0, c.width, c.height);
-  const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/jpeg', .9)); if (!blob) throw new Error('La photo n’a pas pu être préparée.');
+  const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/jpeg', .9)); if (!blob) throw new Error(tr('La photo n’a pas pu être préparée.'));
   return { blob, w: c.width, h: c.height };
 }
-const why = (e: unknown) => { const n = (e as Error)?.name; return n === 'NotAllowedError' || n === 'SecurityError' ? 'L’accès à l’appareil photo est refusé. Autorisez-le pour ce site dans les réglages du navigateur, puis réessayez.' : n === 'NotFoundError' || n === 'OverconstrainedError' ? 'Aucun appareil photo trouvé sur cet appareil.' : n === 'NotReadableError' ? 'L’appareil photo est déjà utilisé par une autre application.' : 'Ce navigateur ne donne pas accès à l’appareil photo. Ouvrez 10-10 dans Safari ou Chrome.'; };
+const why = (e: unknown) => { const n = (e as Error)?.name; return n === 'NotAllowedError' || n === 'SecurityError' ? tr('L’accès à l’appareil photo est refusé. Autorisez-le pour ce site dans les réglages du navigateur, puis réessayez.') : n === 'NotFoundError' || n === 'OverconstrainedError' ? tr('Aucun appareil photo trouvé sur cet appareil.') : n === 'NotReadableError' ? tr('L’appareil photo est déjà utilisé par une autre application.') : tr('Ce navigateur ne donne pas accès à l’appareil photo. Ouvrez 10-10 dans Safari ou Chrome.'); };
 
 /** L'appareil photo, en plein écran. `ratio` : largeur ÷ hauteur du cadre ; `whole` : rend l'image entière, à recadrer ensuite. */
 export function Camera({ ratio, whole, title, done, close }: { ratio: number; whole?: boolean; title?: string; done: (s: Shot) => void; close: () => void }) {
@@ -32,7 +33,7 @@ export function Camera({ ratio, whole, title, done, close }: { ratio: number; wh
     (async () => {
       const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: face }, width: { ideal: 3840 }, height: { ideal: 2160 } } });
       if (gone) { s.getTracks().forEach((t) => t.stop()); return; }
-      live.current = s; const v = video.current!, t = s.getVideoTracks()[0]; v.srcObject = s; v.play().catch(() => {}); t.onended = () => { if (!gone) setErr('L’appareil photo s’est arrêté. Réessayez.'); };
+      live.current = s; const v = video.current!, t = s.getVideoTracks()[0]; v.srcObject = s; v.play().catch(() => {}); t.onended = () => { if (!gone) setErr(tr('L’appareil photo s’est arrêté. Réessayez.')); };
       const can = t.getCapabilities?.() as { torch?: boolean; focusMode?: string[] } | undefined; if (can?.torch) setLamp(false);
       if (can?.focusMode?.includes('continuous')) t.applyConstraints({ advanced: [{ focusMode: 'continuous' } as MediaTrackConstraintSet] }).catch(() => {});
     })().catch((e) => { if (!gone) setErr(why(e)); });
@@ -43,14 +44,14 @@ export function Camera({ ratio, whole, title, done, close }: { ratio: number; wh
     const v = video.current!; if (flash || !v.videoWidth) return; setFlash(true);
     if (!(await attempt(async () => done(await jpeg(v, area(v.videoWidth, v.videoHeight, whole ? 0 : ratio, { x: .5, y: .5, z: 1 }), whole ? 3200 : 1920))))) setFlash(false);
   };
-  return createPortal(<dialog ref={dlg} tabIndex={-1} className="cam" aria-label="Appareil photo" onClose={close}>
-    <div className="top-cam"><button type="button" onClick={() => dlg.current?.close()} aria-label="Fermer"><Icon n="x" /></button>{title && <b>{title}</b>}{lamp !== null ? <button type="button" aria-pressed={lamp} onClick={light} aria-label="Lumière"><Icon n="bolt" fill={lamp} /></button> : <i />}</div>
-    <div className="view" style={{ aspectRatio: ratio, '--v': ratio } as React.CSSProperties}>{err ? <div className="no" role="alert"><p>{err}</p><button type="button" className="btn" onClick={() => setTurn((n) => n + 1)}>Réessayer</button></div> : <video ref={video} playsInline muted autoPlay data-face={face} onPlaying={() => setOn(true)} />}{flash && <span className="flash" />}</div>
-    <div className="shoot"><i /><button type="button" className="shutter" disabled={!on || !!err || flash} onClick={snap} aria-label="Prendre la photo" /><button type="button" onClick={() => setFace(face === 'user' ? 'environment' : 'user')} aria-label="Changer de caméra"><Icon n="flip" /></button></div>
+  return createPortal(<dialog ref={dlg} tabIndex={-1} className="cam" aria-label={tr('Appareil photo')} onClose={close}>
+    <div className="top-cam"><button type="button" onClick={() => dlg.current?.close()} aria-label={tr('Fermer')}><Icon n="x" /></button>{title && <b>{title}</b>}{lamp !== null ? <button type="button" aria-pressed={lamp} onClick={light} aria-label={tr('Lumière')}><Icon n="bolt" fill={lamp} /></button> : <i />}</div>
+    <div className="view" style={{ aspectRatio: ratio, '--v': ratio } as React.CSSProperties}>{err ? <div className="no" role="alert"><p>{err}</p><button type="button" className="btn" onClick={() => setTurn((n) => n + 1)}>{tr('Réessayer')}</button></div> : <video ref={video} playsInline muted autoPlay data-face={face} onPlaying={() => setOn(true)} />}{flash && <span className="flash" />}</div>
+    <div className="shoot"><i /><button type="button" className="shutter" disabled={!on || !!err || flash} onClick={snap} aria-label={tr('Prendre la photo')} /><button type="button" onClick={() => setFace(face === 'user' ? 'environment' : 'user')} aria-label={tr('Changer de caméra')}><Icon n="flip" /></button></div>
   </dialog>, document.body);
 }
 
-const SHAPES: [string, number][] = [['Original', 0], ['4:5', .8], ['1:1', 1], ['16:9', 16 / 9]];
+const SHAPES: [string, number][] = [[mark('Original'), 0], ['4:5', .8], ['1:1', 1], ['16:9', 16 / 9]];
 /** Recadrer : on déplace et on pince la photo sous un cadre fixe. */
 export function Crop({ src, only, done, close }: { src: Blob | string; only?: number; done: (s: Shot) => void; close: () => void }) {
   const { attempt } = useApp(), dlg = useRef<HTMLDialogElement>(null), cv = useRef<HTMLCanvasElement>(null), [img, setImg] = useState<HTMLCanvasElement | null>(null), [ratio, setRatio] = useState(only ?? .8), [a, setA] = useState<Aim>({ x: .5, y: .5, z: 1 }), [busy, setBusy] = useState(false), fingers = useRef(new Map<number, { x: number; y: number }>());
@@ -70,11 +71,11 @@ export function Crop({ src, only, done, close }: { src: Blob | string; only?: nu
   const up = (e: PointerEvent) => { fingers.current.delete(e.pointerId); };
   const keys = (e: KeyboardEvent) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); aim((o) => ({ ...o, x: o.x + d[0] * .03, y: o.y + d[1] * .03 })); };
   const spin = () => { if (!img) return; const c = document.createElement('canvas'); c.width = img.height; c.height = img.width; const g = c.getContext('2d')!; g.translate(c.width, 0); g.rotate(Math.PI / 2); g.drawImage(img, 0, 0); setImg(c); setA({ x: 1 - a.y, y: a.x, z: a.z }); };
-  const save = async () => { if (!img || busy) return; setBusy(true); if (await attempt(async () => { if (Math.min(k.w, k.h) < 300) throw new Error('Ce cadrage est trop serré : la photo serait floue.'); done(await jpeg(img, k, only ? 1920 : 2048)); })) dlg.current?.close(); else setBusy(false); };
+  const save = async () => { if (!img || busy) return; setBusy(true); if (await attempt(async () => { if (Math.min(k.w, k.h) < 300) throw new Error(tr('Ce cadrage est trop serré : la photo serait floue.')); done(await jpeg(img, k, only ? 1920 : 2048)); })) dlg.current?.close(); else setBusy(false); };
   return createPortal(<dialog ref={dlg} tabIndex={-1} className="cropper" aria-labelledby="crop-t" onClose={close}>
-    <div className="between"><button type="button" className="text" onClick={() => dlg.current?.close()}>Annuler</button><h2 id="crop-t">Recadrer</h2><button type="button" className="btn" disabled={!img || busy} onClick={save}>Valider</button></div>
-    <div className="stage"><canvas ref={cv} tabIndex={0} role="img" aria-label="Photo à recadrer. Les flèches la déplacent." style={{ aspectRatio: `${k.w} / ${k.h}`, '--r': k.w / k.h } as React.CSSProperties} onKeyDown={keys} onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* pointeur déjà levé */ } fingers.current.set(e.pointerId, { x: e.clientX, y: e.clientY }); }} onPointerMove={move} onPointerUp={up} onPointerCancel={up} /></div>
-    <div className="shapes" role="group" aria-label="Format">{!only && SHAPES.map(([l, r]) => <button key={l} type="button" aria-pressed={ratio === r} onClick={() => { setRatio(r); setA((o) => settle(iw, ih, r, o)); }}>{l}</button>)}<button type="button" onClick={spin} aria-label="Pivoter"><Icon n="spin" /></button></div>
-    <label className="zoom">Zoom<input id="crop-z" type="range" min={1} max={ZOOM} step={.01} value={a.z} onChange={(e) => { const z = +e.target.value; aim((o) => ({ ...o, z })); }} /></label>
+    <div className="between"><button type="button" className="text" onClick={() => dlg.current?.close()}>{tr('Annuler')}</button><h2 id="crop-t">{tr('Recadrer')}</h2><button type="button" className="btn" disabled={!img || busy} onClick={save}>{tr('Valider')}</button></div>
+    <div className="stage"><canvas ref={cv} tabIndex={0} role="img" aria-label={tr('Photo à recadrer. Les flèches la déplacent.')} style={{ aspectRatio: `${k.w} / ${k.h}`, '--r': k.w / k.h } as React.CSSProperties} onKeyDown={keys} onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* pointeur déjà levé */ } fingers.current.set(e.pointerId, { x: e.clientX, y: e.clientY }); }} onPointerMove={move} onPointerUp={up} onPointerCancel={up} /></div>
+    <div className="shapes" role="group" aria-label={tr('Format')}>{!only && SHAPES.map(([l, r]) => <button key={l} type="button" aria-pressed={ratio === r} onClick={() => { setRatio(r); setA((o) => settle(iw, ih, r, o)); }}>{tr(l)}</button>)}<button type="button" onClick={spin} aria-label={tr('Pivoter')}><Icon n="spin" /></button></div>
+    <label className="zoom">{tr('Zoom')}<input id="crop-z" type="range" min={1} max={ZOOM} step={.01} value={a.z} onChange={(e) => { const z = +e.target.value; aim((o) => ({ ...o, z })); }} /></label>
   </dialog>, document.body);
 }
