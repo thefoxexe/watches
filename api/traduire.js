@@ -15,6 +15,11 @@ async function translate(text, to, token) {
   throw new Error(last);
 }
 export default async function traduire(req, res) {
+  // Le site demande d'abord si la traduction marche, pour ne jamais montrer un bouton en panne. Réponse gardée dix minutes.
+  if (req.query.etat !== undefined) {
+    const ok = await translate('Bonjour', 'en', req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN).then(() => true, () => false);
+    res.setHeader('cache-control', 'public, max-age=300, s-maxage=600'); return res.status(200).json({ ok });
+  }
   const { kind = '', id = '', to = '' } = req.query, fields = Object.hasOwn(FIELDS, kind) ? FIELDS[kind] : null;
   if (req.method !== 'GET' || !fields || !UUID.test(id) || !Object.hasOwn(TO, to)) return res.status(400).json({});
   try {

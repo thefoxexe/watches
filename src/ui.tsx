@@ -6,7 +6,7 @@ import { nav } from './lib/nav';
 import { ago, columns, plural, ratio } from './lib/util';
 import { Burst, Heart, Roll, buzz, soft, useHit, usePinch } from './motion';
 import { Slides } from './pics';
-import { foreign } from './lib/tongue';
+import { foreign, guess } from './lib/tongue';
 import { tr } from './lib/i18n';
 
 const PATHS = {
@@ -157,15 +157,26 @@ export function BrandSelect({ value }: { value?: string }) {
   return <select id="f-brand" name="brand" required defaultValue={value ?? ''} key={brands.length}><option value="" disabled>{tr('Choisir…')}</option>{brands.filter((b) => !last.includes(b.slug)).map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}<optgroup label={tr('Hors marque')}>{brands.filter((b) => last.includes(b.slug)).map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}</optgroup></select>;
 }
 
+/* La traduction vient du site, sinon de l'appareil (Chrome sur ordinateur sait traduire seul). */
+interface OnDevice { create: (o: { sourceLanguage: string; targetLanguage: string }) => Promise<{ translate: (t: string) => Promise<string> }> }
+const device = () => (window as { Translator?: OnDevice }).Translator;
+let able: Promise<boolean> | undefined;
+const canSay = () => (able ??= fetch('/api/traduire?etat').then(async (r) => r.ok && (await r.json()).ok === true).catch(() => false));
+async function say<T extends Record<string, string>>(kind: string, id: string, own: T, to: string): Promise<T> {
+  if (await canSay()) { const r = await fetch(`/api/traduire?kind=${kind}&id=${id}&to=${to}`); if (r.ok) return r.json(); }
+  const from = guess(Object.values(own).join(' ')), d = device(); if (!d || from.length !== 2) throw new Error();
+  const t = await d.create({ sourceLanguage: from, targetLanguage: to }); return Object.fromEntries(await Promise.all(Object.entries(own).map(async ([k, v]) => [k, v && (await t.translate(v))]))) as T;
+}
 /** « Traduire » sous un texte écrit dans une autre langue, puis « Voir l'original ». */
 export function useSay<T extends Record<string, string>>(kind: 'threads' | 'replies' | 'comments' | 'posts', id: string, own: T) {
   const { lang, toast } = useApp(), [got, setGot] = useState<{ to: string; t: T }>(), [on, setOn] = useState(false), [busy, setBusy] = useState(false), there = on && got?.to === lang;
   const flip = async () => {
     if (there) return setOn(false); if (got?.to === lang) return setOn(true); if (busy) return; setBusy(true);
-    try { const r = await fetch(`/api/traduire?kind=${kind}&id=${id}&to=${lang}`); if (!r.ok) throw 0; setGot({ to: lang, t: await r.json() }); setOn(true); } catch { toast(tr('Traduction impossible pour l’instant. Réessayez plus tard.')); } setBusy(false);
+    try { setGot({ to: lang, t: await say(kind, id, own, lang) }); setOn(true); } catch { toast(tr('Traduction impossible pour l’instant. Réessayez plus tard.')); } setBusy(false);
   };
-  const text = there ? { ...own, ...got!.t } : own, all = Object.values(own).join(' ');
-  return { text, button: foreign(all, lang) && <button type="button" className="text say" aria-busy={busy} onClick={flip}>{busy ? tr('Traduction…') : there ? tr('Voir l’original') : tr('Traduire')}</button> };
+  const text = there ? { ...own, ...got!.t } : own, need = foreign(Object.values(own).join(' '), lang), [ready, setReady] = useState(false);
+  useEffect(() => { if (!need) return; if (device()) return setReady(true); let live = true; canSay().then((y) => { if (live) setReady(y); }); return () => { live = false; }; }, [need]);
+  return { text, button: need && ready && <button type="button" className="text say" aria-busy={busy} onClick={flip}>{busy ? tr('Traduction…') : there ? tr('Voir l’original') : tr('Traduire')}</button> };
 }
 /** Un texte de membre et son bouton, quand il n'y a pas d'autre rangée d'actions. */
 export const Said = ({ kind, id, field, text, before }: { kind: 'comments' | 'posts'; id: string; field: string; text: string; before?: ReactNode }) => { const s = useSay(kind, id, { [field]: text }); return <><p className="body">{before}{s.text[field]}</p>{s.button}</>; };
