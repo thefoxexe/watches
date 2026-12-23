@@ -1,6 +1,6 @@
 titre: G-Shock : quel modèle choisir, de la carrée à la CasiOak
 resume: DW-5600, GW-M5610, GA-2100, GM-B2100, Frogman : à quoi sert chaque G-Shock et comment ne pas se perdre dans les références.
-image: pilote
+image: g-shock-claire
 date: 2026-12-23
 
 La première G-Shock sort en 1983. L’ingénieur Kikuo Ibe voulait une montre qui survive à une chute de dix mètres, résiste à dix bars et tienne dix ans sur sa pile. Il a fallu près de deux cents prototypes. Il existe aujourd’hui des centaines de modèles, mais quelques familles suffisent pour s’y retrouver.

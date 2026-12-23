@@ -1,0 +1,9 @@
+/** Les photos du site (src/data/photos.txt), avec leur source : un fichier « nom.jpg » en largeur et « nom-v.jpg » en hauteur dans public/photos/montres. */
+export interface Pic { name: string; label: string; by: string; from: string; licence: string; brand: string; fits: RegExp | null; wide: string; tall: string }
+export const pics = (text: string): Pic[] => text.split('\n').filter((l) => l && l[0] !== '#').map((l) => {
+  const [name, label, by, from, licence, brand, fits] = l.split('~');
+  return { name, label: label.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'), by, from, licence, brand, fits: fits ? new RegExp(fits) : null, wide: `/photos/montres/${name}.jpg`, tall: `/photos/montres/${name}-v.jpg` };
+});
+export const credit = (p: Pic) => `Photo${p.by ? ` ${p.by},` : ''} ${p.from.includes('wikimedia') ? `Wikimedia Commons, ${p.licence}` : 'Unsplash'}`;
+export const cover = (all: Pic[], brand: string) => all.find((p) => p.brand === brand);
+export const pictured = (all: Pic[], brand: string, name: string, ref: string) => all.find((p) => p.brand === brand && p.fits?.test(`${name} ${ref}`.trim()));

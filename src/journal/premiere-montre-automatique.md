@@ -1,6 +1,6 @@
 titre: Première montre automatique : cinq modèles pour bien commencer
 resume: Citizen, Seiko, Orient, Tissot, Hamilton : ce que chacune fait bien, ce qu’elle fait moins bien, et comment choisir.
-image: pilote
+image: presage-style60s
 date: 2026-12-23
 
 Une première automatique n’a pas besoin de coûter un salaire. Les cinq montres ci-dessous sont fabriquées en grande série, faciles à trouver neuves ou d’occasion, et n’importe quel horloger sait s’en occuper. Les prix bougent : comparez avant d’acheter.

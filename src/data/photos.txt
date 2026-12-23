@@ -1,0 +1,47 @@
+# Photos du site : nom~légende~photographe (s’il est connu)~source~licence~marque illustrée~modèles illustrés (expression, sur « nom référence »)
+datejust-chocolat~Rolex Datejust, cadran chocolat et bracelet Jubilé~Laurenz Heymann~https://images.unsplash.com/photo-1600003014755-ba31aa59c4b6~Unsplash~rolex~^Datejust.* 1[12]6[23]31$
+explorer~Rolex Explorer~dimage.ca~https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e~Unsplash~rolex~^Explorer (124270|224270|214270|114270|14270)$
+submariner~Rolex Submariner Date~~https://images.unsplash.com/photo-1594534475808-b18fc33b045e~Unsplash~rolex~^Submariner.* (126610LN|124060|116610LN|114060|16610|14060)$
+submariner-or~Rolex Submariner Date, acier et or, lunette bleue~~https://images.unsplash.com/photo-1730757679771-b53e798846cf~Unsplash~rolex~^Submariner.*[38]LB$
+submariner-bleue~Rolex Submariner Date, acier et or~~https://images.unsplash.com/photo-1670404160620-a3a86428560e~Unsplash~~
+submariner-acier-or~Rolex Submariner Date, acier et or, lunette noire~Daniel D. Hay~https://images.unsplash.com/photo-1639006570490-79c0c53f1080~Unsplash~rolex~^Submariner.*\d3LN$
+submariner-macro~Le cadran d’une Rolex Submariner Date~~https://images.unsplash.com/photo-1611243705491-71487c2ed137~Unsplash~~
+daytona-or~Rolex Cosmograph Daytona en or~~https://images.unsplash.com/photo-1587925358603-c2eea5305bbc~Unsplash~rolex~Daytona \d{5}[58](LN)?$
+daytona-blanche~Rolex Cosmograph Daytona, cadran blanc~~https://images.unsplash.com/photo-1619946928632-abefa12506e2~Unsplash~rolex~Daytona (116500LN|126500LN|116519LN|126519LN)$
+datejust-acier-or~Rolex Datejust, acier et or~~https://images.unsplash.com/photo-1620625515032-6ed0c1790c75~Unsplash~rolex~^Datejust.* \d{4,5}3$
+datejust-poignet~Rolex Datejust au poignet~~https://images.unsplash.com/photo-1617714651073-17a0fcd14f9e~Unsplash~rolex~^Datejust.* \d+4$
+air-king~Rolex Oyster, lunette striée~~https://images.unsplash.com/photo-1547996160-81dfa63595aa~Unsplash~~
+deepsea~Rolex Deepsea Sea-Dweller~~https://images.unsplash.com/photo-1526045431048-f857369baa09~Unsplash~rolex~^Deepsea \d+$
+gmt-noire~Rolex GMT-Master II 116710LN~Håkan Dahlström~https://commons.wikimedia.org/wiki/File:Rolex_GMT_Master_II_(4657617812).jpg~CC BY 2.0~rolex~^GMT-Master II 116710LN$
+gmt-batman~Rolex GMT-Master II 116710BLNR, dite Batman~gabihil~https://commons.wikimedia.org/wiki/File:Rolex_GMT_Master_II_116710BLNR_Batman.jpg~Domaine public~rolex~^GMT-Master II 1[12]6710BLNR$
+fausse-datejust~Une fausse Rolex : la vraie Datejust a toujours une date et une loupe~~https://images.unsplash.com/photo-1565440962783-f87efdea99fd~Unsplash~~
+speedmaster-noire~Omega Speedmaster Co-Axial~~https://images.unsplash.com/photo-1584378687113-8739c327634c~Unsplash~omega~
+speedmaster~Omega Speedmaster Professional au poignet~~https://images.unsplash.com/photo-1509941943102-10c232535736~Unsplash~omega~^Speedmaster (Moonwatch )?Professional
+planet-ocean-chrono~Omega Seamaster Planet Ocean Chronographe~~https://images.unsplash.com/photo-1523170335258-f5ed11844a49~Unsplash~omega~
+planet-ocean-grise~Omega Seamaster Planet Ocean Chronographe, lunette grise~~https://images.unsplash.com/photo-1548171915-e79a380a2a4b~Unsplash~~
+seiko-skx~Seiko SKX, bracelet Jubilé~~https://images.unsplash.com/photo-1596516109370-29001ec8ec36~Unsplash~seiko~SKX0(07|13)$
+presage~Seiko Presage, balancier visible~~https://images.unsplash.com/photo-1613302891125-edcaf950f100~Unsplash~seiko~^Presage Cocktail Time$
+presage-dos~Le mouvement automatique d’une Seiko Presage~~https://images.unsplash.com/photo-1612976290171-544862fa87e1~Unsplash~~
+presage-style60s~Seiko Presage Style60’s~~https://images.unsplash.com/photo-1663861536241-2b54d239286e~Unsplash~seiko~Style ?60
+seiko-sarb033~Seiko SARB033 sur cuir~Paul Cuoco~https://images.unsplash.com/photo-1612817159949-195b6eb9e31a~Unsplash~seiko~SARB033$
+seiko-monster~Seiko à cadran orange, surnommée Monster~~https://images.unsplash.com/photo-1672533004947-639471a8395b~Unsplash~seiko~Monster
+seiko-5~Une Seiko 5 ancienne~~https://images.unsplash.com/photo-1702655542341-daf6f99dc98f~Unsplash~seiko~^Seiko 5$
+superocean~Breitling Superocean Heritage Chronographe~~https://images.unsplash.com/photo-1548169874-53e85f753f1e~Unsplash~breitling~Superocean Heritage
+avenger~Breitling Avenger, cadran noir~~https://images.unsplash.com/photo-1639564879163-a2a85682410e~Unsplash~breitling~Avenger Chronograph|Super Avenger
+g-shock-2100~Casio G-Shock GA-2100~~https://images.unsplash.com/photo-1605583972593-1fda24a7bea2~Unsplash~casio~GA-2100
+g-shock-5600~Casio G-Shock DW-5600~~https://images.unsplash.com/photo-1605583972719-30bd2ca0705a~Unsplash~casio~DW-?5600
+g-shock-claire~Casio G-Shock GA-2100 translucide~~https://images.unsplash.com/photo-1641979731464-297f60d076ab~Unsplash~~
+nomos~Nomos Glashütte Club~~https://images.unsplash.com/photo-1554151447-b9d2197448f9~Unsplash~nomos-glashutte~^Club( 701)?$
+citizen~Chronographe Citizen~~https://images.unsplash.com/photo-1614164185128-e4ec99c436d7~Unsplash~citizen~
+tissot~Tissot Tradition Chronographe~~https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3~Unsplash~tissot~
+hamilton~Hamilton automatique, bracelet de cuir bleu~~https://images.unsplash.com/photo-1585123334904-845d60e97b29~Unsplash~hamilton~
+timex~Timex à cadran noir~~https://images.unsplash.com/photo-1695345272166-4efd76dd7a21~Unsplash~timex~
+braun~Braun, bracelet milanais~~https://images.unsplash.com/photo-1434056886845-dac89ffe9b56~Unsplash~~
+militaire~Une montre de terrain sur bracelet NATO~Alexander Andrews~https://images.unsplash.com/photo-1511370235399-1802cae1d32f~Unsplash~~
+gousset~Une montre de poche ancienne~~https://images.unsplash.com/photo-1509048191080-d2984bad6ae5~Unsplash~~
+coffret~Un coffret de montres anciennes~Amin Hasani~https://images.unsplash.com/photo-1604242692760-2f7b0c26856d~Unsplash~~
+bracelet-cuir~Un chronographe sur cuir brun~~https://images.unsplash.com/photo-1557531365-e8b22d93dbd0~Unsplash~~
+couchant~Une montre face à la mer~~https://images.unsplash.com/photo-1533139502658-0198f920d8e8~Unsplash~~
+tudor-pelagos~Tudor Pelagos bleue, édition du Carolina Watch Club~OpaleHorse~https://commons.wikimedia.org/wiki/File:Tudor_Pelagos_for_Carolina_Watch_Club_Limited_Edition.jpg~CC BY-SA 4.0~tudor~^Pelagos M25600TB$
+zenith~Zenith El Primero, hommage à Charles Vermot~Zenith El Primero~https://commons.wikimedia.org/wiki/File:Zenith_El_Primero_36000_VpH_Tribute_to_Charles_Vermot_01.jpg~CC BY-SA 3.0~zenith~
+trois-ponts~Montre de poche en or, mouvement aux trois ponts~Pierre EmD~https://commons.wikimedia.org/wiki/File:Trois_Ponts.jpg~CC BY-SA 3.0~girard-perregaux~

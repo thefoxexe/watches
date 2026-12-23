@@ -4,6 +4,7 @@ import { POST, THREAD, db, get, type Post, type Thread, type Who, WHO } from '..
 import { fr, plural } from '../lib/util';
 import { nav } from '../lib/nav';
 import { Ink, usePull } from '../motion';
+import { Houses, coverOf } from '../shots';
 import { Avatar, Feed, Follow } from '../ui';
 import { Models } from './Model';
 import { Moments } from './Moment';
@@ -38,14 +39,14 @@ function Side() {
     {me ? <A className="by" href={`/m/${me.handle}`}><Avatar who={me} size={52} /><span><b>@{me.handle}</b><small>Voir mon profil</small></span></A> : <div className="hello"><h2>Rejoignez 10-10</h2><p>Montrez vos montres, suivez celles des autres.</p><A className="btn" href="/compte/inscription">Créer un compte</A></div>}
     {!!people.length && <><h3>Membres à suivre</h3><ul>{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={38} /><b>@{p.handle}</b></A><Follow slim kind="follows" id={p.id} /></li>)}</ul></>}
     {!!d?.[1].length && <><h3>Ça discute</h3><ul>{d[1].map((t) => <li key={t.id}><A className="hot" href={`/sujet/${t.id}`}>{fr(t.title)}<small>{t.replies ? plural(t.replies, 'réponse') : 'Soyez le premier à répondre'}</small></A></li>)}</ul></>}
-    <h3>Salons à suivre</h3><ul>{salons.map((b) => <li key={b.slug}><A className="by" href={`/salons/${b.slug}`}><span className="av" style={{ width: 38, height: 38 }}>{b.name[0]}</span><b>{b.name}</b></A><Follow slim kind="brand_follows" id={b.slug} /></li>)}</ul>
-    <p className="legal"><A href="/journal">Le Journal</A><A href="/charte">Charte et données</A><span>10-10 est indépendant des marques.</span></p>
+    <h3>Salons à suivre</h3><ul>{salons.map((b) => <li key={b.slug}><A className="by" href={`/salons/${b.slug}`}>{coverOf(b.slug) ? <img className="av" src={coverOf(b.slug)!.tall} alt="" width={38} height={38} loading="lazy" /> : <span className="av" style={{ width: 38, height: 38 }}>{b.name[0]}</span>}<b>{b.name}</b></A><Follow slim kind="brand_follows" id={b.slug} /></li>)}</ul>
+    <p className="legal"><A href="/journal">Le Journal</A><A href="/charte">Charte et données</A><A href="/credits">Photos et crédits</A><span>10-10 est indépendant des marques.</span></p>
   </aside>;
 }
 /** Personne n'a encore publié : une invitation, pas une page blanche. */
 function First() {
   const { gate } = useApp();
-  return <section className="first"><img src="/photos/site/ouverture.jpg" alt="" /><div><h2>La première photo sera la vôtre.</h2><p>10-10 est le réseau social des passionnés de montres. Publiez ce que vous avez au poignet, les autres vous suivent.</p><p className="row"><button type="button" className="btn" onClick={() => gate('Créez un compte pour publier vos photos') && go('/publier')}>Publier une photo</button><A className="btn line" href="/salons">Ouvrir une discussion</A></p></div></section>;
+  return <section className="first"><img src="/photos/site/ouverture.jpg" alt="" width={1080} height={1350} /><div><h2>La première photo sera la vôtre.</h2><p>10-10 est le réseau social des passionnés de montres. Publiez ce que vous avez au poignet, les autres vous suivent.</p><p className="row"><button type="button" className="btn" onClick={() => gate('Créez un compte pour publier vos photos') && go('/publier')}>Publier une photo</button><A className="btn line" href="/salons">Ouvrir une discussion</A></p></div></section>;
 }
 /** Fil des abonnements encore vide : des membres à suivre, tout de suite. */
 function Suggest() {
@@ -71,6 +72,7 @@ export function Search() {
       <Feed k={s} empty={<p>Aucune photo pour « {s} ».</p>} query={(before, n) => { let x = db.from('posts').select(POST).or([`model.ilike."${like}"`, `caption.ilike."${like}"`, hit.length && `brand.in.(${hit.map((b) => b.slug)})`].filter(Boolean).join(',')).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} />
     </>}
     {s.length < 2 && <>
+      <Houses />
       <div className="head"><nav className="chips" aria-label="Marques"><A href="/journal">Le Journal</A>{[...brands].filter((b) => b.posts).sort((a, b) => b.posts - a.posts).slice(0, 12).map((b) => <A key={b.slug} href={`/salons/${b.slug}`}>{b.name}</A>)}</nav><div className="tabs" role="group" aria-label="Trier">{([['new', 'Récentes'], ['top', 'Les plus aimées']] as [typeof sort, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => { nav.back = false; setSort(k); }}>{l}</button>)}<Ink /></div></div>
       <Feed key={sort} k={sort} empty={<p>Aucune photo pour l’instant.</p>} query={async (before, n) => { let x = db.from('posts').select(POST); if (sort === 'top') { if (before) return []; return get<Post[]>(x.order('likes', { ascending: false }).order('created_at', { ascending: false }).limit(80)); } if (before) x = x.lt('created_at', before); return get<Post[]>(x.order('created_at', { ascending: false }).limit(n)); }} />
     </>}

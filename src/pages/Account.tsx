@@ -24,7 +24,7 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
     setBusy(false);
   };
   const T = { connexion: ['Bon retour', 'Se connecter'], inscription: ['Rejoindre 10-10', 'Créer mon compte'], oubli: ['Mot de passe oublié', 'Recevoir un lien'], 'mot-de-passe': ['Nouveau mot de passe', 'Enregistrer'] }[mode];
-  return <div className="sign"><div><img src="/marque/aiguilles.webp" width={104} height={42} alt="" />
+  return <div className="sign"><figure><img src="/photos/site/connexion.jpg" alt="" /></figure><div><img src="/marque/aiguilles.webp" width={104} height={42} alt="" />
     {sent ? <><h1>Regardez vos e-mails</h1><p className="lead">{sent}</p><p className="mut">Rien reçu ? Vérifiez les courriers indésirables.</p></> : <form className="fields" onSubmit={submit} key={mode}>
       <h1>{T[0]}</h1>
       {mode === 'inscription' && <><label>Pseudo<input id="a-handle" required value={handle} maxLength={20} autoCapitalize="none" autoComplete="username" onChange={(e) => { setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '')); }} /><small>Les autres vous verront sous @{handle || 'pseudo'}</small></label></>}
@@ -59,4 +59,4 @@ export const Charter = () => <div className="wrap page narrow prose"><h1>La char
   <h2>Votre sécurité</h2><p>Une collection a de la valeur. N’indiquez pas votre adresse, évitez les numéros de série visibles et les photos qui montrent où vous habitez. La position GPS est retirée de vos photos avant l’envoi.</p>
   <h2>Vos données</h2><p>Votre e-mail sert à vous connecter et n’est jamais affiché. Votre pseudo, votre profil, vos publications, vos reposts et vos messages sont publics. Votre collection aussi, sauf si vous la passez en privé dans les réglages : personne d’autre ne la voit alors. Les membres connectés peuvent voir qui vous suivez et qui vous suit. Les photos « What are you wearing? » ne se voient que pendant 24 heures ; l’équipe peut encore ouvrir une photo signalée tant que son auteur n’est pas revenu sur le site, puis elle est effacée. Vos photos enregistrées et les membres masqués ne sont visibles que par vous. Dans les discussions, le score est public, mais personne ne voit qui a voté. Vous pouvez tout effacer depuis les réglages.</p>
   <h2>Un problème ?</h2><p>Utilisez « Signaler » sous le contenu concerné : l’équipe le relit.</p>
-  <h2>Marques et photos</h2><p>10-10 est indépendant : les noms de marques appartiennent à leurs propriétaires et servent à classer les photos. Les montres des pages d’accueil et de la marketplace floutée n’existent pas : ce sont nos images de synthèse.</p></div>;
+  <h2>Marques et photos</h2><p>10-10 est indépendant : les noms de marques appartiennent à leurs propriétaires et servent à classer les photos. Les photos du décor viennent de photographes qui les partagent librement : <A href="/credits">voir les crédits</A>. Rien n’est en vente dans la marketplace floutée.</p></div>;

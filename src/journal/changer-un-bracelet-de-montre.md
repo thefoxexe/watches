@@ -1,6 +1,6 @@
 titre: Changer le bracelet de sa montre : taille, outils et erreurs à éviter
 resume: Mesurer l’entrecorne, choisir la matière, démonter sans rayer : tout pour donner un nouveau visage à une montre en dix minutes.
-image: bordeaux
+image: militaire
 date: 2026-12-23
 cache: oui
 

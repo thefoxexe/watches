@@ -1,6 +1,6 @@
 titre: Quelle taille de montre pour mon poignet ?
 resume: Le diamètre ne dit pas tout. La mesure de corne à corne, l’épaisseur et la lunette comptent autant. La méthode en deux minutes.
-image: chronographe
+image: datejust-poignet
 date: 2026-12-23
 
 Deux montres de 40 mm peuvent donner l’impression d’avoir deux tailles d’écart. Le diamètre est le chiffre que tout le monde cite, mais ce n’est pas celui qui décide.

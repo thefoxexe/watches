@@ -1,6 +1,6 @@
 titre: Qu’est-ce qu’une vraie montre de plongée ? La norme ISO 6425
 resume: Lunette unidirectionnelle, lisibilité, surpression : ce que la mention « Diver’s » garantit, et ce que l’étanchéité seule ne dit pas.
-image: plongee
+image: seiko-monster
 date: 2026-12-23
 cache: oui
 

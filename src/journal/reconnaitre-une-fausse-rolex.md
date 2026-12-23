@@ -1,6 +1,6 @@
 titre: Reconnaître une fausse Rolex : ce qui trahit, et ce qui ne prouve rien
 resume: Poids, trotteuse, loupe, gravures, papiers : les indices utiles, ceux que les bonnes copies imitent déjà, et la seule vérification sûre.
-image: verte
+image: fausse-datejust
 date: 2026-12-23
 cache: oui
 

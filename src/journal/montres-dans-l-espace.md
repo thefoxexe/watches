@@ -1,6 +1,6 @@
 titre: Les montres dans l’espace : la Speedmaster, et toutes les autres
 resume: Gagarine, Apollo, Skylab : les montres qui ont vraiment volé, y compris celles dont personne ne parle.
-image: chronographe
+image: speedmaster-noire
 date: 2026-12-23
 cache: oui
 

@@ -34,14 +34,14 @@ Une photo prise sur le moment (`src/camera.tsx`, page `/now`), jamais importée,
 
 ## Journal et référencement
 
-- `src/journal/*.md` : un fichier par article (titre, résumé, image de `public/photos/journal`, date, puis le texte). L’ajouter suffit : la page, la liste et le plan du site suivent. Un test refuse les liens morts. Avec la ligne `cache: oui` dans l’en-tête, l’article garde sa page et sa place dans le plan du site, mais n’apparaît ni dans le Journal ni ailleurs dans l’application ; retirez la ligne pour le montrer.
+- `src/journal/*.md` : un fichier par article (titre, résumé, nom d’une photo de `src/data/photos.txt`, date, puis le texte). L’ajouter suffit : la page, la liste et le plan du site suivent. Un test refuse les liens morts. Avec la ligne `cache: oui` dans l’en-tête, l’article garde sa page et sa place dans le plan du site, mais n’apparaît ni dans le Journal ni ailleurs dans l’application ; retirez la ligne pour le montrer.
 - `seo.ts` : à la construction, une page HTML complète par article, par marque et par référence connue, avec `sitemap.xml` et `robots.txt`.
 - `api/page.js` : titre, texte et photo des publications, sujets et membres, pour Google et les aperçus de partage. `api/membres.js` les liste dans le plan du site.
 - L’adresse officielle vient de Vercel (`VERCEL_PROJECT_PRODUCTION_URL`) : elle change toute seule quand le domaine est relié, à la mise en ligne suivante.
 
 ## Images
 
-- `public/photos/site/` : images de synthèse du site (accueil, connexion, fausses annonces floutées de la marketplace).
+- `src/data/photos.txt` et `public/photos/montres/` : les vraies photos du site, avec légende, photographe, source et licence. Une ligne et deux fichiers (`nom.jpg` en 3:2, `nom-v.jpg` en 4:5) suffisent ; la page `/credits` suit. `public/photos/site/` : accueil, connexion et image de partage.
 - `video/studio/` : la montre 10-10 en 3D (Blender, module Python `bpy`). `set.py` rend les images fixes, `shot.py` les plans animés.
 - `video/pubs.html`, `pubs.mjs`, `son.py` : la publicité verticale, image et son. Les vidéos finies sont dans `video/pubs/`.
 

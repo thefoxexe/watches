@@ -4,6 +4,7 @@ import { POST, THREAD, WHO, db, get, photoUrl, type Brand, type Post, type Reply
 import { ago, fr, heat, plural, shrink, slugify, tree, type Node } from '../lib/util';
 import { nav } from '../lib/nav';
 import { Ink, calm } from '../motion';
+import { Houses, coverOf } from '../shots';
 import { BrandSelect, By, Count, Feed, Follow, Icon, Missing, Remove, Report, Share, Vote, Wait } from '../ui';
 
 /** Un sujet dans la liste : votes à gauche, contenu à droite. */
@@ -50,7 +51,7 @@ export function Salons() {
   const send = async (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); if (exists) return; const f = e.currentTarget, why = String(new FormData(f).get('why')).trim(); if (await attempt(() => get(db.from('salon_requests').insert({ name: name.trim(), why })), 'Proposition envoyée. Vous serez prévenu si le salon ouvre.')) { f.reset(); dlg.current?.close(); } };
   useHead('Discussions sur les montres, marque par marque | 10-10', 'Questions, avis et débats entre passionnés de montres, rangés par marque : Rolex, Citizen, Seiko, Omega, Casio, Tissot et des centaines d’autres.');
   return <div className="wrap page forum">
-    <Topics title={<h1>Discussions</h1>} />
+    <Topics title={<><h1>Discussions</h1><Houses /></>} />
     <aside data-open={all || !!s}><input id="b-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Trouver une marque" aria-label="Trouver une marque" />
       <ul className="dir">{(all || s ? found : first).map((b) => <li key={b.slug}><A href={`/salons/${b.slug}`}>{b.name}<small>{b.threads ? plural(b.threads, 'sujet') : ''}</small></A></li>)}</ul>
       {!s && <button type="button" className="text" onClick={() => setAll(!all)}>{all ? 'Réduire la liste' : `Voir les ${brands.length} salons`}</button>}
@@ -64,11 +65,11 @@ export function Salons() {
   </div>;
 }
 export function Salon({ slug }: { slug: string }) {
-  const { brands } = useApp(), [d, setD] = useState(0), [tab, setTab] = useState<'sujets' | 'photos'>('sujets'), b = brands.find((x) => x.slug === slug), show = b?.salon ? tab : 'photos';
+  const { brands } = useApp(), [d, setD] = useState(0), [tab, setTab] = useState<'sujets' | 'photos'>('sujets'), b = brands.find((x) => x.slug === slug), show = b?.salon ? tab : 'photos', pic = coverOf(slug);
   useHead(b && `${b.name} : modèles, photos et avis de passionnés | 10-10`, b && `${b.name} sur 10-10 : photos de membres, discussions et références.`);
   if (!brands.length) return <Wait />; if (!b) return <Missing what="Ce salon" />;
   return <>
-    <header className="wrap house"><A className="back" href="/salons"><Icon n="left" />Discussions</A><div className="between"><h1>{b.name}</h1><Follow kind="brand_follows" id={slug} onChange={(n) => setD((x) => x + n)} /></div><p><Count n={b.threads} one="sujet" /><Count n={b.posts} one="photo" /><Count n={b.followers + d} one="abonné" /></p></header>
+    <header className="wrap house" data-pic={!!pic}>{pic && <img src={pic.wide} alt={pic.label} width={1200} height={800} />}<A className="back" href="/salons"><Icon n="left" />Discussions</A><div className="between"><h1>{b.name}</h1><Follow kind="brand_follows" id={slug} onChange={(n) => setD((x) => x + n)} /></div><p><Count n={b.threads} one="sujet" /><Count n={b.posts} one="photo" /><Count n={b.followers + d} one="abonné" /></p></header>
     {b.salon && <div className="filter" role="group" aria-label="Contenu du salon">{([['sujets', 'Discussions'], ['photos', 'Photos']] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => { nav.back = false; setTab(k); }}>{l}</button>)}<Ink /></div>}
     <div className="wrap end-page">{show === 'sujets' ? <Topics slug={slug} /> : <Feed even k={slug} empty={<><h2>Pas encore de photo {b.name}</h2><p>La vôtre peut être la première.</p><A className="btn" href="/publier">Publier</A></>} query={(before, n) => { let q = db.from('posts').select(POST).eq('brand', slug).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}</div>
   </>;

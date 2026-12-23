@@ -1,6 +1,6 @@
 titre: Tudor : Black Bay, Pelagos, Ranger, laquelle choisir ?
 resume: La petite sœur de Rolex a pris son indépendance. Ses origines, ses trois piliers et les différences entre les versions.
-image: verte
+image: tudor-pelagos
 date: 2026-12-23
 cache: oui
 

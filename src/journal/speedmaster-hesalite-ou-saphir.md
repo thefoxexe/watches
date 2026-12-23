@@ -1,6 +1,6 @@
 titre: Speedmaster Moonwatch : hésalite ou saphir ?
 resume: Le même calibre, deux verres et plus de différences qu’on ne croit. Comment choisir entre la 310.30.42.50.01.001 et la 01.002.
-image: macro-bleue
+image: speedmaster
 date: 2026-12-23
 
 C’est le débat le plus ancien autour de la montre de la Lune. Les deux versions partagent le boîtier de 42 mm, le remontage manuel et le calibre 3861. Le choix se joue sur le verre et quelques détails.

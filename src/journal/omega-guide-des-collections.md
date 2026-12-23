@@ -1,6 +1,6 @@
 titre: Omega : Speedmaster, Seamaster, Constellation, comment s’y retrouver
 resume: Quatre familles, des dizaines de versions : l’histoire de chaque ligne Omega, et celle qui vous correspond.
-image: macro-bleue
+image: planet-ocean-chrono
 date: 2026-12-23
 cache: oui
 

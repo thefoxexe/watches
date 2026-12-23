@@ -1,6 +1,6 @@
 titre: Automatique, manuel, quartz ou solaire : que choisir ?
 resume: Comment marche chaque type de montre, sa précision réelle, son entretien, et à qui il convient.
-image: macro-or
+image: presage-dos
 date: 2026-12-23
 
 Le mouvement, c’est le moteur de la montre. Il change la façon dont on vit avec elle, bien plus que son cadran.

@@ -1,6 +1,6 @@
 titre: Ma montre avance ou retarde : causes et solutions
 resume: Aimants, position de nuit, choc, huiles sèches : comment trouver pourquoi une montre mécanique dérive, et quand aller chez l’horloger.
-image: romaine
+image: gousset
 date: 2026-12-23
 cache: oui
 

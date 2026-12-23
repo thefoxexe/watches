@@ -1,6 +1,6 @@
 titre: Hulk, Pepsi, Batman : les surnoms des Rolex expliqués
 resume: Le petit dictionnaire des surnoms, avec la référence exacte derrière chacun. De quoi suivre une conversation de collectionneurs.
-image: verte
+image: gmt-batman
 date: 2026-12-23
 
 Rolex n’utilise pas ces noms dans ses catalogues. Ce sont les collectionneurs qui les ont donnés, à partir d’une couleur ou d’un visage connu. Voici les plus courants, avec les références qui vont avec.

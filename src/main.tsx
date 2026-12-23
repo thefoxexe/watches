@@ -18,6 +18,7 @@ import { PhotoPage } from './pages/Photo';
 import { Publish } from './pages/Publish';
 import { Salon, Salons, ThreadPage } from './pages/Salons';
 import { WatchPage } from './pages/Watch';
+import { Credits } from './shots';
 
 const Journal = lazy(() => import('./pages/Journal'));
 const UUID = /^[0-9a-f-]{36}$/;
@@ -40,6 +41,7 @@ function Page() {
     case 'marketplace': return <Market />;
     case 'explorer': return <Search />;
     case 'charte': return <Charter />;
+    case 'credits': return <Credits />;
     case 'publier': return member(<Publish />);
     case 'now': return member(<MomentPage />);
     case 'activite': return member(<Activity />);

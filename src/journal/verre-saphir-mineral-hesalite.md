@@ -1,6 +1,6 @@
 titre: Saphir, minéral, hésalite : quel verre pour votre montre ?
 resume: Résistance aux rayures, aux chocs, reflets et prix : les trois grandes familles de verres, et comment reconnaître le vôtre.
-image: macro-bleue
+image: explorer
 date: 2026-12-23
 cache: oui
 

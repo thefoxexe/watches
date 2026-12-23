@@ -1,6 +1,6 @@
 titre: Réserve de marche : ce que veulent dire 38, 70 ou 80 heures
 resume: Pourquoi une montre s’arrête le lundi matin, comment on gagne des heures d’autonomie, et si cela vaut le coup de payer pour.
-image: macro-or
+image: presage
 date: 2026-12-23
 cache: oui
 

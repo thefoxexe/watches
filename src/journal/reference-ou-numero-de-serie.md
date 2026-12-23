@@ -1,6 +1,6 @@
 titre: Référence ou numéro de série : comment identifier sa montre
 resume: La référence dit quel modèle vous portez, le numéro de série désigne la vôtre. Où les trouver, et lequel ne jamais publier.
-image: macro-bleue
+image: submariner-macro
 date: 2026-12-23
 
 Deux numéros se cachent sur la plupart des montres, et on les confond souvent. L’un se partage sans risque. L’autre se garde pour soi.

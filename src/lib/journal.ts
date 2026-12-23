@@ -7,6 +7,6 @@ const inline = (s: string) => esc(tight(s)).replace(/\*\*(.+?)\*\*/g, '<strong>$
 export function article(slug: string, text: string): Article {
   const cut = text.indexOf('\n\n'), head = Object.fromEntries(text.slice(0, cut).split('\n').map((l) => [l.slice(0, l.indexOf(':')), l.slice(l.indexOf(':') + 1).trim()])), body = text.slice(cut).trim();
   const html = body.split(/\n\n+/).map((b) => (b.startsWith('## ') ? `<h2>${inline(b.slice(3))}</h2>` : b.startsWith('- ') ? `<ul>${b.split('\n').map((l) => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>` : `<p>${inline(b.replace(/\n/g, ' '))}</p>`)).join('\n');
-  return { slug, title: tight(head.titre), summary: tight(head.resume), image: `/photos/journal/${head.image}.jpg`, date: head.date, html, hidden: head.cache === 'oui', minutes: Math.max(1, Math.round(body.split(/\s+/).length / 220)) };
+  return { slug, title: tight(head.titre), summary: tight(head.resume), image: `/photos/montres/${head.image}.jpg`, date: head.date, html, hidden: head.cache === 'oui', minutes: Math.max(1, Math.round(body.split(/\s+/).length / 220)) };
 }
 export const sorted = (files: Record<string, string>) => Object.entries(files).map(([p, t]) => article(p.replace(/^.*\/|\.md$/g, ''), t)).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'fr'));

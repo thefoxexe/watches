@@ -1,6 +1,6 @@
 titre: Les complications horlogères expliquées simplement
 resume: Phases de lune, quantième annuel ou perpétuel, tourbillon, répétition minutes : ce que fait chaque mécanisme, et lequel sert vraiment.
-image: macro-or
+image: trois-ponts
 date: 2026-12-23
 cache: oui
 

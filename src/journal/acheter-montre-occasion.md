@@ -1,6 +1,6 @@
 titre: Acheter une montre d’occasion : dix vérifications avant de payer
 resume: Vendeur, papiers, boîtier, cadran, mouvement : la liste à garder sous la main pour éviter les mauvaises surprises.
-image: bordeaux
+image: coffret
 date: 2026-12-23
 
 L’occasion permet de trouver mieux pour moins cher, à condition de prendre son temps. Voici l’ordre dans lequel regarder.

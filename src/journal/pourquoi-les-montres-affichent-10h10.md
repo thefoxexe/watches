@@ -1,6 +1,6 @@
 titre: Pourquoi les montres affichent toujours 10 h 10
 resume: Symétrie, logo dégagé, impression de sourire : d’où vient l’heure des publicités, et les légendes qu’il faut oublier.
-image: romaine
+image: nomos
 date: 2026-12-23
 
 Ouvrez un magazine, une vitrine ou le site d’une marque : presque toutes les montres à aiguilles indiquent la même heure, dix heures dix ou quelques minutes avant. C’est aussi de là que vient notre nom. Voici ce qui explique cette habitude.

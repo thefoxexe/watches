@@ -16,3 +16,8 @@ test('adresses et titres uniques, textes échappés', () => {
   const h = render('<!--tete-->x<!--/tete--><div id="root"></div>', { url: '/x', title: 'a "b" <c>', text: '$& &', html: '<p>$1</p>', ld: [{ name: '</script>' }] });
   expect(h).toContain('<title>a &quot;b&quot; &lt;c&gt;</title>'); expect(h).toContain('$&amp; &amp;'); expect(h).toContain('<p>$1</p>'); expect(h.match(/<\/script>/g)).toHaveLength(1);
 });
+test('chaque photo citée a ses fichiers, sa source et sa licence', async () => {
+  const { pics } = await import('./photos'), fs = await import('node:fs'), all = pics(fs.readFileSync('src/data/photos.txt', 'utf8')), names = new Set(all.map((p) => p.wide));
+  expect(names.size).toBe(all.length); expect(all.filter((p) => !p.label || !p.from.startsWith('https://') || !p.licence || !fs.existsSync(`public${p.wide}`) || !fs.existsSync(`public${p.tall}`)).map((p) => p.name)).toEqual([]);
+  expect(list.filter((p) => p.image && !names.has(p.image)).map((p) => p.url)).toEqual([]);
+});

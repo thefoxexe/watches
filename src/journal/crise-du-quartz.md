@@ -1,6 +1,6 @@
 titre: La crise du quartz : comment la montre suisse a failli disparaître
 resume: Une montre japonaise à Noël 1969, deux tiers des emplois perdus, puis une montre en plastique : quinze ans qui ont tout changé.
-image: saumon
+image: braun
 date: 2026-12-23
 cache: oui
 

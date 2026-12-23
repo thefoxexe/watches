@@ -1,6 +1,6 @@
 titre: Montre GMT : comment lire et régler deux fuseaux horaires
 resume: L’aiguille de 24 heures, la lunette tournante, la différence entre une vraie GMT de voyageur et une GMT de bureau.
-image: macro-chrono
+image: gmt-noire
 date: 2026-12-23
 cache: oui
 

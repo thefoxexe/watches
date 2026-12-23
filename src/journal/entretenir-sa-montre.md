@@ -1,6 +1,6 @@
 titre: Entretenir sa montre : les bons gestes, et ceux qui abîment
 resume: Remontage, date, aimants, nettoyage, révision : ce qu’il faut faire, à quelle fréquence, et ce qu’on peut oublier.
-image: habillee-or
+image: hamilton
 date: 2026-12-23
 
 Une montre mécanique bien traitée dure plus longtemps que son propriétaire. L’entretien tient en quelques habitudes.

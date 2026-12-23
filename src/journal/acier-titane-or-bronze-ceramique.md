@@ -1,6 +1,6 @@
 titre: Acier, titane, or, bronze, céramique : quel boîtier choisir ?
 resume: Poids, rayures, allergies, prix : les qualités et les défauts réels de chaque matière, sans le vocabulaire des brochures.
-image: bordeaux
+image: submariner-acier-or
 date: 2026-12-23
 cache: oui
 

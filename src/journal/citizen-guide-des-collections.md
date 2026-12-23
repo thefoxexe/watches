@@ -1,6 +1,6 @@
 titre: Citizen : comprendre les collections, de la Tsuyosa à la Promaster
 resume: Eco-Drive, Promaster, Tsuyosa, Series 8, Super Titanium : ce que veulent dire les noms Citizen et par où commencer.
-image: macro-chrono
+image: citizen
 date: 2026-12-23
 
 Citizen fabrique ses propres mouvements depuis un siècle et reste pourtant l’une des marques les moins racontées. C’est dommage, car son catalogue contient quelques-uns des meilleurs achats de l’horlogerie.

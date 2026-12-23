@@ -1,6 +1,6 @@
 titre: Dix petites marques de montres à connaître
 resume: Baltic, Yema, Lip, Furlan Marri, Christopher Ward, Studio Underd0g… Des maisons indépendantes qui méritent un détour.
-image: saumon
+image: bracelet-cuir
 date: 2026-12-23
 
 Les grands noms prennent toute la lumière. Pourtant, une bonne partie des idées récentes vient de marques qui tiennent dans un seul bureau. En voici dix, sans classement.
