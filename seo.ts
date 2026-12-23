@@ -7,7 +7,7 @@ import { cover, credit, pics, pictured, type Pic } from './src/lib/photos';
 import { idOf, made, parse, type Model } from './src/lib/watches';
 
 /** Vercel donne l'adresse de production : le jour où 10-10.watch est relié, tout suit. */
-export const SITE = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'watches-two-ebon.vercel.app'}`;
+export const SITE = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'www.10-10.watch'}`;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const read = (f: string) => fs.readFileSync(path.join(import.meta.dirname, f), 'utf8');
 

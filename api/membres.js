@@ -1,5 +1,5 @@
 // Plan du site des contenus publics : publications et sujets.
-const DB = 'https://qgubcnffsmnbbdblgolf.supabase.co', KEY = 'sb_publishable_Umyy_kFI5R9EWSPGNOKpbw_f8XHjKnC', SITE = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'watches-two-ebon.vercel.app'}`;
+const DB = 'https://qgubcnffsmnbbdblgolf.supabase.co', KEY = 'sb_publishable_Umyy_kFI5R9EWSPGNOKpbw_f8XHjKnC', SITE = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'www.10-10.watch'}`;
 const ask = async (q) => { const r = await fetch(`${DB}/rest/v1/${q}`, { headers: { apikey: KEY } }); if (!r.ok) throw new Error(`base ${r.status}`); return r.json(); };
 export default async function membres(_, res) {
   try {

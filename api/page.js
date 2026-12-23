@@ -1,6 +1,6 @@
 // Une publication, un sujet, un membre ou une montre : la même page, avec son titre, son texte et sa photo, pour Google et les aperçus de partage.
 const { VITE_SUPABASE_URL: DB, VITE_SUPABASE_KEY: KEY } = { VITE_SUPABASE_URL: 'https://qgubcnffsmnbbdblgolf.supabase.co', VITE_SUPABASE_KEY: 'sb_publishable_Umyy_kFI5R9EWSPGNOKpbw_f8XHjKnC' }; // valeurs publiques
-const SITE = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'watches-two-ebon.vercel.app'}`, UUID = /^[0-9a-f-]{36}$/, HANDLE = /^[a-z0-9-]{3,20}$/;
+const SITE = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'www.10-10.watch'}`, UUID = /^[0-9a-f-]{36}$/, HANDLE = /^[a-z0-9-]{3,20}$/;
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cut = (s, n = 155) => { const t = String(s).replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1).replace(/\s\S*$/, '') + '…' : t; };
 const photo = (p) => (p ? (/^(site|montres)\//.test(p) ? `${SITE}/photos/${p}` : `${DB}/storage/v1/object/public/photos/${p.split('/').map(encodeURIComponent).join('/')}`) : `${SITE}/photos/site/partage.jpg`);
