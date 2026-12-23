@@ -29,13 +29,13 @@ export function columns<T extends { w: number; h: number }>(items: T[], n: numbe
 export const ratio = (p: { w: number; h: number }) => Math.min(1.4, Math.max(0.66, p.h / p.w));
 
 /** Réduit la photo et la réencode : plus légère, et sans la position GPS que les téléphones y inscrivent. */
-export async function shrink(file: Blob, max = 1600): Promise<{ blob: Blob; w: number; h: number }> {
+export async function shrink(file: Blob, max = 2048): Promise<{ blob: Blob; w: number; h: number }> {
   const img = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => { throw new Error('Ce fichier n’est pas une photo lisible. Essayez un JPEG ou un PNG.'); });
   if (Math.min(img.width, img.height) < 300) throw new Error('Cette photo est trop petite : il faut au moins 300 pixels de côté.');
   const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
   c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-  const g = c.getContext('2d')!; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
-  const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/jpeg', 0.86));
+  const g = c.getContext('2d')!; g.imageSmoothingQuality = 'high'; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+  const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/jpeg', 0.9));
   if (!blob) throw new Error('La photo n’a pas pu être préparée.');
   return { blob, w: c.width, h: c.height };
 }

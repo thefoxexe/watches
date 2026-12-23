@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 're
 import { useApp } from './lib/app';
 import { db, photoUrl, type Slide } from './lib/db';
 import { shrink } from './lib/util';
-import { Camera, Crop, type Shot } from './camera';
+import { Camera, Crop, native, takePhoto, type Shot } from './camera';
 import { Icon } from './ui';
 
 /** Une ou plusieurs photos : on glisse du doigt, ou on clique sur les flèches. */
@@ -26,10 +26,10 @@ export function usePics(start: Slide[] = [], max = 10) {
   useEffect(() => () => urls.current.forEach((u) => URL.revokeObjectURL(u)), []);
   const keep = (s: Shot) => { const p = URL.createObjectURL(s.blob); urls.current.push(p); return { ...s, p }; };
   const add = async (files?: Iterable<Blob> | null) => {
-    const all = [...(files ?? [])], some = all.slice(0, max - pics.length); if (!some.length) { if (all.length) toast(`${max} photos au plus.`); return; }
-    setBusy(true);
-    for (const f of some) await attempt(async () => { const x = { ...keep(await shrink(f)), raw: f }; setPics((l) => [...l, x]); });
-    if (some.length < all.length) toast(`${max} photos au plus.`); setBusy(false);
+    const all = [...(files ?? [])], some = all.slice(0, max - pics.length); if (!some.length) { if (all.length) toast(`${max} photos au plus.`); return ''; }
+    setBusy(true); let last = '';
+    for (const f of some) await attempt(async () => { const x = { ...keep(await shrink(f)), raw: f }; last = x.p; setPics((l) => [...l, x]); });
+    if (some.length < all.length) toast(`${max} photos au plus.`); setBusy(false); return last;
   };
   const drop = (p: string) => setPics((l) => l.filter((x) => x.p !== p)), lead = (p: string) => setPics((l) => [...l.filter((x) => x.p === p), ...l.filter((x) => x.p !== p)]);
   const shoot = (s: Shot) => { const x = { ...keep(s), raw: s.blob }; setPics((l) => [...l, x]); return x.p; }, swap = (p: string, s: Shot) => { const x = keep(s); setPics((l) => l.map((o) => (o.p === p ? { ...x, raw: o.raw } : o))); };
@@ -41,12 +41,13 @@ export function Picker({ s, id = 'f-file' }: { s: ReturnType<typeof usePics>; id
   const [over, setOver] = useState(false), input = <input id={id} type="file" accept="image/*" multiple onChange={(e) => { s.add([...(e.target.files ?? [])]); e.target.value = ''; }} />;
   const drag = { 'data-over': over, onDragOver: (e: React.DragEvent) => { e.preventDefault(); setOver(true); }, onDragLeave: () => setOver(false), onDrop: (e: React.DragEvent) => { e.preventDefault(); setOver(false); s.add([...e.dataTransfer.files]); } };
   const [cam, setCam] = useState(false), [cut, setCut] = useState(''), [at, setAt] = useState(0), now = s.pics[Math.min(at, s.pics.length - 1)], edit = s.pics.find((x) => x.p === cut);
+  const take = async () => { if (!native()) return setCam(true); const f = await takePhoto(); if (f) setCut(await s.add([f])); };
   const tools = <>{cam && <Camera ratio={.8} whole done={(shot) => { setCut(s.shoot(shot)); setCam(false); }} close={() => setCam(false)} />}{edit && <Crop key={cut} src={edit.raw ?? photoUrl(edit.p)} done={(shot) => s.swap(cut, shot)} close={() => setCut('')} />}</>;
-  if (!s.pics.length) return <div className="drop" {...drag}><div><Icon n="camera" /><button type="button" className="btn" onClick={() => setCam(true)}>Prendre une photo</button><label className="btn line">{s.busy ? 'Préparation…' : 'Choisir dans la galerie'}{input}</label><small>Une seule, ou un carrousel jusqu’à {s.max}</small></div>{tools}</div>;
+  if (!s.pics.length) return <div className="drop" {...drag}><div><Icon n="camera" /><button type="button" className="btn" onClick={take}>Prendre une photo</button><label className="btn line">{s.busy ? 'Préparation…' : 'Choisir dans la galerie'}{input}</label><small>Une seule, ou un carrousel jusqu’à {s.max}</small></div>{tools}</div>;
   const urls = new Map(s.pics.map((x) => [x.p, seen(x)]));
   return <div className="picked" {...drag}><Slides list={s.pics} label="Aperçu de vos photos" src={(p) => urls.get(p)!} onAt={setAt}><button type="button" className="cut-it" onClick={() => setCut(now.p)}><Icon n="crop" />Recadrer</button></Slides>
     <ul className="thumbs">{s.pics.map((x, i) => <li key={x.p}><button type="button" className="lead" onClick={() => s.lead(x.p)} aria-label={i ? `Mettre la photo ${i + 1} en premier` : 'Première photo'}><img src={urls.get(x.p)} alt="" /></button><button type="button" className="off" onClick={() => s.drop(x.p)} aria-label={`Retirer la photo ${i + 1}`}><Icon n="x" /></button></li>)}
-      {s.pics.length < s.max && <li><label className="more" aria-label="Ajouter des photos">{s.busy ? <span>…</span> : <Icon n="plus" />}{input}</label></li>}{s.pics.length < s.max && <li><button type="button" className="more" onClick={() => setCam(true)} aria-label="Prendre une photo"><Icon n="camera" /></button></li>}</ul>{tools}
+      {s.pics.length < s.max && <li><label className="more" aria-label="Ajouter des photos">{s.busy ? <span>…</span> : <Icon n="plus" />}{input}</label></li>}{s.pics.length < s.max && <li><button type="button" className="more" onClick={take} aria-label="Prendre une photo"><Icon n="camera" /></button></li>}</ul>{tools}
     {s.pics.length > 1 && <small>Touchez une vignette pour la mettre en premier.</small>}</div>;
 }
 /** Envoie les nouvelles photos, puis enregistre. Si l'un échoue, rien ne traîne dans le stockage. */

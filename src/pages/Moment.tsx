@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Camera, type Shot } from '../camera';
+import { Camera, Crop, justNow, native, takePhoto, type Shot } from '../camera';
 import { A, go, useApp, useData } from '../lib/app';
 import { WHO, db, get, type Watch, type Who } from '../lib/db';
 import { ago } from '../lib/util';
@@ -7,6 +7,7 @@ import { Avatar, Icon, Remove, Report } from '../ui';
 
 /** « What are you wearing? » : prise sur le moment, jamais importée, visible 24 heures. */
 export const SAY = 'What are you wearing?';
+const LATE = 'Ici, la photo se prend sur le moment, sans passer par la galerie.';
 const DAY = 86400e3, box = () => db.storage.from('moments');
 export interface Moment { id: string; photo: string; brand: string | null; model: string; line: string; created_at: string; author: Who; url: string }
 
@@ -32,8 +33,9 @@ async function sweep(id: string) {
   const r = await box().remove(old.map((x) => x.photo)); if (!r.error) await get(db.from('moments').delete().in('id', old.map((x) => x.id)));
 }
 
+let fresh: File | null = null; // la photo prise depuis le fil, en route vers la page de publication
 export function Moments() {
-  const { me, gate } = useApp(), q = useMoments(), [at, setAt] = useState(-1), [, again] = useState(0), all = q.data ?? [], mine = all.find((g) => g[0].author.id === me?.id), others = all.filter((g) => g !== mine), seen = read(), shoot = () => gate('Créez un compte pour montrer ce que vous portez') && go('/now');
+  const { me, gate, toast } = useApp(), q = useMoments(), [at, setAt] = useState(-1), [, again] = useState(0), all = q.data ?? [], mine = all.find((g) => g[0].author.id === me?.id), others = all.filter((g) => g !== mine), seen = read(), shoot = async () => { if (!gate('Créez un compte pour montrer ce que vous portez')) return; if (native()) { const f = await takePhoto(); if (!f) return; if (!justNow(f)) return toast(LATE); fresh = f; } go('/now'); };
   useEffect(() => { if (me) sweep(me.id).catch(() => {}); }, [me?.id]);
   const ring = (g: Moment[]) => g.some((x) => !seen.includes(x.id));
   return <section className="now" aria-label={SAY}>
@@ -67,9 +69,12 @@ export function Viewer({ all, start, close, changed }: { all: Moment[][]; start:
 
 /** Prendre la sienne : appareil photo d'abord, le reste est facultatif. */
 export function MomentPage() {
-  const { me, attempt, toast, brandName } = useApp(), [cam, setCam] = useState(true), [shot, setShot] = useState<(Shot & { url: string }) | null>(null), [busy, setBusy] = useState(false);
+  const { me, attempt, toast, brandName } = useApp(), [raw, setRaw] = useState(fresh), [cam, setCam] = useState(() => !native()), [shot, setShot] = useState<(Shot & { url: string }) | null>(null), [busy, setBusy] = useState(false);
   const mine = useData(() => get<Watch[]>(db.from('watches').select('*').eq('owner', me!.id).order('created_at', { ascending: false })), []).data ?? [];
   useEffect(() => () => { if (shot) URL.revokeObjectURL(shot.url); }, [shot]);
+  useEffect(() => { fresh = null; }, []);
+  const take = async () => { if (!native()) return setCam(true); const f = await takePhoto(); if (!f) return; if (justNow(f)) setRaw(f); else toast(LATE); };
+  const keep = (s: Shot) => setShot({ ...s, url: URL.createObjectURL(s.blob) });
   const send = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault(); if (!shot || busy) return; setBusy(true); const f = new FormData(e.currentTarget), w = mine.find((x) => x.id === f.get('watch')), photo = `${me!.id}/${crypto.randomUUID()}.jpg`;
     if (await attempt(async () => {
@@ -82,7 +87,7 @@ export function MomentPage() {
     {shot ? <form className="fields" onSubmit={send}><img src={shot.url} alt="Votre photo" width={shot.w} height={shot.h} />
       <div className="fields">{!!mine.length && <label>À votre poignet<select id="n-watch" name="watch"><option value="">Ne pas préciser</option>{mine.map((x) => <option key={x.id} value={x.id}>{brandName(x.brand)} {x.model}</option>)}</select></label>}
         <label>Un mot<input id="n-line" name="line" maxLength={120} placeholder="Facultatif" autoComplete="off" /></label>
-        <p className="row"><button className="btn" disabled={busy}>{busy ? 'Un instant…' : 'Publier pour 24 heures'}</button><button type="button" className="btn line" disabled={busy} onClick={() => setCam(true)}>Reprendre</button></p></div></form>
-    : <><p className="lede">Ce que vous portez, maintenant. La photo se prend ici, sans passer par votre galerie, et disparaît après 24 heures.</p><p className="row"><button type="button" className="btn" onClick={() => setCam(true)}><Icon n="camera" />Ouvrir l’appareil photo</button></p></>}
-    {cam && <Camera ratio={9 / 16} title={SAY} done={(s) => { setShot({ ...s, url: URL.createObjectURL(s.blob) }); setCam(false); }} close={() => setCam(false)} />}</div>;
+        <p className="row"><button className="btn" disabled={busy}>{busy ? 'Un instant…' : 'Publier pour 24 heures'}</button><button type="button" className="btn line" disabled={busy} onClick={take}>Reprendre</button></p></div></form>
+    : <><p className="lede">Ce que vous portez, maintenant. La photo se prend ici, sans passer par votre galerie, et disparaît après 24 heures.</p><p className="row"><button type="button" className="btn" onClick={take}><Icon n="camera" />Ouvrir l’appareil photo</button></p></>}
+    {cam && <Camera ratio={9 / 16} title={SAY} done={(s) => { keep(s); setCam(false); }} close={() => setCam(false)} />}{raw && <Crop src={raw} only={9 / 16} done={keep} close={() => setRaw(null)} />}</div>;
 }
