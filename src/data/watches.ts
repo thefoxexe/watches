@@ -1,3 +1,4 @@
+import { MODELS_RAW } from './models';
 import prices from './prices.json';
 import { POINT_TIMES, RAW } from './raw';
 
@@ -62,8 +63,32 @@ const extra: Watch[] = Object.keys(REAL).filter((ref) => !known.has(slug(`Rolex 
   return { id: slug(`Rolex ${ref}`), brand: 'Rolex', model, ref, from: null, to: null, mm: null, metal: digits.length >= 5 ? METALS[digits.at(-1)!] ?? '' : '', cat, art, launch: null, points: relevés('Rolex', ref) };
 });
 const split = curated.findIndex((w) => w.brand !== 'Rolex');
-export const WATCHES: Watch[] = [...curated.slice(0, split), ...extra, ...curated.slice(split)];
 
+// Modèles sans prix : nom, genre et parfois référence. Le dessin varie selon le genre, il n'imite pas la montre.
+const GENRES: Record<string, [string, string, string, string, string]> = { // genre, lunette, index, complication, bracelets
+  P: ['Plongée', 'd:#15161a', 'd', 'D', 'b'], C: ['Chronographe', 'y:#b9bcc0', 'b', 'C', 'l:#3a2a22'], G: ['GMT', 'd:#1b2c52', 'd', 'G', 'b'], S: ['Sport', 'p', 'b', 'D', 'b'],
+  H: ['Habillée', 'p', 'b', '0', 'l:#3a2a22'], X: ['Complication', 'p', 'r', 'M', 'l:#23252b'], A: ['Aviation', 'p', 'a', '0', 'l:#5a3d28'], N: ['Numérique', 'p', 'b', '0', 'u:#1c1d21'],
+};
+const DIALS = ['#16171b', '#24375c', '#e9e7e1', '#1f4a3a', '#d9d6cd', '#26548f'];
+const models: Watch[] = MODELS_RAW.trim().split(/^= /m).filter(Boolean).flatMap((block) => {
+  const [brand, ...lines] = block.trim().split('\n');
+  return lines.filter(Boolean).flatMap((line) => {
+    const [cat, bezel, marks, comp, strap] = GENRES[line[0]];
+    return line.slice(3).split(/,(?! )|, /).map((x) => {
+      const [, model, ref = '', shape] = x.trim().match(/^([^#~]+)(?:#([^~]+))?(?:~(\w))?$/)!;
+      const id = slug(`${brand} ${ref || model}`), n = [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7);
+      const s = shape ?? (line[0] === 'N' ? 'q' : 'r');
+      return { id, brand, model: model.trim(), ref, from: null, to: null, mm: null, metal: '', cat, art: [s, s === 'r' || s === 'c' ? bezel : 'p', DIALS[n % DIALS.length], marks, comp, strap].join(','), launch: null, points: relevés(brand, ref) };
+    });
+  });
+});
+const seen = new Set([...curated, ...extra].map((w) => w.id));
+const added = models.filter((w) => !seen.has(w.id) && seen.add(w.id));
+const all = [...curated.slice(0, split), ...extra, ...curated.slice(split), ...added];
+const order = [...new Set(all.map((w) => w.brand))];
+export const WATCHES: Watch[] = order.flatMap((b) => all.filter((w) => w.brand === b));
+
+/** Maisons mises en avant : celles dont des montres ont une valeur. */
 export const BRANDS = Object.keys(RAW);
 export const CATEGORIES = [...new Set(WATCHES.map((w) => w.cat))].sort((a, b) => a.localeCompare(b, 'fr'));
 export const isReal = (w: Watch) => !!w.points[w.points.length - 1]?.source;

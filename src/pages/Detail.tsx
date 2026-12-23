@@ -19,18 +19,18 @@ export function Detail({ id }: { id: string }) {
   return (
     <>
       <section className="band detail">
-        <figure className={shot ? 'stage big photo-on' : 'stage big'}><WatchImage w={w} eager alt={shot ? `${w.brand} ${w.model}${shot.exact ? ` ${w.ref}` : ', autre référence du même modèle'}` : `Dessin schématique : ${w.brand} ${w.model}`} />{shot ? <figcaption>{!shot.exact && <b>Même modèle, autre référence. </b>}<Credit p={shot.p} /></figcaption> : <figcaption>Dessin schématique, faute de photo libre de droits.</figcaption>}</figure>
+        <figure className={shot ? 'stage big photo-on' : 'stage big'}><WatchImage w={w} eager alt={shot ? `${w.brand} ${w.model}${shot.exact ? ` ${w.ref}` : w.ref ? ', autre référence du même modèle' : ''}` : `Dessin schématique : ${w.brand} ${w.model}`} />{shot ? <figcaption>{!shot.exact && w.ref && <b>Même modèle, autre référence. </b>}<Credit p={shot.p} /></figcaption> : <figcaption>Dessin schématique, faute de photo libre de droits.</figcaption>}</figure>
         <div>
           <p><a className="link" href="#montres">Toutes les montres</a></p>
           <p className="brand">{w.brand}</p>
           <h1>{w.model}</h1>
-          {end ? <p className="now"><strong>{money(end.v)}</strong><span>{real ? 'Prix médian demandé par les marchands' : 'Estimation'}, {tLabel(end.t)}</span></p> : <p className="now">Aucun prix connu pour l’instant. Ajoutez-la à votre coffre avec votre propre estimation.</p>}
+          {end ? <p className="now"><strong>{money(end.v)}</strong><span>{real ? 'Prix médian demandé par les marchands' : 'Estimation'}, {tLabel(end.t)}</span></p> : <p className="now">Pas encore de prix pour cette montre. Ajoutez-la à votre coffre : la courbe se construit avec vos estimations.</p>}
           <div className="row">
             <button type="button" className="btn" onClick={() => (s.session ? setOpen(true) : askLogin(`montre-${w.id}`))}>Je possède cette montre</button>
             <FavButton w={w} back={`montre-${w.id}`} text />
           </div>
           <dl className="specs">
-            <div><dt>Référence</dt><dd>{w.ref}</dd></div>
+            {w.ref && <div><dt>Référence</dt><dd>{w.ref}</dd></div>}
             {w.from && <div><dt>Production</dt><dd>{w.from === w.to ? w.from : w.to ? `${w.from} à ${w.to}` : `Depuis ${w.from}`}</dd></div>}
             {w.metal && <div><dt>Boîtier</dt><dd>{w.metal}{w.mm && `, ${w.mm} mm`}</dd></div>}
             <div><dt>Genre</dt><dd>{w.cat}</dd></div>

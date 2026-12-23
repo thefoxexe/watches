@@ -10,6 +10,7 @@ import { BRANDS, REAL_COUNT, WATCHES, findWatch, isReal } from '../data/watches'
 import { goBrand } from '../lib/nav';
 import { money, pct, portfolioSeries, tLabel } from '../lib/value';
 
+const plainN = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u202f');
 const ICONS = ['rolex-116500ln', 'patek-philippe-5711-1a-010', 'audemars-piguet-15202st', 'omega-145-022', 'cartier-wssa0018', 'rolex-126710blro'];
 
 export function Home() {
@@ -57,12 +58,12 @@ export function Home() {
       </section>
 
       <section className="band houses">
-        <div className="head"><h2>{WATCHES.length} références, {BRANDS.length + OTHER_BRANDS.length} maisons</h2><p>{REAL_COUNT} références suivent les prix réels demandés par les marchands, relevés chaque mois. Votre montre manque ? Ajoutez-la avec sa photo.</p></div>
+        <div className="head"><h2>{plainN(WATCHES.length)} montres, {BRANDS.length + OTHER_BRANDS.length} maisons</h2><p>{REAL_COUNT} références suivent les prix réels demandés par les marchands, relevés chaque mois. D’autres ont une estimation, le reste attend un prix. Votre montre manque ? Ajoutez-la avec sa photo.</p></div>
         <div className="index">
           <ul>{BRANDS.map((b) => <li key={b}><button type="button" onMouseEnter={() => setHouse(b)} onFocus={() => setHouse(b)} onClick={() => goBrand(b)}>{b}<span>{WATCHES.filter((x) => x.brand === b).length}</span></button></li>)}</ul>
           <div className="look" aria-hidden="true">{hp ? <Img key={house} p={hp} /> : <WatchImage key={house} w={WATCHES.find((x) => x.brand === house)!} />}<p>{house}</p></div>
         </div>
-        <details className="others"><summary>Voir les {OTHER_BRANDS.length} autres maisons</summary><p>Pas encore de référence au catalogue : vous pouvez y inscrire vos propres montres.</p><ul>{OTHER_BRANDS.map((b) => <li key={b}><button type="button" className="link" onClick={() => goBrand(b)}>{b}</button></li>)}</ul></details>
+        <details className="others"><summary>Voir les {OTHER_BRANDS.length} autres maisons</summary><p>Leurs montres n’ont pas encore de prix : la courbe se construit avec vos estimations.</p><ul>{OTHER_BRANDS.map((b) => <li key={b}><button type="button" className="link" onClick={() => goBrand(b)}>{b} <small>{WATCHES.filter((x) => x.brand === b).length}</small></button></li>)}</ul></details>
       </section>
 
       <section className="vault showcase">

@@ -1,10 +1,18 @@
 import { describe, expect, it } from 'vitest';
+import { ALL_BRANDS } from '../data/brands';
+import photos from '../data/photos.json';
 import { WATCHES, dateToT } from '../data/watches';
 import { currentValue, ownedPoints, portfolioSeries, valueAt, type Owned } from './value';
 
 const base: Owned = { id: '1', watchId: null, brand: 'X', model: 'Y', ref: '', purchaseDate: '2020-01-01', purchasePrice: 1000, paid: null, photo: null, valuations: [], note: '' };
 
 describe('catalogue', () => {
+  it('donne au moins une montre à chaque maison, et chaque photo à une montre existante', () => {
+    const brands = new Set(WATCHES.map((w) => w.brand)), ids = new Set(WATCHES.map((w) => w.id));
+    expect(ALL_BRANDS.filter((b) => !brands.has(b))).toEqual([]);
+    expect([...brands].filter((b) => !ALL_BRANDS.includes(b))).toEqual([]);
+    expect(Object.keys(photos.watch).filter((i) => !ids.has(i))).toEqual([]);
+  });
   it('a des identifiants uniques et des lignes complètes', () => {
     expect(new Set(WATCHES.map((w) => w.id)).size).toBe(WATCHES.length);
     for (const w of WATCHES) {

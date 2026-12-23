@@ -244,4 +244,15 @@ function Art({ art, metal = 'Acier', label }: { art: string; metal?: string; lab
     </svg>
   );
 }
-export const WatchArt = memo(Art);
+/** Montre à affichage numérique : seul l'écran compte, l'heure affichée est fictive. */
+function Digital({ label }: { label?: string }) {
+  return (
+    <svg className="art" viewBox="0 0 200 260" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      <path d="M70 92L74 0H126L130 92ZM70 168L74 260H126L130 168Z" fill="#1c1d21" />
+      <rect x="48" y="80" width="104" height="100" rx="16" fill="#2a2c31" /><rect x="58" y="96" width="84" height="66" rx="5" fill="#17181c" />
+      <rect x="66" y="108" width="68" height="42" rx="3" fill="#b9c4b4" />
+      <text x="100" y="138" textAnchor="middle" fontSize="25" fontWeight="600" letterSpacing="1" fill="#1c211b" fontFamily="ui-monospace, Menlo, monospace">10:08</text>
+    </svg>
+  );
+}
+export const WatchArt = memo((p: Parameters<typeof Art>[0]) => (p.art.startsWith('q,') ? <Digital label={p.label} /> : <Art {...p} />));

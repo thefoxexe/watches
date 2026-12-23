@@ -30,7 +30,7 @@ export function OwnedDialog({ watch, owned, custom, onClose, onSaved }: { watch?
   const found = useMemo(() => search(WATCHES, q).slice(0, 30), [q]);
   const w = findWatch(o?.watchId);
   const max = todayISO();
-  const hint = w && o?.purchaseDate && dateToT(o.purchaseDate) >= w.points[0].t ? valueAt(w.points, dateToT(o.purchaseDate)) : null;
+  const hint = w?.points.length && o?.purchaseDate && dateToT(o.purchaseDate) >= w.points[0].t ? valueAt(w.points, dateToT(o.purchaseDate)) : null;
 
   const pickPhoto = async (file?: File) => {
     if (!file) return;
@@ -59,7 +59,7 @@ export function OwnedDialog({ watch, owned, custom, onClose, onSaved }: { watch?
             <label htmlFor="pick">Marque, modèle ou référence</label>
             <input id="pick" type="search" autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Submariner 126610LN" />
             <ul className="pick">
-              {found.map((x) => <li key={x.id}><button type="button" onClick={() => setO(blank(x))}><span className="mini"><WatchImage w={x} /></span><span><b>{x.brand}</b> {x.model}<small>{x.ref}</small></span></button></li>)}
+              {found.map((x) => <li key={x.id}><button type="button" onClick={() => setO(blank(x))}><span className="mini"><WatchImage w={x} /></span><span><b>{x.brand}</b> {x.model}<small>{x.ref || x.cat}</small></span></button></li>)}
               {!found.length && <li className="hint">Aucune référence ne correspond.</li>}
             </ul>
             <button type="button" className="btn ghost" onClick={() => setO({ ...blank(null), model: q })}>Saisir une montre hors catalogue</button>
@@ -67,7 +67,7 @@ export function OwnedDialog({ watch, owned, custom, onClose, onSaved }: { watch?
         ) : (
           <form onSubmit={submit}>
             {w ? (
-              <div className="chosen"><span className="mini"><WatchImage w={w} /></span><span><b>{w.brand}</b> {w.model}<small>{w.ref}</small></span></div>
+              <div className="chosen"><span className="mini"><WatchImage w={w} /></span><span><b>{w.brand}</b> {w.model}<small>{w.ref || w.cat}</small></span></div>
             ) : (
               <div className="two">
                 <div><label htmlFor="o-brand">Marque</label><input id="o-brand" list="brands" required maxLength={80} value={o.brand} onChange={(e) => setO({ ...o, brand: e.target.value })} /></div>

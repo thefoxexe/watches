@@ -14,6 +14,8 @@ npm run build    # site statique dans dist/
 `src/data/raw.ts` contient le catalogue et, pour chaque référence, jusqu'à huit valeurs entre 2012 et mi-2026.
 **Ce sont des ordres de grandeur rédigés à la main, pas des transactions relevées**, et le site l'indique.
 
+`src/data/models.ts` ajoute environ 2 600 modèles **sans prix**, rédigés de mémoire (nom, genre, parfois référence) : à corriger au besoin.
+
 `src/data/prices.json` contient de vrais prix : la médiane mensuelle des prix demandés, par référence Rolex, publiée par [Timepiece Hunter](https://github.com/timepiecehunter/used-rolex-prices) sous licence CC BY 4.0 (attribution obligatoire). Ils complètent les estimations, ou les remplacent si elles s'en écartent trop. Mise à jour mensuelle, gratuite :
 
 ```sh
