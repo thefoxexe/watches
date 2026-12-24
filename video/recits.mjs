@@ -1,7 +1,7 @@
 // Usage : node video/recits.mjs <images> <écrans> <montage> <sortie> <clé> [auto|t1,t2…]   (avec « auto » ou des instants : simples captures)
 import { createRequire } from 'node:module'; import { createServer } from 'node:http'; import { spawn } from 'node:child_process'; import { once } from 'node:events'; import fs from 'node:fs'; import path from 'node:path';
-const { chromium } = createRequire(import.meta.url)('playwright'), here = import.meta.dirname, [imgs, scr, cut, out, key, at] = process.argv.slice(2), mod = `${here}/../node_modules/`, FPS = 30;
-const file = (u) => (u === '/' ? `${here}/recits.html` : u === '/font.woff2' ? `${mod}@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2` : u === '/titre.woff2' ? `${mod}@fontsource/libre-caslon-display/files/libre-caslon-display-latin-400-normal.woff2` : path.join(u.startsWith('/t/') ? scr : imgs, path.basename(u)));
+const { chromium } = createRequire(import.meta.url)('playwright'), here = import.meta.dirname, [imgs, scr, cut, out, key, at] = process.argv.slice(2), mod = `${here}/../node_modules/`, FPS = 30, PART = (process.env.PART ?? '0/1').split('/').map(Number); // PART=1/4 : un quart du film, muet, à recoller ensuite
+const file = (u) => (u === '/' ? `${here}/recits.html` : u === '/terres.json' ? `${here}/terres.json` : u === '/font.woff2' ? `${mod}@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2` : u === '/titre.woff2' ? `${mod}@fontsource/libre-caslon-display/files/libre-caslon-display-latin-400-normal.woff2` : path.join(u.startsWith('/t/') ? scr : imgs, path.basename(u)));
 const srv = createServer((q, r) => { const f = file(q.url); if (!fs.existsSync(f)) { r.writeHead(404).end(); return; } r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : f.endsWith('.jpg') ? 'image/jpeg' : 'font/woff2' }); fs.createReadStream(f).pipe(r); }).listen(0); await once(srv, 'listening');
 fs.mkdirSync(out, { recursive: true }); const b = await chromium.launch();
 for (const k of key.split('+')) {
@@ -10,8 +10,8 @@ for (const k of key.split('+')) {
   const p = await b.newPage(); p.on('pageerror', (e) => console.log('ERREUR', e.message)); await p.goto(`http://localhost:${srv.address().port}/`); await p.evaluate(([f, l]) => load(f, l), [film, list]);
   const grab = async (t) => Buffer.from((await p.evaluate((t) => { draw(t); return c.toDataURL('image/jpeg', .93); }, t)).slice(23), 'base64');
   if (at) { for (const t of at === 'auto' ? [...film.p.map((p) => +(p.a + (p.b - p.a) * .62).toFixed(2)), film.end + 1.6] : at.split(',').map(Number)) fs.writeFileSync(`${out}/${k}-${t.toFixed(2).padStart(5, '0')}.jpg`, await grab(t)); await p.close(); continue; }
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-i', `${cut}/${k}.wav`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', `${out}/${k}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
-  for (let i = 0; i < film.d * FPS; i++) if (!ff.stdin.write(await grab(i / FPS))) await once(ff.stdin, 'drain');
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', ...(PART[1] > 1 ? [] : ['-i', `${cut}/${k}.wav`]), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', `${out}/${k}${PART[1] > 1 ? `.${PART[0]}` : ''}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
+  for (let i = Math.round(film.d * FPS * PART[0] / PART[1]); i < Math.round(film.d * FPS * (PART[0] + 1) / PART[1]); i++) if (!ff.stdin.write(await grab(i / FPS))) await once(ff.stdin, 'drain');
   ff.stdin.end(); await once(ff, 'close'); await p.close(); console.log(k, 'ok');
 }
 await b.close(); srv.close();

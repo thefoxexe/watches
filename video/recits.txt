@@ -1,5 +1,5 @@
 # La série racontée. Une vidéo par bloc « ## clé | titre | phrase de fin ».
-# Une ligne par phrase : sous-titre ~ ce que dit la voix (si différent) ~ images ~ options (big=, num=, tel=)
+# Une ligne par phrase : sous-titre ~ ce que dit la voix (si différent) ~ images ~ options (big=, num=, tel=, pause=, m= force de la musique). « | lent » : récit long, posé
 # *mot* : en doré.
 
 ## 01-rolex | L’orphelin qui a créé Rolex
@@ -148,18 +148,57 @@ Des chercheurs ont testé : à 10 h 10, *on a plus envie de l’acheter.* ~ Des 
 Tu ne verras *plus jamais* une pub pareil. ~ ~ superocean,submariner-bleue
 Et maintenant, tu sais d’où vient *notre nom.* ~ Et maintenant, tu sais d'où vient notre nom. ~ @dial1010 ~ big=10-10
 
-## 13-favre-leuba | La marque de 1737 que personne ne connaît
-1737. La France a *encore un roi.* ~ Mille sept cent trente-sept. La France a encore un roi. ~ n-paris0,gousset ~ big=1737
-Et dans les montagnes suisses, Abraham Favre fabrique *déjà des montres.* ~ ~ l-montblanc,gousset#.5/.55/1.6
-C’est l’une des *plus vieilles marques* du monde. Favre-Leuba. ~ C'est l'une des plus vieilles marques du monde. Favre-Leuba. ~ favre-leuba ~ big=FAVRE-LEUBA
-1962. Elle sort une montre *un peu folle.* La Bivouac. ~ Mille neuf cent soixante-deux. Elle sort une montre un peu folle. La Bivouac. ~ n-everest2,l-alpes ~ big=1962
-Elle donne l’heure. *Et l’altitude.* ~ Elle donne l'heure. Et l'altitude. ~ @alti
-Paul-Émile Victor l’emporte en *Antarctique.* ~ Paul-Émile Victor l'emporte en Antarctique. ~ l-navire,l-antarc
-Walter Bonatti, dans les *Grandes Jorasses.* ~ ~ l-jorasses,l-jorasses#.85/.3/1.5
-Six ans plus tard, la *Bathy.* Elle, elle mesure la profondeur. ~ Six ans plus tard, la Bati. Elle, elle mesure la profondeur. ~ n-splash3#.5/.95/1.5 ~ big=1968
-Une pour la montagne. *Une pour l’océan.* ~ Une pour la montagne. Une pour l'océan. ~ l-alpes,n-splash3#.5/.95/1.5
-Et pourtant, *presque personne* ne connaît son nom. ~ ~ favre-leuba#.5/.4/1.5
-Maintenant, *toi, tu sais.* ~ ~ favre-leuba
+## 13-favre-leuba | Favre-Leuba, toute l’histoire | lent
+Cette marque existait déjà *avant les États-Unis.* ~ ~ favre-leuba,gousset
+Un des plus grands alpinistes du monde l’a portée *là-haut.* ~ Un des plus grands alpinistes du monde l'a portée là-haut. ~ l-jorasses,l-alpes
+Et aujourd’hui, presque personne *ne connaît son nom.* ~ Et aujourd'hui, presque personne ne connaît son nom. ~ favre-leuba#.5/.42/1.5
+Elle s’appelle *Favre-Leuba.* Et voilà toute son histoire. ~ Elle s'appelle Favre-Leuba. Et voilà toute son histoire. ~ favre-leuba ~ big=FAVRE-LEUBA pause=.9
+1718, dans les montagnes suisses. ~ Mille sept cent dix-huit, dans les montagnes suisses. ~ l-jura ~ big=1718 m=1
+Au Locle, un garçon de *16 ans* entre en apprentissage chez un horloger. ~ Au Locle, un garçon de seize ans entre en apprentissage chez un horloger. ~ l-jura2,l-horloger
+Il s’appelle *Abraham Favre.* ~ Il s'appelle Abraham Favre. ~ gousset#.5/.55/1.3
+Il apprend le métier. Il travaille. Pendant *presque vingt ans.* ~ ~ l-horloger#.55/.8/1.5,l-horloger#.5/.45/1.2
+Et le *13 mars 1737,* un document officiel l’inscrit comme horloger indépendant. ~ Et le treize mars mille sept cent trente-sept, un document officiel l'inscrit comme horloger indépendant. ~ @acte
+La France a encore un roi. Mozart *n’est même pas né.* ~ La France a encore un roi. Mozart n'est même pas né. ~ gousset ~ pause=.7
+Après lui, son fils reprend l’atelier. Puis *ses petits-fils.* ~ Après lui, son fils reprend l'atelier. Puis ses petits-fils. ~ l-jura2#.35/.55/1.3
+En 1815, les Favre s’associent à un autre horloger : *Auguste Leuba.* ~ En mille huit cent quinze, les Favre s'associent à un autre horloger : Auguste Leuba. ~ @noms
+Et quarante ans plus tard, un Favre *épouse une Leuba.* ~ ~ @noms
+Cette fois, c’est vraiment *la famille.* ~ Cette fois, c'est vraiment la famille. ~ l-jura#.75/.45/1.3 ~ pause=.8
+Le marié, c’est *Fritz Favre.* Et il a une idée un peu dingue. ~ Le marié, c'est Fritz Favre. Et il a une idée un peu dingue. ~ l-jura2#.8/.35/1.3 ~ m=2
+Aller vendre des montres suisses… *en Inde.* ~ Aller vendre des montres suisses, en Inde. ~ @carte
+On est en *1865.* Le canal de Suez n’est même pas encore ouvert. ~ On est en mille huit cent soixante-cinq. Le canal de Suez n'est même pas encore ouvert. ~ @carte ~ big=1865
+Il part quand même. Et d’après la maison, aucune marque suisse n’avait encore essayé *ce marché.* ~ Il part quand même. Et d'après la maison, aucune marque suisse n'avait encore essayé ce marché. ~ l-bombay1,l-bombay2
+Et ça marche. Favre-Leuba s’installe *à Bombay.* ~ Et ça marche. Favre-Leuba s'installe à Bombay. ~ l-bombay3
+Au point que l’Inde finit par devenir *son plus grand marché.* ~ Au point que l'Inde finit par devenir son plus grand marché. ~ l-bombay4,l-horlogerinde ~ pause=.9
+Et puis arrivent *les années 60.* ~ Et puis arrivent les années soixante. ~ l-montblanc ~ m=1
+1962. Favre-Leuba sort une montre que personne n’attendait : *la Bivouac.* ~ Mille neuf cent soixante-deux. Favre-Leuba sort une montre que personne n'attendait : la Bivouac. ~ l-chamonix,l-alpes ~ big=1962
+Elle donne l’heure. Mais elle donne aussi *ton altitude.* Et sans pile. ~ Elle donne l'heure. Mais elle donne aussi ton altitude. Et sans pile. ~ @capsule
+Dedans, il y a une petite capsule en métal, *complètement fermée.* ~ ~ @capsule
+Plus tu montes, moins l’air appuie dessus. Alors, *elle gonfle.* ~ Plus tu montes, moins l'air appuie dessus. Alors, elle gonfle. ~ @capsule
+Et ce tout petit mouvement fait tourner une aiguille, *jusqu’à 3000 mètres.* ~ Et ce tout petit mouvement fait tourner une aiguille, jusqu'à trois mille mètres. ~ @capsule ~ pause=.7
+L’explorateur *Paul-Émile Victor* l’emmène en Antarctique. ~ L'explorateur Paul-Émile Victor l'emmène en Antarctique. ~ l-antarc,l-minuit
+Et puis il y a *Walter Bonatti.* Une légende de l’alpinisme. ~ Et puis il y a Walter Bonatti. Une légende de l'alpinisme. ~ l-montblanc,l-dru ~ m=2
+Dans les Grandes Jorasses, il y a une paroi qui *l’obsède.* Mille deux cents mètres de haut. ~ Dans les Grandes Jorasses, il y a une paroi qui l'obsède. Mille deux cents mètres de haut. ~ l-jorasses,l-jorasses#.85/.3/1.5
+Il l’a déjà attaquée *sept fois.* ~ Il l'a déjà attaquée sept fois. ~ l-alpes ~ num=7
+Sept fois, il a dû *redescendre.* ~ ~ l-alpes#.5/.7/1.3 ~ pause=.7
+Août 1964. Il y retourne, avec le Suisse *Michel Vaucher.* ~ Août mille neuf cent soixante-quatre. Il y retourne, avec le Suisse Michel Vaucher. ~ l-chamonix ~ big=1964
+*Quatre jours* dans la paroi. Et cette fois, ils arrivent en haut. ~ ~ l-jorasses#.85/.3/1.5,l-montblanc#.5/.35/1.4
+À son poignet, il y a *une Bivouac.* ~ ~ @capsule ~ pause=1
+Après le sommet, Favre-Leuba vise *le fond.* ~ ~ n-splash3#.5/.95/1.5 ~ m=1
+1968. La *Bathy.* La même idée, mais à l’envers. ~ Mille neuf cent soixante-huit. La Bati. La même idée, mais à l'envers. ~ n-splash3#.5/.95/1.25,@membrane ~ big=1968
+L’eau entre par le dos de la montre, et *elle appuie* sur une membrane. ~ L'eau entre par le dos de la montre, et elle appuie sur une membrane. ~ @membrane
+Plus tu descends, plus ça appuie. Et l’aiguille te donne *ta profondeur.* ~ Plus tu descends, plus ça appuie. Et l'aiguille te donne ta profondeur. ~ @membrane ~ pause=.8
+À ce moment-là, la maison a sa propre usine. Elle peut sortir *300 000 montres* par an. ~ À ce moment-là, la maison a sa propre usine. Elle peut sortir trois cent mille montres par an. ~ favre-leuba#.5/.42/1.5,favre-leuba ~ num=300000
+Tout va bien. Et puis, à Noël 1969, *au Japon,* sort la première montre-bracelet à quartz. ~ Tout va bien. Et puis, à Noël mille neuf cent soixante-neuf, au Japon, sort la première montre-bracelet à quartz. ~ n-tokyo4,n-tokyo0 ~ m=0
+Le quartz est plus précis. Et très vite, il devient *beaucoup moins cher.* ~ ~ n-tokyo1
+En *1985,* après plus de deux siècles, la famille doit vendre. ~ En mille neuf cent quatre-vingt-cinq, après plus de deux siècles, la famille doit vendre. ~ l-jura#.4/.5/1.3 ~ big=1985
+Le nom passe de main en main. Il revient, *il disparaît.* ~ Le nom passe de main en main. Il revient, il disparaît. ~ gousset#.5/.6/1.6 ~ pause=.9
+Et tu sais *qui le rachète,* en 2023 ? ~ Et tu sais qui le rachète, en deux mille vingt-trois ? ~ favre-leuba#.5/.42/1.5 ~ m=1
+Une entreprise *indienne.* ~ Une entreprise indienne. ~ l-bombay2 ~ pause=.7
+Le pays où Fritz Favre avait débarqué, avec ses montres, plus de *150 ans* plus tôt. ~ Le pays où Fritz Favre avait débarqué, avec ses montres, plus de cent cinquante ans plus tôt. ~ l-bombay1,l-horlogerinde ~ m=2
+En 2024, Favre-Leuba est relancée, *à Genève.* ~ En deux mille vingt-quatre, Favre-Leuba est relancée, à Genève. ~ n-leman0
+Alors si tu tombes sur une vieille Favre-Leuba, au fond d’un tiroir, *regarde-la bien.* ~ Alors si tu tombes sur une vieille Favre-Leuba, au fond d'un tiroir, regarde-la bien. ~ favre-leuba
+C’est presque *trois siècles* d’histoire. ~ C'est presque trois siècles d'histoire. ~ favre-leuba#.5/.42/1.5,gousset
+Et si tu en as une, viens nous la montrer *sur 10-10.* ~ Et si tu en as une, viens nous la montrer, sur dix-dix. ~ favre-leuba
 
 ## 20-c-est-quoi-10-10 | Le réseau social des passionnés de montres
 Tu aimes les montres. Et autour de toi, *tout le monde s’en fout.* ~ Tu aimes les montres. Et autour de toi, tout le monde s'en fout. ~ submariner,datejust-poignet
