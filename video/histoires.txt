@@ -14,23 +14,23 @@ Wilsdorf, lui, est sûr *du contraire.* ~ ~ c-omnibus ~ pause=.7
 Il cherche un nom court. Facile à dire dans *toutes les langues.* ~ ~ l-london2#.5/.6/1.4
 En 1908, il dépose *Rolex.* ~ ~ datejust-acier-or ~ big=1908 m=2
 Maintenant, il faut prouver que sa montre *est précise.* ~ ~ datejust-chocolat
-En 1914, il en envoie une à l’observatoire de *Kew,* en Angleterre. ~ En 1914, il en envoie une à l'observatoire de Kiou, en Angleterre. ~ l-ww1 ~ big=1914
+En 1914, il en envoie une à l’observatoire de *Kew,* en Angleterre. ~ En 1914, il en envoie une à l'observatoire de Kiou, en Angleterre. ~ l-london2#.3/.6/1.5 ~ big=1914
 Elle reçoit un certificat de *classe A.* Une première, pour une montre-bracelet. ~ ~ explorer
 Après la guerre, les taxes explosent en Angleterre. Alors il déménage *à Genève.* ~ ~ l-geneve,n-leman0
-Il lui reste un ennemi. *L’eau.* ~ ~ couchant ~ pause=.7 m=1
+Il lui reste un ennemi. *L’eau.* ~ ~ n-ocean1 ~ pause=.7 m=1
 En 1926, il sort *l’Oyster.* L’huître. ~ En 1926, il sort l'Oyster. L'huître. ~ deepsea ~ big=1926
 L’idée est simple. Le fond se visse. La couronne *se visse aussi.* Tout est fermé. ~ ~ submariner-bleue#.8/.5/1.7,submariner-bleue
-L’année d’après, une nageuse, *Mercedes Gleitze,* entre dans la Manche avec une Oyster. ~ L'année d'après, une nageuse, Mercédès Gleitze, entre dans la Manche avec une Oyster. ~ c-gleitze,n-manche0
+L’année d’après, une nageuse, *Mercedes Gleitze,* entre dans la Manche avec une Oyster. ~ L'année d'après, une nageuse, Mercédès Gleitze, entre dans la Manche avec une Oyster. ~ l-nageuse,n-manche0
 L’eau est glacée. Elle tient *plus de 10 heures.* Elle doit s’arrêter avant l’arrivée. ~ ~ n-ocean1 ~ num=10
 La montre, elle, *marche toujours.* ~ ~ submariner-macro ~ m=2
 Wilsdorf achète *toute la une* d’un grand journal anglais pour le raconter. ~ ~ l-london
 En 1931, Rolex ajoute *un rotor.* Une masse qui tourne quand tu bouges le bras. ~ ~ @rotor ~ big=1931
 À chaque geste, elle *remonte la montre.* Toute seule. ~ ~ @rotor ~ pause=.8
-Et puis, *la guerre.* Des officiers alliés sont prisonniers en Allemagne. On leur a pris leur montre. ~ ~ l-ww2sold ~ m=0
+Et puis, *la guerre.* Des officiers alliés sont prisonniers en Allemagne. On leur a pris leur montre. ~ ~ l-bomber ~ m=0
 Wilsdorf leur en envoie de nouvelles. Et il leur dit : vous me paierez *après la guerre.* ~ ~ c-wilsdorf ~ pause=.9
 En 1944, il perd *sa femme.* Ils n’ont pas d’enfant. ~ ~ n-leman2 ~ big=1944
 Alors, il crée *une fondation.* Et il va lui laisser Rolex. ~ ~ c-wilsdorf#.5/.35/1.3 ~ m=1
-En 1960, une Rolex descend au point *le plus profond* des océans. Accrochée à l’extérieur du sous-marin. ~ ~ c-trieste,deepsea ~ big=1960
+En 1960, une Rolex descend au point *le plus profond* des océans. Accrochée à l’extérieur du sous-marin. ~ ~ deepsea ~ big=1960
 Presque *11 kilomètres* sous l’eau. Elle remonte. Et elle marche. ~ ~ deepsea ~ num=11 m=2
 Aujourd’hui encore, Rolex n’est pas à *un milliardaire.* ~ ~ daytona-or
 Elle est à la fondation. Celle *de l’orphelin.* ~ ~ submariner-or,c-wilsdorf ~ pause=.8
@@ -43,14 +43,14 @@ C’est l’histoire *d’Omega.* ~ ~ speedmaster ~ big=OMEGA pause=.9
 1848. La Chaux-de-Fonds, en Suisse. *Louis Brandt* a 23 ans. ~ 1848. La Chaux de Fonds, en Suisse. Louis Brandt a 23 ans. ~ l-jura ~ big=1848 m=1
 Il assemble des montres de poche, avec des pièces faites par *les artisans du coin.* ~ ~ l-horloger,gousset
 Et il part les vendre lui-même, *dans toute l’Europe.* ~ ~ l-train
-Quand il meurt, ses fils voient *plus grand.* Une vraie usine, à Bienne. ~ ~ c-omegaf,l-jura2
+Quand il meurt, ses fils voient *plus grand.* Une vraie usine, à Bienne. ~ ~ l-atelier
 En 1894, ils sortent *un nouveau mouvement.* ~ ~ gousset#.5/.6/1.5 ~ big=1894
-Avant, chaque pièce était ajustée *à la main.* Si elle cassait, il fallait la refaire. ~ ~ l-horloger#.55/.8/1.5
-Eux, ils font des pièces *toutes pareilles.* N’importe quel horloger peut la réparer. ~ ~ l-telegr,presage-dos#.5/.5/1.6
+Avant, chaque pièce était ajustée *à la main.* Si elle cassait, il fallait la refaire. ~ ~ l-pose
+Eux, ils font des pièces *toutes pareilles.* N’importe quel horloger peut la réparer. ~ ~ l-atelier,l-loupe
 Il leur faut un nom. Ils prennent la dernière lettre de l’alphabet grec. *Oméga.* ~ ~ speedmaster-noire#.5/.4/1.8 ~ big=Ω m=2
 Le mouvement marche tellement bien que *toute l’entreprise* finit par prendre son nom. ~ ~ planet-ocean-grise ~ pause=.8
 1932. *Les Jeux olympiques,* à Los Angeles. ~ ~ l-olymp32 ~ big=1932
-Pour la première fois, une seule marque va *tout chronométrer.* ~ ~ l-olymp32#.5/.6/1.4
+Pour la première fois, une seule marque va *tout chronométrer.* ~ ~ l-olymp322
 Omega envoie un horloger. *Un seul.* Avec 30 chronomètres dans ses valises. ~ ~ l-train2,gousset ~ num=30 pause=.8
 En 1957, la marque sort un chronographe pour *les pilotes de course.* ~ ~ speedmaster ~ big=1957
 La *Speedmaster.* Personne ne pense à l’espace. ~ La Spid-master. Personne ne pense à l'espace. ~ speedmaster-noire
@@ -76,23 +76,23 @@ Antoni Patek naît en Pologne, en *1812.* Il entre dans l’armée à 15 ans. ~ 
 À ce moment-là, une grande partie du pays est sous *domination russe.* ~ ~ l-warsaw#.5/.5/1.4
 En 1830, les Polonais *se soulèvent.* Patek se bat. Il est blessé deux fois, et décoré. ~ En 1830, les Polonais se soulèvent. Patèk se bat. Il est blessé deux fois, et décoré. ~ c-patek#.5/.35/1.3 ~ big=1830
 Mais ils perdent. Et comme des milliers d’autres, il doit *partir.* ~ ~ l-navire ~ pause=.8
-Il finit par arriver *à Genève.* La ville des horlogers. ~ ~ l-geneve,l-geneve2
+Il finit par arriver *à Genève.* La ville des horlogers. ~ ~ l-geneve,l-leman
 En 1839, il s’associe avec un horloger, *François Czapek.* ~ En 1839, il s'associe avec un horloger, François Tchapèk. ~ gousset ~ big=1839
 À l’époque, une montre se remonte *avec une petite clé.* Tu perds la clé, tu perds l’heure. ~ ~ gousset#.5/.55/1.4,l-horloger
 1844. À Paris, Patek tombe sur le travail d’un jeune Français. *Adrien Philippe.* ~ 1844. À Paris, Patèk tombe sur le travail d'un jeune Français. Adrien Philippe. ~ l-paris1,c-philippe ~ big=1844 m=2
 Lui, il remonte ses montres *sans clé.* Juste en tournant la couronne. ~ ~ patek#.5/.5/1.5
 C’est ce que tu fais encore *aujourd’hui.* ~ ~ patek ~ pause=.7
 Czapek s’en va. Philippe arrive. Et la marque prend *leurs deux noms.* ~ Tchapèk s'en va. Philippe arrive. Et la marque prend leurs deux noms. ~ @noms:PATEK/PHILIPPE
-En 1851, à l’Exposition universelle de Londres, la reine *Victoria* achète une de leurs montres. ~ ~ l-victoria,l-london2 ~ big=1851
+En 1851, à l’Exposition universelle de Londres, la reine *Victoria* achète une de leurs montres. ~ ~ l-london2,l-victoria ~ big=1851
 Et la marque devient celle *des rois.* Et des milliardaires. ~ ~ l-victoria#.5/.35/1.4,l-nystreet
 Au début du vingtième siècle, deux Américains *se battent* à coups de montres Patek. ~ Au début du vingtième siècle, deux Américains se battent à coups de montres Patèk. ~ l-nystreet ~ m=1
-*James Packard,* le fabricant de voitures. Et Henry Graves, un banquier. ~ Djéïms Pacarde, le fabricant de voitures. Et Henri Grèvze, un banquier. ~ l-packard,l-wallst
+*James Packard,* le fabricant de voitures. Et Henry Graves, un banquier. ~ Djéïms Pacarde, le fabricant de voitures. Et Henri Grèvze, un banquier. ~ l-packard,l-nystreet2
 Chacun veut posséder la montre *la plus compliquée* du monde. ~ ~ patek#.5/.5/1.5
 Une complication, c’est tout ce qu’une montre fait *en plus de l’heure.* La date, la lune, une sonnerie. ~ ~ @lune
 Graves commande une montre avec *24 complications.* ~ Grèvze commande une montre avec 24 complications. ~ @lune ~ num=24
 *Trois ans* pour la dessiner. Cinq pour la fabriquer. ~ ~ l-horloger
-Sur le cadran, il y a même *le ciel de New York,* la nuit. ~ ~ l-nynuit,n-ny3 ~ pause=.8
-Il la reçoit en 1933. En pleine *crise mondiale.* ~ ~ l-breadline,l-wallst ~ big=1933 m=0
+Sur le cadran, il y a même *le ciel de New York,* la nuit. ~ ~ n-ny3 ~ pause=.8
+Il la reçoit en 1933. En pleine *crise mondiale.* ~ ~ l-nystreet,l-breadline ~ big=1933 m=0
 Et la crise, Patek aussi *la prend de plein fouet.* ~ Et la crise, Patèk aussi la prend de plein fouet. ~ l-breadline
 Ce sont ses fournisseurs de cadrans qui la sauvent. *La famille Stern.* ~ Ce sont ses fournisseurs de cadrans qui la sauvent. La famille Chtèrne. ~ patek ~ m=1
 Ils la rachètent en 1932. Et elle est *toujours à eux.* ~ ~ n-leman0 ~ big=1932
@@ -105,20 +105,20 @@ Si tu aimes ces histoires, viens *sur 10-10.* ~ ~ patek
 Un jour, cette marque a parié sur une montre que *tout le monde trouvait moche.* ~ ~ royal-oak
 Mais son histoire commence *un siècle plus tôt.* Dans la neige. ~ ~ l-swiss
 C’est l’histoire *d’Audemars Piguet.* ~ C'est l'histoire d'Odemar Piguet. ~ royal-oak#.5/.4/1.6 ~ big=AP pause=.9
-La *Vallée de Joux.* À mille mètres, entre la Suisse et la France. ~ La Vallée de Jou. À mille mètres, entre la Suisse et la France. ~ c-brassus,l-jura ~ m=1
+La *Vallée de Joux.* À mille mètres, entre la Suisse et la France. ~ La Vallée de Jou. À mille mètres, entre la Suisse et la France. ~ c-apf2,l-jura ~ m=1
 L’hiver, il neige tellement qu’on est *coincé chez soi.* ~ ~ l-swiss
 Alors, les paysans s’installent près de la fenêtre. Et ils fabriquent *des pièces de montre.* ~ ~ l-horloger,l-lucerne
 De père en fils, ils deviennent *les meilleurs du monde.* ~ ~ gousset ~ pause=.7
-1875. Au Brassus, deux jeunes horlogers *s’associent.* ~ ~ c-apf,c-brassus ~ big=1875 m=2
+1875. Au Brassus, deux jeunes horlogers *s’associent.* ~ ~ c-apf,c-apf2 ~ big=1875 m=2
 Jules Louis Audemars. Et Edward Auguste Piguet. ~ Jules Louis Odemar. Et Édouard Auguste Piguet. ~ @noms:AUDEMARS/PIGUET
-Le premier fabrique. Le second règle les montres, *et les vend.* ~ ~ l-horloger#.55/.8/1.5
+Le premier fabrique. Le second règle les montres, *et les vend.* ~ ~ l-loupe
 Leur spécialité, c’est ce qu’il y a *de plus dur.* Les montres compliquées. ~ ~ @lune
 Comme la *répétition minutes.* ~ ~ gousset
 Imagine. Il n’y a pas l’électricité. La nuit, tu ne peux pas *lire l’heure.* ~ ~ n-orbit6,@bougie
 Alors tu appuies sur la montre. Deux petits marteaux *tapent.* Et elle te sonne l’heure. ~ ~ @marteaux
 Faire ça dans une montre de poche, c’est déjà *un exploit.* ~ ~ @marteaux
 En 1892, ils le font tenir *dans une montre-bracelet.* Une des toutes premières. ~ ~ @marteaux ~ big=1892 pause=.8
-Pendant presque cent ans, la maison reste *petite, et discrète.* ~ ~ c-brassus#.5/.5/1.4,l-jura2
+Pendant presque cent ans, la maison reste *petite, et discrète.* ~ ~ c-apf2#.5/.5/1.4,l-jura2
 Et puis arrivent *les années 70.* Les ventes baissent. Le quartz débarque. ~ ~ n-tokyo4 ~ m=0
 Le patron, *Georges Golay,* a besoin d’un coup d’éclat. ~ ~ royal-oak#.56/.55/1.6
 Il est 16 heures. Il appelle un designer, *Gérald Genta.* ~ ~ @dial16 ~ big=16h m=1
@@ -131,38 +131,38 @@ Elle est en acier. Et elle coûte *3300 francs.* Le prix d’une montre en or. ~
 On dit qu’elle est énorme. Qu’elle est *trop chère.* ~ ~ royal-oak#.44/.6/1.9
 Et puis, petit à petit, on se met à *la vouloir.* ~ ~ royal-oak#.52/.35/1.5 ~ pause=.7
 Elle a changé la marque. Et elle a changé *toute l’horlogerie.* La montre de sport de luxe, ça vient de là. ~ ~ royal-oak
-Audemars Piguet, elle, est toujours *au Brassus.* Et toujours aux familles des fondateurs. ~ Odemar Piguet, elle, est toujours au Brassus. Et toujours aux familles des fondateurs. ~ c-brassus,c-apf ~ m=1
+Audemars Piguet, elle, est toujours *au Brassus.* Et toujours aux familles des fondateurs. ~ Odemar Piguet, elle, est toujours au Brassus. Et toujours aux familles des fondateurs. ~ c-apf ~ m=1
 Alors, la Royal Oak : *chef-d’œuvre,* ou trop vue ? Viens en débattre sur 10-10. ~ Alors, la Royal Oke : chef-d'œuvre, ou trop vue ? Viens en débattre sur 10-10. ~ royal-oak
 
 ## h05-seiko | Seiko, toute l’histoire | lent
 Une montre japonaise a failli *tuer l’horlogerie suisse.* ~ ~ seiko-sarb033
 Mais avant ça, son créateur avait *tout perdu.* ~ ~ l-quake
 C’est l’histoire de *Seiko.* ~ ~ seiko-skx ~ big=SEIKO pause=.9
-Tokyo, *1881.* Kintaro Hattori a 21 ans. ~ ~ c-hattori,l-tokyo ~ big=1881 m=1
-Il ouvre une petite boutique. Il vend et *il répare* des montres et des horloges. ~ ~ l-japan,l-tokyo
+Tokyo, *1881.* Kintaro Hattori a 21 ans. ~ ~ c-ginza#.5/.3/1.5,l-tokyo ~ big=1881 m=1
+Il ouvre une petite boutique. Il vend et *il répare* des montres et des horloges. ~ ~ c-ginza,l-tokyo
 Mais il ne veut pas passer sa vie à vendre les montres *des autres.* ~ ~ gousset
-En 1892, il ouvre *son usine.* La Seikosha. ~ En 1892, il ouvre son usine. La Séïkocha. ~ c-seikosha,c-ginza ~ big=1892
-Il commence par *des horloges.* Puis des montres de poche. ~ ~ c-seikosha,gousset
+En 1892, il ouvre *son usine.* La Seikosha. ~ En 1892, il ouvre son usine. La Séïkocha. ~ c-ginza ~ big=1892
+Il commence par *des horloges.* Puis des montres de poche. ~ ~ c-ginza,gousset
 Et en 1913, il sort la première montre-bracelet *fabriquée au Japon.* La Laurel. ~ Et en 1913, il sort la première montre-bracelet fabriquée au Japon. La Lorel. ~ c-laurel,l-tokyo#.75/.5/1.5 ~ big=1913 m=2
 Il en sort à peine *quelques dizaines* par jour. ~ ~ c-laurel,l-tokyo ~ pause=.7
 1er septembre 1923. Presque midi. *La terre tremble.* ~ Premier septembre 1923. Presque midi. La terre tremble. ~ l-quake ~ big=1923 m=0
-Tokyo brûle. *Et l’usine aussi.* ~ ~ l-quake#.3/.6/1.6,l-quake2
-À l’intérieur, il y avait environ *1500 montres.* Celles que des clients avaient laissées à réparer. ~ ~ l-quake2 ~ num=1500
-Hattori passe une annonce dans les journaux. Vous aviez une montre chez nous ? *On vous la remplace.* ~ ~ c-hattori ~ m=1
+Tokyo brûle. *Et l’usine aussi.* ~ ~ l-quake
+À l’intérieur, il y avait environ *1500 montres.* Celles que des clients avaient laissées à réparer. ~ ~ l-quake#.6/.5/1.5 ~ num=1500
+Hattori passe une annonce dans les journaux. Vous aviez une montre chez nous ? *On vous la remplace.* ~ ~ c-ginza#.5/.3/1.5 ~ m=1
 Une neuve. *Gratuitement.* ~ ~ gousset ~ pause=.9
 L’année suivante, il écrit un nouveau nom sur ses cadrans. *Seiko.* ~ ~ c-ginza,presage ~ m=2
-Quarante ans plus tard, en 1964, *les Jeux olympiques* arrivent à Tokyo. ~ ~ l-tokyo64,n-tokyo1 ~ big=1964
+Quarante ans plus tard, en 1964, *les Jeux olympiques* arrivent à Tokyo. ~ ~ l-tokyonuit,n-tokyo1 ~ big=1964
 Et le chronométreur, cette fois, ce n’est pas un Suisse. *C’est Seiko.* ~ ~ seiko-monster
 En même temps, dans ses labos, on travaille sur *un cristal.* Le quartz. ~ ~ @quartz ~ m=1
 Quand tu fais passer un courant dedans, *il vibre.* Des milliers de fois par seconde. Toujours au même rythme. ~ ~ @quartz
 Il suffit de compter les vibrations, et *tu as l’heure.* ~ ~ @quartz
 Le problème, c’est la taille. Une horloge à quartz, au début, c’est *une armoire.* ~ ~ @quartz ~ pause=.7
 Le jour de Noël 1969, Seiko la fait tenir *au poignet.* ~ ~ n-tokyo0 ~ big=1969 m=2
-C’est l’*Astron.* Elle se décale de 5 secondes par mois. Une montre classique, c’est plusieurs secondes par jour. ~ C'est l'Astronne. Elle se décale de 5 secondes par mois. Une montre classique, c'est plusieurs secondes par jour. ~ c-astron,@quartz ~ num=5
+C’est l’*Astron.* Elle se décale de 5 secondes par mois. Une montre classique, c’est plusieurs secondes par jour. ~ C'est l'Astronne. Elle se décale de 5 secondes par mois. Une montre classique, c'est plusieurs secondes par jour. ~ @quartz ~ num=5
 Elle coûte *le prix d’une voiture.* ~ ~ n-tokyo1
 Mais très vite, le quartz devient *beaucoup moins cher.* ~ ~ n-tokyo4
 En Suisse, c’est la catastrophe. *Deux emplois sur trois* disparaissent. ~ ~ l-jura,n-alps2 ~ m=0
-Et le plus fou, c’est que Seiko n’a *jamais arrêté* les montres mécaniques. ~ ~ presage-dos,presage-style60s ~ m=2
+Et le plus fou, c’est que Seiko n’a *jamais arrêté* les montres mécaniques. ~ ~ presage-style60s ~ m=2
 Elle en fait encore. À 200 francs. Et *à plusieurs milliers.* ~ ~ seiko-5,seiko-sarb033
 C’est quoi, ta première Seiko ? Montre-la *sur 10-10.* ~ ~ seiko-skx
 
@@ -170,10 +170,10 @@ C’est quoi, ta première Seiko ? Montre-la *sur 10-10.* ~ ~ seiko-skx
 Cartier a acheté un immeuble à New York *avec un collier.* ~ ~ l-nystreet
 Et inventé une montre en regardant *un char d’assaut.* ~ ~ l-tank,cartier
 Voilà *l’histoire de Cartier.* ~ ~ cartier ~ big=CARTIER pause=.9
-Paris, *1847.* Louis-François Cartier reprend l’atelier de son patron. ~ ~ l-paris1 ~ big=1847 m=1
-Il vend des bijoux. Et ça marche *de mieux en mieux.* ~ ~ l-paris2,coffret
-Mais ce sont ses *trois petits-fils* qui vont en faire un empire. ~ ~ l-paris2 ~ num=3
-Louis garde Paris. Jacques prend Londres. *Pierre part à New York.* ~ ~ l-paris1,l-london,l-nystreet
+Paris, *1847.* Louis-François Cartier reprend l’atelier de son patron. ~ ~ l-paris1,c-lfcartier ~ big=1847 m=1
+Il vend des bijoux. Et ça marche *de mieux en mieux.* ~ ~ l-paris2,l-paris3
+Mais ce sont ses *trois petits-fils* qui vont en faire un empire. ~ ~ c-lcartier,l-paris2 ~ num=3
+Louis garde Paris. Jacques prend Londres. *Pierre part à New York.* ~ ~ c-lcartier#.5/.2/1.8,l-london,l-nystreet
 En 1902, le roi *Édouard 7* va être couronné. Il commande 27 diadèmes. ~ En 1902, le roi Édouard sept va être couronné. Il commande 27 diadèmes. ~ l-edward7 ~ num=27
 On lui prête une phrase. Cartier, joaillier des rois, *roi des joailliers.* ~ ~ l-edward7#.5/.35/1.4 ~ pause=.8 m=2
 Et puis il y a *Alberto Santos-Dumont.* Un Brésilien un peu fou, qui vole au-dessus de Paris. ~ Et puis il y a Alberto Santos Dumont. Un Brésilien un peu fou, qui vole au-dessus de Paris. ~ l-santosp,l-santos
@@ -182,17 +182,17 @@ Il a besoin de *ses deux mains.* ~ ~ l-santos ~ pause=.7
 En 1904, Cartier lui dessine une montre à porter *au poignet.* Carrée. Avec des vis visibles. ~ ~ @dial1904 ~ big=1904
 C’est une des toutes premières montres-bracelets *pour homme.* La Santos. ~ C'est une des toutes premières montres-bracelets pour homme. La Santosse. ~ @dial1904,l-santosp
 1917. La *Première Guerre mondiale.* Sur le front, il y a une nouvelle machine. Le char Renault. ~ ~ l-ww1,l-tank ~ big=1917 m=0
-Louis Cartier l’imagine *vu du dessus.* ~ ~ @tank
+Louis Cartier l’imagine *vu du dessus.* ~ ~ c-lcartier,@tank
 Au milieu, la cabine. Sur les côtés, les deux *chenilles.* ~ ~ @tank
-Remplace la cabine par un cadran. *Tu as la Tank.* ~ Remplace la cabine par un cadran. Tu as la Tanke. ~ @tank,cartier ~ m=2 pause=.9
-Un des premiers exemplaires est offert au général américain *Pershing.* ~ Un des premiers exemplaires est offert au général américain Peurchigne. ~ c-pershing,l-ww1
+Remplace la cabine par un cadran. *Tu as la Tank.* ~ Remplace la cabine par un cadran. Tu as la Tanke. ~ @tank,c-tank ~ m=2 pause=.9
+Un des premiers exemplaires est offert au général américain *Pershing.* ~ Un des premiers exemplaires est offert au général américain Peurchigne. ~ l-ww1,c-pershing
 Toujours en 1917, à New York, Pierre a envie *d’un hôtel particulier,* sur la Cinquième Avenue. ~ ~ l-nystreet ~ m=1
 La femme du propriétaire, elle, a envie *d’un collier.* Deux rangs de perles fines. Un million de dollars. ~ ~ @perles ~ num=1000000
 Alors, *ils échangent.* Le collier, plus 100 dollars, contre l’immeuble. ~ ~ @perles,l-nystreet
 Cartier y est *toujours.* ~ ~ n-ny5 ~ pause=.8
-La Tank, elle, passe au poignet de *Jackie Kennedy.* D’Andy Warhol. ~ La Tanke, elle, passe au poignet de Djaki Kennedy. D'Andi Warole. ~ l-jackie,cartier ~ m=2
+La Tank, elle, passe au poignet de *Jackie Kennedy.* D’Andy Warhol. ~ La Tanke, elle, passe au poignet de Djaki Kennedy. D'Andi Warole. ~ l-jackie,c-tank ~ m=2
 Warhol disait qu’il ne la remontait *même pas.* Il ne la portait pas pour lire l’heure. ~ Warole disait qu'il ne la remontait même pas. Il ne la portait pas pour lire l'heure. ~ cartier#.5/.55/1.5
-Il la portait parce que c’était *la montre à porter.* ~ ~ cartier ~ pause=.8
+Il la portait parce que c’était *la montre à porter.* ~ ~ c-tank#.5/.5/1.3 ~ pause=.8
 Santos ou Tank ? Viens choisir ton camp *sur 10-10.* ~ Santosse ou Tanke ? Viens choisir ton camp sur 10-10. ~ cartier
 
 ## h07-breguet | Breguet, toute l’histoire | lent
@@ -208,7 +208,7 @@ Une montre pour la reine. Avec *tout ce qu’on sait faire.* Sans limite de prix
 Partout où c’est possible, il doit remplacer le métal *par de l’or.* ~ ~ gousset#.5/.55/1.4 ~ pause=.7
 Il se met au travail. Mais six ans plus tard, c’est *la Révolution.* ~ ~ l-paris1 ~ m=0
 Breguet travaille pour les nobles. *Il est en danger.* ~ Bréguet travaille pour les nobles. Il est en danger. ~ c-breguet
-Heureusement, il a un ami bien placé. *Marat,* le révolutionnaire. ~ Heureusement, il a un ami bien placé. Mara, le révolutionnaire. ~ c-marat,l-paris1
+Heureusement, il a un ami bien placé. *Marat,* le révolutionnaire. ~ Heureusement, il a un ami bien placé. Mara, le révolutionnaire. ~ c-marat
 Grâce à lui, il obtient un laissez-passer. Et il s’enfuit *en Suisse.* ~ ~ l-jura,l-geneve
 Deux mois plus tard, la reine *est guillotinée.* ~ ~ l-marie ~ big=1793 pause=1
 Il revient à Paris en 1795. Son atelier est à reconstruire. Mais il a *la tête pleine d’idées.* ~ ~ l-louvre ~ m=1
@@ -217,7 +217,7 @@ Alors il met le cœur de la montre dans *une petite cage qui tourne.* ~ ~ @tourb
 Comme elle tourne tout le temps, les erreurs *s’annulent.* ~ ~ @tourbillon
 En 1801, il dépose le brevet. *Le tourbillon.* Deux cents ans après, c’est encore un rêve de collectionneur. ~ ~ @tourbillon ~ big=1801 m=2
 Parmi ses clients, il y a *Napoléon.* ~ ~ l-napoleon
-Et en 1810, sa sœur, la reine de Naples, lui demande une montre *à porter au poignet.* ~ ~ l-napoleon#.5/.4/1.4,bracelet-cuir ~ big=1810
+Et en 1810, sa sœur, la reine de Naples, lui demande une montre *à porter au poignet.* ~ ~ c-breguet,l-napoleon#.5/.4/1.4 ~ big=1810
 C’est une des toutes premières *de l’histoire.* ~ ~ bracelet-cuir ~ pause=.8
 Il meurt en 1823. Et la montre de la reine *n’est toujours pas finie.* ~ ~ c-breguet ~ m=1
 Elle est terminée en *1827.* Quarante-quatre ans après la commande. ~ ~ c-breguet160,@lune ~ num=44
@@ -232,28 +232,28 @@ Si tu as appris quelque chose, viens, on parle montres *sur 10-10.* ~ ~ gousset
 Cette marque ne s’est *jamais arrêtée.* ~ ~ c-vacheron
 Ni pendant la Révolution. Ni pendant *les deux guerres mondiales.* ~ ~ l-paris1,l-ww1
 Depuis *1755.* C’est l’histoire de Vacheron Constantin. ~ ~ l-geneve ~ big=1755 pause=.9
-Genève. Jean-Marc Vacheron a *24 ans.* ~ ~ l-geneve2,l-horloger ~ m=1
+Genève. Jean-Marc Vacheron a *24 ans.* ~ ~ l-leman,l-horloger ~ m=1
 Le 17 septembre 1755, il embauche *son premier apprenti.* ~ ~ @acte:Genève/17 septembre/1755/Jean-Marc Vacheron/maître horloger
 Ce contrat existe encore. C’est *l’acte de naissance* de la marque. ~ ~ @acte:Genève/17 septembre/1755/Jean-Marc Vacheron/maître horloger
 À ce moment-là, Louis 15 règne sur la France. Et *Marie-Antoinette* va naître quelques semaines plus tard. ~ À ce moment-là, Louis quinze règne sur la France. Et Marie-Antoinette va naître quelques semaines plus tard. ~ l-versailles,l-marie ~ pause=.8
 Son fils reprend. Puis *son petit-fils.* ~ ~ gousset
 Entre-temps, il y a la Révolution française. Et Genève *devient française.* ~ ~ l-geneve#.5/.5/1.4,l-napoleon ~ m=0
-Les clients riches ont disparu. Mais l’atelier *tient bon.* ~ ~ l-horloger#.55/.8/1.5
-1819. Le petit-fils trouve l’associé idéal. *François Constantin.* ~ ~ @noms:VACHERON/CONSTANTIN ~ big=1819 m=2
-C’est un voyageur. Il part vendre les montres *dans toute l’Europe.* ~ ~ l-train,l-venice
+Les clients riches ont disparu. Mais l’atelier *tient bon.* ~ ~ l-loupe
+1819. Le petit-fils trouve l’associé idéal. *François Constantin.* ~ ~ @noms:VACHERON/CONSTANTIN ~ m=2
+C’est un voyageur. Il part vendre les montres *dans toute l’Europe.* ~ ~ l-train,l-lucerne
 Et sur la route, il écrit une phrase à son associé. ~ ~ l-paris1
 « Faire mieux si possible. *Ce qui est toujours possible.* » ~ Faire mieux si possible. Ce qui est toujours possible. ~ c-vacheron ~ pause=1
 C’est encore *la devise* de la maison. ~ ~ c-vacheron
 Mais il reste un problème. À l’époque, chaque pièce est faite *à la main.* ~ ~ l-horloger ~ m=1
-Il n’y en a pas deux pareilles. Impossible d’échanger une pièce *avec une autre.* ~ ~ presage-dos#.5/.5/1.6
-En 1839, ils engagent un inventeur, *Georges-Auguste Leschot.* ~ En 1839, ils engagent un inventeur, Georges Auguste Léchot. ~ l-telegr ~ big=1839
+Il n’y en a pas deux pareilles. Impossible d’échanger une pièce *avec une autre.* ~ ~ l-loupe
+En 1839, ils engagent un inventeur, *Georges-Auguste Leschot.* ~ En 1839, ils engagent un inventeur, Georges Auguste Léchot. ~ l-micro ~ big=1839
 Il met au point *le pantographe.* ~ ~ @pantographe
 Tu suis le contour d’un modèle. Et la machine taille *la même pièce, en petit.* ~ ~ @pantographe
 Encore. Et encore. *Toutes identiques.* ~ ~ @pantographe ~ m=2 pause=.8
 Ça va changer *toute l’horlogerie.* ~ ~ gousset
 En 1880, la maison choisit son symbole. *La croix de Malte.* ~ ~ @malte ~ big=1880
 C’est la forme d’une petite pièce, dans *le mouvement des montres.* ~ ~ @malte
-Puis il y a la crise de 1929. La guerre. *Le quartz.* À chaque fois, on la croit finie. ~ ~ l-breadline,l-ww2sold,n-tokyo4 ~ m=0
+Puis il y a la crise de 1929. La guerre. *Le quartz.* À chaque fois, on la croit finie. ~ ~ l-breadline,l-bomber,n-tokyo4 ~ m=0
 Et à chaque fois, *elle continue.* ~ ~ c-vacheron ~ m=1
 Pour ses 260 ans, elle sort une montre de poche avec *57 complications.* ~ ~ @lune ~ num=57 m=2
 Trois horlogers. *Huit ans de travail.* Pour un seul client. ~ ~ @lune
@@ -263,10 +263,10 @@ Viens parler des grandes maisons *sur 10-10.* ~ ~ c-vacheron
 
 ## h09-lange | A. Lange & Söhne, toute l’histoire | lent
 Cette marque a disparu pendant *plus de quarante ans.* ~ ~ l-berlinwall
-Celui qui l’a ramenée avait *66 ans.* Et il n’avait plus rien. ~ ~ c-wlange,l-dresden
-Voilà l’histoire de *Lange & Söhne.* ~ Voilà l'histoire de Langue et Zeune. ~ c-lange1 ~ big=LANGE pause=.9
+Celui qui l’a ramenée avait *66 ans.* Et il n’avait plus rien. ~ ~ c-langem,l-dresden
+Voilà l’histoire de *Lange & Söhne.* ~ Voilà l'histoire de Langue et Zeune. ~ @lange1 ~ big=LANGE pause=.9
 En 1845, en Allemagne, il y a un village *très pauvre.* Glashütte. ~ En 1845, en Allemagne, il y a un village très pauvre. Glasse-hutte. ~ c-glash ~ big=1845 m=1
-On y vivait des mines. *Il n’y a plus rien.* ~ ~ c-glash#.5/.5/1.4
+On y vivait des mines. *Il n’y a plus rien.* ~ ~ c-langem
 Un horloger de Dresde, *Ferdinand Adolph Lange,* a une idée. ~ Un horloger de Dresde, Ferdinand Adolphe Langue, a une idée. ~ c-lange,l-dresden
 Il emprunte de l’argent à l’État. Il arrive au village. Et il prend *15 apprentis.* ~ ~ c-lange ~ num=15
 Des gamins du coin. *Aucun n’est horloger.* ~ ~ l-horloger
@@ -274,38 +274,38 @@ Il leur apprend tout. Et le village devient *la capitale* de la montre allemande
 Pendant cent ans, les Lange font des montres de poche *parmi les plus belles du monde.* ~ Pendant cent ans, les Langue font des montres de poche parmi les plus belles du monde. ~ gousset
 8 mai 1945. C’est *le dernier jour* de la guerre. ~ ~ l-dresden2 ~ big=1945 m=0
 Des avions soviétiques bombardent Glashütte. *L’usine est détruite.* ~ Des avions soviétiques bombardent Glasse-hutte. L'usine est détruite. ~ l-dresden2
-*Walter Lange* a 20 ans. C’est l’arrière-petit-fils du fondateur. ~ Valter Langue a 20 ans. C'est l'arrière-petit-fils du fondateur. ~ c-wlange,c-lange
+*Walter Lange* a 20 ans. C’est l’arrière-petit-fils du fondateur. ~ Valter Langue a 20 ans. C'est l'arrière-petit-fils du fondateur. ~ c-lange#.5/.3/1.5
 La famille commence à reconstruire. Mais en 1948, l’Allemagne de l’Est *prend tout.* ~ ~ l-dresden2#.5/.5/1.4 ~ big=1948
 On menace Walter de l’envoyer *dans les mines d’uranium.* ~ On menace Valter de l'envoyer dans les mines d'uranium. ~ n-orbit6
-Alors une nuit de novembre, *il s’enfuit* à l’Ouest. ~ ~ l-minuit ~ pause=1
+Alors une nuit de novembre, *il s’enfuit* à l’Ouest. ~ ~ l-berlinwall2 ~ pause=1
 Le nom Lange disparaît *des cadrans.* ~ Le nom Langue disparaît des cadrans. ~ gousset#.5/.6/1.6
 Un an passe. Dix ans. *Quarante ans.* ~ ~ l-berlinwall ~ num=40
 Et puis, en novembre 1989, *le Mur tombe.* ~ ~ n-berlin0,l-berlinwall ~ big=1989 m=1
 Walter Lange a l’âge *de la retraite.* Lui, il rentre à la maison. ~ Valter Langue a l'âge de la retraite. Lui, il rentre à la maison. ~ c-glash
 Le *7 décembre 1990,* il refonde la marque. Exactement 145 ans après son arrière-grand-père. Jour pour jour. ~ ~ @acte:Glashütte/7 décembre/1990/Walter Lange/fondateur
-Il n’a pas d’usine. Pas d’ouvriers. *Pas une seule montre.* ~ ~ c-glash ~ pause=.8
-Il leur faut *quatre ans.* ~ ~ l-horloger#.55/.8/1.5
+Il n’a pas d’usine. Pas d’ouvriers. *Pas une seule montre.* ~ ~ c-glash#.5/.6/1.4 ~ pause=.8
+Il leur faut *quatre ans.* ~ ~ l-cadran
 Octobre 1994. Au château de Dresde, il présente *quatre montres.* ~ ~ l-dresden ~ big=1994 m=2
 L’une d’elles s’appelle la *Lange 1.* Le cadran est décalé. Et la date est énorme. ~ L'une d'elles s'appelle la Langue Un. Le cadran est décalé. Et la date est énorme. ~ @lange1
 Elle vient d’une horloge, à *l’opéra de Dresde.* Celle qu’avait construite le maître du fondateur. ~ ~ @lange1,l-dresden
-Aujourd’hui, Lange joue *avec les plus grands.* ~ Aujourd'hui, Langue joue avec les plus grands. ~ c-lange1,@lange1
-Et le village est redevenu *un village d’horlogers.* ~ ~ c-glash ~ pause=.8
-Suisse ou Allemagne ? Viens en débattre *sur 10-10.* ~ ~ c-lange1
+Aujourd’hui, Lange joue *avec les plus grands.* ~ Aujourd'hui, Langue joue avec les plus grands. ~ @lange1
+Et le village est redevenu *un village d’horlogers.* ~ ~ c-langem ~ pause=.8
+Suisse ou Allemagne ? Viens en débattre *sur 10-10.* ~ ~ @lange1
 
 ## h10-jaeger-lecoultre | Jaeger-LeCoultre, toute l’histoire | lent
 Pourquoi cette montre *se retourne ?* ~ ~ reverso
 La réponse, c’est *un match de polo.* ~ ~ l-polo
 Voilà l’histoire de *Jaeger-LeCoultre.* ~ Voilà l'histoire de Jégère Lecoultre. ~ reverso#.45/.5/1.4 ~ big=JLC pause=.9
-1833. La Vallée de Joux. *Antoine LeCoultre* transforme une grange en atelier. ~ 1833. La Vallée de Jou. Antoine Lecoultre transforme une grange en atelier. ~ c-brassus,l-jura ~ big=1833 m=1
-C’est un obsédé *de la précision.* Et il a un problème. ~ ~ l-horloger
-À l’époque, on ne sait pas mesurer *des pièces aussi petites.* ~ ~ presage-dos#.5/.5/1.6
-Alors, en 1844, il invente *l’instrument.* Le Millionomètre. ~ ~ @micron ~ big=1844
+1833. La Vallée de Joux. *Antoine LeCoultre* transforme une grange en atelier. ~ 1833. La Vallée de Jou. Antoine Lecoultre transforme une grange en atelier. ~ c-apf2,l-jura ~ big=1833 m=1
+C’est un obsédé *de la précision.* Et il a un problème. ~ ~ c-jlcm
+À l’époque, on ne sait pas mesurer *des pièces aussi petites.* ~ ~ @micron
+Alors, en 1844, il invente *l’instrument.* Le Millionomètre. ~ ~ @micron
 Il mesure *le micron.* Un millième de millimètre. ~ ~ @micron
-Un de tes cheveux, ça fait à peu près *70 microns.* ~ ~ @micron ~ num=70 m=2 pause=.8
-Son fils réunit tous les métiers de la montre *sous le même toit.* Dans la vallée, c’est nouveau. ~ ~ c-jlc,l-telegr
+Un de tes cheveux, ça fait à peu près *70 microns.* ~ ~ @micron ~ m=2 pause=.8
+Son fils réunit tous les métiers de la montre *sous le même toit.* Dans la vallée, c’est nouveau. ~ ~ l-jura2,l-atelier
 En 1903, un Parisien vient les défier. *Edmond Jaeger.* ~ En 1903, un Parisien vient les défier. Edmond Jégère. ~ l-paris1 ~ big=1903 m=1
 Il cherche quelqu’un capable de fabriquer le mouvement *le plus fin du monde.* ~ ~ gousset
-Le petit-fils d’Antoine relève *le défi.* Et il y arrive. ~ ~ l-horloger#.55/.8/1.5
+Le petit-fils d’Antoine relève *le défi.* Et il y arrive. ~ ~ l-loupe#.5/.5/1.4
 Les deux hommes ne se quittent plus. Plus tard, les deux noms *n’en font qu’un.* ~ ~ @noms:JAEGER/LECOULTRE ~ pause=.7
 En 1929, ils font l’inverse. Le mouvement *le plus petit.* Le calibre 101. ~ ~ @petit ~ num=101
 14 millimètres de long. *Moins de 5* de large. ~ ~ @petit
@@ -322,12 +322,12 @@ Presque un siècle après, elle est toujours là. Et elle se retourne *toujours.
 Tu graverais quoi, toi ? Dis-le-nous *sur 10-10.* ~ ~ reverso
 
 ## h11-iwc | IWC, toute l’histoire | lent
-Une bombe est tombée *sur cette usine.* ~ ~ n-sat1,iwc
+Une bombe est tombée *sur cette usine.* ~ ~ l-bomber,c-iwcf
 Elle n’a *pas explosé.* ~ ~ iwc#.4/.5/1.5
 Voilà l’histoire d’une marque suisse créée par *un Américain.* IWC. ~ Voilà l'histoire d'une marque suisse créée par un Américain. I double vé cé. ~ iwc ~ big=IWC pause=.9
 *Florentine Ariosto Jones* vient de Boston. Il est horloger. Il n’a pas trente ans. ~ Florentine Ariosto Djonze vient de Boston. Il est horloger. Il n'a pas trente ans. ~ l-boston ~ m=1
-Il a une idée simple. En Amérique, on a *les machines.* En Suisse, on a *les mains.* ~ ~ l-telegr,l-horloger
-Et les salaires suisses sont *beaucoup plus bas.* ~ ~ l-horloger#.55/.8/1.5
+Il a une idée simple. En Amérique, on a *les machines.* En Suisse, on a *les mains.* ~ ~ l-atelier,l-horloger
+Et les salaires suisses sont *beaucoup plus bas.* ~ ~ l-atelier#.5/.7/1.4
 Alors en 1868, il traverse l’océan. À l’envers *de tout le monde.* ~ ~ l-navire ~ big=1868 m=2
 Il ne va pas à Genève. Il va *à Schaffhouse,* tout au nord. ~ ~ l-schaff
 Pourquoi là ? *Pour le Rhin.* ~ ~ l-rheinfall
@@ -335,19 +335,19 @@ Un industriel vient d’y construire une centrale. L’eau du fleuve fait *tourn
 Il l’appelle International Watch Company. *Un nom américain,* au bord du Rhin. ~ Il l'appelle International Ouotche Compani. Un nom américain, au bord du Rhin. ~ l-schaff,iwc ~ pause=.8
 Les montres sont belles. Mais l’Amérique met *de grosses taxes* sur les montres importées. ~ ~ l-navire,l-boston ~ m=0
 Quelques années plus tard, *c’est la faillite.* Jones rentre chez lui. ~ Quelques années plus tard, c'est la faillite. Djonze rentre chez lui. ~ l-boston#.5/.5/1.4
-En 1880, une famille de la ville reprend l’usine. *Les Rauschenbach.* ~ En 1880, une famille de la ville reprend l'usine. Les Raouchenbar. ~ l-schaff ~ big=1880 m=1
-Et leur fille, Emma, épouse un jeune médecin. *Carl Jung.* Le célèbre psychiatre. ~ Et leur fille, Emma, épouse un jeune médecin. Carl Younge. Le célèbre psychiatre. ~ c-jung
-Voilà comment un des pères de la psychologie s’est retrouvé copropriétaire *d’une marque de montres.* ~ ~ c-jung,iwc ~ pause=.8 m=2
+En 1880, une famille de la ville reprend l’usine. *Les Rauschenbach.* ~ En 1880, une famille de la ville reprend l'usine. Les Raouchenbar. ~ l-schaff,c-iwcf ~ big=1880 m=1
+Et leur fille, Emma, épouse un jeune médecin. *Carl Jung.* Le célèbre psychiatre. ~ Et leur fille, Emma, épouse un jeune médecin. Carl Younge. Le célèbre psychiatre. ~ @noms:Carl Jung/Emma Rauschenbach 
+Voilà comment un des pères de la psychologie s’est retrouvé copropriétaire *d’une marque de montres.* ~ ~ iwc ~ pause=.8 m=2
 À la fin des années 30, deux marchands *portugais* arrivent avec une demande bizarre. ~ ~ l-navire ~ m=1
 Ils veulent une montre-bracelet aussi précise qu’un instrument *de marine.* ~ ~ iwc
 IWC n’a rien d’assez précis en petit. Alors ils prennent un mouvement *de montre de poche.* ~ I double vé cé n'a rien d'assez précis en petit. Alors ils prennent un mouvement de montre de poche. ~ gousset#.5/.6/1.5
 Et ils l’enferment dans une montre-bracelet. *Énorme,* pour l’époque. ~ ~ iwc
 *La Portugieser.* Personne n’en veut. Elle est trop grande. ~ La Portuguizeur. Personne n'en veut. Elle est trop grande. ~ iwc#.42/.5/1.4 ~ big=1939
 1er avril *1944.* Des bombardiers américains se perdent dans les nuages. ~ Premier avril 1944. Des bombardiers américains se perdent dans les nuages. ~ l-bomber ~ big=1944 m=0
-Ils croient être en Allemagne. Ils lâchent leurs bombes *sur Schaffhouse.* ~ ~ l-bomber,c-schbomb
-Il y a *des dizaines de morts.* ~ ~ c-schbomb,l-schaff ~ pause=.9
+Ils croient être en Allemagne. Ils lâchent leurs bombes *sur Schaffhouse.* ~ ~ l-bomber,l-schaff
+Il y a *des dizaines de morts.* ~ ~ l-schaff#.5/.5/1.5 ~ pause=.9
 Une bombe traverse le toit d’IWC. *Et elle n’explose pas.* ~ Une bombe traverse le toit d'I double vé cé. Et elle n'explose pas. ~ @bombe
-L’usine est *sauvée.* ~ ~ l-rheinfall ~ m=1 pause=.8
+L’usine est *sauvée.* ~ ~ c-iwcf ~ m=1 pause=.8
 Aujourd’hui, la Portugieser, celle dont personne ne voulait, est *la star de la maison.* ~ Aujourd'hui, la Portuguizeur, celle dont personne ne voulait, est la star de la maison. ~ iwc ~ m=2
 Et elle est toujours *grande.* ~ ~ iwc#.42/.5/1.4
 Grande montre ou petite montre ? Viens en parler *sur 10-10.* ~ ~ iwc
@@ -356,23 +356,23 @@ Grande montre ou petite montre ? Viens en parler *sur 10-10.* ~ ~ iwc
 On lui a ordonné de *tout détruire.* ~ ~ zenith
 *Il a désobéi.* ~ ~ zenith#.5/.5/1.4
 Et il a sauvé un des plus beaux mouvements *du monde.* Voilà l’histoire de Zenith. ~ ~ zenith ~ big=ZENITH pause=.9
-Le Locle, *1865.* Georges Favre-Jacot a 22 ans. ~ Le Locle, 1865. Georges Favre Jaco a 22 ans. ~ l-jura2,c-fjacot ~ big=1865 m=1
+Le Locle, *1865.* Georges Favre-Jacot a 22 ans. ~ Le Locle, 1865. Georges Favre Jaco a 22 ans. ~ l-jura2,l-horloger ~ big=1865 m=1
 À l’époque, une montre passe par *des dizaines* de petits ateliers. ~ ~ l-horloger
-Lui, il veut rassembler tout le monde *au même endroit.* ~ ~ c-zenithf,l-telegr
+Lui, il veut rassembler tout le monde *au même endroit.* ~ ~ l-atelier
 Une nuit, raconte-t-on, il regarde *le ciel.* Et il pense au point le plus haut. ~ ~ n-orbit6
 *Le zénith.* ~ ~ n-orbit5 ~ m=2 pause=.8
-Un siècle plus tard, toute l’horlogerie court après *la même chose.* ~ ~ speedmaster ~ m=1
+Un siècle plus tard, toute l’horlogerie court après *la même chose.* ~ ~ @pignon ~ m=1
 Un chronographe qui se remonte *tout seul.* Personne n’y est arrivé. ~ ~ @rotor
 Janvier *1969.* Zenith montre le sien. ~ ~ zenith ~ big=1969
 Ils l’appellent *El Primero.* Le premier. ~ Ils l'appellent El Priméro. Le premier. ~ zenith#.5/.5/1.4 ~ m=2
 Son cœur bat *10 fois par seconde.* La plupart des montres, c’est 5 ou 6. ~ ~ @balancier ~ num=10
 Du coup, il peut mesurer *un dixième de seconde.* ~ ~ @balancier ~ pause=.8
 Sauf que la même année, il y a *le quartz.* ~ ~ n-tokyo4 ~ m=0
-Zenith appartient maintenant à des Américains, *à Chicago.* ~ Zénite appartient maintenant à des Américains, à Chicago. ~ l-nystreet
+Zenith appartient maintenant à des Américains, *à Chicago.* ~ Zénite appartient maintenant à des Américains, à Chicago. ~ l-train2
 En 1975, ils décident d’arrêter *la montre mécanique.* ~ ~ gousset#.5/.6/1.6 ~ big=1975
-L’ordre arrive au Locle. Les machines, les outils, les plans : *à la casse.* ~ ~ l-telegr,l-jura2
+L’ordre arrive au Locle. Les machines, les outils, les plans : *à la casse.* ~ ~ l-atelier#.5/.5/1.4,l-jura2
 Dans l’usine, il y a un chef d’atelier. *Charles Vermot.* ~ Dans l'usine, il y a un chef d'atelier. Charles Vermo. ~ l-horloger ~ m=1
-Il écrit à la direction. Il explique que *c’est une erreur.* On lui dit non. ~ ~ l-horloger#.55/.8/1.5
+Il écrit à la direction. Il explique que *c’est une erreur.* On lui dit non. ~ ~ l-horloger#.5/.3/1.5
 Alors, il attend *le soir.* ~ ~ n-orbit6 ~ pause=.8
 Et petit à petit, il monte tout *au grenier.* ~ ~ @grenier
 Les outils. Les presses. Les plans. Et il *note tout* dans un classeur. ~ ~ @grenier
@@ -392,7 +392,7 @@ Et c’est un pilote *très célèbre* qui l’a dessinée. ~ ~ l-lindb
 Voilà l’histoire de *Longines.* ~ Voilà l'histoire de Longine. ~ longines ~ big=LONGINES pause=.9
 Saint-Imier, dans le Jura suisse. En 1867, *Ernest Francillon* cherche un terrain pour son usine. ~ ~ l-jura,c-longf ~ big=1867 m=1
 Il le trouve au bord de la rivière. Un endroit que les gens appellent *« les longines ».* ~ Il le trouve au bord de la rivière. Un endroit que les gens appellent les longine. ~ l-lucerne,c-longf
-En patois, ça veut dire *les longues prairies.* La marque a son nom. ~ ~ l-lucerne#.5/.5/1.4 ~ pause=.8
+En patois, ça veut dire *les longues prairies.* La marque a son nom. ~ ~ c-longf2 ~ pause=.8
 Ses montres marchent si bien qu’on se met à *les copier.* ~ ~ gousset
 Alors en 1889, il dépose *son logo.* Un sablier, avec des ailes. ~ ~ @sablier ~ big=1889 m=2
 Regarde un cadran Longines aujourd’hui. *Il y est toujours.* ~ Regarde un cadran Longine aujourd'hui. Il y est toujours. ~ longines#.5/.4/1.8
@@ -407,12 +407,12 @@ Voilà comment ça marche. La Terre fait un tour *en 24 heures.* ~ ~ @angle ~ nu
 En une heure, elle tourne donc de *15 degrés.* ~ ~ @angle
 Si tu compares l’heure de ta montre avec *la position du soleil,* tu sais à quelle distance tu es, à l’est ou à l’ouest. ~ ~ @angle
 Mais attention. Tu te trompes de 4 secondes, et tu es déjà *presque 2 kilomètres* à côté. ~ ~ @angle ~ pause=.8
-Il fallait donc une montre *réglée à la seconde.* Elle sort en 1931. ~ ~ c-hourangle,@angle ~ big=1931 m=2
+Il fallait donc une montre *réglée à la seconde.* Elle sort en 1931. ~ ~ @angle ~ big=1931 m=2
 L’année d’après, *Amelia Earhart* traverse l’Atlantique à son tour. Première femme à le faire en solo. ~ L'année d'après, Amélia Èrharte traverse l'Atlantique à son tour. Première femme à le faire en solo. ~ l-earhart
 Elle aussi, elle vole *avec une Longines.* ~ Elle aussi, elle vole avec une Longine. ~ l-earhart,l-earhart2 ~ pause=.8
 Aujourd’hui, ton téléphone fait tout ça *tout seul.* ~ ~ n-orbit2 ~ m=1
 Mais eux, ils avaient *une montre,* un crayon, et beaucoup de courage. ~ ~ l-lindb2,longines
-Longines, elle, est toujours *à Saint-Imier.* ~ Longine, elle, est toujours à Saint-Imier. ~ l-jura,c-longf ~ m=2
+Longines, elle, est toujours *à Saint-Imier.* ~ Longine, elle, est toujours à Saint-Imier. ~ c-longf2 ~ m=2
 Tu en as une ? Montre-la *sur 10-10.* ~ ~ longines
 
 ## h14-tag-heuer | TAG Heuer, toute l’histoire | lent
@@ -421,7 +421,7 @@ Il a fini avec une montre carrée que *personne ne voulait.* Et elle est devenue
 Voilà l’histoire de *TAG Heuer.* ~ Voilà l'histoire de Tague Oyeur. ~ @monaco ~ big=HEUER pause=.9
 1860. Saint-Imier, dans le Jura. *Édouard Heuer* a 20 ans. ~ 1860. Saint-Imier, dans le Jura. Édouard Oyeur a 20 ans. ~ l-jura,l-horloger ~ big=1860 m=1
 Ce qui l’intéresse, ce n’est pas de donner l’heure. C’est de *mesurer le temps.* ~ ~ gousset
-Une course. Un cheval. *Un athlète.* ~ ~ l-horse,l-olymp32
+Une course. Un cheval. *Un athlète.* ~ ~ l-polo2,l-olymp322
 En 1887, il invente une petite pièce, le *pignon oscillant.* ~ ~ @pignon ~ big=1887
 Tu appuies sur le bouton. La pièce bascule. Et le chronomètre *démarre net.* ~ ~ @pignon
 On s’en sert *encore aujourd’hui.* ~ ~ @pignon ~ m=2 pause=.8
@@ -429,15 +429,15 @@ Puis arrivent *les voitures.* Et les avions. ~ ~ l-race,l-14bis ~ m=1
 Heuer fabrique des compteurs à visser *sur le tableau de bord.* ~ Oyeur fabrique des compteurs à visser sur le tableau de bord. ~ l-race2
 Pour l’automobile, et pour l’aviation. Ça donne un nom : *Autavia.* ~ ~ l-race2,l-lindb2 ~ big=1933
 20 février *1962.* John Glenn est le premier Américain à faire le tour de la Terre. ~ 20 février 1962. Djon Glenne est le premier Américain à faire le tour de la Terre. ~ n-glenn,n-orbit2 ~ big=1962
-Par-dessus sa combinaison, il a attaché *un chronomètre Heuer.* ~ Par-dessus sa combinaison, il a attaché un chronomètre Oyeur. ~ n-glenn,n-carp4 ~ m=2 pause=.8
+Par-dessus sa combinaison, il a attaché *un chronomètre Heuer.* ~ Par-dessus sa combinaison, il a attaché un chronomètre Oyeur. ~ n-glenn#.4/.7/1.5,n-carp4 ~ m=2 pause=.8
 À la tête de la marque, il y a maintenant l’arrière-petit-fils. *Jack Heuer.* ~ À la tête de la marque, il y a maintenant l'arrière-petit-fils. Djack Oyeur. ~ l-race ~ m=1
-Sur un circuit, il entend parler d’une course mexicaine. *La Carrera Panamericana.* ~ Sur un circuit, il entend parler d'une course mexicaine. La Caréra Panaméricana. ~ l-race2,l-race
-Cinq ans, des milliers de kilomètres. Et tellement de morts qu’on a dû *l’arrêter.* ~ ~ l-race
+Sur un circuit, il entend parler d’une course mexicaine. *La Carrera Panamericana.* ~ Sur un circuit, il entend parler d'une course mexicaine. La Caréra Panaméricana. ~ l-race2,l-race3
+Cinq ans, des milliers de kilomètres. Et tellement de morts qu’on a dû *l’arrêter.* ~ ~ l-race3
 Il adore le mot. *Carrera.* Il le dépose tout de suite. ~ Il adore le mot. Caréra. Il le dépose tout de suite. ~ c-heuer,@pignon ~ big=1963 pause=.8
 1969. Il tente un truc *encore plus fou.* Un chronographe automatique. Étanche. Et carré. ~ ~ @monaco ~ big=1969 m=2
 *La Monaco.* Et elle ne se vend pas. ~ ~ @monaco ~ m=0 pause=.7
 L’année d’après, *Steve McQueen* tourne un film sur les 24 Heures du Mans. ~ L'année d'après, Stive Mac Couine tourne un film sur les 24 Heures du Mans. ~ l-race2 ~ m=1
-Il veut ressembler à *un vrai pilote.* Alors il prend la combinaison de Jo Siffert, un Suisse. ~ Il veut ressembler à un vrai pilote. Alors il prend la combinaison de Jo Sifère, un Suisse. ~ l-race
+Il veut ressembler à *un vrai pilote.* Alors il prend la combinaison de Jo Siffert, un Suisse. ~ Il veut ressembler à un vrai pilote. Alors il prend la combinaison de Jo Sifère, un Suisse. ~ l-race3
 Dessus, il y a *un logo Heuer.* ~ Dessus, il y a un logo Oyeur. ~ @monaco
 Il voulait porter une autre montre. On lui dit : avec ce logo, *ça ne va pas.* ~ ~ speedmaster-noire,@monaco
 Alors, il met *la Monaco.* ~ ~ @monaco ~ pause=.8 m=2
@@ -447,12 +447,12 @@ La montre qu’on n’arrivait pas à vendre, elle, est devenue *une icône.* ~ 
 Carrée ou ronde ? Viens voter *sur 10-10.* ~ ~ @monaco
 
 ## h15-breitling | Breitling, toute l’histoire | lent
-Sur le bord de cette montre, il y a *un ordinateur.* ~ ~ c-breitl
-Sans pile. Sans écran. *Et il marche.* ~ ~ c-breitl#.5/.5/1.4
+Sur le bord de cette montre, il y a *un ordinateur.* ~ ~ c-breitl2
+Sans pile. Sans écran. *Et il marche.* ~ ~ c-breitl2#.5/.8/1.6
 Voilà l’histoire de *Breitling.* ~ Voilà l'histoire de Braïtlingue. ~ superocean ~ big=BREITLING pause=.9
 Saint-Imier, *1884.* Léon Breitling a 24 ans. ~ Saint-Imier, 1884. Léon Braïtlingue a 24 ans. ~ l-jura,l-horloger ~ big=1884 m=1
 Il ne fait pas des montres de luxe. Il fait *des outils.* Des chronographes. ~ ~ gousset
-Pour les usines, les médecins, *les sportifs.* ~ ~ l-telegr,l-olymp32
+Pour les usines, les médecins, *les sportifs.* ~ ~ l-atelier,l-olymp32
 Au début, il n’y a qu’un seul bouton, sur la couronne. *Pas pratique.* ~ ~ @pignon
 Son fils ajoute un bouton *à part.* Son petit-fils en ajoute un deuxième. ~ ~ @pignon,avenger
 Départ, arrêt, *remise à zéro.* C’est comme ça sur tous les chronographes d’aujourd’hui. ~ ~ avenger,superocean ~ m=2 pause=.8
@@ -475,7 +475,7 @@ Il relance la marque. *Et elle redécolle.* ~ ~ avenger,superocean ~ m=2
 À bord, Bertrand Piccard et Brian Jones. Ils veulent faire *le tour du monde.* Sans se poser. ~ À bord, Bertrand Piccard et Braïeune Djonze. Ils veulent faire le tour du monde. Sans se poser. ~ @ballon,n-orbit2
 Près de *20 jours* plus tard, ils se posent dans le désert, en Égypte. ~ ~ n-orbit4 ~ num=20
 Personne ne l’avait *jamais fait.* ~ ~ n-blue0 ~ pause=.8
-Aujourd’hui, la Navitimer a toujours *sa règle à calcul.* ~ Aujourd'hui, la Navitaïmeur a toujours sa règle à calcul. ~ c-breitl
+Aujourd’hui, la Navitimer a toujours *sa règle à calcul.* ~ Aujourd'hui, la Navitaïmeur a toujours sa règle à calcul. ~ c-breitl3
 Presque personne *ne sait s’en servir.* Mais qu’est-ce que c’est beau. ~ ~ c-breitl#.5/.5/1.4
 Toi, tu sais t’en servir ? Viens nous expliquer *sur 10-10.* ~ ~ c-breitl
 
@@ -487,23 +487,23 @@ Avril *1891.* À Kipton, dans l’Ohio. ~ Avril 1891. À Kiptone, dans l'Oaïo. 
 Un train de voyageurs doit s’écarter *pour laisser passer* le train postal. ~ ~ l-train2
 D’après l’histoire, une montre s’est arrêtée quatre minutes. *Et elle est repartie.* Personne ne l’a vu. ~ ~ gousset#.5/.6/1.5
 L’équipage pense qu’il a *le temps.* ~ ~ l-railw ~ pause=.8
-Il ne l’a pas. *Les trains se percutent.* Au moins huit morts. ~ ~ l-wreck,l-train2 ~ pause=1
+Il ne l’a pas. *Les trains se percutent.* Au moins huit morts. ~ ~ l-train2 ~ pause=1
 Après ça, les chemins de fer américains exigent des montres *très précises.* Trente secondes d’écart par semaine, pas plus. ~ ~ l-railw,gousset ~ num=30 m=1
-L’année suivante, à Lancaster, en Pennsylvanie, naît *Hamilton.* ~ ~ c-hamf ~ big=1892
-Et elle fait exactement ça. Des montres *pour les cheminots.* ~ ~ l-railw,c-hamr ~ m=2
+L’année suivante, à Lancaster, en Pennsylvanie, naît *Hamilton.* ~ ~ l-hamf ~ big=1892
+Et elle fait exactement ça. Des montres *pour les cheminots.* ~ ~ l-railw,l-railw2 ~ m=2
 Elle devient une des montres préférées *des chemins de fer.* L’Amérique arrive à l’heure. ~ ~ l-train ~ pause=.8
-1942. Les États-Unis sont *en guerre.* Hamilton arrête de vendre au public. ~ ~ l-ww2sold ~ big=1942 m=0
-Toute l’usine travaille *pour l’armée.* Plus d’un million de montres. ~ ~ l-ww2sold,militaire ~ num=1000000
+1942. Les États-Unis sont *en guerre.* Hamilton arrête de vendre au public. ~ ~ l-reglage ~ big=1942 m=0
+Toute l’usine travaille *pour l’armée.* Plus d’un million de montres. ~ ~ l-pose,militaire ~ num=1000000
 Et des chronomètres de marine, pour que les bateaux *ne se perdent pas.* ~ ~ n-ocean1 ~ pause=.8
 La guerre finie, Hamilton veut *inventer le futur.* ~ ~ hamilton ~ m=1
-En 1957, elle sort la première montre *électrique.* La Ventura. Avec une pile. Et un boîtier en triangle. ~ ~ @ventura ~ big=1957 m=2
+En 1957, elle sort la première montre *électrique.* La Ventura. Avec une pile. Et un boîtier en triangle. ~ ~ @ventura,c-ventura ~ big=1957 m=2
 On n’a jamais vu ça. Et quelqu’un tombe *amoureux.* ~ ~ @ventura
-*Elvis Presley.* Il la porte dans un film, à Hawaï. ~ Elvis Prèsley. Il la porte dans un film, à Hawaï. ~ @ventura,couchant ~ pause=.8
+*Elvis Presley.* Il la porte dans un film, à Hawaï. ~ Elvis Prèsley. Il la porte dans un film, à Hawaï. ~ c-ventura ~ pause=.8
 En 1970, elle va *encore plus loin.* ~ ~ n-orbit1 ~ m=1
 Plus d’aiguilles. *Plus rien qui bouge.* Tu appuies, et l’heure s’allume en rouge. ~ ~ @led
 C’est la *Pulsar.* La première montre électronique à affichage digital. ~ C'est la Pulsar. La première montre électronique à affichage digital. ~ @led ~ big=1970
 Quand elle sort, elle est en or. Elle coûte *2100 dollars.* Le prix d’une petite voiture. ~ ~ @led ~ num=2100
-Cinq ans plus tard, on trouve du digital *pour 20 dollars.* ~ ~ g-shock-claire ~ m=0 pause=.8
+Cinq ans plus tard, on trouve du digital *pour 20 dollars.* ~ ~ @lcd ~ m=0 pause=.8
 Hamilton arrête de fabriquer *en Amérique.* La marque part en Suisse. ~ ~ l-navire,n-leman0
 Mais elle garde un truc bien à elle. *Le cinéma.* ~ ~ hamilton ~ m=1
 Tu as vu *Interstellar ?* La montre qui sauve l’humanité, c’est une Hamilton. ~ Tu as vu Interstellar ? La montre qui sauve l'humanité, c'est une Hamilton. ~ n-sat1,n-orbit5 ~ m=2
@@ -530,7 +530,7 @@ Il se fixe un objectif. Survivre à une chute *de 10 mètres.* ~ ~ @chute ~ num=
 Pour tester, il va aux toilettes, au troisième étage. Et il jette ses prototypes *par la fenêtre.* ~ ~ @chute
 Un. *Dix.* Cent. ~ ~ @chute
 *Deux ans.* Deux cents prototypes. Et il y a toujours une pièce qui casse. ~ ~ g-shock-claire ~ num=200 m=0
-Il est prêt à *abandonner.* ~ ~ couchant ~ pause=.8
+Il est prêt à *abandonner.* ~ ~ @chute ~ pause=.8
 Il s’assoit dans un parc. Une petite fille joue *à la balle.* ~ ~ @ball ~ m=1
 Il la regarde rebondir. Et là, *il comprend.* ~ ~ @ball
 Au centre de la balle, *il n’y a pas de choc.* ~ ~ @ball ~ m=2
