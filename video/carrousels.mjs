@@ -1,0 +1,9 @@
+// node video/carrousels.mjs <images> <écrans> <sortie> [clé…] : les carrousels Instagram, 1080 × 1350, découpés dans un seul panorama.
+import { createRequire } from 'node:module'; import { createServer } from 'node:http'; import { once } from 'node:events'; import fs from 'node:fs'; import path from 'node:path';
+const { chromium } = createRequire(import.meta.url)('playwright'), here = import.meta.dirname, [imgs, scr, out, ...only] = process.argv.slice(2), mod = `${here}/../node_modules/`;
+const file = (u) => (u.startsWith('/?') ? `${here}/carrousels.html` : u === '/recits' ? `${here}/recits.html` : u === '/font.woff2' ? `${mod}@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2` : u === '/titre.woff2' ? `${mod}@fontsource/libre-caslon-display/files/libre-caslon-display-latin-400-normal.woff2` : path.join(u.startsWith('/t/') ? scr : imgs, path.basename(u)));
+const srv = createServer((q, r) => { const f = file(q.url); if (!fs.existsSync(f)) { r.writeHead(404).end(); return; } r.writeHead(200, { 'content-type': f.endsWith('.html') ? 'text/html' : f.endsWith('.jpg') ? 'image/jpeg' : 'font/woff2' }); fs.createReadStream(f).pipe(r); }).listen(0); await once(srv, 'listening');
+const b = await chromium.launch(); await Promise.all((only.length ? only : ['dix-heures-dix', 'apollo-13', 'c-est-quoi-10-10']).map(async (k) => {
+  const p = await b.newPage({ viewport: { width: 8640, height: 1350 } }); p.on('console', (m) => console.log(k, m.text())); p.on('pageerror', (e) => console.log(k, e.message)); await p.goto(`http://localhost:${srv.address().port}/?c=${k}`); const n = await p.evaluate(() => go()); fs.mkdirSync(`${out}/${k}`, { recursive: true });
+  for (let i = 0; i < n; i++) await p.screenshot({ path: `${out}/${k}/${i + 1}.jpg`, type: 'jpeg', quality: 95, clip: { x: i * 1080, y: 0, width: 1080, height: 1350 } }); console.log(k, n);
+})); await b.close(); srv.close();

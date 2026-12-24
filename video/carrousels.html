@@ -1,0 +1,52 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:J;src:url(/font.woff2);font-weight:100 900}@font-face{font-family:D;src:url(/titre.woff2)}
+*{margin:0;box-sizing:border-box}body{background:#080706;color:#fff8ee;font-family:J}
+.pano{position:relative;height:1350px;overflow:hidden;background:#080706}.pano>*{position:absolute}
+.ph{background-size:cover;filter:contrast(1.08) saturate(.88) sepia(.1)}
+h2{font:400 104px/1.04 D;width:900px;text-wrap:balance;letter-spacing:-.5px}h2.xl{font-size:150px;line-height:.98}p{font:500 42px/1.4 J;width:840px;color:#e9dcc6;text-wrap:pretty}em{font-style:normal;color:#f3cf8e}
+.num{font:400 760px/.8 D;background:linear-gradient(#fff6df,#efc987 50%,#a8763a);-webkit-background-clip:text;color:transparent;white-space:nowrap;letter-spacing:-14px;padding:0 20px 60px}
+.tel{width:560px;height:1212px;border-radius:66px;background:#14120f;padding:14px;box-shadow:0 0 0 3px #c79a57,0 50px 120px #000}.tel i{display:block;height:100%;border-radius:54px;background-size:100% auto;background-position:top}
+small{font:500 28px/1.4 J;color:#cdb48a;width:900px}canvas{display:block}
+.fin{width:1080px;height:1350px;background:#080706 url(/i/fin.jpg) 50% 50%/100% no-repeat;background-position-y:-330px}
+.fond{background:linear-gradient(#08070600,#080706 88%)}
+</style><body><script>
+const Q = new URLSearchParams(location.search).get('c'), S = 1080, el = (h) => document.body.insertAdjacentHTML('beforeend', h);
+const ph = (k, x, y, w, h, pos = '50% 50%', z = '') => `<div class="ph" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background-image:url(/i/${k}.jpg);background-position:${pos};${z && `background-size:${z}`}"></div>`;
+const sh = (x, w, css) => `<div style="left:${x}px;top:0;width:${w}px;height:1350px;background:${css}"></div>`;
+const t = (n, y, h, p = '', c = '', x = 90) => `<div style="left:${n * S + x}px;top:${y}px"><h2 class="${c}">${h}</h2>${p && `<p style="margin-top:34px">${p}</p>`}</div>`;
+const tel = (k, x, y, r = 0, pos = 'top') => `<div class="tel" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"><i style="background-image:url(/t/${k}.jpg);background-position:${pos}"></i></div>`;
+const cad = (x, y, R, h, m, o = {}) => `<canvas data-d='${JSON.stringify({ R, h, m, o })}' width="${R * 2.8}" height="${R * 2.8}" style="left:${x - R * 1.4}px;top:${y - R * 1.4}px"></canvas>`;
+const bas = 'linear-gradient(#08070600 34%,#080706e8 72%,#080706)', fin = (n, a, b) => `<div class="fin" style="left:${n * S}px"></div>${sh(n * S, S, 'linear-gradient(#08070600 62%,#080706 70%)')}<div style="left:${n * S}px;top:950px;width:1080px;text-align:center"><h2 style="width:940px;margin:auto;font-size:80px">${a}</h2><h2 style="width:auto;margin-top:34px;font-size:104px;color:#f3cf8e">10-10.watch</h2><p style="width:900px;margin:22px auto 0;font-size:36px">${b}</p></div>`;
+const C = {
+  'dix-heures-dix': [7, ph('nomos', 0, 0, 2025, 1350, '0 0'), sh(0, 1080, 'linear-gradient(#08070600 40%,#080706d9 78%)'), sh(1080, 1080, 'linear-gradient(90deg,#08070600,#080706e6 55%,#080706)'), t(0, 850, 'Pourquoi il est toujours <em>10 h 10</em> ?', '', 'xl'),
+    t(1, 130, 'Regarde les pubs de montres.', 'Presque toutes affichent la même heure. Et ce n’est pas un hasard.'),
+    cad(1500, 960, 230, 10, 10), cad(2160, 960, 290, 10, 9, { square: 1, logo: 'PARIS' }), cad(2820, 960, 230, 10, 10, { oct: 1, logo: false }),
+    t(2, 130, 'Les aiguilles encadrent <em>le logo.</em>', 'Il est juste au-dessus du centre. À 10 h 10, rien ne le cache.'),
+    t(3, 90, 'Et surtout, <em>elle sourit.</em>', '', 'xl'), cad(3780, 840, 400, 10, 10, { face: 1 }),
+    t(4, 90, 'Avant, c’était plutôt <em>8 h 20.</em>'), cad(4860, 800, 400, 8, 20, { face: -1 }), `<p style="left:${4 * S + 90}px;top:1235px">Là, elle fait la gueule.</p>`,
+    ph('nomos', 5 * S, 0, 1080, 1350, '26% 40%', '260%'), sh(5 * S, S, 'linear-gradient(#080706b0,#080706e6)'), t(5, 330, 'Des chercheurs ont testé.', 'Une montre réglée sur 10 h 10 crée une émotion plus positive. Et elle donne plus envie de l’acheter.'), `<small style="left:${5 * S + 90}px;top:1200px">Étude publiée dans Frontiers in Psychology, 2017</small>`,
+    fin(6, 'C’est de là que vient notre nom.', 'Le réseau social des passionnés de montres')],
+  'apollo-13': [7, ph('n-earth0', 0, 0, 1080, 1350, '50% 45%'), sh(0, 1080, 'linear-gradient(#08070699,#08070633 40%,#080706f2 82%)'), ph('n-crew130', 1080, 0, 1080, 860, '50% 20%'), ph('n-sm4', 2160, 0, 1080, 1350, '45% 50%'), sh(1080, 1080, 'linear-gradient(#08070600 38%,#080706 63%)'), `<div class="num" style="left:560px;top:150px">14</div>`,
+    t(0, 860, 'secondes pour rentrer <em>vivants.</em>', '', 'xl'), t(1, 850, 'Avril 1970. Trois hommes partent pour <em>la Lune.</em>', 'Jim Lovell, Jack Swigert, Fred Haise.'),
+    sh(2160, 1080, bas), t(2, 800, 'À plus de 300 000 km de la Terre, un réservoir <em>explose.</em>', 'Plus question de se poser. Il faut revenir.'),
+    ph('n-mc4', 3240, 0, 1080, 1350, '45% 40%'), sh(3240, 1080, bas), t(3, 880, 'Ils éteignent <em>presque tout.</em>', 'Chaque watt compte pour le retour.'),
+    ph('speedmaster-noire', 4320, 0, 1080, 1350, '50% 50%'), sh(4320, 1080, 'linear-gradient(#08070666,#08070633 40%,#080706f5 70%)'), t(4, 800, 'Il reste un dernier réglage : <em>14 secondes</em> de moteur.', 'Pas une de plus. Ils les chronomètrent avec leur Omega Speedmaster.'),
+    ph('n-splash3', 5400, 0, 1080, 1350, '50% 50%'), sh(5400, 1080, bas), t(5, 860, 'Ils rentrent. <em>Tous les trois.</em>', 'La NASA remercie Omega avec un Silver Snoopy Award.'),
+    fin(6, 'Et la tienne, c’est quoi son histoire ?', 'Viens la raconter à des gens que ça intéresse'), `<small style="left:90px;top:1262px">Photos : NASA</small>`],
+  'c-est-quoi-10-10': [8, ph('speedmaster', 0, 0, 2025, 1350), sh(0, 1080, 'linear-gradient(#08070600 30%,#080706e0 74%)'), sh(1080, 1080, 'linear-gradient(90deg,#08070640,#080706f0 70%,#080706)'), t(0, 830, 'Tu aimes les montres. Autour de toi, <em>tout le monde s’en fout.</em>', '', ''),
+    t(1, 100, 'Ici, <em>personne</em> ne s’en fout.'), tel('fil', 1080 + 260, 390),
+    ph('datejust-poignet', 2160, 0, 1080, 1350, '50% 60%'), sh(2160, 1080, '#080706c4'), `<div style="left:2250px;top:100px"><h2>What are you <em>wearing?</em></h2><p style="margin-top:24px">Ta montre du jour, prise sur le moment. Après 24 heures, elle disparaît.</p></div>`, tel('camera', 2160 + 260, 470),
+    ph('coffret', 3240, 0, 1700, 1350, '50% 50%'), sh(3240, 1700, 'linear-gradient(90deg,#080706c9,#080706c9 60%,#080706)'), t(3, 100, 'Ta collection, <em>bien rangée.</em>', 'Publique ou privée, c’est toi qui choisis.'), tel('collection', 3240 + 260, 500),
+    t(4, 100, 'Des débats pour <em>toute la soirée.</em>', 'Cuir ou acier ? Automatique ou quartz ?'), tel('sujet', 4320 + 260, 500),
+    `<div class="num" style="left:${5 * S + 40}px;top:130px;font-size:620px">500</div>`, t(5, 700, 'marques. Même celles que <em>personne ne connaît.</em>', 'Favre-Leuba, Raketa, Doxa, Vulcain, Nomos, Zenith, Lip, Yema, Squale, Angelus…'),
+    ph('submariner-or', 6 * S, 0, 1080, 1350, '50% 42%'), sh(6 * S, S, 'linear-gradient(#080706d0,#080706a8)'), t(6, 100, 'Et bientôt, <em>le marketplace.</em>', 'L’argent attend que l’acheteur ait reçu la montre. Ensuite, le vendeur est payé.'), tel('plan4', 6 * S + 260, 560, 0, '0 30%'),
+    fin(7, 'Viens nous montrer ce que tu portes.', 'Inscription gratuite')],
+};
+var g; var TAU = Math.PI * 2;
+async function go() {
+  const [n, ...h] = C[Q]; el(`<div class="pano" style="width:${n * S}px">${h.join('')}</div>`); const src = await (await fetch('/recits')).text(), a = src.indexOf('function dial('), dial = (0, eval)('(' + src.slice(a, src.indexOf('/** Les plans', a)).trim() + ')'); window.dial = dial;
+  await document.fonts.load('50px D'); await document.fonts.load('600 50px J'); await document.fonts.load('500 50px J');
+  for (const c of document.querySelectorAll('canvas')) { const { R, h, m, o } = JSON.parse(c.dataset.d); window.g = c.getContext('2d'); dial(R * 1.4, R * 1.4, R, h + m / 60, m, 36, o); if (o.face) { const g = window.g; g.translate(R * 1.4, R * 1.4); g.strokeStyle = '#f3cf8e'; g.lineWidth = R * .065; g.lineCap = 'round'; g.shadowColor = '#f3cf8e'; g.shadowBlur = 50; g.beginPath(); if (o.face > 0) g.arc(0, R * .05, R * .59, Math.PI / 2 - 1, Math.PI / 2 + 1); else g.arc(0, R * 1.05, R * .59, -Math.PI / 2 - .95, -Math.PI / 2 + .95); g.stroke(); } }
+  await Promise.all([...document.querySelectorAll('.ph,.tel i,.fin')].map((e) => { const i = new Image(); i.src = getComputedStyle(e).backgroundImage.slice(5, -2); return i.decode().catch(() => console.log('MANQUE', i.src)); })); return n;
+}
+</script>
