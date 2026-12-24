@@ -121,4 +121,4 @@ def main():
         mu *= .72 if lent else 1; st = np.stack([v * .9 + mu * .5, v * .9 + np.roll(mu, 260) * .5], 1); st[-int(.6 * SR):] *= np.linspace(1, 0, int(.6 * SR))[:, None]; st = np.tanh(st * 1.05) * .9
         W.write(f"{out}/{F['k']}.brut.wav", SR, (st * 32000).astype('int16')); subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f"{out}/{F['k']}.brut.wav", '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', str(SR), f"{out}/{F['k']}.wav"]); os.remove(f"{out}/{F['k']}.brut.wav")
         json.dump(dict(lent=lent, k=F['k'], titre=F['titre'], end=end, d=D, beat=half * 2, p=P), open(f"{out}/{F['k']}.json", 'w'), ensure_ascii=False); print(F['k'], round(D, 1), 's', flush=True)
-main()
+if __name__ == '__main__': main()

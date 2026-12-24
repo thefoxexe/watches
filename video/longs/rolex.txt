@@ -1,0 +1,103 @@
+# Le format long : chapitres, frise, schémas animés. Une ligne par phrase : sous-titre ~ voix (si différente) ~ plans ~ options (pause=, m=)
+# Plans : clé d'image (cover), =clé (tirage encadré), a|b (côte à côte), @nom:argument (dessin animé). Le même @nom sur des lignes qui se suivent continue.
+
+## rolex | Rolex, l’histoire complète | lent
+C’est la montre *la plus connue du monde.* ~ ~ submariner-macro ~ m=0
+Elle est descendue au fond *des océans.* Elle est partie *sur l’Everest.* ~ Elle est descendue au fond des océans. Elle est partie sur l'Éveresste. ~ deepsea,n-everest1
+Et un soir, à New York, l’une d’elles s’est vendue *17,8 millions de dollars.* ~ Et un soir, à New York, l'une d'elles s'est vendue presque dix-huit millions de dollars. ~ @prix ~ pause=.7
+Pourtant, l’homme qui a créé Rolex n’était *pas suisse.* Et il n’était *pas horloger.* ~ ~ =c-wilsdorf ~ m=1
+Il était *orphelin.* Et à la fin de sa vie, il a *tout donné.* ~ ~ =c-wilsdorf ~ pause=.6
+Voilà toute son histoire, *en dix dates.* ~ ~ @frise:intro ~ m=2 pause=1.6
+Et si tu aimes les montres, retiens ce nom : *10-10.* On en reparle dans deux minutes. ~ ~ @logo ~ pause=.5
+On commence en *1881,* en Allemagne. ~ ~ @chap:0 ~ pause=1.5 m=1
+Hans Wilsdorf naît dans une petite ville *de Bavière.* ~ Hanss Vilsdorf naît dans une petite ville de Bavière. ~ @carte:kulmbach
+À 12 ans, il perd *ses deux parents.* ~ ~ =c-wilsdorf ~ m=0 pause=.8
+Ses oncles vendent l’affaire de la famille, et l’envoient *en pension.* ~ ~ l-dresden3
+Là-bas, il apprend les langues. *Surtout l’anglais.* Et ça va tout changer. ~ ~ l-dresden4
+À 19 ans, il part en Suisse, *à La Chaux-de-Fonds.* La ville des horlogers. ~ ~ @carte:suisse ~ m=1
+Il entre chez un marchand de montres. Il écrit *les lettres en anglais,* et tous les jours, il remonte des centaines de montres. ~ ~ l-jura2,l-horloger
+Et puis *Londres.* En 1905, à 24 ans, il ouvre sa maison avec un associé : *Alfred Davis.* ~ ~ @carte:londres
+Au début, ils ne fabriquent *rien.* Ils font venir des mouvements suisses, ils les mettent *dans des boîtiers,* et ils vendent le tout aux bijoutiers. ~ ~ @assemble
+Sauf qu’à l’époque, un homme porte sa montre *dans sa poche.* ~ ~ gousset|l-london2
+Au poignet ? C’est *un bijou.* Trop petit. Trop fragile. Pas sérieux. ~ ~ coffret|bracelet-cuir
+Wilsdorf parie *exactement le contraire.* ~ Vilsdorf parie exactement le contraire. ~ =c-omnibus ~ pause=.6
+*1908.* Il lui manque un nom. ~ ~ @chap:1 ~ pause=1.4 m=1
+Il veut *cinq lettres, maximum.* Facile à dire dans toutes les langues. Et assez court pour tenir *sur un cadran.* ~ ~ @lettres
+Il essaie *une centaine de noms.* Rien ne va. ~ ~ @lettres
+Et un matin, assis en haut d’un omnibus, à Londres, il raconte qu’un génie lui a soufflé un mot *à l’oreille.* ~ ~ =c-omnibus
+*Rolex.* ~ Rolèxe. ~ @nom ~ pause=1 m=2
+Vrai ou pas, le nom est déposé *la même année.* ~ ~ datejust-acier-or
+Maintenant, il faut prouver que sa montre *est précise.* ~ ~ explorer ~ m=1
+En *1914,* il en envoie une à l’observatoire de Kew, en Angleterre. ~ En 1914, il en envoie une à l'observatoire de Kiou, en Angleterre. ~ l-tower
+Quarante-cinq jours de tests. Dans *cinq positions.* Et à *trois températures.* ~ ~ @kew
+Résultat : *classe A.* C’est le niveau demandé aux chronomètres de marine. Pour une montre-bracelet, *c’est une première.* ~ Résultat : classe A. C'est le niveau demandé aux chronomètres de marine. Pour une montre-bracelet, c'est une première. ~ @kew
+Mais la guerre passe par là, et les taxes avec. En *1920,* Rolex déménage *à Genève.* ~ ~ @carte:geneve
+*1926.* Il lui reste un ennemi : *l’eau.* ~ ~ @chap:2 ~ pause=1.4 m=1
+Wilsdorf rachète un brevet, et il en fait un boîtier *fermé comme une huître.* ~ Vilsdorf rachète un brevet, et il en fait un boîtier fermé comme une huître. ~ @oyster
+La lunette *se visse.* Le fond *se visse.* Et la couronne *se visse aussi.* ~ ~ @oyster ~ m=2
+Il l’appelle *Oyster.* L’huître, en anglais. ~ ~ @oyster ~ pause=.7
+Mais qui va le croire ? Il lui faut *une preuve.* ~ ~ n-manche0 ~ m=0
+Octobre *1927.* Une Anglaise, *Mercedes Gleitze,* vient de traverser la Manche à la nage. ~ Octobre 1927. Une Anglaise, Mercédès Gleitze, vient de traverser la Manche à la nage. ~ l-nageuse
+Mais une autre dit l’avoir fait *plus vite.* Et elle a menti. Du coup, tout le monde doute *aussi de Mercedes.* ~ Mais une autre dit l'avoir fait plus vite. Et elle a menti. Du coup, tout le monde doute aussi de Mercédès. ~ l-manche ~ m=1
+Alors, elle *recommence.* Et cette fois, elle nage avec une Oyster *autour du cou.* ~ ~ @manche
+L’eau est glacée. Elle tient *plus de dix heures.* Et puis on la sort de l’eau, avant l’arrivée. ~ ~ @manche
+La montre, elle, *marche toujours.* ~ ~ submariner-macro ~ pause=.6 m=2
+Un mois plus tard, Rolex s’offre *la une du Daily Mail.* ~ Un mois plus tard, Rolex s'offre la une du Déli Mèle. ~ @une
+Et là, Wilsdorf a tout compris : une bonne montre, il ne suffit pas de la vendre. *Il faut la montrer.* ~ Et là, Vilsdorf a tout compris : une bonne montre, il ne suffit pas de la vendre. Il faut la montrer. ~ @une ~ pause=.6
+D’ailleurs, petite parenthèse. C’est exactement pour ça qu’on a créé *10-10.* ~ ~ @tel:pub1 ~ m=1
+C’est un réseau social *juste pour les montres.* Tu prends la tienne en photo, au poignet, et tu la montres. ~ ~ @tel:camera
+Rolex, Seiko, Casio, *on s’en fiche.* C’est gratuit, et c’est sur *10-10.watch.* ~ Rolex, Seïko, Casio, on s'en fiche. C'est gratuit, et c'est sur dix-dix point ouatche. ~ @tel:marques ~ pause=.7
+Allez, on reprend. *1931.* ~ ~ @chap:3 ~ pause=1.5 m=1
+À l’époque, une montre, il faut la remonter *tous les jours.* Donc tous les jours, tu dévisses la couronne. Et tu ouvres la porte *à l’eau.* ~ ~ @porte
+Un Anglais, John Harwood, a déjà vendu une montre *automatique.* Mais sa masse tape *de chaque côté.* ~ Un Anglais, John Harwoud, a déjà vendu une montre automatique. Mais sa masse tape de chaque côté. ~ @butee
+Chez Rolex, elle fait *le tour complet.* ~ ~ @rotor ~ m=2
+Tu bouges le bras, *elle tourne.* Elle tourne, *elle remonte le ressort.* Et tu ne touches plus à la couronne. ~ ~ @rotor
+Rolex appelle ça *Perpetual.* Et aujourd’hui, presque toutes les montres automatiques marchent *comme ça.* ~ Rolex appelle ça Perpétuel. Et aujourd'hui, presque toutes les montres automatiques marchent comme ça. ~ @rotor ~ pause=.6
+*1945.* Mais avant, il y a *la guerre.* ~ ~ @chap:4 ~ pause=1.5 m=0
+Des milliers de soldats britanniques sont prisonniers en Allemagne. Et souvent, on leur a pris *leur montre.* ~ ~ l-bomber
+Wilsdorf leur propose d’en commander une *par courrier.* Directement *depuis le camp.* ~ Vilsdorf leur propose d'en commander une par courrier. Directement depuis le camp. ~ @lettre
+En 1943, le caporal *Clive Nutting* reçoit la sienne au Stalag Luft trois. Le camp de *la Grande Évasion.* ~ En 1943, le caporal Claïve Nutting reçoit la sienne au Stalag Louft trois. Le camp de la Grande Évasion. ~ @lettre
+Et dans la lettre, il y a cette phrase : ne pensez même pas à payer *pendant la guerre.* ~ ~ @lettre ~ pause=1
+En 1944, sa femme, *Florence,* meurt. Ils n’ont pas d’enfant. ~ ~ n-leman2 ~ pause=.6
+L’année d’après, il crée *une fondation* à son nom. Retiens bien ça, c’est *la clé de l’histoire.* ~ ~ =c-wilsdorf ~ m=1
+Et pour les quarante ans de la maison, il sort *la Datejust.* ~ Et pour les quarante ans de la maison, il sort la Dète-djeusste. ~ datejust-chocolat ~ m=2
+La première montre-bracelet automatique avec la date *dans une petite fenêtre.* À minuit, *elle change toute seule.* ~ ~ @date ~ pause=.6
+*1953.* Rolex ne vend plus l’heure. Elle vend *l’aventure.* ~ ~ @chap:5 ~ pause=1.5 m=1
+Le 29 mai, Edmund Hillary et Tenzing Norgay arrivent *en haut de l’Everest.* Les premiers. ~ Le 29 mai, Edmond Hilari et Tennsing Norgué arrivent en haut de l'Éveresste. Les premiers. ~ @everest ~ m=2
+L’expédition avait des Rolex. Mais Hillary avait aussi *une Smiths,* une marque anglaise. Laquelle était au sommet ? On en débat *encore aujourd’hui.* ~ L'expédition avait des Rolex. Mais Hilari avait aussi une Smisse, une marque anglaise. Laquelle était au sommet ? On en débat encore aujourd'hui. ~ @everest
+La même année, Rolex sort *l’Explorer.* ~ La même année, Rolex sort l'Explorère. ~ explorer ~ m=1
+Puis la *Submariner.* Étanche à *100 mètres,* avec une lunette qui tourne, pour compter ton temps sous l’eau. ~ Puis la Submarineur. Étanche à cent mètres, avec une lunette qui tourne, pour compter ton temps sous l'eau. ~ @lunette
+En 1955, c’est le tour *des pilotes.* La Pan Am traverse l’Atlantique, et elle veut lire deux heures *en même temps.* ~ En 1955, c'est le tour des pilotes. La Panne Am traverse l'Atlantique, et elle veut lire deux heures en même temps. ~ l-panam
+Alors on ajoute une aiguille, et une lunette *en deux couleurs.* Le jour, et la nuit. C’est *la GMT-Master.* ~ Alors on ajoute une aiguille, et une lunette en deux couleurs. Le jour, et la nuit. C'est la G M T Master. ~ @gmt ~ m=2
+Et en 1956, *la Day-Date.* Le jour écrit en entier. Et seulement *en or, ou en platine.* ~ Et en 1956, la Dé Dète. Le jour écrit en entier. Et seulement en or, ou en platine. ~ @daydate
+Quatre montres, *en quatre ans.* Et elles sont toutes encore au catalogue. ~ ~ @quatre ~ pause=.7
+*1960.* L’endroit le plus profond *de la planète.* ~ ~ @chap:6 ~ pause=1.5 m=0
+Jacques Piccard et Don Walsh descendent dans la fosse des Mariannes, à bord *du Trieste.* Et dehors, accrochée à la coque, il y a *une Rolex.* ~ Jacques Piccard et Donne Ouolche descendent dans la fosse des Mariannes, à bord du Trieste. Et dehors, accrochée à la coque, il y a une Rolex. ~ @fosse
+À 3 800 mètres, tu croises la profondeur *du Titanic.* ~ À trois mille huit cents mètres, tu croises la profondeur du Titanic. ~ @fosse
+À presque neuf mille, tu pourrais *noyer l’Everest.* ~ À presque neuf mille, tu pourrais noyer l'Éveresste. ~ @fosse
+Et ils s’arrêtent à *10 916 mètres.* Il y a plus d’une tonne sur *chaque centimètre carré.* ~ Et ils s'arrêtent à dix mille neuf cent seize mètres. Il y a plus d'une tonne, sur chaque centimètre carré. ~ @fosse ~ pause=1
+Quand le Trieste remonte, la montre *marche.* ~ ~ deepsea ~ pause=.6 m=2
+Six mois plus tard, *Hans Wilsdorf* meurt. Il avait 79 ans. ~ Six mois plus tard, Hanss Vilsdorf meurt. Il avait 79 ans. ~ =c-wilsdorf ~ pause=1 m=0
+Et là, j’ai une question pour toi. Ta montre, *c’est quoi, son histoire ?* ~ ~ datejust-poignet ~ m=1
+Sur *10-10,* tu fais ta collection, modèle par modèle. Et tu tombes sur des gens *aussi atteints que toi.* ~ ~ @tel:collection
+Et les cent premiers ont un numéro de fondateur, *à vie.* Va voir s’il en reste. ~ ~ @numero ~ pause=.8 m=2
+*1963.* Rolex sort un chronographe pour les pilotes de course. *La Daytona.* ~ 1963. Rolex sort un chronographe pour les pilotes de course. La Détona. ~ @chap:7 ~ pause=1.3 m=1
+Et au début, *presque personne n’en veut.* Elle reste dans les vitrines *pendant des années.* ~ ~ daytona-blanche
+L’acteur Paul Newman en porte une. Un cadeau de sa femme. Au dos, elle a fait graver : *conduis prudemment.* ~ L'acteur Paul Niou-manne en porte une. Un cadeau de sa femme. Au dos, elle a fait graver : conduis prudemment. ~ @grave
+Et un jour, il la donne *au copain de sa fille.* Comme ça. ~ ~ @grave ~ pause=.6
+Octobre *2017,* New York. Les enchères commencent à *un million.* ~ ~ @encheres
+Douze minutes plus tard : *17,8 millions.* La montre-bracelet la plus chère *jamais vendue aux enchères,* à ce moment-là. ~ Douze minutes plus tard : presque dix-huit millions. La montre-bracelet la plus chère jamais vendue aux enchères, à ce moment-là. ~ @encheres ~ pause=1 m=2
+Mais entre-temps, tout a failli s’arrêter. *1969.* Seiko sort la première montre *à quartz.* ~ Mais entre-temps, tout a failli s'arrêter. 1969. Seïko sort la première montre à quartz. ~ @chap:8 ~ pause=1.3 m=0
+Plus précise. Et bientôt, *beaucoup moins chère.* ~ ~ l-tokyonuit,g-shock-5600
+En une quinzaine d’années, l’horlogerie suisse perd *deux emplois sur trois.* ~ ~ @emplois ~ pause=.6
+Rolex fait du quartz, elle aussi. L’*Oysterquartz,* en 1977. Mais seulement 25 000 pièces, *en plus de vingt ans.* ~ Rolex fait du quartz, elle aussi. L'Oysterquartz, en 1977. Mais seulement 25000 pièces, en plus de vingt ans. ~ @oquartz ~ m=1
+Son vrai pari, il est ailleurs : une montre mécanique, on ne l’achète plus *pour l’heure.* On l’achète *pour soi.* ~ ~ submariner-or|daytona-or ~ pause=.6
+Et ça a marché. *Aujourd’hui,* Rolex vend plus d’un million de montres *par an.* ~ ~ @chap:9 ~ pause=1.3 m=2
+Et environ *11 milliards de francs* de ventes. Loin devant Cartier, Audemars Piguet et Patek. Ce sont des estimations : Rolex, elle, *ne dit rien.* ~ Et environ onze milliards de francs de ventes. Loin devant Cartier, Audemars Piguet et Patek. Ce sont des estimations : Rolex, elle, ne dit rien. ~ @barres
+Alors, *qui touche l’argent ?* Pas un milliardaire. *Pas la Bourse.* ~ ~ l-geneve ~ m=0
+Tu te souviens de *la fondation ?* Quand Wilsdorf meurt, Rolex lui appartient. *Toute entière.* ~ Tu te souviens de la fondation ? Quand Vilsdorf meurt, Rolex lui appartient. Toute entière. ~ @fondation ~ m=1
+Elle finance des écoles, de l’aide sociale, de la culture. *Surtout à Genève.* ~ ~ @fondation
+Voilà. Dix dates. Et au départ, un gamin de 12 ans *tout seul.* ~ ~ @frise:fin ~ pause=1 m=2
+Maintenant, à toi. *C’est quoi, ta montre ?* ~ ~ gmt-batman|seiko-5|submariner-bleue ~ m=1
+Mets-la sur *10-10.* C’est gratuit, et ça prend une minute. ~ ~ @tel:montre
+*10-10.watch.* Et dis-moi en commentaire quelle marque je raconte *la prochaine fois.* ~ Dix-dix point ouatche. Et dis-moi en commentaire, quelle marque je raconte la prochaine fois. ~ @fin ~ pause=.4 m=2
