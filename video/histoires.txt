@@ -503,7 +503,7 @@ En 1970, elle va *encore plus loin.* ~ ~ n-orbit1 ~ m=1
 Plus d’aiguilles. *Plus rien qui bouge.* Tu appuies, et l’heure s’allume en rouge. ~ ~ @led
 C’est la *Pulsar.* La première montre électronique à affichage digital. ~ C'est la Pulsar. La première montre électronique à affichage digital. ~ @led ~ big=1970
 Quand elle sort, elle est en or. Elle coûte *2100 dollars.* Le prix d’une petite voiture. ~ ~ @led ~ num=2100
-Cinq ans plus tard, on trouve du digital *pour 20 dollars.* ~ ~ @lcd ~ m=0 pause=.8
+Quelques années plus tard, on trouve du digital *pour 20 dollars.* ~ ~ @lcd ~ m=0 pause=.8
 Hamilton arrête de fabriquer *en Amérique.* La marque part en Suisse. ~ ~ l-navire,n-leman0
 Mais elle garde un truc bien à elle. *Le cinéma.* ~ ~ hamilton ~ m=1
 Tu as vu *Interstellar ?* La montre qui sauve l’humanité, c’est une Hamilton. ~ Tu as vu Interstellar ? La montre qui sauve l'humanité, c'est une Hamilton. ~ n-sat1,n-orbit5 ~ m=2
@@ -515,9 +515,9 @@ Ils ont jeté *200 montres* par la fenêtre. ~ ~ g-shock-5600 ~ num=200
 Toutes *cassées.* ~ ~ g-shock-claire
 Et ça a donné la montre *la plus solide du monde.* Voilà l’histoire de Casio. ~ ~ g-shock-2100 ~ big=CASIO pause=.9
 Tokyo, juste *après la guerre.* Tout manque. Même les cigarettes. ~ ~ l-tokyo,n-tokyo0 ~ big=1946 m=1
-Tadao Kashio est mécanicien. Il invente *une bague.* ~ Tadao Kachio est mécanicien. Il invente une bague. ~ @bague
+Dans un petit atelier, les frères *Kashio* inventent une bague. ~ Dans un petit atelier, les frères Kachio inventent une bague. ~ @bague
 Tu mets la cigarette dedans. Et tu la fumes jusqu’au bout, *en travaillant.* ~ ~ @bague
-Ça se vend très bien. Et avec cet argent, lui et ses frères construisent *une calculatrice.* ~ ~ @bague ~ pause=.7
+Ça se vend très bien. Et avec cet argent, ils construisent *une calculatrice.* ~ ~ @bague ~ pause=.7
 Elle sort en 1957. Elle est *grande comme un bureau.* ~ ~ n-tokyo1 ~ big=1957 m=2
 Puis les calculatrices deviennent *toutes petites.* ~ ~ n-tokyo4
 Et une montre, au fond, c’est quoi ? Une machine *qui additionne des secondes.* ~ ~ @quartz
