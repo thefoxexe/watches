@@ -185,5 +185,12 @@ delete from auth.users where email = 'n1@z'; insert into auth.users (email, raw_
 insert into profiles (id, handle, name) values ('00000000-0000-4000-8000-100000000099', 'anime', 'A'); insert into posts (author, photo, w, h, brand) values ('00000000-0000-4000-8000-100000000099', 'x', 900, 900, 'rolex'); select pg_temp.vrai((select num is null from profiles where handle = 'anime'), 'pas de numéro pour un compte animé');
 set local role authenticated; set local request.jwt.claim.sub = 'eeeeeeee-0000-4000-8000-000000000002';
 select pg_temp.vrai((my_seat() ->> 'num')::int = 2 and my_seat() ->> 'until' is not null, 'je vois ma place'); select pg_temp.refus($$update profiles set num = 1 where id = auth.uid()$$); select pg_temp.refus($$select * from private.seats$$); reset role;
+-- Mails : dus une fois, jamais deux, et refusés sans le secret.
+insert into private.push_keys (secret) select 'essai' where not exists (select 1 from private.push_keys);
+create temp table cle as select secret from private.push_keys limit 1; delete from private.mails;
+update profiles set created_at = now() - interval '20 days'; update profiles set created_at = now() - interval '1 hour' where handle = 'num-5'; update private.seats set since = now() - interval '11 days' where num = 6; update private.seats set sealed = true, since = now() - interval '11 days' where num = 8;
+create temp table dus as select mail_due(secret) j from cle;
+select pg_temp.vrai((select jsonb_array_length(j) = 2 and j @> '[{"kind":"bienvenue","handle":"num-5"},{"kind":"rappel","handle":"num-6"}]' from dus), 'bienvenue au nouveau, rappel à celui qui n''a rien publié');
+select pg_temp.vrai((select mail_due(secret) = '[]' from cle), 'jamais deux fois'); select mail_failed(secret, (select id from profiles where handle = 'num-5'), 'bienvenue') from cle; select pg_temp.vrai((select jsonb_array_length(mail_due(secret)) = 1 from cle), 'un envoi raté redevient dû'); select pg_temp.refus($$select mail_due('faux')$$);
 rollback;
 \echo RLS OK

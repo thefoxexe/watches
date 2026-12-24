@@ -10,3 +10,4 @@ create table storage.objects (id uuid default gen_random_uuid(), bucket_id text,
 grant select, insert, delete on storage.objects to authenticated; grant select on storage.objects to anon;
 create function storage.foldername(n text) returns text[] language sql immutable as $$ select (string_to_array(n, '/'))[1:array_length(string_to_array(n, '/'), 1) - 1] $$;
 grant execute on all functions in schema auth, storage to anon, authenticated;
+alter table auth.users add column email_confirmed_at timestamptz default now();
