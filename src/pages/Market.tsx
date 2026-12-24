@@ -30,6 +30,7 @@ export function Market() {
     <ol>{steps().map(([h, t, view], i) => <li key={h}><div><span className="when">{i + 1}</span><h3>{h}</h3><p>{t}</p></div><div className="mini" aria-hidden="true">{view}</div></li>)}</ol>
     <aside><div><h3>{tr('Les frais')}</h3><p>{tr('L’acheteur paie 5 % en plus du prix : c’est ce qui garde l’argent à l’abri jusqu’à la réception. Les frais de paiement par carte sont déduits du virement au vendeur. Mettre une annonce en ligne ne coûte rien.')}</p></div>
       <div><h3>{tr('Les membres réguliers')}</h3><p>{tr('Après 10 transactions réussies, achats et ventes confondus, vous payez 2 % au lieu de 5 % sur vos achats. Elles comptent à partir de CHF 100, avec des membres différents et sans litige.')}</p></div>
+      <div><h3>{tr('Les membres fondateurs')}</h3><p>{tr('Les 100 premiers membres de 10-10 y entreront avant tout le monde, le jour de l’ouverture.')}</p></div>
       <div><h3>{tr('Un problème')}</h3><p>{tr('Colis perdu, montre différente de l’annonce : l’acheteur le signale au lieu de valider, et l’argent reste bloqué le temps de régler la situation.')}</p></div>
       <div><h3>{tr('Et maintenant ?')}</h3><p>{tr('Rien n’est encore en vente. Les délais exacts seront publiés à l’ouverture, et certains détails peuvent changer d’ici là.')}</p></div></aside>
     <p className="row">{bell}</p></section></>;

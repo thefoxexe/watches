@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { A, go, useApp } from '../lib/app';
+import { A, go, useApp, useData } from '../lib/app';
 import { db, explain, get, type Profile } from '../lib/db';
 import { HANDLE, shrink } from '../lib/util';
 import { Alerts, Install, disable } from '../install';
@@ -32,7 +32,7 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
   return <div className="sign"><figure><img src="/photos/site/connexion.jpg" alt="" /></figure><div><img src="/marque/aiguilles.webp" width={104} height={42} alt="" />
     {sent ? <><h1>{tr('Regardez vos e-mails')}</h1><p className="lead">{sent}</p><p className="mut">{tr('Rien reçu ? Vérifiez les courriers indésirables.')}</p></> : <form className="fields" onSubmit={submit} key={mode}>
       <h1>{T[0]}</h1>
-      {mode === 'inscription' && <Handle value={handle} set={setHandle} />}
+      {mode === 'inscription' && <Places />}{mode === 'inscription' && <Handle value={handle} set={setHandle} />}
       {mode !== 'mot-de-passe' && <label>{tr('E-mail')}<input id="a-email" name="email" type="email" required autoComplete="email" /></label>}
       {mode !== 'oubli' && <label>{tr('Mot de passe')}<input id="a-pass" name="password" type="password" required minLength={mode === 'connexion' ? 1 : 10} autoComplete={mode === 'connexion' ? 'current-password' : 'new-password'} />{mode !== 'connexion' && <small>{tr('10 caractères au moins')}</small>}</label>}
       {mode === 'inscription' && <label className="check"><input type="checkbox" required /><span>{tr('J’ai 16 ans ou plus et j’accepte la')}{' '}<A href="/charte">{tr('charte')}</A>. <A href="/confidentialite">{tr('Voir la page Confidentialité')}</A></span></label>}
@@ -41,6 +41,8 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
       {mode === 'connexion' ? <p><A href="/compte/inscription">{tr('Créer un compte')}</A><br /><A href="/compte/oubli">{tr('Mot de passe oublié')}</A></p> : <p><A href="/compte">{tr('J’ai déjà un compte')}</A></p>}
     </form>}<Tongue /></div></div>;
 }
+/** Les places de fondateur qui restent, comptées par la base. */
+function Places() { const n = useData(() => get<number>(db.rpc('places_left')), []).data; return n ? <p className="places">{tr('Les 100 premiers membres reçoivent un numéro de fondateur à vie.')} <b>{n > 1 ? tr('Il reste {0} places.', n) : tr('Il reste une place.')}</b></p> : null; }
 /** Le pseudo, vérifié pendant qu'on l'écrit : libre ou déjà pris. */
 function Handle({ value, set, own }: { value: string; set: (h: string) => void; own?: string }) {
   const [free, setFree] = useState<{ h: string; ok: boolean }>(), good = HANDLE.test(value);

@@ -8,7 +8,7 @@ import { Avatar, By, Feed, Follow, Icon, Missing, Remove, Report, Share, Wait } 
 import { Nudge } from '../install';
 import { SAY as WEAR, Viewer, useMoments } from './Moment';
 import { Dial, useWatchForm } from './Watch';
-import { tr, mark, word } from '../lib/i18n';
+import { tr, mark, word, locale } from '../lib/i18n';
 
 type Tab = 'photos' | 'collection' | 'reposts' | 'saves';
 export function Member({ handle }: { handle: string }) {
@@ -26,7 +26,7 @@ export function Member({ handle }: { handle: string }) {
     <header className="card-me">{now.data?.length && !blocked && !locked ? <button type="button" className="live" onClick={() => setLook(true)} aria-label={`${WEAR} Voir la photo de @${p.handle}`}><Avatar who={p} size={150} /><span>24h</span></button> : <Avatar who={p} size={150} />}<div className="top"><h1>@{p.handle}{p.hidden && <span className="key" title={tr('Compte privé')}><Icon n="lock" /></span>}{mine && <A className="gear" href="/compte/reglages" aria-label={tr('Réglages')}><Icon n="gear" /></A>}</h1>
       <p className="do">{mine ? <><A className="btn line" href="/compte/reglages">{tr('Modifier le profil')}</A><Share path={`/m/${p.handle}`}>{tr('Partager')}</Share>{me?.team && <><A className="btn line" href="/moderation">{tr('À valider')}</A><A className="btn line" href="/statistiques">Statistiques</A></>}</> : <><Follow kind="follows" id={p.id} onChange={(n) => setD((x) => x + n)} /><Share path={`/m/${p.handle}`}>{tr('Partager')}</Share></>}</p></div>
       <p className="nums"><span>{few(p.posts, 'publication')}</span>{count('followers', few(Math.max(0, p.followers + d), 'abonné'))}{count('following', few(p.following, 'abonnement'))}</p>
-      <div className="bio">{p.name !== p.handle && <p className="name">{p.name}</p>}{(p.city || p.since) && <p className="at">{[p.city, p.since && tr('passionné depuis {0}', p.since)].filter(Boolean).join(', ')}</p>}{p.bio && <p className="body">{p.bio}</p>}{p.dream && <p className="dream">{tr('Rêve de')} <b>{p.dream}</b></p>}</div></header>
+      <div className="bio">{p.num ? <Number n={p.num} /> : mine && <Seat />}{p.name !== p.handle && <p className="name">{p.name}</p>}{(p.city || p.since) && <p className="at">{[p.city, p.since && tr('passionné depuis {0}', p.since)].filter(Boolean).join(', ')}</p>}{p.bio && <p className="body">{p.bio}</p>}{p.dream && <p className="dream">{tr('Rêve de')} <b>{p.dream}</b></p>}</div></header>
     {!blocked && !locked && (mine || watches.length > 0) && <ul className="reel" aria-label={tr('Collection')}>{mine && <li><button type="button" onClick={form.open}><span className="disc add"><Icon n="plus" /></span>{tr('Ajouter')}</button></li>}{watches.map((w) => <li key={w.id}><A href={`/montre/${w.id}`}><span className="disc">{w.photos[0] ? <img src={photoUrl(w.photos[0].p)} alt="" loading="lazy" /> : <i>{brandName(w.brand)[0]}</i>}</span>{w.model}</A></li>)}</ul>}
     {!locked && <div className="filter icons" role="group" aria-label={tr('Contenu du profil')}>{TABS.map(([k, l, i]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => { nav.back = false; setTab(k); }}><Icon n={i} /><span>{l}</span></button>)}<Ink /></div>}
     {blocked ? <div className="empty shut"><p>{tr('Vous avez masqué ce membre.')}</p></div>
@@ -38,6 +38,14 @@ export function Member({ handle }: { handle: string }) {
     {!mine && <p className="tools foot"><button type="button" className="text" onClick={() => gate(tr('Créez un compte pour masquer un membre')) && toggle('blocks', p.id)}>{blocked ? tr('Ne plus masquer') : tr('Masquer ce membre')}</button><Report kind="profiles" id={p.id} /></p>}
     {look && !!now.data?.length && <Viewer all={now.data} start={0} close={() => setLook(false)} changed={now.load} />}{form.dialog}{ppl && <People kind={ppl} p={p} mine={mine} close={() => { setPpl(null); }} changed={q.load} />}
   </div>;
+}
+/** Le numéro, comme gravé au dos d'une montre. */
+const digits = (n: number) => String(n).padStart(3, '0');
+const Number = ({ n }: { n: number }) => <p className="num" data-first={n <= 100}>{n <= 100 ? <>{tr('Membre fondateur')} <b>{digits(n)}</b><i>/100</i></> : <>{tr('Membre n°')} <b>{digits(n)}</b></>}</p>;
+/** Le numéro réservé, tant qu'on n'a rien publié. */
+function Seat() {
+  const s = useData(() => get<{ num: number; until: string | null } | null>(db.rpc('my_seat')), []).data; if (!s) return null; const late = s.until && Date.parse(s.until) < Date.now();
+  return <A className="reserve" href="/publier"><b>{digits(s.num)}</b><span>{s.until && !late ? tr('Votre numéro de fondateur est réservé jusqu’au {0}. Publiez votre première photo pour le garder à vie.', new Date(s.until).toLocaleDateString(locale(), { day: 'numeric', month: 'long' })) : tr('Votre numéro vous attend. Publiez votre première photo pour le garder à vie.')}</span></A>;
 }
 /** Abonnés ou abonnements, dans une fenêtre. */
 function People({ kind, p, mine, close, changed }: { kind: 'followers' | 'following'; p: Profile; mine: boolean; close: () => void; changed: () => Promise<unknown> }) {

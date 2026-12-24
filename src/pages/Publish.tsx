@@ -27,7 +27,7 @@ export function Publish() {
       if (own) await attempt(() => sendPics(me!.id, s.pics.slice(0, 1), async (photos) => { const n = await get<{ id: string }>(db.from('watches').insert({ brand, model, ref, photos }).select('id').single()); await get(db.from('posts').update({ watch: n.id }).eq('id', id)); }));
       return true;
     });
-    if (ok) { reloadMe(); go(`/photo/${id}`, true); }
+    if (ok) { if (!me!.num) get<{ num: number | null } | null>(db.from('profiles').select('num').eq('id', me!.id).maybeSingle()).then((p) => { if (p?.num) toast(p.num <= 100 ? tr('Vous êtes membre fondateur, numéro {0} sur 100. Il est à vous pour toujours.', p.num) : tr('Votre numéro de membre est le {0}. Il est à vous pour toujours.', p.num)); }, () => {}); reloadMe(); go(`/photo/${id}`, true); }
     setBusy(false);
   };
   return <form className="wrap page publish" data-on={on} onSubmit={send}>

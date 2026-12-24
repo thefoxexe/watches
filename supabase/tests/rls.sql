@@ -9,6 +9,7 @@ insert into auth.users (id, email, raw_user_meta_data) values ('aaaaaaaa-0000-40
 select pg_temp.refus($$insert into auth.users (email, raw_user_meta_data) values ('c@x','{"handle":"Tricheur !","name":"C"}')$$);
 select pg_temp.refus($$insert into auth.users (email, raw_user_meta_data) values ('c@x','{"handle":"alice","name":"C"}')$$);
 select pg_temp.vrai((select count(*) = 7 from profiles where id::text like '00000000-%') and (select bool_and(credit <> '') from posts) and (select count(*) = 0 from watches), 'comptes de lancement : photos créditées, aucune collection');
+select pg_temp.vrai((select count(distinct num) = 7 and max(num) <= 9 from profiles where id::text like '00000000-%'), 'comptes de lancement : numérotés');
 delete from profiles where id::text like '00000000-%'; -- le reste de l'essai part d'un site vide
 set local role anon;
 select pg_temp.vrai((select count(*) = 0 from posts) and (select count(*) = 512 from brands where salon) and (select count(*) = 550 from brands), 'base de départ : les salons, aucun compte');
@@ -170,5 +171,19 @@ select pg_temp.vrai((select (stats() ->> 'membres')::int = (select count(*) from
 reset role; set local role authenticated; set local request.jwt.claim.sub = 'cccccccc-0000-4000-8000-000000000000'; update profiles set hidden = false where handle = 'carla';
 select pg_temp.vrai((select followers = 2 from profiles where handle = 'carla') and (select count(*) = 0 from follow_requests), 'redevenue publique : demandes acceptées');
 reset role; set local role anon; set local request.jwt.claim.sub = ''; select pg_temp.vrai(pg_temp.voit() = 6, 'de nouveau public'); reset role;
+
+-- Numéros de membre. Les essais précédents ont pris des places ; on repart de zéro.
+delete from auth.users; delete from private.seats; delete from private.team;
+insert into auth.users (id, email, raw_user_meta_data) select ('eeeeeeee-0000-4000-8000-' || lpad(g::text, 12, '0'))::uuid, 'n' || g || '@z', jsonb_build_object('handle', 'num-' || g, 'name', 'N') from generate_series(1, 102) g;
+create function pg_temp.poste(g int) returns int language plpgsql as $$ declare i uuid := ('eeeeeeee-0000-4000-8000-' || lpad(g::text, 12, '0'))::uuid; begin insert into posts (author, photo, w, h, brand) values (i, i || '/1.jpg', 900, 900, 'rolex'); return (select num from profiles where id = i); end $$;
+select pg_temp.vrai((select count(*) = 102 and max(num) = 102 from private.seats) and places_left() = 0 and (select count(*) = 0 from profiles where num is not null), 'numéros réservés dans l''ordre, pas encore affichés');
+select pg_temp.vrai(pg_temp.poste(1) = 1 and pg_temp.poste(101) = 101, 'acquis à la première publication');
+update private.seats set since = now() - interval '15 days' where num in (1, 7); select pg_temp.vrai(places_left() = 1, 'une place expirée se libère, pas une place acquise');
+select pg_temp.vrai(pg_temp.poste(102) = 7, 'la place libérée va au suivant qui publie'); select pg_temp.vrai(pg_temp.poste(7) = 102, 'en retard : un numéro quand même');
+select pg_temp.vrai(pg_temp.poste(1) = 1 and pg_temp.poste(7) = 102, 'un numéro ne change plus');
+delete from auth.users where email = 'n1@z'; insert into auth.users (email, raw_user_meta_data) values ('neuf@z', '{"handle":"neuf","name":"N"}'); select pg_temp.vrai((select s.num = 103 from private.seats s join profiles p on p.id = s.member where handle = 'neuf'), 'un numéro acquis ne ressert jamais');
+insert into profiles (id, handle, name) values ('00000000-0000-4000-8000-100000000099', 'anime', 'A'); insert into posts (author, photo, w, h, brand) values ('00000000-0000-4000-8000-100000000099', 'x', 900, 900, 'rolex'); select pg_temp.vrai((select num is null from profiles where handle = 'anime'), 'pas de numéro pour un compte animé');
+set local role authenticated; set local request.jwt.claim.sub = 'eeeeeeee-0000-4000-8000-000000000002';
+select pg_temp.vrai((my_seat() ->> 'num')::int = 2 and my_seat() ->> 'until' is not null, 'je vois ma place'); select pg_temp.refus($$update profiles set num = 1 where id = auth.uid()$$); select pg_temp.refus($$select * from private.seats$$); reset role;
 rollback;
 \echo RLS OK

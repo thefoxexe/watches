@@ -7,7 +7,7 @@ import { By, Wait } from '../ui';
 
 /* Les chiffres du site, pour l'équipe seule : la base refuse tout autre compte. Page interne, en français. */
 interface Day { d: string; membres: number; posts: number }
-type Num = 'membres' | 'jour' | 'semaine' | 'actifs' | 'prives' | 'posts' | 'posts_semaine' | 'commentaires' | 'jaime' | 'reposts' | 'sujets' | 'reponses' | 'montres' | 'moments' | 'abonnements' | 'marche' | 'alertes';
+type Num = 'membres' | 'jour' | 'semaine' | 'actifs' | 'prives' | 'posts' | 'posts_semaine' | 'commentaires' | 'jaime' | 'reposts' | 'sujets' | 'reponses' | 'montres' | 'moments' | 'abonnements' | 'marche' | 'alertes' | 'fondateurs';
 type Data = Record<Num, number> & { jours: Day[]; marques: { name: string; n: number }[]; langues: { lang: string; n: number }[]; derniers: (Who & { posts: number; created_at: string })[] };
 const f = (n: number) => n.toLocaleString('fr-CH'), date = (d: string, long = false) => new Date(`${d}T12:00`).toLocaleDateString('fr-CH', long ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'short' });
 /** Trente jours en barres, une seule mesure ; la journée visée se lit au-dessus. */
@@ -18,9 +18,9 @@ function Days({ days, k, title }: { days: Day[]; k: 'membres' | 'posts'; title: 
     <p className="axis"><span>{date(days[0].d)}</span><span>{date(days[14].d)}</span><span>Aujourd’hui</span></p></section>;
 }
 export function Stats() {
-  const q = useData(() => get<Data>(db.rpc('stats')), []); if (!q.data) return <Wait error={q.error} />;
+  const q = useData(async () => { const [s, left] = await Promise.all([get<Data>(db.rpc('stats')), get<number>(db.rpc('places_left'))]); return { ...s, fondateurs: 100 - left }; }, []); if (!q.data) return <Wait error={q.error} />;
   const s = q.data, top = Math.max(1, ...s.marques.map((m) => m.n));
-  const T: [Num, string][] = [['commentaires', 'Commentaires'], ['jaime', 'J’aime'], ['reposts', 'Reposts'], ['sujets', 'Sujets ouverts'], ['reponses', 'Réponses'], ['montres', 'Montres en collection'], ['moments', 'Photos du jour en ligne'], ['abonnements', 'Abonnements'], ['alertes', 'Notifications activées'], ['marche', 'Attendent la marketplace'], ['prives', 'Comptes privés']];
+  const T: [Num, string][] = [['fondateurs', 'Numéros de fondateur pris, sur 100 (dont 7 comptes 10-10)'], ['commentaires', 'Commentaires'], ['jaime', 'J’aime'], ['reposts', 'Reposts'], ['sujets', 'Sujets ouverts'], ['reponses', 'Réponses'], ['montres', 'Montres en collection'], ['moments', 'Photos du jour en ligne'], ['abonnements', 'Abonnements'], ['alertes', 'Notifications activées'], ['marche', 'Attendent la marketplace'], ['prives', 'Comptes privés']];
   return <div className="wrap page stats"><div className="head"><h1>Statistiques</h1><button type="button" className="btn line" onClick={q.load}>Actualiser</button></div><p className="mut">Vous seul voyez cette page. Les comptes animés par 10-10 ne sont pas comptés, le vôtre oui.</p>
     <dl className="big"><div><dt>Inscrits</dt><dd>{f(s.membres)}</dd><small>{f(s.jour)} aujourd’hui, {f(s.semaine)} en 7 jours</small></div><div><dt>Actifs</dt><dd>{f(s.actifs)}</dd><small>connectés ces 7 derniers jours</small></div><div><dt>Publications</dt><dd>{f(s.posts)}</dd><small>{f(s.posts_semaine)} en 7 jours</small></div></dl>
     <div className="pair"><Days days={s.jours} k="membres" title="Inscriptions par jour" /><Days days={s.jours} k="posts" title="Publications par jour" /></div>

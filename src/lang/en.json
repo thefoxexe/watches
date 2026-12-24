@@ -596,7 +596,7 @@
 "Compte public ou privé": "Public or private account",
 "Au départ, un compte est public : tout le monde voit votre profil, vos publications, vos reposts et votre collection.": "An account starts out public: everyone can see your profile, posts, reposts and collection.",
 "En compte privé, les autres vous envoient une demande d’abonnement. Vos publications, vos reposts, vos photos du jour, votre collection et la liste de vos abonnés ne sont visibles que par les abonnés que vous acceptez. Ceux que vous aviez déjà le restent, et vous pouvez les retirer depuis votre profil.": "With a private account, others send you a follow request. Only the followers you accept can see your posts, reposts, daily photos, collection and follower list. The followers you already had stay, and you can remove them from your profile.",
-"Restent visibles par tous : votre pseudo, votre nom, votre photo de profil, votre ville, votre biographie, vos chiffres, et ce que vous écrivez dans les discussions ou sous la photo d’un compte public.": "Everyone can still see your username, name, profile photo, city, bio and counts, and what you write in discussions or under a public account’s photo.",
+"Restent visibles par tous : votre pseudo, votre nom, votre photo de profil, votre ville, votre biographie, votre numéro de membre, vos chiffres, et ce que vous écrivez dans les discussions ou sous la photo d’un compte public.": "Everyone can still see your username, name, profile photo, city, bio, member number and counts, and what you write in discussions or under a public account’s photo.",
 "Deux limites à connaître. Si quelqu’un qui a accès à une photo en transmet l’adresse directe, l’image peut s’ouvrir. Et une page déjà vue par un moteur de recherche peut mettre du temps à en disparaître.": "Two limits to know about. If someone with access to a photo passes on its direct address, the image can be opened. And a page already seen by a search engine may take time to disappear from it.",
 "Vous pouvez aussi garder votre compte public et ne cacher que votre collection : personne d’autre ne la voit alors, même vos abonnés.": "You can also keep your account public and hide only your collection: then nobody else sees it, not even your followers.",
 "Ouvrir mes réglages": "Open my settings",
@@ -614,5 +614,16 @@
 "Lire la charte": "Read the community rules",
 "Annuler la demande": "Cancel the request",
 "Demande envoyée. Toucher pour l’annuler.": "Request sent. Tap to cancel it.",
-"Demandé": "Requested"
+"Demandé": "Requested",
+"Membre fondateur": "Founding member",
+"Membre n°": "Member no.",
+"Votre numéro de fondateur est réservé jusqu’au {0}. Publiez votre première photo pour le garder à vie.": "Your founder number is reserved until {0}. Post your first photo to keep it for life.",
+"Votre numéro vous attend. Publiez votre première photo pour le garder à vie.": "Your number is waiting. Post your first photo to keep it for life.",
+"Vous êtes membre fondateur, numéro {0} sur 100. Il est à vous pour toujours.": "You are a founding member, number {0} of 100. It’s yours forever.",
+"Votre numéro de membre est le {0}. Il est à vous pour toujours.": "Your member number is {0}. It’s yours forever.",
+"Les 100 premiers membres reçoivent un numéro de fondateur à vie.": "The first 100 members get a founder number for life.",
+"Il reste {0} places.": "{0} spots left.",
+"Il reste une place.": "One spot left.",
+"Les membres fondateurs": "Founding members",
+"Les 100 premiers membres de 10-10 y entreront avant tout le monde, le jour de l’ouverture.": "The first 100 members of 10-10 will get in before everyone else on opening day."
 }

@@ -596,7 +596,7 @@
 "Compte public ou privé": "Öffentliches oder privates Konto",
 "Au départ, un compte est public : tout le monde voit votre profil, vos publications, vos reposts et votre collection.": "Ein Konto ist am Anfang öffentlich: Alle sehen dein Profil, deine Beiträge, Reposts und deine Sammlung.",
 "En compte privé, les autres vous envoient une demande d’abonnement. Vos publications, vos reposts, vos photos du jour, votre collection et la liste de vos abonnés ne sont visibles que par les abonnés que vous acceptez. Ceux que vous aviez déjà le restent, et vous pouvez les retirer depuis votre profil.": "Bei einem privaten Konto schicken dir andere eine Anfrage. Nur Follower, die du annimmst, sehen deine Beiträge, Reposts, Tagesfotos, deine Sammlung und deine Followerliste. Bisherige Follower bleiben, und du kannst sie in deinem Profil entfernen.",
-"Restent visibles par tous : votre pseudo, votre nom, votre photo de profil, votre ville, votre biographie, vos chiffres, et ce que vous écrivez dans les discussions ou sous la photo d’un compte public.": "Für alle sichtbar bleiben dein Benutzername, Name, Profilbild, Ort, deine Biografie, deine Zahlen und was du in Diskussionen oder unter dem Foto eines öffentlichen Kontos schreibst.",
+"Restent visibles par tous : votre pseudo, votre nom, votre photo de profil, votre ville, votre biographie, votre numéro de membre, vos chiffres, et ce que vous écrivez dans les discussions ou sous la photo d’un compte public.": "Für alle sichtbar bleiben dein Benutzername, Name, Profilbild, Ort, deine Biografie, deine Mitgliedsnummer, deine Zahlen und was du in Diskussionen oder unter dem Foto eines öffentlichen Kontos schreibst.",
 "Deux limites à connaître. Si quelqu’un qui a accès à une photo en transmet l’adresse directe, l’image peut s’ouvrir. Et une page déjà vue par un moteur de recherche peut mettre du temps à en disparaître.": "Zwei Grenzen solltest du kennen. Gibt jemand mit Zugang die direkte Adresse eines Fotos weiter, lässt sich das Bild öffnen. Und eine Seite, die eine Suchmaschine schon kennt, verschwindet dort eventuell erst nach einiger Zeit.",
 "Vous pouvez aussi garder votre compte public et ne cacher que votre collection : personne d’autre ne la voit alors, même vos abonnés.": "Du kannst dein Konto auch öffentlich lassen und nur die Sammlung verbergen: Dann sieht sie niemand sonst, auch deine Follower nicht.",
 "Ouvrir mes réglages": "Meine Einstellungen öffnen",
@@ -614,5 +614,16 @@
 "Lire la charte": "Regeln lesen",
 "Annuler la demande": "Anfrage zurückziehen",
 "Demande envoyée. Toucher pour l’annuler.": "Anfrage gesendet. Tippen, um sie zurückzuziehen.",
-"Demandé": "Angefragt"
+"Demandé": "Angefragt",
+"Membre fondateur": "Gründungsmitglied",
+"Membre n°": "Mitglied Nr.",
+"Votre numéro de fondateur est réservé jusqu’au {0}. Publiez votre première photo pour le garder à vie.": "Deine Gründernummer ist bis {0} reserviert. Poste dein erstes Foto, um sie für immer zu behalten.",
+"Votre numéro vous attend. Publiez votre première photo pour le garder à vie.": "Deine Nummer wartet auf dich. Poste dein erstes Foto, um sie für immer zu behalten.",
+"Vous êtes membre fondateur, numéro {0} sur 100. Il est à vous pour toujours.": "Du bist Gründungsmitglied Nummer {0} von 100. Sie gehört dir für immer.",
+"Votre numéro de membre est le {0}. Il est à vous pour toujours.": "Deine Mitgliedsnummer ist {0}. Sie gehört dir für immer.",
+"Les 100 premiers membres reçoivent un numéro de fondateur à vie.": "Die ersten 100 Mitglieder erhalten eine Gründernummer auf Lebenszeit.",
+"Il reste {0} places.": "Noch {0} Plätze frei.",
+"Il reste une place.": "Noch ein Platz frei.",
+"Les membres fondateurs": "Gründungsmitglieder",
+"Les 100 premiers membres de 10-10 y entreront avant tout le monde, le jour de l’ouverture.": "Die ersten 100 Mitglieder von 10-10 kommen am Eröffnungstag vor allen anderen hinein."
 }
