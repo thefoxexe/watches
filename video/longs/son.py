@@ -11,7 +11,7 @@ if miss: sys.exit('voix manquantes : ' + ' / '.join(miss))
 P, track, t = [], [], .5
 for i, c in enumerate(L):
     x, gaps = voice(f'{vox}/{key(spoken(c))}.wav', lent=True); d = len(x) / SR; opt = dict(re.findall(r'(\w+)=(.+?)(?=\s+\w+=|$)', c[3])); im = [z for z in c[2].split(',') if z]
-    a = t + (float(P[-1].get('pause', .42)) if P else 0)
+    a = t + (float(P[-1].get('pause', .42 if K == 'rolex' else .64)) if P else 0)
     # sur une carte de chapitre, l'image arrive un peu avant la voix
     P.append(dict(a=round(a, 3), d=round(d, 3), w=words(c[0], d, gaps), im=im, **opt)); track.append((a, x)); t = a + d
 for p, q in zip(P, P[1:]): p['b'] = q['a']
