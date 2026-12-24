@@ -10,6 +10,8 @@ select pg_temp.refus($$insert into auth.users (email, raw_user_meta_data) values
 select pg_temp.refus($$insert into auth.users (email, raw_user_meta_data) values ('c@x','{"handle":"alice","name":"C"}')$$);
 select pg_temp.vrai((select count(*) = 5 from posts where author::text like '00000000-%') and not exists (select 1 from moments where author::text like '00000000-%') and not exists (select 1 from watches where owner::text like '00000000-%'), 'comptes de lancement : cinq photos, aucune story, aucune collection');
 select pg_temp.vrai((select count(distinct num) = 7 and max(num) <= 9 from profiles where id::text like '00000000-%'), 'comptes de lancement : numérotés');
+select pg_temp.vrai((select count(*) = 4 from planned), 'quatre publications prévues'); update planned set at = now() - interval '1 minute' where photo like '%polerouter%'; select private.publish_due(); select private.publish_due();
+select pg_temp.vrai((select count(*) = 1 from posts where photo like '%polerouter%') and (select count(*) = 3 from planned), 'une publication prévue paraît une fois');
 delete from profiles where id::text like '00000000-%'; -- le reste de l'essai part d'un site vide
 set local role anon;
 select pg_temp.vrai((select count(*) = 0 from posts) and (select count(*) = 512 from brands where salon) and (select count(*) = 550 from brands), 'base de départ : les salons, aucun compte');
@@ -168,6 +170,15 @@ reset role; insert into private.team values ('dddddddd-0000-4000-8000-0000000000
 select pg_temp.vrai(pg_temp.voit() = 0, 'l''équipe non plus, sans signalement');
 insert into reports (kind, target, path, reason) select 'posts', id, '/photo/x', 'à vérifier' from cache; select pg_temp.vrai((select count(*) = 1 from posts where model = 'Secret'), 'un contenu signalé s''ouvre');
 select pg_temp.vrai((select (stats() ->> 'membres')::int = (select count(*) from profiles) and jsonb_array_length(stats() -> 'jours') = 30 and (stats() ->> 'prives')::int = 1), 'statistiques');
+reset role; insert into profiles (id, handle, name) values ('00000000-0000-4000-8000-100000000098', 'atelier', 'A'); set local role authenticated;
+insert into storage.objects (bucket_id, name) values ('photos', '00000000-0000-4000-8000-100000000098/a.jpg');
+create function pg_temp.pic(who text) returns jsonb language sql as $$ select jsonb_build_array(jsonb_build_object('p', who || '/a.jpg', 'w', 900, 'h', 900)) $$;
+select pg_temp.vrai(post_as('00000000-0000-4000-8000-100000000098', pg_temp.pic('00000000-0000-4000-8000-100000000098'), 'rolex', 'Datejust', 'x') is not null and post_as('00000000-0000-4000-8000-100000000098', pg_temp.pic('00000000-0000-4000-8000-100000000098'), 'rolex', '', '', now() + interval '1 day') is null, 'publier au nom d’un compte animé');
+select pg_temp.vrai((select count(*) = 1 from planned) and (select count(*) = 1 from posts where author::text like '00000000-%') and (stats() ->> 'a_nous')::int = 1 and (stats() ->> 'actifs_a_nous')::int = 1 and (stats() ->> 'posts_a_nous')::int = 1, 'prévu, et compté');
+select pg_temp.refus($$select post_as('bbbbbbbb-0000-4000-8000-000000000000', pg_temp.pic('bbbbbbbb-0000-4000-8000-000000000000'), 'rolex', '', '')$$); select pg_temp.refus($$insert into storage.objects (bucket_id, name) values ('photos', 'bbbbbbbb-0000-4000-8000-000000000000/z.jpg')$$); select pg_temp.refus($$select private.publish_due()$$);
+set local request.jwt.claim.sub = 'aaaaaaaa-0000-4000-8000-000000000000'; select pg_temp.vrai((select count(*) = 0 from planned), 'les publications prévues ne se voient pas');
+select pg_temp.refus($$select post_as('00000000-0000-4000-8000-100000000098', pg_temp.pic('00000000-0000-4000-8000-100000000098'), 'rolex', '', '')$$); select pg_temp.refus($$insert into storage.objects (bucket_id, name) values ('photos', '00000000-0000-4000-8000-100000000098/b.jpg')$$); select pg_temp.refus($$delete from planned$$);
+set local request.jwt.claim.sub = 'dddddddd-0000-4000-8000-000000000000'; delete from planned; reset role; delete from profiles where handle = 'atelier'; delete from storage.objects where name like '00000000-%'; set local role authenticated;
 reset role; set local role authenticated; set local request.jwt.claim.sub = 'cccccccc-0000-4000-8000-000000000000'; update profiles set hidden = false where handle = 'carla';
 select pg_temp.vrai((select followers = 2 from profiles where handle = 'carla') and (select count(*) = 0 from follow_requests), 'redevenue publique : demandes acceptées');
 reset role; set local role anon; set local request.jwt.claim.sub = ''; select pg_temp.vrai(pg_temp.voit() = 6, 'de nouveau public'); reset role;

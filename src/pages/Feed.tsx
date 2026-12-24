@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { A, go, useApp, useData } from '../lib/app';
 import { POST, THREAD, db, get, type Post, type Thread, type Who, WHO } from '../lib/db';
 import { fr, plural } from '../lib/util';
@@ -52,12 +52,22 @@ export function Home() {
       : <Feed big fresh={fresh} key="t" k="t" empty={<First />} query={(before, n) => { let q = db.from('posts').select(POST).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}</div><Side /></div>
   </>;
 }
+/** Une colonne plus haute que l'écran défile avec la page, dans les deux sens, puis s'arrête à son bout : tout se lit sans aller au bas du fil. */
+function useDrift(col: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    let was = scrollY, top = 88;
+    const set = () => { const el = col.current; if (!el) return; const y = Math.max(0, scrollY); top = Math.min(88, Math.max(top - (y - was), Math.min(88, innerHeight - el.offsetHeight - 24))); was = y; el.style.top = `${top}px`; };
+    const size = new ResizeObserver(set); size.observe(col.current!); set(); addEventListener('scroll', set, { passive: true }); addEventListener('resize', set);
+    return () => { size.disconnect(); removeEventListener('scroll', set); removeEventListener('resize', set); };
+  }, [col]);
+}
 /** À droite du fil : soi, des membres et des salons à suivre, les discussions du moment. */
 function Side() {
   const { me, brands } = useApp(), d = useData(() => Promise.all([
     get<Who[]>(db.from('profiles').select(WHO).gt('posts', 0).order('followers', { ascending: false }).limit(6)), get<Thread[]>(db.from('threads').select(THREAD).order('last_at', { ascending: false }).limit(4)),
   ]), []).data, people = (d?.[0] ?? []).filter((p) => p.id !== me?.id).slice(0, 5), salons = ['rolex', 'omega', 'seiko', 'cartier', 'vintage'].flatMap((s) => brands.filter((b) => b.slug === s));
-  return <aside className="side">
+  const col = useRef<HTMLElement>(null); useDrift(col);
+  return <aside className="side" ref={col}>
     {me ? <A className="by" href={`/m/${me.handle}`}><Avatar who={me} size={52} /><span><b>@{me.handle}</b><small>{tr('Voir mon profil')}</small></span></A> : <div className="hello"><h2>{tr('Rejoignez 10-10')}</h2><p>{tr('Montrez vos montres, suivez celles des autres.')}</p><A className="btn" href="/compte/inscription">{tr('Créer un compte')}</A></div>}
     {!!people.length && <><h3>{tr('Membres à suivre')}</h3><ul>{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={38} /><b>@{p.handle}</b></A><Follow slim kind="follows" id={p.id} /></li>)}</ul></>}
     {!!d?.[1].length && <><h3>{tr('Ça discute')}</h3><ul>{d[1].map((t) => <li key={t.id}><A className="hot" href={`/sujet/${t.id}`}>{fr(t.title)}<small>{t.replies ? plural(t.replies, 'réponse') : tr('Soyez le premier à répondre')}</small></A></li>)}</ul></>}

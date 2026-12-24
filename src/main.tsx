@@ -24,7 +24,7 @@ import { Credits } from './shots';
 import { mark, startLang, tr } from './lib/i18n';
 import { startApp } from './install';
 
-const Journal = lazy(() => import('./pages/Journal')), Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats })));
+const Journal = lazy(() => import('./pages/Journal')), Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats }))), Desk = lazy(() => import('./pages/Desk').then((m) => ({ default: m.Desk })));
 const UUID = /^[0-9a-f-]{36}$/;
 const TITLES: Record<string, string> = { explorer: mark('Explorer les photos de montres'), publier: mark('Publier'), now: mark('What are you wearing?'), activite: mark('Activité'), compte: mark('Compte'), charte: mark('Charte'), confidentialite: mark('Confidentialité'), fondateurs: mark('Les 100 fondateurs'), moderation: mark('À valider') }; // les autres pages se nomment elles-mêmes
 function Page() {
@@ -52,6 +52,7 @@ function Page() {
     case 'now': return member(<MomentPage />);
     case 'activite': return member(<Activity />);
     case 'moderation': return member(me?.team ? <Moderation /> : <Missing />);
+    case 'comptes': return member(me?.team ? <Suspense fallback={<Wait />}><Desk /></Suspense> : <Missing />);
     case 'statistiques': return member(me?.team ? <Suspense fallback={<Wait />}><Stats /></Suspense> : <Missing />);
     case 'compte': return b === 'reglages' ? member(<Settings />) : b === 'notifications' ? member(<Notifications />) : b === 'mot-de-passe' ? member(<Account mode="mot-de-passe" />) : b === 'inscription' || b === 'oubli' ? <Account mode={b} /> : b ? <Missing /> : <Account mode="connexion" />;
     default: return <Missing />;
