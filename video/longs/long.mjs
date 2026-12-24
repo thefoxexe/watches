@@ -12,7 +12,7 @@ const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', (e) 
 const grab = async (t) => Buffer.from((await p.evaluate(async (t) => { await prep(t); draw(t); return c.toDataURL('image/jpeg', .92); }, t)).slice(23), 'base64');
 if (at) for (const t of at === 'auto' ? film.p.flatMap((p) => p.im.map((_, j) => +(p.a + (p.b - p.a) * (j + .72) / p.im.length).toFixed(2))) : at.split(',').map(Number)) try { fs.writeFileSync(`${out}/${nom}-${t.toFixed(2).padStart(6, '0')}.jpg`, await grab(t)); } catch (e) { console.log(t, e.message.split('\n')[0]); }
 else {
-  const n = Math.round(film.d * FPS), ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-g', '60', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', `${out}/${nom}.${String(PART[0]).padStart(2, '0')}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const n = Math.round(film.d * FPS), ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-an', '-vf', 'hqdn3d=3:2:7:7', '-c:v', 'libx264', '-threads', '1', '-preset', 'medium', '-crf', '22', '-x264-params', 'aq-mode=3', '-maxrate', '1800k', '-bufsize', '7200k', '-g', '150', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', `${out}/${nom}.${String(PART[0]).padStart(2, '0')}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let i = Math.round(n * PART[0] / PART[1]); i < Math.round(n * (PART[0] + 1) / PART[1]); i++) if (!ff.stdin.write(await grab(i / FPS))) await once(ff.stdin, 'drain'); ff.stdin.end(); await once(ff, 'close'); console.log(nom, PART.join('/'), 'ok');
 }
 await b.close(); srv.close();
