@@ -42,7 +42,7 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
     </form>}<Tongue /></div></div>;
 }
 /** Les places de fondateur qui restent, comptées par la base. */
-function Places() { const n = useData(() => get<number>(db.rpc('places_left')), []).data; return n ? <p className="places">{tr('Les 100 premiers membres reçoivent un numéro de fondateur à vie.')} <b>{n > 1 ? tr('Il reste {0} places.', n) : tr('Il reste une place.')}</b></p> : null; }
+function Places() { const n = useData(() => get<number>(db.rpc('places_left')), []).data; return n ? <p className="places">{tr('Les 100 premiers membres reçoivent un numéro de fondateur à vie.')} <b>{n > 1 ? tr('Il reste {0} places.', n) : tr('Il reste une place.')}</b> <A href="/fondateurs">{tr('Voir les avantages')}</A></p> : null; }
 /** Le pseudo, vérifié pendant qu'on l'écrit : libre ou déjà pris. */
 function Handle({ value, set, own }: { value: string; set: (h: string) => void; own?: string }) {
   const [free, setFree] = useState<{ h: string; ok: boolean }>(), good = HANDLE.test(value);

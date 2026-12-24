@@ -41,7 +41,7 @@ export function Member({ handle }: { handle: string }) {
 }
 /** Le numéro, comme gravé au dos d'une montre. */
 const digits = (n: number) => String(n).padStart(3, '0');
-const Number = ({ n }: { n: number }) => <span className="num" data-first={n <= 100} title={n <= 100 ? tr('Membre fondateur') : undefined}>{tr('N° {0}', digits(n))}</span>;
+const Number = ({ n }: { n: number }) => n <= 100 ? <A className="num" data-first="true" href="/fondateurs" title={tr('Membre fondateur')}>{tr('N° {0}', digits(n))}</A> : <span className="num">{tr('N° {0}', digits(n))}</span>;
 /** Le numéro réservé, tant qu'on n'a rien publié. */
 function Seat() {
   const s = useData(() => get<{ num: number; until: string | null } | null>(db.rpc('my_seat')), []).data; if (!s) return null; const late = s.until && Date.parse(s.until) < Date.now();
