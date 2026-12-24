@@ -1,0 +1,85 @@
+# Seiko. Même format que rolex.txt.
+## seiko | Seiko, l’histoire complète | lent
+Le 25 décembre 1969, une montre japonaise *change tout.* ~ ~ @d3:astron ~ m=0
+Dix ans plus tard, en Suisse, *des milliers d’ateliers* sont en train de fermer. ~ ~ l-atelier
+Mais l’homme qui a créé cette marque, lui, avait *tout perdu.* *Dans les flammes.* ~ Mais l'homme qui a créé cette marque, lui, avait tout perdu. Dans un tremblement de terre, et dans les flammes. ~ l-kanto4 ~ pause=.6
+Et il a fait un truc que *personne n’aurait fait.* ~ ~ c-ginza ~ m=1
+Voilà *Seiko,* en dix dates. ~ Voilà Séïko, en dix dates. ~ @frise:intro ~ m=2 pause=1.6
+Et si tu aimes les montres, retiens ce nom : *10-10.* On en reparle dans deux minutes. ~ ~ @logo ~ pause=.5
+On commence à Tokyo, en *1881.* ~ ~ @chap:0 ~ pause=1.5 m=1
+*Kintaro Hattori* a 21 ans. Il ouvre une petite boutique. Il vend des horloges, *et il les répare.* ~ Kinetaro Attori a 21 ans. Il ouvre une petite boutique. Il vend des horloges, et il les répare. ~ @carte:tokyo
+Le Japon vient à peine *d’adopter l’heure occidentale.* Avant, la durée d’une heure changeait *avec les saisons.* ~ ~ l-tokyo
+Tout ce qu’il vend vient *de l’étranger.* ~ ~ gousset
+Mais lui, il paie ses fournisseurs *toujours à l’heure.* Alors, on lui envoie *les meilleures pièces.* ~ ~ l-boutique ~ pause=.6
+Sa devise, il la répétera toute sa vie. *Toujours un pas d’avance.* ~ ~ @mot:devise ~ m=2 pause=.6
+*1892.* Il en a marre de vendre les montres *des autres.* ~ ~ @chap:1 ~ pause=1.4 m=1
+Il ouvre son usine. *Seikosha.* En japonais, seiko, ça veut dire *précis, réussi.* ~ Il ouvre son usine. Séïkocha. En japonais, séïko, ça veut dire précis, réussi. ~ @mot:seikosha ~ m=2
+D’abord des horloges murales. Puis des montres de poche. Puis *des réveils.* ~ ~ l-ginza,gousset
+Et sur le toit de sa boutique, à Ginza, il fait construire *une tour avec une horloge.* ~ ~ =c-ginza
+Elle est devenue *un symbole de Tokyo.* Il y en a toujours une, *au même coin de rue.* ~ ~ l-ginza ~ pause=.6
+*1913.* Il voit arriver une mode. La montre *au poignet.* ~ ~ @chap:2 ~ pause=1.4 m=1
+Alors il sort la première montre-bracelet *fabriquée au Japon.* La *Laurel.* ~ Alors il sort la première montre-bracelet fabriquée au Japon. La Lorelle. ~ =c-laurel ~ m=2
+Un petit cadran en émail. Un 12 *écrit en rouge.* ~ ~ c-laurel
+C’est tellement dur à fabriquer qu’ils en sortent *30 ou 50 par jour.* ~ ~ l-loupe
+Et ils *perdent de l’argent* sur chacune. Lui, il continue. ~ ~ l-tokyo ~ pause=.7
+D’ailleurs, petite parenthèse. Si tu regardes encore cette vidéo, c’est que t’es *comme nous.* ~  ~ @tel:pub1 ~ m=1
+C’est pour ça qu’on a fait *10-10.* Un réseau social juste pour les montres. Tu prends la tienne en photo, au poignet, *et tu la montres.* ~ ~ @tel:camera
+Une Seiko à 100 francs, ça a *autant sa place* qu’une Rolex. C’est gratuit, et c’est sur *10-10.watch.* ~ Une Séïko à cent francs, ça a autant sa place qu'une Rolèxe. C'est gratuit, et c'est sur dix-dix point ouatche. ~ @tel:marques ~ pause=.7
+Allez, on reprend. *1923.* ~ ~ @chap:3 ~ pause=1.5 m=0
+Le premier septembre. Il est *presque midi.* Dans toute la ville, on prépare le repas, *sur le feu.* ~ ~ @compte:midi
+Et la terre *tremble.* ~ ~ l-quake ~ pause=.7
+Les maisons tombent. Et puis, *tout prend feu.* ~ ~ l-kanto,l-kanto3
+L’usine de Hattori *brûle entièrement.* ~ L'usine de Attori brûle entièrement. ~ l-kanto4
+À l’intérieur, il y avait *1500 montres.* Pas les siennes. Celles que des clients avaient laissées *à réparer.* ~ ~ @grille:montres
+Personne ne lui aurait rien demandé. *La moitié de la ville* était par terre. ~ ~ l-kanto2 ~ m=1
+Lui, il passe *une annonce dans le journal.* Vous aviez une montre chez nous ? Venez. *On vous en donne une neuve.* ~ ~ @lettre:annonce
+*Gratuitement.* Pour tout le monde. ~ ~ @lettre:annonce ~ m=2 pause=.8
+Et l’année d’après, quand il recommence, il met un nouveau nom sur ses cadrans. *Seiko.* ~ Et l'année d'après, quand il recommence, il met un nouveau nom sur ses cadrans. Séïko. ~ @mot:seiko ~ pause=.7
+*1964.* Quarante ans plus tard. Tokyo reçoit *les Jeux olympiques.* ~ ~ @chap:4 ~ pause=1.4 m=1
+Et d’habitude, le chronométrage, c’est *une affaire de Suisses.* Cette fois, c’est *Seiko.* ~ Et d'habitude, le chronométrage, c'est une affaire de Suisses. Cette fois, c'est Séïko. ~ l-tokyonuit,l-tokyonuit2
+Il faut dire qu’en 1960, ils ont sorti une montre exprès *pour battre les Suisses.* Ils l’ont appelée *Grand Seiko.* ~ Il faut dire qu'en 1960, ils ont sorti une montre exprès pour battre les Suisses. Ils l'ont appelée Grand Séïko. ~ seiko-sarb033
+La même année, ils s’inscrivent au concours de l’observatoire *de Neuchâtel.* Le championnat du monde *de la précision.* ~ ~ l-neuch
+Première participation : *144e place.* ~ Première participation : cent quarante-quatrième place. ~ @compte:rang ~ m=0
+Ils rentrent. Ils bossent. Trois ans plus tard, ils ont *la quatrième place.* ~ ~ @compte:rang ~ m=1
+Et en 1968, à Genève, leurs montres mécaniques sont *les meilleures du concours.* ~ ~ l-geneve,l-reglage ~ m=2 pause=.8
+*1969.* Le jour *de Noël.* ~ ~ @chap:5 ~ pause=1.5 m=1
+Pendant dix ans, dans un labo, des ingénieurs ont travaillé sur *un cristal.* Le quartz. ~ ~ @quartz
+Tu fais passer un courant dedans, et *il vibre.* Des milliers de fois par seconde. Toujours *au même rythme.* ~ ~ @quartz
+Le souci ? Au début, une horloge à quartz, c’est *une armoire.* ~ ~ @taille
+Eux, ils la font tenir *au poignet.* ~ ~ @taille ~ m=2
+C’est l’*Astron.* La première montre à quartz *du monde.* ~ C'est l'Astronne. La première montre à quartz du monde. ~ @d3:astron
+Une bonne montre mécanique se décale de *quelques secondes par jour.* Elle, c’est cinq secondes *par mois.* ~ ~ @barres:precision
+Elle est en or. Et elle coûte *le prix d’une voiture.* Près d’un demi-million de yens. ~ Elle est en or. Et elle coûte le prix d'une voiture. Près d'un demi-million de yenne. ~ @d3:astron-r
+Et Seiko fait un choix étonnant : elle laisse les autres marques *utiliser ses brevets.* ~ Et Séïko fait un choix étonnant : elle laisse les autres marques utiliser ses brevets. ~ l-tokyonuit2 ~ m=1
+Puis le quartz devient *pas cher du tout.* Et en Suisse, deux emplois sur trois *disparaissent.* ~ ~ @emplois ~ m=0 pause=.8
+*1973.* Et maintenant, *on part dans l’espace.* ~ ~ @chap:6 ~ pause=1.4 m=1
+*William Pogue* est astronaute. Il s’entraîne pour la station Skylab, et sa montre officielle *n’arrive pas.* ~ Ouilliam Pogue est astronaute. Il s'entraîne pour la station Skaïlabe, et sa montre officielle n'arrive pas. ~ n-pogue,n-skylab4
+Alors il va au magasin de la base. Et il s’achète une Seiko jaune. *71 dollars.* ~ Alors il va au magasin de la base. Et il s'achète une Séïko jaune. 71 dollars. ~ @d3:pogue ~ m=2
+Au moment de partir, il la glisse *dans la poche de sa combinaison.* Sans rien dire *à personne.* ~ ~ n-pogue2
+Et il la porte *84 jours,* au-dessus de la Terre. ~ ~ n-skylab,n-skylab2
+C’est l’un des tout premiers *chronographes automatiques* dans l’espace. Et ça s’est su *trente ans plus tard.* ~ ~ @d3:pogue-r ~ pause=.8
+Et là, j’ai une question pour toi. Ta première montre, *c’était quoi ?* ~ ~ seiko-skx ~ m=1
+Sur *10-10,* tu lui fais une vraie fiche, dans ta collection. Et tu racontes *son histoire.* ~ ~ @tel:collection
+Et les cent premiers ont un numéro de fondateur, *à vie.* Va voir s’il en reste. ~ ~ @numero ~ pause=.8 m=2
+*1975.* Tout part *d’une lettre.* ~ ~ @chap:7 ~ pause=1.4 m=1
+Sept ans plus tôt, un plongeur professionnel écrit à Seiko. À grande profondeur, *vos montres ne tiennent pas.* ~ Sept ans plus tôt, un plongeur professionnel écrit à Séïko. À grande profondeur, vos montres ne tiennent pas. ~ @lettre:plongeur
+Le coupable, c’est *l’hélium.* Le gaz rentre dans la montre. Et à la remontée, il fait *sauter le verre.* ~ ~ @helium
+En Suisse, la solution, c’est *une petite valve.* Seiko, eux, se disent : et si le gaz *ne rentrait pas ?* ~ En Suisse, la solution, c'est une petite valve. Séïko, eux, se disent : et si le gaz ne rentrait pas ? ~ @helium
+Sept ans de travail. Un boîtier en titane, *d’un seul bloc.* Et un bouclier *par-dessus.* ~ ~ @d3:tuna ~ m=2
+Elle ressemble tellement à une boîte de conserve que les fans l’appellent *la Tuna.* La boîte de thon. ~ Elle ressemble tellement à une boîte de conserve que les fans l'appellent la Touna. La boîte de thon. ~ @d3:tuna ~ pause=.7
+*1999.* Et là, c’est *l’idée d’une vie.* ~ ~ @chap:8 ~ pause=1.4 m=1
+Un ingénieur, *Yoshikazu Akahane,* a cette idée en 1977. Une montre avec un ressort, comme une mécanique. Mais réglée *par un quartz.* ~ Un ingénieur, Yochikazou Akahané, a cette idée en 1977. Une montre avec un ressort, comme une mécanique. Mais réglée par un quartz. ~ l-pose,l-micro
+Pas de pile. Pas de tic-tac. L’aiguille ne saute pas. *Elle glisse.* ~ ~ @glisse ~ m=2
+Vingt ans. Des *centaines* de prototypes. ~ ~ @glisse
+Elle sort enfin en 1999. Lui, il est mort *juste avant.* ~ ~ @d3:neige ~ m=0 pause=.9
+Aujourd’hui, le *Spring Drive,* c’est la signature de *Grand Seiko.* ~ Aujourd'hui, le Sprigne Draïve, c'est la signature de Grand Séïko. ~ @d3:neige ~ m=2 pause=.6
+*Aujourd’hui.* Il n’y a presque aucune marque *comme elle.* ~ ~ @chap:9 ~ pause=1.4 m=1
+Elle fabrique tout. Ses mouvements, ses cadrans, *même ses huiles.* ~ ~ presage-dos,l-cadran
+Et avec le même nom sur le cadran, tu peux en avoir une à 150 francs. Ou *à plus de 100 000.* ~ ~ seiko-5,presage
+Même *James Bond* en a porté. Plusieurs, dans les années 70 et 80. ~ Même Djèmsse Bonde en a porté. Plusieurs, dans les années 70 et 80. ~ n-tokyo0,seiko-skx
+Et dans *Apocalypse Now,* le héros remonte le fleuve avec une Seiko de plongée *au poignet.* ~ Et dans Apocalypse Naou, le héros remonte le fleuve avec une Séïko de plongée au poignet. ~ l-nageuse,seiko-skx
+Beaucoup de collectionneurs ont commencé *exactement là.* ~ ~ seiko-monster ~ pause=.6
+Voilà. Dix dates. Et au milieu, 1500 montres *qu’il n’était pas obligé de rendre.* ~ ~ @frise:fin ~ pause=1 m=2
+Maintenant, à toi. *C’est quoi, ta montre ?* ~ ~ seiko-5|seiko-skx|seiko-monster ~ m=1
+Mets-la sur *10-10.* C’est gratuit, et ça prend une minute. ~ ~ @tel:montre
+*10-10.watch.* Et dis-moi en commentaire : *C’est quoi, ta première Seiko ?* ~ Dix-dix point ouatche. Et dis-moi en commentaire : C'est quoi, ta première Séïko ? ~ @fin ~ pause=.4 m=2

@@ -1,0 +1,88 @@
+# Breguet. Même format que rolex.txt.
+## breguet | Breguet, l’histoire complète | lent
+Cette montre a été commandée pour *Marie-Antoinette.* ~ ~ @d3:antoinette ~ m=0
+Elle ne l’a *jamais vue.* ~ ~ =l-marie ~ pause=.6
+Il a fallu *44 ans* pour la finir. Et deux siècles plus tard, on l’a *volée.* ~ ~ @nombre:ans,c-breguet160 ~ m=1
+Tu vas voir une Révolution, une fuite, *une signature invisible,* et un cambrioleur avec *un cric et une échelle.* ~ ~ l-guillo2,l-jerusalem2
+Voilà *Breguet,* en dix dates. ~ Voilà Bréguet, en dix dates. ~ @frise:intro ~ m=2 pause=1.6
+Et si tu aimes les montres, retiens ce nom : *10-10.* On en reparle dans deux minutes. ~ ~ @logo ~ pause=.5
+On commence à Neuchâtel, en *1747.* ~ ~ @chap:0 ~ pause=1.5 m=1
+*Abraham-Louis Breguet* a 11 ans quand son père meurt. Sa mère se remarie. *Avec un horloger.* ~ Abraham Louis Bréguet a 11 ans quand son père meurt. Sa mère se remarie. Avec un horloger. ~ l-neuch
+Au début, l’atelier *l’ennuie.* Et puis, il se prend au jeu. ~ ~ l-horloger
+À 15 ans, on l’envoie *à Versailles,* en apprentissage. ~ ~ @carte:versailles
+Et le soir, il prend *des cours de maths.* Son professeur est abbé. Et il a *des amis à la cour.* ~ ~ l-versailles ~ pause=.7
+*1775.* Il s’installe à Paris, *quai de l’Horloge.* ~ ~ @chap:1 ~ pause=1.4 m=1
+C’est sur l’île de la Cité. À deux pas *de Notre-Dame.* La maison y restera *très longtemps.* ~ ~ l-louvre2,l-louvre
+Il fait des montres qui *se remontent toutes seules,* quand on marche. Et ça, à l’époque, c’est *de la magie.* ~ ~ @rotor2
+À l’époque, une montre sonne avec *une petite cloche.* Lui, il enroule un simple fil d’acier *autour du mécanisme.* ~ ~ l-pose
+C’est plus fin, et *c’est plus beau.* Aujourd’hui, toutes les montres à sonnerie font *encore comme ça.* ~ ~ l-loupe ~ m=2
+Il fait des cadrans très propres, avec des aiguilles fines, *et un petit rond évidé au bout.* ~ ~ @d3:souscription
+On les appelle encore *des aiguilles Breguet.* Regarde bien : il y en a *partout.* ~ On les appelle encore des aiguilles Bréguet. Regarde bien : il y en a partout. ~ @d3:souscription ~ m=2 pause=.6
+Marie-Antoinette en a une. *Elle adore.* Elle en parle *à toute la cour.* ~ ~ l-marie,l-trianon ~ pause=.6
+*1783.* Et un jour, on frappe *à la porte de l’atelier.* ~ ~ @chap:2 ~ pause=1.4 m=1
+C’est un officier de la garde de la reine. *On ne sait pas son nom.* ~ ~ l-trianon4
+Il passe la commande *la plus folle de l’histoire.* ~ ~ @lettre:commande
+Une montre avec *toutes les complications connues.* Le plus possible *en or.* ~ ~ @lettre:commande ~ m=2
+Pas de limite de prix. *Et pas de date de livraison.* ~ ~ @lettre:commande
+Elle porte le numéro *160.* ~ ~ @d3:rouages ~ pause=.8
+D’ailleurs, petite parenthèse. Une montre, ça se raconte. Et *ça se montre.* ~  ~ @tel:pub1 ~ m=1
+C’est pour ça qu’on a fait *10-10.* Un réseau social juste pour les montres. Tu prends la tienne en photo, au poignet, *et tu la montres.* ~ ~ @tel:camera
+Une Breguet, une Casio, une montre de brocante, *tout le monde est là.* C’est gratuit, et c’est sur *10-10.watch.* ~ Une Bréguet, une Casio, une montre de brocante, tout le monde est là. C'est gratuit, et c'est sur dix-dix point ouatche. ~ @tel:marques ~ pause=.7
+Allez, on reprend. *1793.* C’est *la Terreur.* ~ ~ @chap:3 ~ pause=1.5 m=0
+Le roi est mort. La reine est *en prison.* Et les clients de Breguet *perdent la tête.* Vraiment. ~ Le roi est mort. La reine est en prison. Et les clients de Bréguet perdent la tête. Vraiment. ~ l-guillo,l-marie2
+Lui, il a travaillé *pour tous ces gens-là.* Il est en danger. ~ ~ =c-breguet
+Mais il a un ami inattendu. *Marat.* L’un des révolutionnaires *les plus durs.* ~ Mais il a un ami inattendu. Mara. L'un des révolutionnaires les plus durs. ~ =c-marat
+On raconte que, des années plus tôt, Breguet lui a sauvé la vie. En le faisant sortir d’une maison, *déguisé en vieille femme.* ~ On raconte que, des années plus tôt, Bréguet lui a sauvé la vie. En le faisant sortir d'une maison, déguisé en vieille femme. ~ =c-marat ~ m=1
+Marat *lui rend la pareille.* Il lui obtient *un laissez-passer.* ~ Mara lui rend la pareille. Il lui obtient un laissez-passer. ~ @lettre:passe
+Breguet prend sa famille, et il file *en Suisse.* ~ Bréguet prend sa famille, et il file en Suisse. ~ @carte:fuite
+En octobre, Marie-Antoinette est *guillotinée.* Sa montre n’est pas finie. ~ ~ l-guillo2 ~ m=0 pause=1
+*1795.* Il revient. Et *tout est à refaire.* ~ ~ @chap:4 ~ pause=1.4 m=1
+L’atelier est saccagé. Les clients sont *morts, ou ruinés.* ~ ~ l-louvre
+Alors il invente *une montre plus simple.* Une seule aiguille. ~ ~ @d3:souscription-r
+Et une façon de la vendre. Tu paies *un quart* à la commande. Le reste *à la livraison.* ~ ~ @etapes:souscription ~ m=2
+Le financement participatif. *En 1796.* ~ ~ @etapes:souscription ~ pause=.6
+Il en vend *environ 700.* L’atelier est *sauvé.* ~ ~ @grille:sept100
+Il fait aussi une montre qu’on lit *avec les doigts.* Au fond de la poche, *sans la sortir.* Regarder l’heure devant quelqu’un, c’était *très impoli.* ~ ~ gousset ~ m=1
+Et comme ses montres se vendent bien, *on les copie.* Partout. ~ ~ gousset ~ m=1
+Alors il cache *une signature* sur le cadran. Tellement fine qu’on ne la voit *qu’en lumière rasante.* ~ ~ @secrete
+Deux siècles plus tard, la maison le fait *toujours.* ~ ~ @secrete ~ pause=.7
+*1801.* Son idée *la plus célèbre.* ~ ~ @chap:5 ~ pause=1.4 m=1
+Une montre de poche reste debout, *toute la journée.* La gravité tire toujours *du même côté.* Et ça la dérègle. ~ ~ @gravite
+Lui, il prend le cœur de la montre. Et il le met *dans une cage.* ~ ~ @d3:tourbillon ~ m=2
+Une cage *qui tourne sur elle-même.* ~ ~ @d3:tourbillon
+Comme elle passe par toutes les positions, *les erreurs s’annulent.* ~ ~ @gravite
+Il dépose le brevet le 26 juin 1801. *Le tourbillon.* ~ ~ @lettre:brevet
+Et aujourd’hui encore, c’est *le rêve* de beaucoup de collectionneurs. ~ ~ @d3:tourbillon-r ~ pause=.8
+Et là, j’ai une question pour toi. La plus belle montre *que tu aies vue en vrai ?* ~ ~ patek ~ m=1
+Sur *10-10,* tu fais ta collection, modèle par modèle. Et tu regardes *celles des autres.* ~ ~ @tel:collection
+Et les cent premiers ont un numéro de fondateur, *à vie.* Va voir s’il en reste. ~ ~ @numero ~ pause=.8 m=2
+*1810.* Ses clients, maintenant, c’est *l’Empire.* ~ ~ @chap:6 ~ pause=1.4 m=1
+Napoléon part en Égypte avec *trois Breguet* dans ses bagages. ~ Napoléon part en Égypte avec trois Bréguet dans ses bagages. ~ l-napoleon
+Balzac, Dumas, Pouchkine : dans leurs romans, quand un personnage est chic, *il porte une Breguet.* ~ Balzac, Dumas, Pouchkine : dans leurs romans, quand un personnage est chic, il porte une Bréguet. ~ l-paris1
+Et sa sœur, *Caroline Murat,* reine de Naples, demande un truc bizarre. ~ ~ l-naples2
+Une montre *à porter au poignet.* ~ ~ l-naples ~ m=2
+Elle est livrée en 1812. Allongée, ultra-fine, sur un bracelet *en cheveux et en fil d’or.* ~ ~ @d3:naples
+C’est la première montre-bracelet *dont on ait la trace.* Et elle a *disparu.* ~ ~ @d3:naples ~ pause=.8 m=1
+*1827.* Et la montre de *la reine ?* ~ ~ @chap:7 ~ pause=1.4 m=1
+Breguet est mort *depuis quatre ans.* C’est son fils et ses horlogers qui la terminent. ~ Bréguet est mort depuis quatre ans. C'est son fils et ses horlogers qui la terminent. ~ =c-breguet
+*Quarante-quatre ans* après la commande. ~ ~ @nombre:ans
+*823 pièces.* L’heure qui sonne, le calendrier perpétuel, un thermomètre. Et un cadran *transparent,* pour tout voir. ~ ~ @d3:antoinette ~ m=2 pause=.7
+*1983.* Un musée, *à Jérusalem.* ~ ~ @chap:8 ~ pause=1.4 m=0
+Un collectionneur a légué *toutes ses Breguet.* La reine est là, derrière une vitrine. ~ Un collectionneur a légué toutes ses Bréguet. La reine est là, derrière une vitrine. ~ l-jerusalem,c-breguetw
+Une nuit d’avril, un homme écarte les barreaux d’une *petite fenêtre.* L’alarme est *en panne.* ~ Une nuit d'avril, un homme écarte les barreaux d'une petite fenêtre. L'alarme est en panne. ~ @etapes:vol ~ m=1
+Au matin, il manque *106 pièces.* Et le numéro 160. ~ ~ @grille:vol ~ m=0
+La police cherche. *Vingt-trois ans.* Rien. ~ ~ l-jerusalem2 ~ pause=.6
+Et puis une femme appelle. Son mari vient de mourir. Et avant, il lui a *tout avoué.* ~ ~ gousset
+C’était *Naaman Diller,* un cambrioleur très connu. Il n’avait *jamais réussi à les vendre.* ~ C'était Naamane Dilère, un cambrioleur très connu. Il n'avait jamais réussi à les vendre. ~ @grille:vol ~ m=1
+La reine était dans un carton. *Emballée dans du papier journal.* ~ ~ @d3:antoinette-r ~ m=2 pause=.8
+*Aujourd’hui,* la vraie est *retournée au musée.* ~ ~ @chap:9 ~ pause=1.4 m=1
+Mais le plus beau, c’est ça. En 2005, elle est *encore perdue.* Alors Breguet décide *de la refaire.* ~ Mais le plus beau, c'est ça. En 2005, elle est encore perdue. Alors Bréguet décide de la refaire. ~ @d3:rouages
+Celui qui décide, c’est *Nicolas Hayek.* Le patron de Swatch et d’Omega. Il a racheté la maison *quelques années plus tôt.* ~ Celui qui décide, c'est Nicolas Hayèk. Le patron de Souatche et d'Oméga. Il a racheté la maison quelques années plus tôt. ~ l-geneve
+Sans l’original. Juste avec *de vieux documents.* ~ ~ l-loupe
+Au même moment, à Versailles, *le chêne préféré* de Marie-Antoinette est abattu. ~ ~ l-trianon3,l-trianon4
+Le château leur offre *le bois.* Ils en font *la boîte.* ~ ~ l-trianon ~ m=2
+Et la montre porte un numéro : *1160.* ~ ~ @d3:rouages-r ~ pause=.9
+Voilà. Dix dates. Et une montre *qui a survécu à tout le monde.* ~ ~ @frise:fin ~ pause=1 m=2
+Maintenant, à toi. *C’est quoi, ta montre ?* ~ ~ gousset|patek|seiko-5 ~ m=1
+Mets-la sur *10-10.* C’est gratuit, et ça prend une minute. ~ ~ @tel:montre
+*10-10.watch.* Et dis-moi en commentaire : *Le tourbillon, génie ou gadget ?* ~ Dix-dix point ouatche. Et dis-moi en commentaire : Le tourbillon, génie, ou gadget ? ~ @fin ~ pause=.4 m=2

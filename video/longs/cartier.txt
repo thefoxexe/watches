@@ -1,0 +1,89 @@
+# Cartier. Même format que rolex.txt.
+## cartier | Cartier, l’histoire complète | lent
+Un immeuble sur la Cinquième Avenue, à New York, payé *avec un collier.* ~ ~ l-nystreet,@perles ~ m=0
+Une montre dessinée en regardant *un char d’assaut.* ~ ~ l-tank,@d3:tank
+Et une broche qui a failli envoyer sa créatrice *en prison.* ~ ~ @oiseau ~ pause=.6
+Tout ça, c’est *la même maison.* ~ ~ l-paix ~ m=1
+Voilà *Cartier,* en dix dates. ~ ~ @frise:intro ~ m=2 pause=1.6
+Et si tu aimes les montres, retiens ce nom : *10-10.* On en reparle dans deux minutes. ~ ~ @logo ~ pause=.5
+On commence à Paris, en *1847.* ~ ~ @chap:0 ~ pause=1.5 m=1
+*Louis-François Cartier* a 28 ans. Il travaille chez un bijoutier, et il reprend *l’atelier de son patron.* ~ ~ =c-lfcartier
+Un petit atelier, rue Montorgueil. Pas de vitrine de luxe, *pas de tapis rouge.* ~ ~ l-paris1
+Mais il a du goût, et il sait vendre. L’impératrice Eugénie devient *sa cliente.* Et derrière elle, *toute la cour.* ~ ~ l-louvre,l-versailles
+Son fils prend la suite. Et en 1899, il s’installe *rue de la Paix.* L’adresse la plus chic de Paris. ~ ~ l-paix
+Et surtout, il a *trois fils.* Louis, Pierre, *et Jacques.* ~ ~ @etapes:freres
+Louis garde Paris. Pierre part à New York. Jacques prend *Londres.* ~ ~ @carte:freres ~ m=2 pause=.7
+*1902.* Et justement, à Londres, on prépare *un couronnement.* ~ ~ @chap:1 ~ pause=1.4 m=1
+La reine Victoria est morte. Son fils, *Édouard 7,* va monter sur le trône. ~ La reine Victoria est morte. Son fils, Édouard sept, va monter sur le trône. ~ l-edward7
+Toutes les grandes familles veulent *être les plus belles* ce jour-là. ~ ~ l-edward72,l-tower
+Cartier reçoit une commande de *27 diadèmes.* D’un coup. ~ ~ @grille:diademes ~ m=2
+Deux ans plus tard, la maison devient *fournisseur officiel* du roi. ~ ~ l-london
+Et on prête à Édouard une phrase que Cartier *n’a jamais oubliée.* ~ ~ =l-edward7 ~ m=0
+Joaillier des rois, *roi des joailliers.* ~ ~ @mot:rois ~ pause=.9 m=2
+*1904.* Changement de décor. On monte *dans un avion.* ~ ~ @chap:2 ~ pause=1.4 m=1
+Enfin, presque. *Alberto Santos-Dumont* est brésilien, il est riche, et il survole Paris *en dirigeable.* ~ Enfin, presque. Alberto Santosse Dumont est brésilien, il est riche, et il survole Paris en dirigeable. ~ l-santosp,l-santos
+Il se gare devant les restaurants. *Pour de vrai.* ~ ~ l-paris3
+Un soir, il raconte son problème à son ami *Louis Cartier.* En vol, il a les deux mains prises. Sa montre est *dans sa poche.* ~ ~ gousset,l-14bis
+Alors Louis lui dessine une montre *à porter au poignet.* Carrée. Avec les vis *bien visibles.* ~ ~ @d3:santos ~ m=2
+Deux ans plus tard, en 1906, il fait décoller *son avion* devant la foule, à Paris. ~ ~ l-14bis,l-santos
+C’est l’une des toutes premières montres-bracelets *faites pour un homme.* ~ ~ @d3:santos
+Et pour les mécanismes, Cartier signe avec un horloger, *Edmond Jaeger.* Oui. *Celui de Jaeger-LeCoultre.* ~ Et pour les mécanismes, Cartier signe avec un horloger, Edmond Jaigueur. Oui. Celui de Jaigueur-Lecoultre. ~ l-horloger
+Et elle porte son nom. *La Santos.* ~ Et elle porte son nom. La Santosse. ~ =l-santosp ~ pause=.7
+D’ailleurs, petite parenthèse. Une belle montre que personne ne voit, *c’est dommage.* ~  ~ @tel:pub1 ~ m=1
+C’est pour ça qu’on a fait *10-10.* Un réseau social juste pour les montres. Tu prends la tienne en photo, au poignet, *et tu la montres.* ~ ~ @tel:camera
+Une Cartier, une Casio, la montre de ta grand-mère, *tout le monde est là.* C’est gratuit, et c’est sur *10-10.watch.* ~ Une Cartier, une Casio, la montre de ta grand-mère, tout le monde est là. C'est gratuit, et c'est sur dix-dix point ouatche. ~ @tel:marques ~ pause=.7
+Allez, on reprend. *1917,* à New York. ~ ~ @chap:3 ~ pause=1.5 m=1
+Pierre Cartier cherche une adresse. Et il a repéré *un hôtel particulier,* sur la Cinquième Avenue. ~ ~ l-fifth2,l-fifth
+Le propriétaire, un banquier, *Morton Plant,* veut justement déménager. ~ Le propriétaire, un banquier, Morton Plante, veut justement déménager. ~ l-nystreet2
+Et sa femme, Maisie, est *tombée amoureuse.* D’un collier, dans la vitrine de Cartier. ~ Et sa femme, Mézi, est tombée amoureuse. D'un collier, dans la vitrine de Cartier. ~ @perles
+Deux rangs de perles fines. Prix : *un million de dollars.* ~ ~ @perles ~ m=2
+Alors, *ils échangent.* Le collier, plus 100 dollars. Contre *l’immeuble.* ~ ~ @duel:echange
+Quarante ans plus tard, on sait cultiver les perles. Elles ne sont *plus rares du tout.* ~ ~ l-micro ~ m=0
+Le collier est revendu, aux enchères, *autour de 150 000 dollars.* ~ ~ @perles
+L’immeuble, lui, Cartier *y est toujours.* ~ ~ n-ny2 ~ pause=.8 m=2
+Et la même année, en France, *c’est la guerre.* ~ ~ l-ww1 ~ m=0
+Une machine toute neuve avance dans la boue. *Le char d’assaut.* ~ ~ l-tank
+Louis Cartier l’imagine *vu du dessus.* ~ ~ @char ~ m=1
+Au milieu, la cabine. Et de chaque côté, *une chenille.* ~ ~ @char
+Tu remplaces la cabine par *un cadran.* Et tu as *la Tank.* ~ Tu remplaces la cabine par un cadran. Et tu as la Tanke. ~ @char ~ m=2 pause=.7
+*1919.* Elle arrive en boutique. Les premières pièces ? *Six.* ~ ~ @chap:4 ~ pause=1.4 m=1
+Six montres. Et derrière, *un siècle de succès.* ~ ~ @d3:tank ~ m=2
+Un des tout premiers exemplaires part au poignet d’un général américain. *John Pershing.* ~ Un des tout premiers exemplaires part au poignet d'un général américain. Djonne Peurchigne. ~ =c-pershing
+Clark Gable. Andy Warhol. *Lady Di.* ~ Clarque Guébeule. Andi Ouarole. Lédi Daille. ~ c-tank
+Warhol disait qu’il ne la remontait *même pas.* Il ne la portait pas pour l’heure. Il la portait parce que c’était *la montre à porter.* ~ Ouarole disait qu'il ne la remontait même pas. Il ne la portait pas pour l'heure. Il la portait parce que c'était la montre à porter. ~ @d3:tank-r
+Celle de *Jackie Kennedy* est vendue en 2017. Presque *380 000 dollars.* Pour une Tank en or, toute simple. ~ Celle de Djaki Kennedy est vendue en 2017. Presque 380 000 dollars. Pour une Tanke en or, toute simple. ~ l-jackie ~ pause=.7
+Au même moment, Cartier sort des pendules où les aiguilles *flottent dans le vide.* Aucun mécanisme visible. ~ ~ @mystere ~ m=1
+Le secret : elles sont collées sur *des disques de verre.* Ce sont les disques *qui tournent.* ~ ~ @mystere ~ pause=.7
+*1942.* Paris est *occupé.* ~ ~ @chap:5 ~ pause=1.4 m=0
+Chez Cartier, la direction artistique est entre les mains d’une femme. *Jeanne Toussaint.* On l’appelle *la Panthère.* ~ ~ l-paix
+Elle met en vitrine *une petite broche.* Un oiseau. *Dans une cage.* ~ ~ @oiseau
+Tout le monde *comprend.* Les Allemands aussi. ~ ~ @oiseau
+On raconte qu’elle est convoquée, *et interrogée.* Elle répond que c’est juste *un bijou.* ~ ~ @oiseau ~ pause=.6
+Et en 1944, Paris est libéré. Elle refait la broche. Cette fois, la porte est ouverte. *Et l’oiseau chante.* ~ ~ @oiseau,l-liber ~ m=2 pause=.8
+Et là, j’ai une question pour toi. Ta montre, *elle vient de qui ?* ~ ~ c-tank ~ m=1
+Sur *10-10,* tu fais ta collection, modèle par modèle. Et tu racontes *l’histoire de chacune.* ~ ~ @tel:collection
+Et les cent premiers ont un numéro de fondateur, *à vie.* Va voir s’il en reste. ~ ~ @numero ~ pause=.8 m=2
+*1964.* Pierre Cartier meurt. Et la famille *commence à vendre.* ~ ~ @chap:6 ~ pause=1.4 m=0
+New York part d’un côté. Paris de l’autre. Londres reste *un peu plus longtemps.* ~ ~ @carte:vente
+Trois boutiques. Trois propriétaires. *Un seul nom.* ~ ~ n-ny5,n-paris0,n-london0 ~ pause=.6
+Pour la première fois depuis 1847, il n’y a *plus de patron Cartier* pour tout tenir ensemble. ~ ~ =c-lcartier
+*1967.* Et c’est Londres qui fait *le truc le plus fou.* ~ ~ @chap:7 ~ pause=1.4 m=1
+La ville est en pleine fête. Et *Jean-Jacques Cartier* veut une montre *qui ne ressemble à rien.* ~ ~ l-london2
+Avec son dessinateur, Rupert Emmerson, il prend un boîtier ovale. *Et il le tord.* ~ Avec son dessinateur, Rupeurte Émeursonne, il prend un boîtier ovale. Et il le tord. ~ @d3:crash ~ m=2
+C’est *la Crash.* ~ C'est la Crache. ~ @d3:crash ~ pause=.6
+On t’a sûrement raconté qu’elle vient d’une montre *fondue dans un accident de voiture.* C’est une légende. *Une très bonne légende.* ~ ~ @d3:crash-r ~ m=1
+À l’époque, ils en font une poignée. En 2022, l’une d’elles se vend *1,65 million de dollars.* ~ À l'époque, ils en font une poignée. En 2022, l'une d'elles se vend plus d'un million et demi de dollars. ~ @encheres:crash ~ m=2 pause=.8
+*1973.* Il faut *sauver le nom.* ~ ~ @chap:8 ~ pause=1.4 m=1
+Un groupe d’investisseurs a racheté Paris. Et ils se disent : tout le monde connaît Cartier. *Presque personne ne peut se l’offrir.* ~ ~ l-boutique
+Alors ils lancent *les Must.* Des briquets, des stylos, *des sacs.* ~ Alors ils lancent les Meuste. Des briquets, des stylos, des sacs. ~ @etapes:must
+Et en 1977, une Tank en argent, *plaquée d’or.* Avec un cadran *bordeaux,* sans un seul chiffre. ~ Et en 1977, une Tanke en argent, plaquée d'or. Avec un cadran bordeaux, sans un seul chiffre. ~ @d3:must ~ m=2
+Les puristes *détestent.* Les clients *font la queue.* ~ ~ @d3:must
+Et avec cet argent, en 1979, les trois Cartier sont *enfin réunis.* ~ ~ @carte:reunis ~ pause=.8
+*Aujourd’hui,* on regarde les chiffres. Et là, *surprise.* ~ ~ @chap:9 ~ pause=1.4 m=1
+On croit que Cartier, c’est *des bijoux.* Mais en montres, c’est *le numéro deux mondial.* ~ ~ @barres:ventes
+Derrière Rolex. *Devant tous les autres.* ~ ~ @barres:ventes ~ m=2
+Avec des dessins qui ont *plus de cent ans.* ~ ~ @d3:santos-r ~ pause=.7
+Voilà. Dix dates. Un petit atelier, *trois frères,* et un char d’assaut. ~ ~ @frise:fin ~ pause=1 m=2
+Maintenant, à toi. *C’est quoi, ta montre ?* ~ ~ c-tank|cartier|seiko-5 ~ m=1
+Mets-la sur *10-10.* C’est gratuit, et ça prend une minute. ~ ~ @tel:montre
+*10-10.watch.* Et dis-moi en commentaire : *Santos ou Tank ?* ~ Dix-dix point ouatche. Et dis-moi en commentaire : Santosse, ou Tanke ? ~ @fin ~ pause=.4 m=2

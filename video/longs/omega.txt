@@ -1,0 +1,87 @@
+# Omega. Même format que rolex.txt.
+## omega | Omega, l’histoire complète | lent
+Voici la montre qui est allée *sur la Lune.* ~ ~ n-moonman0 ~ m=0
+Et tu sais où elle est, aujourd’hui ? *Nulle part.* Elle a disparu. ~ ~ @d3:lune-r ~ pause=.7
+Dans cette histoire, il y a un marchand de 23 ans, *la NASA,* James Bond, et quatorze secondes *pour rentrer vivant.* ~ Dans cette histoire, il y a un marchand de 23 ans, la Nasa, Djèmsse Bonde, et quatorze secondes pour rentrer vivant. ~ l-jura2,n-sat1,n-crew130 ~ m=1
+Voilà *Omega,* en dix dates. ~ Voilà Oméga, en dix dates. ~ @frise:intro ~ m=2 pause=1.6
+Et si tu aimes les montres, retiens ce nom : *10-10.* Je t’en parle dans deux minutes. ~ ~ @logo ~ pause=.5
+On commence en *1848,* dans le Jura suisse. ~ ~ @chap:0 ~ pause=1.5 m=1
+*Louis Brandt* a 23 ans. Il ouvre un petit comptoir à La Chaux-de-Fonds. ~ Louis Brante a 23 ans. Il ouvre un petit comptoir à La Chaux de Fonds. ~ @carte:chaux
+Il ne fabrique pas de montres. Il achète des pièces *aux paysans du coin,* qui font de l’horlogerie l’hiver, et il les assemble. ~ ~ l-alpage,l-horloger
+Et au printemps, il prend sa valise. Il vend ses montres *lui-même,* de l’Italie jusqu’en Angleterre. ~ ~ l-train,gousset
+Quand il meurt, ses deux fils voient *beaucoup plus grand.* En 1880, ils partent à *Bienne,* et ils montent une vraie usine. ~ ~ @carte:bienne ~ pause=.6
+*1894.* Et là, ils ont une idée *toute simple.* ~ ~ @chap:1 ~ pause=1.4 m=1
+À l’époque, dans une montre, chaque pièce est retouchée *à la main.* Si elle casse, il faut en refaire une, *juste pour toi.* ~ ~ l-pose,l-loupe
+Eux, ils sortent un mouvement où toutes les pièces sont *identiques.* ~ ~ @interch
+Une pièce casse ? Tu l’enlèves, tu mets *la même,* et ça repart. N’importe où *dans le monde.* ~ ~ @interch ~ m=2
+Il faut un nom. Ils prennent la dernière lettre de l’alphabet grec. *Oméga.* ~ ~ @mot:omega ~ pause=.8
+Comme pour dire : après ça, il n’y a *plus rien à inventer.* ~ ~ @mot:omega
+Le truc qui remonte ta montre et règle l’heure *avec le même bouton ?* Il est déjà *dessus.* ~ ~ c-omegap
+Et le mouvement marche tellement bien qu’en 1903, toute l’entreprise prend *son nom.* ~ ~ c-omegap,omega-mouvement ~ m=1
+Mais la même année, les deux frères *meurent.* ~ ~ l-jura ~ m=0 pause=.6
+L’une des plus grosses maisons de Suisse se retrouve entre les mains de quatre jeunes. Le plus vieux *n’a pas 24 ans.* ~ ~ l-atelier ~ pause=.7
+*1932.* Direction Los Angeles, pour *les Jeux olympiques.* ~ ~ @chap:2 ~ pause=1.4 m=1
+Pour la première fois, on confie toutes les épreuves *à une seule marque.* ~ ~ l-olymp32
+Omega envoie *un horloger.* Un seul. Avec 30 chronomètres *dans ses bagages.* ~ Oméga envoie un horloger. Un seul. Avec 30 chronomètres dans ses bagages. ~ @grille:trente
+Ils mesurent *le dixième de seconde.* Et pour l’époque, c’est énorme. ~ ~ @compte:dixieme ~ m=2
+Avant, à l’arrivée d’un sprint, on se fiait surtout *à l’œil.* Maintenant, on a *un chiffre.* ~ ~ @compte:dixieme
+Et aux Jeux d’aujourd’hui, c’est *encore eux.* ~ ~ l-olymp322 ~ pause=.6
+D’ailleurs, petite parenthèse. Si tu regardes encore cette vidéo, c’est que t’es *comme nous.* ~ ~ @tel:pub1 ~ m=1
+Nous, on a fait *10-10.* C’est un réseau social juste pour les montres. Tu prends la tienne en photo, au poignet, et tu la montres. ~ ~ @tel:camera
+Une Omega, une Casio, la montre de ton grand-père, *tout le monde est là.* C’est gratuit, et c’est sur *10-10.watch.* ~ Une Oméga, une Casio, la montre de ton grand-père, tout le monde est là. C'est gratuit, et c'est sur dix-dix point ouatche. ~ @tel:marques ~ pause=.7
+Allez, on reprend. *1957.* ~ ~ @chap:3 ~ pause=1.5 m=1
+Omega sort un chronographe pour *les pilotes de course.* La *Speedmaster.* ~ Oméga sort un chronographe pour les pilotes de course. La Spid-masteur. ~ l-race,@d3:fleche
+Sa particularité, c’est l’échelle *autour du cadran.* ~ ~ @tachy
+Tu lances le chrono en passant une borne. Tu l’arrêtes *un kilomètre plus loin.* Et l’aiguille te donne *ta vitesse.* ~ ~ @tachy ~ m=2
+Personne, à ce moment-là, ne pense *à l’espace.* ~ ~ speedmaster ~ pause=.5
+La même année, ils sortent aussi une montre pour *les plongeurs.* La *Seamaster 300.* Retiens-la, *elle revient plus tard.* ~ La même année, ils sortent aussi une montre pour les plongeurs. La Si-masteur trois cents. Retiens-la, elle revient plus tard. ~ l-nageuse,n-manche0
+En 1960, un ami offre une Omega *à John Kennedy.* Derrière, il a fait graver : *président des États-Unis.* ~ En 1960, un ami offre une Oméga à Djonne Kennedy. Derrière, il a fait graver : président des États-Unis. ~ @mot:jfk ~ m=2
+Le détail ? L’élection n’a *pas encore eu lieu.* Il la portera le jour *de son investiture.* ~ ~ @mot:jfk ~ pause=.7
+Sauf qu’en 1962, l’astronaute *Wally Schirra* part faire le tour de la Terre. Et il emporte *sa propre montre.* ~ Sauf qu'en 1962, l'astronaute Oualli Chira part faire le tour de la Terre. Et il emporte sa propre montre. ~ n-carp1,n-orbit2 ~ m=1
+C’est une *Speedmaster.* La première Omega dans l’espace, elle a été achetée *dans un magasin.* ~ C'est une Spid-masteur. La première Oméga dans l'espace, elle a été achetée dans un magasin. ~ n-orbit0,speedmaster-noire ~ pause=.6
+*1965.* La NASA cherche *une montre officielle.* ~ 1965. La Nasa cherche une montre officielle. ~ @chap:4 ~ pause=1.4 m=0
+Elle demande des chronographes à plusieurs marques. Et puis, *elle essaie de les détruire.* ~ ~ n-mc0 ~ m=1
+On les chauffe *à plus de 90 degrés.* On les refroidit *à moins 18.* ~ ~ @etapes:labo
+On les met *dans le vide.* On les secoue. On leur envoie *des chocs de 40 G.* ~ On les met dans le vide. On les secoue. On leur envoie des chocs de quarante G. ~ @etapes:labo
+Il y a *onze épreuves.* Sur une des concurrentes, le verre *se déforme* avec la chaleur. ~ ~ @etapes:labo ~ m=0
+À la fin, il n’en reste *qu’une.* ~ ~ @d3:chrono ~ pause=.9 m=2
+Et le plus drôle ? On raconte que chez Omega, *personne n’était au courant.* Ils l’auraient découvert *sur une photo.* ~ Et le plus drôle ? On raconte que chez Oméga, personne n'était au courant. Ils l'auraient découvert sur une photo. ~ n-gemini ~ pause=.6
+*1969.* Tu connais *la date.* ~ ~ @chap:5 ~ pause=1.5 m=0
+Neil Armstrong, Buzz Aldrin et Michael Collins partent pour la Lune. *380 000 kilomètres.* ~ Nil Armstrong, Beuze Aldrine et Maïkeul Collinnse partent pour la Lune. Trois cent quatre-vingt mille kilomètres. ~ n-a11,n-saturn ~ m=1
+Et ils ont chacun *la même montre.* ~ ~ @voyage
+Armstrong descend *le premier.* Mais il a laissé la sienne dans le module, parce qu’une horloge de bord *était en panne.* ~ ~ n-lem,n-lem2
+Alors, la première montre portée sur la Lune, c’est celle de *Buzz Aldrin.* ~ Alors, la première montre portée sur la Lune, c'est celle de Beuze Aldrine. ~ n-moonman0 ~ m=2 pause=.7
+Et cette montre-là, tu ne la verras *jamais.* Elle devait aller dans un musée. Elle s’est perdue *en route.* ~ ~ @d3:lune ~ m=0
+C’est peut-être la montre la plus importante du siècle. Et elle est peut-être *dans un tiroir.* ~ ~ @d3:lune ~ pause=1
+*1970.* Neuf mois plus tard, *Apollo 13.* ~ ~ @chap:6 ~ pause=1.4 m=0
+À 320 000 kilomètres de la Terre, un réservoir d’oxygène *explose.* ~ ~ n-crew130,n-sm4
+La Lune, c’est fini. Maintenant, il faut juste *rentrer.* ~ ~ n-mc2
+Pour garder du courant, l’équipage éteint *presque tout.* L’ordinateur. Le chauffage. Et *les horloges.* ~ ~ n-mc4,n-mc0
+Mais ils arrivent *de travers.* Un peu trop haut, et ils rebondissent. Un peu trop bas, *et ils brûlent.* ~ ~ @angle ~ m=1
+Il faut rallumer le moteur, à la main, *14 secondes.* Pas une de plus. ~ ~ @angle
+Qui donne le temps ? *Une Omega.* Au poignet de Jack Swigert. ~ Qui donne le temps ? Une Oméga. Au poignet de Djack Souaïgueurte. ~ @compte:quatorze ~ m=2
+Et ça passe. Ils rentrent *tous les trois.* ~ ~ n-splash3,n-a13rec6 ~ pause=.7
+Dans l’espace, il y avait des ordinateurs, des centaines d’ingénieurs *au sol.* Et à la fin, *une montre à ressort.* ~ ~ n-mc0,@d3:chrono-r ~ m=1
+La même année, les astronautes remettent à Omega *leur propre récompense.* Un petit *Snoopy en argent.* ~ La même année, les astronautes remettent à Oméga leur propre récompense. Un petit Snoupi en argent. ~ n-a13rec6 ~ m=1 pause=.6
+Et là, j’ai une question pour toi. Ta montre, *elle a vécu quoi ?* ~ ~ speedmaster ~ m=1
+Sur *10-10,* tu lui fais une vraie fiche, dans ta collection. Et tu racontes *son histoire.* ~ ~ @tel:collection
+Et les cent premiers ont un numéro de fondateur, *à vie.* Va voir s’il en reste. ~ ~ @numero ~ pause=.8 m=2
+*1983.* Et Omega, l’héroïne de la Lune, est *au bord du gouffre.* ~ 1983. Et Oméga, l'héroïne de la Lune, est au bord du gouffre. ~ @chap:7 ~ pause=1.4 m=0
+Les montres à quartz sont arrivées. En quinze ans, l’horlogerie suisse passe de 90 000 emplois *à 30 000.* ~ ~ @emplois
+Les banques prennent le contrôle. Elles appellent un consultant, *Nicolas Hayek.* ~ Les banques prennent le contrôle. Elles appellent un consultant, Nicolas Hayèk. ~ l-geneve ~ m=1
+Son plan : mettre les deux grands groupes suisses *ensemble.* Omega et Tissot d’un côté. Longines et les autres *de l’autre.* ~ Son plan : mettre les deux grands groupes suisses ensemble. Oméga et Tissot d'un côté. Longines et les autres de l'autre. ~ @duel:swatch
+Et lancer une montre en plastique, fine, drôle, *pas chère.* La *Swatch.* ~ Et lancer une montre en plastique, fine, drôle, pas chère. La Souatche. ~ @duel:swatch ~ m=2
+C’est elle qui a payé *pour sauver les autres.* ~ ~ @duel:swatch ~ pause=.7
+*1995.* Il manque encore une chose : *redevenir désirable.* ~ ~ @chap:8 ~ pause=1.4 m=1
+Sort un nouveau *James Bond,* GoldenEye. La costumière du film se dit : Bond, c’est un officier de marine. Il plonge. Il est *discret.* ~ Sort un nouveau Djèmsse Bonde, Goldenaïe. La costumière du film se dit : Bonde, c'est un officier de marine. Il plonge. Il est discret. ~ n-london0,n-manche0
+Elle lui met une *Seamaster* bleue. Avec un laser dedans, *évidemment.* ~ Elle lui met une Si-masteur bleue. Avec un laser dedans, évidemment. ~ @d3:bond ~ m=2
+Et trente ans plus tard, Bond porte *toujours une Omega.* ~ Et trente ans plus tard, Bonde porte toujours une Oméga. ~ planet-ocean-grise ~ pause=.6
+*Aujourd’hui.* Enfin, presque. Le 26 mars *2022.* ~ ~ @chap:9 ~ pause=1.4 m=1
+Omega et Swatch sortent la Speedmaster *en version à 250 francs.* La *MoonSwatch.* ~ Oméga et Souatche sortent la Spid-masteur en version à 250 francs. La Moune-Souatche. ~ @d3:swatch ~ m=2
+Il y a des files d’attente *dans le monde entier.* Des magasins ferment le jour même, parce qu’il y a *trop de monde.* ~ ~ n-paris0,moonswatch-jupiter,n-tokyo0
+En huit mois, ils en vendent *plus d’un million.* ~ ~ @nombre:million
+Et tu te dis : ça a tué la vraie. *Pas du tout.* Dans les boutiques Omega, les ventes de la Speedmaster *montent de 50 %.* ~ Et tu te dis : ça a tué la vraie. Pas du tout. Dans les boutiques Oméga, les ventes de la Spid-masteur montent de cinquante pour cent. ~ speedmaster-lune,speedmaster-noire ~ pause=.6
+Voilà. Dix dates. Un marchand avec *sa valise.* Et au bout, *la Lune.* ~ ~ @frise:fin ~ pause=1 m=2
+Maintenant, à toi. *C’est quoi, ta montre ?* ~ ~ seiko-5|speedmaster|g-shock-5600 ~ m=1
+Mets-la sur *10-10.* C’est gratuit, et ça prend une minute. ~ ~ @tel:montre
+*10-10.watch.* Et dis-moi en commentaire : *Speedmaster ou Daytona ?* ~ Dix-dix point ouatche. Et dis-moi en commentaire : Spid-masteur, ou Détona ? ~ @fin ~ pause=.4 m=2

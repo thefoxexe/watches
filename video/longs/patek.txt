@@ -1,0 +1,82 @@
+# Patek Philippe. Même format que rolex.txt.
+## patek | Patek Philippe, l’histoire complète | lent
+La montre la plus chère du monde a coûté *31 millions de francs.* ~ ~ @nombre:record ~ m=0
+Elle n’est pas en or. Elle n’a *aucun diamant.* Elle est en acier. ~ ~ @mot:acier ~ pause=.6
+Et la marque qui l’a faite a été créée par *un jeune soldat,* chassé de son pays. ~ ~ =c-patek ~ m=1
+Tu vas voir un duel de milliardaires, un croquis fait *en cinq minutes,* et une famille qui refuse de vendre *depuis 1932.* ~ ~ l-nystreet,patek,l-geneve
+Voilà *Patek Philippe,* en dix dates. ~ Voilà Patèque Philippe, en dix dates. ~ @frise:intro ~ m=2 pause=1.6
+Et si tu aimes les montres, retiens ce nom : *10-10.* On en reparle dans deux minutes. ~ ~ @logo ~ pause=.5
+On commence en *1812,* en Pologne. ~ ~ @chap:0 ~ pause=1.5 m=1
+*Antoni Patek* naît dans un pays qui n’existe *presque plus.* Ses voisins se le sont partagé, et une bonne partie est sous domination russe. ~ Antoni Patèque naît dans un pays qui n'existe presque plus. Ses voisins se le sont partagé, et une bonne partie est sous domination russe. ~ @carte:varsovie
+À l’adolescence, il entre *dans la cavalerie.* Et en 1830, la Pologne *se soulève.* ~ ~ l-warsaw,l-warsaw2
+Il se bat. On raconte qu’il est blessé, *et décoré.* Mais ils perdent. ~ ~ =c-patek ~ m=0 pause=.7
+Alors, comme des milliers d’officiers polonais, il part *en exil.* La France d’abord. Et puis *Genève.* ~ ~ @carte:exil
+Il n’a plus de pays. Il n’a pas de métier. Mais il a remarqué un truc : à Genève, on fait *les plus belles montres du monde.* ~ ~ l-leman,gousset ~ m=1 pause=.7
+*1839.* Il trouve un associé. ~ ~ @chap:1 ~ pause=1.4 m=1
+C’est un horloger, *François Czapek.* Lui aussi, il vient de l’exil polonais. ~ C'est un horloger, François Tchapèque. Lui aussi, il vient de l'exil polonais. ~ l-horloger
+Ensemble, ils font environ *200 montres par an.* Avec des héros polonais *peints dessus,* pour ceux qui ont le mal du pays. ~ ~ @nombre:deuxcents,gousset
+Mais Patek vise *autre chose.* Il veut la meilleure montre possible. Et il lui manque *quelqu’un.* ~ Mais Patèque vise autre chose. Il veut la meilleure montre possible. Et il lui manque quelqu'un. ~ =c-patek ~ pause=.6
+Le premier associé, lui, finit par *s’en aller.* ~ ~ l-geneve
+*1844.* Il va le trouver *à Paris.* ~ ~ @chap:2 ~ pause=1.4 m=1
+À cette époque, une montre se remonte avec *une petite clé.* Tu la perds, ta montre *s’arrête.* ~ ~ @d3:couronne-r
+Et à une exposition, il tombe sur un jeune Français, *Adrien Philippe.* Dans ses montres, *il n’y a pas de clé.* ~ ~ =c-philippe
+Tu tournes *la couronne.* Tu tires, tu règles l’heure. Tu pousses, *tu la remontes.* ~ ~ @d3:couronne ~ m=2
+Ça te paraît *évident.* C’est normal : ta montre fait encore *exactement ça.* ~ ~ @d3:couronne ~ pause=.5
+Presque personne ne s’arrête à son stand. *Patek, si.* Il l’engage. Et le nom, tu le connais : *Patek Philippe.* ~ Presque personne ne s'arrête à son stand. Patèque, si. Il l'engage. Et le nom, tu le connais : Patèque Philippe. ~ @duel:noms ~ pause=.8
+*1851.* À Londres, c’est *l’Exposition universelle.* ~ ~ @chap:3 ~ pause=1.4 m=1
+La *reine Victoria* s’arrête devant leur vitrine. Et elle repart avec *une montre bleue,* accrochée à une broche. ~ ~ l-crystal,l-victoria
+Pour un exilé et un petit horloger, c’est *la meilleure publicité du monde.* ~ ~ l-crystal2 ~ m=2 pause=.5
+Après elle, il y aura des rois, des papes, *des savants.* ~ ~ l-edward7,l-versailles
+*Einstein* aura la sienne. *Tchaïkovski* aussi. ~ Ainechetaïne aura la sienne. Tchaïkovski aussi. ~ gousset ~ pause=.6
+D’ailleurs, petite parenthèse. Une belle montre que personne ne voit, *c’est dommage.* ~ ~ @tel:pub1 ~ m=1
+C’est pour ça qu’on a fait *10-10.* Un réseau social juste pour les montres. Tu prends la tienne en photo, au poignet, *et tu la montres.* ~ ~ @tel:camera
+Pas besoin d’une Patek. *Une Casio, ça marche aussi.* C’est gratuit, et c’est sur *10-10.watch.* ~ Pas besoin d'une Patèque. Une Casio, ça marche aussi. C'est gratuit, et c'est sur dix-dix point ouatche. ~ @tel:marques ~ pause=.7
+Allez, on reprend. *1868.* ~ ~ @chap:4 ~ pause=1.5 m=1
+Une comtesse hongroise veut une montre. Mais *au poignet.* ~ ~ @mot:comtesse
+À l’époque, c’est un bijou. Un bracelet en or, avec *un minuscule cadran* caché sous un couvercle. ~ ~ @mot:comtesse
+On la considère comme *la première montre-bracelet suisse.* Des dizaines d’années *avant tout le monde.* ~ ~ coffret ~ m=2 pause=.7
+Et les hommes ? Ils trouvent ça *ridicule.* Ils gardent leur montre *dans la poche.* ~ ~ l-london2|gousset ~ m=1
+*1932.* La crise mondiale *a tout cassé.* ~ ~ @chap:5 ~ pause=1.4 m=0
+Les riches n’achètent plus. Patek *est au bord de la faillite.* ~ Les riches n'achètent plus. Patèque est au bord de la faillite. ~ l-nystreet2,l-breadline
+Et ceux qui la sauvent, ce sont *ses fournisseurs de cadrans.* Deux frères, *Charles et Jean Stern.* ~ Et ceux qui la sauvent, ce sont ses fournisseurs de cadrans. Deux frères, Charles et Jean Chterne. ~ l-cadran ~ m=1
+Ils rachètent l’entreprise. Et tout de suite, ils sortent une montre *très simple.* ~ ~ l-geneve
+Ronde. Fine. *Rien en trop.* On l’appelle *la Calatrava.* ~ ~ @d3:calatrava ~ m=2
+Quand tu fermes les yeux et que tu imagines une montre habillée, *c’est elle que tu vois.* ~ ~ @d3:calatrava ~ pause=.7
+Le nom vient d’un ordre de chevaliers espagnols, *du Moyen Âge.* C’est leur croix que tu vois, encore aujourd’hui, *sur la couronne.* ~ ~ @mot:croix ~ m=1
+*1933.* Et maintenant, *le duel.* ~ ~ @chap:6 ~ pause=1.4 m=1
+D’un côté, *James Packard,* le fabricant de voitures. De l’autre, *Henry Graves,* un banquier de New York. ~ D'un côté, Djèmsse Pacarde, le fabricant de voitures. De l'autre, Henri Grèvze, un banquier de New York. ~ @duel:graves
+Chacun veut la montre *la plus compliquée du monde.* La date, la lune, les étoiles, une sonnerie : chaque fonction en plus, c’est *une complication.* ~ ~ @etapes:complications
+La légende dit qu’ils se battaient à coups de commandes secrètes. Les historiens, eux, *en sont moins sûrs.* ~ ~ l-packard,l-packard2 ~ pause=.5
+Mais la montre de Graves, elle, est *bien réelle.* Commandée en 1925. *Livrée en 1933.* ~ Mais la montre de Grèvze, elle, est bien réelle. Commandée en 1925. Livrée en 1933. ~ @ciel ~ m=2
+24 complications. *920 pièces.* Et au dos, une carte du ciel : celui de New York, *au-dessus de chez lui.* ~ ~ @ciel
+En pleine crise, il l’a payée *60 000 francs.* ~ ~ @ciel
+En 2014, elle est revendue à Genève. *23 millions.* ~ ~ @encheres:graves ~ pause=.9
+Et là, j’ai une question pour toi. La montre que tu gardes, *tu la donneras à qui ?* ~ ~ patek ~ m=1
+Sur *10-10,* tu fais ta collection, modèle par modèle. Et tu racontes *d’où elles viennent.* ~ ~ @tel:collection
+Et les cent premiers ont un numéro de fondateur, *à vie.* Va voir s’il en reste. ~ ~ @numero ~ pause=.8 m=2
+*1976.* Le quartz japonais est en train de *tuer* les montres suisses. ~ ~ @chap:7 ~ pause=1.4 m=0
+Deux ans plus tôt, à Bâle, le dessinateur *Gérald Genta* mange au restaurant. À une autre table, il voit *les patrons de Patek.* ~ Deux ans plus tôt, à Bâle, le dessinateur Gérald Jenta mange au restaurant. À une autre table, il voit les patrons de Patèque. ~ @croquis ~ m=1
+Il demande un papier et un crayon. Il pense à *un hublot de bateau.* Avec ses charnières *sur les côtés.* ~ ~ @croquis
+Cinq minutes plus tard, *c’est fini.* Il a dessiné *la Nautilus.* ~ Cinq minutes plus tard, c'est fini. Il a dessiné la Nautilusse. ~ @croquis ~ m=2 pause=.7
+Elle est énorme pour l’époque. Elle est en acier. Et elle coûte *plus cher que des montres en or.* ~ ~ @d3:nautilus
+Le nom, c’est celui du sous-marin *du capitaine Nemo.* ~ Le nom, c'est celui du sous-marin du capitaine Némo. ~ n-ocean1
+À l’époque, la publicité *l’assume.* Une des montres les plus chères du monde *est en acier.* ~ ~ @mot:pub ~ m=2
+Au début, elle surprend. Quarante ans plus tard, il y a *des années d’attente* pour en avoir une. ~ ~ @d3:nautilus ~ pause=.6
+En 2021, Patek arrête le modèle le plus demandé. *Comme ça.* Et sort une dernière série, *bleu Tiffany.* ~ En 2021, Patèque arrête le modèle le plus demandé. Comme ça. Et sort une dernière série, bleu Tiffanie. ~ @d3:tiffany ~ m=1
+La première part aux enchères. *6,5 millions de dollars.* Et tout l’argent va *à la nature.* ~ La première part aux enchères. Six millions et demi de dollars. Et tout l'argent va à la nature. ~ @d3:tiffany ~ pause=.8
+*2019.* On revient *au record.* ~ ~ @chap:8 ~ pause=1.4 m=1
+Genève, le 9 novembre. Une vente de charité, pour la recherche contre *une maladie des muscles.* ~ ~ l-geneve
+Cinq ans plus tôt, pour leurs 175 ans, ils ont sorti la montre-bracelet la plus compliquée *de leur histoire.* Sept pièces. *Toutes en or.* ~ ~ @grille:sept
+Patek donne une pièce unique. Vingt complications, *deux cadrans,* et un boîtier *qui se retourne.* ~ Patèque donne une pièce unique. Vingt complications, deux cadrans, et un boîtier qui se retourne. ~ @etapes:gmc
+Et sur le cadran, il est écrit : *The Only One.* La seule. ~ Et sur le cadran, il est écrit : zi onli ouane. La seule. ~ @mot:only ~ pause=.6
+Les autres sont en or. Celle-là est *en acier.* Et c’est la seule *au monde.* ~ ~ @mot:only ~ m=1
+Les enchères montent. Dix. Vingt. *Trente et un millions.* ~ ~ @encheres:only ~ m=2 pause=.9
+C’est *la montre la plus chère jamais vendue aux enchères.* ~ ~ @encheres:only ~ pause=.9
+*Aujourd’hui,* Patek appartient toujours *à la famille Stern.* Quatre générations. ~ Aujourd'hui, Patèque appartient toujours à la famille Chterne. Quatre générations. ~ @chap:9 ~ pause=1.4 m=1
+Ils font environ *70 000 montres par an.* Rolex, elle, en fait *plus d’un million.* ~ ~ @barres:volume
+Et depuis 1996, leur publicité répète *la même phrase.* ~ ~ patek ~ m=0
+Vous ne possédez jamais vraiment une Patek. Vous en êtes juste *le gardien,* pour ceux qui viennent après. ~ Vous ne possédez jamais vraiment une Patèque. Vous en êtes juste le gardien, pour ceux qui viennent après. ~ @mot:gardien ~ pause=.9 m=1
+Voilà. Dix dates. Et au départ, un soldat *qui avait tout perdu.* ~ ~ @frise:fin ~ pause=1 m=2
+Maintenant, à toi. *C’est quoi, ta montre ?* ~ ~ seiko-5|patek|submariner-bleue ~ m=1
+Mets-la sur *10-10.* C’est gratuit, et ça prend une minute. ~ ~ @tel:montre
+*10-10.watch.* Et dis-moi en commentaire : *Nautilus ou Calatrava ?* ~ Dix-dix point ouatche. Et dis-moi en commentaire : Nautilusse, ou Calatrava ? ~ @fin ~ pause=.4 m=2

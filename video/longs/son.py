@@ -17,12 +17,12 @@ for i, c in enumerate(L):
 for p, q in zip(P, P[1:]): p['b'] = q['a']
 P[0]['a0'] = 0; end = round(t + 4.5, 3); P[-1]['b'] = end; D = end + 1.5; N = int(D * SR); v = np.zeros(N)
 for a, x in track: i = int(a * SR); v[i:i + len(x)] += x[:N - i]
-rng = np.random.default_rng(10); dry, wet, fx = np.zeros(N), np.zeros(N), np.zeros(N); beat = 60 / 80; hz = lambda n: 440 * 2 ** ((n - 69) / 12)
+rng = np.random.default_rng(10); dry, wet, fx = np.zeros(N), np.zeros(N), np.zeros(N); beat = 60 / dict(omega=84, patek=74, cartier=76, seiko=86, breguet=72).get(K, 80); hz = lambda n: 440 * 2 ** ((n - 69) / 12)
 def put(b, s, t, v): i = max(0, int(t * SR)); s = s[:max(0, N - i)]; b[i:i + len(s)] += s * v
 lv, m = [], 1
 for p in P: m = int(p.get('m', m)); lv.append((p['a'], m))
 level = lambda t: ([m for a, m in lv if a <= t + .01] or [0])[-1]
-chaps = [(p['a'], int(p['im'][0].split(':')[1])) for p in P if p['im'][0].startswith('@chap')]; TON = [0, 0, 3, 5, -2, 3, -4, 5, -2, 3]; ton = lambda t: ([TON[c] for a, c in chaps if a <= t + .01] or [0])[-1]
+chaps = [(p['a'], int(p['im'][0].split(':')[1])) for p in P if p['im'][0].startswith('@chap')]; J = dict(omega=0, patek=1, cartier=2, seiko=3, breguet=4).get(K, -1); TON = [[0, 0, 3, 5, -2, 3, -4, 5, -2, 3], [0, 5, 3, 0, -2, 3, 5, -4, 2, 5], [0, 3, 5, 0, 3, -4, -2, 3, 5, 0], [0, 2, 5, -4, 0, 5, 3, -2, 0, 3], [0, -2, 3, -4, 0, 5, 3, -2, -4, 3]][J] if J >= 0 else [0, 0, 3, 5, -2, 3, -4, 5, -2, 3]; ton = lambda t: ([TON[c] for a, c in chaps if a <= t + .01] or [0])[-1]
 CH = [(45, 57, 60, 64, 71), (41, 57, 60, 65, 72), (48, 55, 60, 64, 67), (43, 55, 59, 62, 69)]; CH2 = [(41, 53, 57, 60, 67), (43, 55, 59, 62, 69), (45, 57, 60, 64, 72), (40, 55, 59, 64, 71)]
 def piano(n, l=3.2): u = np.arange(int(l * SR)) / SR; f = hz(n); return sum(np.sin(2 * np.pi * f * h * (1 + .0004 * h * h) * u) * np.exp(-u * (1.1 + h * .9 + f / 900)) / h ** 1.35 for h in range(1, 8)) * np.minimum(1, u * 260)
 MEMO = {}
@@ -45,7 +45,7 @@ def whoosh(at, dur, v): m = int(dur * SR); u = np.linspace(0, 1, m); z = rng.nor
 def grave(at, v): m = int(2.4 * SR); u = np.arange(m) / SR; put(fx, np.sin(2 * np.pi * (34 * u + 5 * (1 - np.exp(-u * 12)))) * np.exp(-u * 2.2) + lp(rng.normal(size=m), 1500) * np.exp(-u * 6) * .25, at, v)
 def cloche(at, v): m = int(3 * SR); u = np.arange(m) / SR; put(fx, sum(np.sin(2 * np.pi * f * u) * np.exp(-u * (1.4 + f / 1400)) * g for f, g in ((880, 1), (1320, .5), (2217, .3), (3520, .15))) * np.minimum(1, u * 900), at, v)
 def clic(at, v): put(fx, np.concatenate([tick, tick * .6]), at, v)
-prev = None
+prev = None; fam = lambda p, n: any(k.startswith('@' + n) for k in p['im'])
 for p in P:
     for j, k_ in enumerate(p['im']):
         a = p['a'] + (p['b'] - p['a']) * j / len(p['im']); i_ = k_.split(':')[0] if k_[0] == '@' and not k_.startswith(('@chap', '@carte')) else k_
@@ -63,13 +63,25 @@ def at(w, n=0):
             if f(x['w']).startswith(w):
                 if n == 0: return p['a'] + x['a']
                 n -= 1
-g0 = at('classe'); grave(g0 + .2, .6)                                        # le tampon
+g0 = at('classe') if K == 'rolex' else None
+if g0: grave(g0 + .2, .6)                                        # le tampon
 for q in P:
     if q['im'] == ['@nom']:
         for z in range(5): clic(q['a'] + .1 + z * .13, .3)
         grave(q['a'] + .75, .7); cloche(q['a'] + .75, .10)
     if q['im'] == ['@fin'] or q['im'] == ['@logo']: cloche(q['a'] + .2, .08); grave(q['a'] + .1, .4)
-i0 = [i for i, p in enumerate(P) if p['im'] == ['@encheres']][1]; cloche(P[i0]['a'] + .7, .12); grave(P[i0]['a'] + .7, .8)
+if K == 'rolex': i0 = [i for i, p in enumerate(P) if p['im'] == ['@encheres']][1]; cloche(P[i0]['a'] + .7, .12); grave(P[i0]['a'] + .7, .8)
+if K != 'rolex':
+    pr = None
+    for q in P:
+        n0 = q['im'][-1]; one = n0 != pr; pr = n0; a0 = q['a'] + (q['b'] - q['a']) * (len(q['im']) - 1) / len(q['im'])
+        if n0.startswith('@d3') and one: cloche(a0 + .25, .035); grave(a0 + .1, .22)
+        if n0.startswith('@etapes') and one: [clic(a0 + .5 + z * .5, .16) for z in range(3)]
+        if n0.startswith('@lettre') and one: [clic(a0 + 1 + z * .16, .07) for z in range(12)]
+        if n0.startswith('@grille') and one: [clic(a0 + .2 + z * .07, .08) for z in range(20)]
+        if n0.startswith('@compte') and one: [clic(z, .28) for z in np.arange(a0 + .3, q['b'], .5)]
+        if n0.startswith('@encheres') and one: z = a0 + min((q['b'] - a0) * .62, 5.2); grave(z + .1, .8); cloche(z + .15, .11)
+        if n0.startswith(('@nombre', '@mot')) and one: grave(a0 + .1, .4); cloche(a0 + .3, .05)
 duck = 1 - .55 * np.minimum(1, sg.lfilter([1 - .99985], [1, -.99985], np.abs(v)) * 11); mu *= duck * .74; fx *= .55 + .45 * duck
 st = np.stack([v * .9 + mu * .5 + fx, v * .9 + np.roll(mu, 260) * .5 + np.roll(fx, 120)], 1); z = int(1.6 * SR); st[-z:] *= np.linspace(1, 0, z)[:, None]; st = np.tanh(st * 1.05) * .9
 W.write(f'{out}/{K}.brut.wav', SR, (st * 32000).astype('int16')); subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{out}/{K}.brut.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', str(SR), f'{out}/{K}.wav'], check=True); os.remove(f'{out}/{K}.brut.wav')

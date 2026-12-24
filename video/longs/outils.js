@@ -38,11 +38,11 @@ function qr(x, y, z, a) { const n = QR.length, k = z / (n + 6); g.save(); g.glob
 /** Instant où la voix dit ce mot (la n-ième fois) dans la suite de lignes du plan. */
 function cue(s, w, n = 0, miss) { for (const p of s.run.p) for (const x of p.w) if (flat(x.w).startsWith(flat(w)) && n-- === 0) return p.a + x.a; return miss ?? s.run.a; }
 async function load(film, list, x) {
-  F = film; ({ LEG, AT, EUROPE, QR } = x); for (const f of ['400 50px J', '500 50px J', '600 50px J', '700 50px J', '50px D']) await document.fonts.load(f);
+  F = film; ({ LEG, AT, EUROPE, QR } = x); await brand(x); for (const f of ['400 50px J', '500 50px J', '600 50px J', '700 50px J', '50px D']) await document.fonts.load(f);
   await Promise.all(list.map(async ([k, u]) => { const i = new Image(); i.src = u; await i.decode(); if (/^(tel|logo)/.test(k)) { P[k] = i; return; } P[k] = grade(i); const b = B[k] = new OffscreenCanvas(48, Math.round(48 * i.height / i.width)); const q = b.getContext('2d'); q.filter = 'blur(1px)'; q.drawImage(P[k], 0, 0, b.width, b.height); }));
   for (let n = 0; n < 4; n++) { const o = new OffscreenCanvas(480, 480), q = o.getContext('2d'), d = q.createImageData(480, 480); for (let j = 0; j < d.data.length; j += 4) { d.data[j] = d.data[j + 1] = d.data[j + 2] = Math.random() * 255; d.data[j + 3] = 13; } q.putImageData(d, 0, 0); GR.push(o); }
   let n = 0; F.p.forEach((p, j) => p.im.forEach((k, m) => { const e = (p.b - p.a) / p.im.length; S.push({ k, a: p.a + m * e, b: p.a + (m + 1) * e, n: n++, p, j }); }));
-  const id = (s) => (s.k[0] === '@' && !/^@(chap|carte)/.test(s.k) ? s.k.split(':')[0] : s.k); let r; S.forEach((s, i) => { if (!i || id(S[i - 1]) !== id(s) || (s.k[0] !== '@' && s.k[0] !== '=')) { r = { a: s.a, p: [], id: id(s), n: RUN.length }; RUN.push(r); } if (!r.p.includes(s.p)) r.p.push(s.p); r.b = s.b; s.run = r; }); S.at(-1).b = S.at(-1).run.b = F.d + 1;
+  const id = (s) => (FILMS[F.k] && !/^@tel/.test(s.k) ? s.k : s.k[0] === '@' && !/^@(chap|carte)/.test(s.k) ? s.k.split(':')[0] : s.k); let r; S.forEach((s, i) => { if (!i || id(S[i - 1]) !== id(s) || (s.k[0] !== '@' && s.k[0] !== '=')) { r = { a: s.a, p: [], id: id(s), n: RUN.length }; RUN.push(r); } if (!r.p.includes(s.p)) r.p.push(s.p); r.b = s.b; s.run = r; }); S.at(-1).b = S.at(-1).run.b = F.d + 1;
 }
 /** Sous-titres : les mots s'allument quand la voix les dit. */
 const GRP = new Map();
