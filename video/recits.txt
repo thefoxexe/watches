@@ -93,13 +93,13 @@ La *GMT-Master* est née. ~ La Gé Ème Té Master est née. ~ gmt-batman ~ big=
 
 ## 08-cartier-santos | Il ne pouvait pas lire l’heure en vol
 Paris, début du vingtième siècle. Un homme *vole.* ~ ~ @ballon ~ big=PARIS
-Alberto *Santos-Dumont.* Il pilote des machines volantes. ~ Alberto Santos Dumont. Il pilote des machines volantes. ~ @ballon
+Alberto *Santos-Dumont.* Il pilote des machines volantes. ~ Alberto Santos Dumont. Il pilote des machines volantes. ~ l-santosp,l-14bis
 Et il a un problème très bête : il ne peut pas *lire l’heure.* ~ Et il a un problème très bête : il ne peut pas lire l'heure. ~ gousset
-Sa montre est dans sa poche. Et *ses deux mains* sont sur les commandes. ~ ~ gousset,@ballon
+Sa montre est dans sa poche. Et *ses deux mains* sont sur les commandes. ~ ~ gousset,l-santos
 Il en parle à un ami. *Louis Cartier.* ~ ~ cartier#.5/.55/1.5
 1904. Cartier lui fabrique une montre à porter *au poignet.* ~ Mille neuf cent quatre. Cartier lui fabrique une montre à porter au poignet. ~ @dial1904 ~ big=1904
 *Carrée.* À une époque où les hommes sortent encore l’heure *de leur poche.* ~ Carrée. À une époque où les hommes sortent encore l'heure de leur poche. ~ @dial1904,gousset
-Plus d’un siècle après, elle porte *toujours son nom.* ~ Plus d'un siècle après, elle porte toujours son nom. ~ @ballon ~ big=SANTOS
+Plus d’un siècle après, elle porte *toujours son nom.* ~ Plus d'un siècle après, elle porte toujours son nom. ~ l-santosp,l-14bis ~ big=SANTOS
 
 ## 09-breitling-espace | La première suisse dans l’espace
 La première montre-bracelet suisse dans l’espace… *ce n’était pas une Omega.* ~ La première montre-bracelet suisse dans l'espace, ce n'était pas une Omega. ~ n-orbit5,n-blue0
