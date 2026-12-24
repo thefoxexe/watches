@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type M
 import { Camera, Crop, justNow, native, takePhoto, type Shot } from '../camera';
 import { NONE, Choose, Shutter, Tag } from '../choose';
 import { A, go, useApp, useData } from '../lib/app';
-import { WHO, db, get, photoUrl, type Watch, type Who } from '../lib/db';
+import { WHO, db, get, type Watch, type Who } from '../lib/db';
 import { ago } from '../lib/util';
 import { calm, launch } from '../motion';
 import { Avatar, Icon, Remove, Report } from '../ui';
@@ -24,7 +24,7 @@ export function useMoments(only?: string, off = false) {
     if (off) return [];
     const since = new Date(Date.now() - DAY).toISOString(); let q = db.from('moments').select(`id,photo,brand,model,line,created_at,author:profiles!author(${WHO})`).gt('created_at', since).order('created_at', { ascending: false }).limit(200); if (only) q = q.eq('author', only);
     const rows = (await get<Moment[]>(q)).filter((x) => !has('blocks', x.author.id)).reverse(); if (!rows.length) return [];
-    const kept = (p: string) => /^(site|montres)\//.test(p), priv = rows.filter((x) => !kept(x.photo)).map((x) => x.photo), { data } = priv.length ? await box().createSignedUrls(priv, 3600) : { data: [] }, urls = new Map<string | null, string>([...(data ?? []).map((x): [string | null, string] => [x.path, x.signedUrl ?? '']), ...rows.filter((x) => kept(x.photo)).map((x): [string, string] => [x.photo, photoUrl(x.photo)])]), by = new Map<string, Moment[]>();
+    const { data } = await box().createSignedUrls(rows.map((x) => x.photo), 3600), urls = new Map((data ?? []).map((x) => [x.path, x.signedUrl])), by = new Map<string, Moment[]>();
     for (const r of rows) { const url = urls.get(r.photo); if (url) by.set(r.author.id, [...(by.get(r.author.id) ?? []), { ...r, url }]); }
     const follows = list('follows'), rank = (g: Moment[]) => (g[0].author.id === me?.id ? 0 : follows.includes(g[0].author.id) ? 1 : 2);
     return [...by.values()].sort((a, b) => rank(a) - rank(b) || b.at(-1)!.created_at.localeCompare(a.at(-1)!.created_at));

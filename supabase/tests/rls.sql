@@ -8,7 +8,7 @@ begin;
 insert into auth.users (id, email, raw_user_meta_data) values ('aaaaaaaa-0000-4000-8000-000000000000','a@x','{"handle":"alice","name":"Alice"}'),('bbbbbbbb-0000-4000-8000-000000000000','b@x','{"handle":"bob","name":"Bob"}');
 select pg_temp.refus($$insert into auth.users (email, raw_user_meta_data) values ('c@x','{"handle":"Tricheur !","name":"C"}')$$);
 select pg_temp.refus($$insert into auth.users (email, raw_user_meta_data) values ('c@x','{"handle":"alice","name":"C"}')$$);
-select pg_temp.vrai((select count(*) = 3 from posts where author::text like '00000000-%') and (select count(*) = 3 from moments where author::text like '00000000-%') and not exists (select 1 from watches where owner::text like '00000000-%'), 'comptes de lancement : trois photos, trois stories, aucune collection');
+select pg_temp.vrai((select count(*) = 2 from posts where author::text like '00000000-%') and not exists (select 1 from moments where author::text like '00000000-%') and not exists (select 1 from watches where owner::text like '00000000-%'), 'comptes de lancement : deux photos, aucune story, aucune collection');
 select pg_temp.vrai((select count(distinct num) = 7 and max(num) <= 9 from profiles where id::text like '00000000-%'), 'comptes de lancement : numérotés');
 delete from profiles where id::text like '00000000-%'; -- le reste de l'essai part d'un site vide
 set local role anon;
