@@ -306,6 +306,6 @@ dialog:not(.cam, .cropper, .viewer, .launch, .choose) { opacity: 0; transform: t
 @media (max-width: 760px) { .do:has(> :nth-child(4)) { display: grid; grid-template-columns: 1fr 1fr; } }
 
 /* Numéro de membre */
-.num { color: var(--mut); font-size: 13px; font-weight: 500; letter-spacing: .02em; white-space: nowrap; } .num:not(:first-child) { margin-left: 9px; } .num[data-first=true] { color: var(--or); }
+.num { color: var(--mut); font-size: 13px; font-weight: 500; letter-spacing: .02em; white-space: nowrap; } span + .num { padding-left: 9px; } .num[data-first=true] { color: var(--or); }
 .reserve { justify-self: start; font-size: 14px; line-height: 1.45; color: var(--mut); } .reserve b { font-weight: 500; color: var(--or); }
 .sign .places { padding: 12px 16px; border-radius: 10px; background: #1d180f; box-shadow: inset 0 0 0 1px #6e5530; font-size: 14px; line-height: 1.45; color: #d8cfc2; } .places b { color: var(--or2); }
