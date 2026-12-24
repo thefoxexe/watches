@@ -4,7 +4,10 @@ import sys, os, re, hashlib, difflib, unicodedata, numpy as np, torch, scipy.io.
 from pocket_tts import TTSModel
 from faster_whisper import WhisperModel
 src, out = sys.argv[1:3]; part, tot = map(int, (sys.argv[3] if len(sys.argv) > 3 else '0/1').split('/')); os.makedirs(out, exist_ok=True); torch.set_num_threads(max(1, 4 // tot))
-def spoken(c): return re.sub(r'\s+([,.])', r'\1', c[1] or c[0].replace('*', '').replace('’', "'").replace('…', ','))
+def spoken(c):
+    s = re.sub(r'\s+([,.])', r'\1', c[1] or c[0].replace('*', '').replace('’', "'").replace('…', ',').replace('« ', '').replace(' »', ''))
+    if re.search(r'\d', s): from num2words import num2words; s = re.sub(r'\d+', lambda m: num2words(int(m[0]), lang='fr'), s.replace('10-10', 'dix-dix'))
+    return s
 def key(s): return hashlib.md5(s.encode()).hexdigest()[:12]
 def flat(s): s = unicodedata.normalize('NFD', s.lower()); return re.sub(r'[^a-z0-9]', '', ''.join(c for c in s if not unicodedata.combining(c)))
 if __name__ == '__main__':

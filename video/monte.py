@@ -2,7 +2,10 @@
 import sys, os, re, json, wave, subprocess, numpy as np, scipy.io.wavfile as W, scipy.signal as sg, random
 sys.path.insert(0, os.path.dirname(__file__)); SR = 48000
 import hashlib
-def spoken(c): return re.sub(r'\s+([,.])', r'\1', c[1] or c[0].replace('*', '').replace('’', "'").replace('…', ','))
+def spoken(c):
+    s = re.sub(r'\s+([,.])', r'\1', c[1] or c[0].replace('*', '').replace('’', "'").replace('…', ',').replace('« ', '').replace(' »', ''))
+    if re.search(r'\d', s): from num2words import num2words; s = re.sub(r'\d+', lambda m: num2words(int(m[0]), lang='fr'), s.replace('10-10', 'dix-dix'))
+    return s
 def key(s): return hashlib.md5(s.encode()).hexdigest()[:12]
 def voice(path, fast=1.05, lent=False):
     if lent: fast = .96
