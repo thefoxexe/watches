@@ -616,14 +616,13 @@
 "Demande envoyée. Toucher pour l’annuler.": "Request sent. Tap to cancel it.",
 "Demandé": "Requested",
 "Membre fondateur": "Founding member",
-"Membre n°": "Member no.",
-"Votre numéro de fondateur est réservé jusqu’au {0}. Publiez votre première photo pour le garder à vie.": "Your founder number is reserved until {0}. Post your first photo to keep it for life.",
-"Votre numéro vous attend. Publiez votre première photo pour le garder à vie.": "Your number is waiting. Post your first photo to keep it for life.",
-"Vous êtes membre fondateur, numéro {0} sur 100. Il est à vous pour toujours.": "You are a founding member, number {0} of 100. It’s yours forever.",
-"Votre numéro de membre est le {0}. Il est à vous pour toujours.": "Your member number is {0}. It’s yours forever.",
 "Les 100 premiers membres reçoivent un numéro de fondateur à vie.": "The first 100 members get a founder number for life.",
 "Il reste {0} places.": "{0} spots left.",
 "Il reste une place.": "One spot left.",
 "Les membres fondateurs": "Founding members",
-"Les 100 premiers membres de 10-10 y entreront avant tout le monde, le jour de l’ouverture.": "The first 100 members of 10-10 will get in before everyone else on opening day."
+"Les 100 premiers membres de 10-10 y entreront avant tout le monde, le jour de l’ouverture.": "The first 100 members of 10-10 will get in before everyone else on opening day.",
+"N° {0}": "No. {0}",
+"Publiez une photo avant le {0} pour le garder.": "Post a photo by {0} to keep it.",
+"Publiez une photo pour le garder.": "Post a photo to keep it.",
+"Le N° {0} est à vous.": "No. {0} is yours."
 }

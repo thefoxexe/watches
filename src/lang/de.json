@@ -616,14 +616,13 @@
 "Demande envoyée. Toucher pour l’annuler.": "Anfrage gesendet. Tippen, um sie zurückzuziehen.",
 "Demandé": "Angefragt",
 "Membre fondateur": "Gründungsmitglied",
-"Membre n°": "Mitglied Nr.",
-"Votre numéro de fondateur est réservé jusqu’au {0}. Publiez votre première photo pour le garder à vie.": "Deine Gründernummer ist bis {0} reserviert. Poste dein erstes Foto, um sie für immer zu behalten.",
-"Votre numéro vous attend. Publiez votre première photo pour le garder à vie.": "Deine Nummer wartet auf dich. Poste dein erstes Foto, um sie für immer zu behalten.",
-"Vous êtes membre fondateur, numéro {0} sur 100. Il est à vous pour toujours.": "Du bist Gründungsmitglied Nummer {0} von 100. Sie gehört dir für immer.",
-"Votre numéro de membre est le {0}. Il est à vous pour toujours.": "Deine Mitgliedsnummer ist {0}. Sie gehört dir für immer.",
 "Les 100 premiers membres reçoivent un numéro de fondateur à vie.": "Die ersten 100 Mitglieder erhalten eine Gründernummer auf Lebenszeit.",
 "Il reste {0} places.": "Noch {0} Plätze frei.",
 "Il reste une place.": "Noch ein Platz frei.",
 "Les membres fondateurs": "Gründungsmitglieder",
-"Les 100 premiers membres de 10-10 y entreront avant tout le monde, le jour de l’ouverture.": "Die ersten 100 Mitglieder von 10-10 kommen am Eröffnungstag vor allen anderen hinein."
+"Les 100 premiers membres de 10-10 y entreront avant tout le monde, le jour de l’ouverture.": "Die ersten 100 Mitglieder von 10-10 kommen am Eröffnungstag vor allen anderen hinein.",
+"N° {0}": "Nr. {0}",
+"Publiez une photo avant le {0} pour le garder.": "Poste bis {0} ein Foto, um sie zu behalten.",
+"Publiez une photo pour le garder.": "Poste ein Foto, um sie zu behalten.",
+"Le N° {0} est à vous.": "Nr. {0} gehört dir."
 }
