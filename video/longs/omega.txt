@@ -17,7 +17,7 @@ Une pièce casse ? Tu l’enlèves, tu mets *la même,* et ça repart. N’impor
 Il faut un nom. Ils prennent la dernière lettre de l’alphabet grec. *Oméga.* ~ ~ @mot:omega ~ pause=.8
 Comme pour dire : après ça, il n’y a *plus rien à inventer.* ~ ~ @mot:omega
 Le truc qui remonte ta montre et règle l’heure *avec le même bouton ?* Il est déjà *dessus.* ~ ~ c-omegap
-Et le mouvement marche tellement bien qu’en 1903, toute l’entreprise prend *son nom.* ~ ~ c-omegap,omega-mouvement ~ m=1
+Et le mouvement marche tellement bien qu’en 1903, toute l’entreprise prend *son nom.* ~ ~ l-loupe,l-pose ~ m=1
 Mais la même année, les deux frères *meurent.* ~ ~ l-jura ~ m=0 pause=.6
 L’une des plus grosses maisons de Suisse se retrouve entre les mains de quatre jeunes. Le plus vieux *n’a pas 24 ans.* ~ ~ l-atelier ~ pause=.7
 *1932.* Direction Los Angeles, pour *les Jeux olympiques.* ~ ~ @chap:2 ~ pause=1.4 m=1
