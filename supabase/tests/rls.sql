@@ -191,6 +191,7 @@ create temp table cle as select secret from private.push_keys limit 1; delete fr
 update profiles set created_at = now() - interval '20 days'; update profiles set created_at = now() - interval '1 hour' where handle = 'num-5'; update private.seats set since = now() - interval '11 days' where num = 6; update private.seats set sealed = true, since = now() - interval '11 days' where num = 8;
 create temp table dus as select mail_due(secret) j from cle;
 select pg_temp.vrai((select jsonb_array_length(j) = 2 and j @> '[{"kind":"bienvenue","handle":"num-5"},{"kind":"rappel","handle":"num-6"}]' from dus), 'bienvenue au nouveau, rappel à celui qui n''a rien publié');
+select pg_temp.vrai((select bool_and((e ->> 'num')::int = x.num) from dus, jsonb_array_elements(j) e join private.seats x on x.member = (e ->> 'member')::uuid), 'le mail porte le numéro réservé à cette personne');
 select pg_temp.vrai((select mail_due(secret) = '[]' from cle), 'jamais deux fois'); select mail_failed(secret, (select id from profiles where handle = 'num-5'), 'bienvenue') from cle; select pg_temp.vrai((select jsonb_array_length(mail_due(secret)) = 1 from cle), 'un envoi raté redevient dû'); select pg_temp.refus($$select mail_due('faux')$$);
 rollback;
 \echo RLS OK
