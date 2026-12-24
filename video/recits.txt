@@ -1,0 +1,259 @@
+# La série racontée. Une vidéo par bloc « ## clé | titre | phrase de fin ».
+# Une ligne par phrase : sous-titre ~ ce que dit la voix (si différent) ~ images ~ options (big=, num=, tel=)
+# *mot* : en doré.
+
+## 01-rolex | L’orphelin qui a créé Rolex
+Il est *orphelin* à 12 ans. ~ Il est orphelin à douze ans. ~ n-london0 ~ big=12 ans
+Et il va créer la montre *la plus connue du monde.* ~ ~ submariner-macro,submariner
+Londres, *1905.* ~ Londres, mille neuf cent cinq. ~ l-london,l-london#.25/.7/1.6 ~ big=1905
+Hans Wilsdorf mise sur un objet jugé *trop fragile :* la montre-bracelet. ~ Hans Wilsdorf mise sur un objet jugé trop fragile : la montre-bracelet. ~ coffret,bracelet-cuir
+Trois ans plus tard, il lui trouve *un nom.* ~ ~ datejust-acier-or
+Court. Facile à dire dans *toutes les langues.* ~ ~ n-ny5,datejust-chocolat
+*Rolex.* ~ Rolèxe. ~ submariner-macro ~ big=ROLEX
+1926 : l’Oyster. *Un boîtier étanche.* ~ Mille neuf cent vingt-six : l'Oyster. Un boîtier étanche. ~ deepsea,submariner-bleue ~ big=1926
+Pour le prouver, il la confie à *une nageuse.* ~ ~ couchant
+Plus de *10 heures* dans l’eau glacée de la Manche. ~ Plus de dix heures dans l'eau glacée de la Manche. ~ n-splash3#.5/.95/1.5 ~ big=10 h
+Et la montre *marche encore.* ~ ~ explorer
+Aujourd’hui, Rolex n’appartient pas à *un milliardaire.* ~ Aujourd'hui, Rolex n'appartient pas à un milliardaire. ~ daytona-or
+Mais à *une fondation.* Celle de l’orphelin. ~ Mais à une fondation. Celle de l'orphelin. ~ submariner-or,submariner-acier-or
+
+## 02-omega-apollo | 14 secondes pour rentrer sur Terre
+Avril 1970. Trois hommes sont *coincés dans l’espace.* ~ Avril mille neuf cent soixante-dix. Trois hommes sont coincés dans l'espace. ~ n-earth0,n-crew130 ~ big=1970
+Et pour rentrer, ils ont *une montre.* ~ ~ speedmaster-noire
+Cinq ans plus tôt, la NASA *torture* des chronographes. ~ Cinq ans plus tôt, la Nasa torture des chronographes. ~ n-carp1,n-aldrin6
+Le chaud. Le froid. Les chocs. *Le vide.* ~ ~ n-fire0,n-orbit3,n-carp4,n-orbit1
+Un seul tient. L’Omega *Speedmaster.* ~ Un seul tient. L'Omega Speedmaster. ~ speedmaster-noire,speedmaster
+Elle marche sur la Lune, au poignet de *Buzz Aldrin.* ~ Elle marche sur la Lune, au poignet de Beuz Aldrine. ~ n-moonman0,n-moon26 ~ big=1969
+Puis, *Apollo 13.* Un réservoir explose. ~ Puis, Apollo treize. Un réservoir explose. ~ n-sat1,n-sm4 ~ big=APOLLO 13
+Il faut *presque tout* éteindre. ~ ~ n-mc4,n-mc2
+Et pour viser la Terre, rallumer le moteur pendant *14 secondes.* ~ Et pour viser la Terre, rallumer le moteur, pendant quatorze secondes. ~ n-blue0,n-sm1
+Pas une de plus. Alors ils comptent… *à la montre.* ~ Pas une de plus. Alors ils comptent, à la montre. ~ n-mc0,speedmaster-noire ~ num=14
+*Moteur coupé.* ~ ~ n-orbit2
+Ils rentrent *vivants.* Tous les trois. ~ ~ n-splash3,n-a13rec6
+
+## 03-seiko-quartz | Le Noël qui a mis la Suisse à genoux
+Le jour de Noël *1969,* une montre japonaise met la Suisse *à genoux.* ~ Le jour de Noël, mille neuf cent soixante-neuf, une montre japonaise met la Suisse à genoux. ~ n-tokyo4,seiko-5,n-alps6 ~ big=NOËL 1969
+Tout commence à *Tokyo,* en 1881. ~ Tout commence à Tokyo, en mille huit cent quatre-vingt-un. ~ l-tokyo,l-tokyo#.75/.5/1.5 ~ big=1881
+Kintaro Hattori ouvre une petite boutique *d’horlogerie.* ~ Kintaro Hattori ouvre une petite boutique d'horlogerie. ~ gousset,coffret
+1923. Le grand séisme. *Son usine brûle.* ~ Mille neuf cent vingt-trois. Le grand séisme. Son usine brûle. ~ l-quake,l-quake#.3/.6/1.6 ~ big=1923
+Et avec elle, 1500 montres *de ses clients.* ~ Et avec elle, mille cinq cents montres de ses clients. ~ seiko-sarb033 ~ big=1500
+Il les remplace. *Toutes.* Gratuitement. ~ ~ presage,presage-dos
+L’année d’après, un nouveau nom sur les cadrans : *Seiko.* ~ L'année d'après, un nouveau nom sur les cadrans : Seiko. ~ seiko-monster,seiko-skx
+Et à Noël 69, *l’Astron.* La première montre-bracelet à quartz. ~ Et à Noël soixante-neuf, l'Astronne. La première montre-bracelet à quartz. ~ n-tokyo0,n-tokyo4
+Le prix *d’une voiture.* ~ Le prix d'une voiture. ~ n-tokyo1
+En Suisse, *deux emplois sur trois* vont disparaître. ~ ~ n-leman0,n-alps2 ~ big=2 sur 3
+
+## 04-royal-oak | Dessinée en une nuit
+16 heures. Le téléphone sonne chez *Gérald Genta.* ~ Seize heures. Le téléphone sonne chez Gérald Genta. ~ @dial16 ~ big=16 h
+Il lui faut une montre *pour demain matin.* ~ ~ royal-oak#.5/.3/2
+On est en 1970. Audemars Piguet veut du *jamais vu.* ~ On est en mille neuf cent soixante-dix. Audemar Piguet veut du jamais vu. ~ n-leman3,royal-oak#.56/.55/1.6 ~ big=1970
+Une montre de sport, *en acier,* au prix de l’or. ~ Une montre de sport, en acier, au prix de l'or. ~ submariner-acier-or,royal-oak#.5/.5/1.35
+Genta y passe *la nuit.* ~ ~ n-orbit6
+Il pense à un casque de *scaphandrier.* ~ ~ @hublot
+Huit côtés. *Huit vis.* ~ ~ @oct
+Au matin, la *Royal Oak* est dessinée. ~ Au matin, la Royal Oke est dessinée. ~ @oct,royal-oak
+Deux ans plus tard, elle est présentée *à Bâle.* ~ ~ n-alps2 ~ big=1972
+Trop grosse. *Trop chère.* On se moque d’elle. ~ Trop grosse. Trop chère. On se moque d'elle. ~ royal-oak#.44/.6/1.9,royal-oak#.52/.35/1.5
+Aujourd’hui, *tout le monde la veut.* ~ Aujourd'hui, tout le monde la veut. ~ royal-oak
+
+## 05-g-shock | 200 montres jetées par la fenêtre
+Son père lui offre une montre. Elle tombe. *Elle explose.* ~ ~ bracelet-cuir,g-shock-claire
+Kikuo Ibe est ingénieur chez *Casio.* ~ Kikouo Ibé est ingénieur chez Casio. ~ n-tokyo4
+Il se fait une promesse : une montre qui *ne casse jamais.* ~ ~ g-shock-5600
+Alors il jette ses prototypes *par la fenêtre des toilettes.* Au troisième étage. ~ ~ n-tokyo0,g-shock-2100
+Dix. Cent. *Deux cents* prototypes. ~ ~ g-shock-5600,g-shock-2100,g-shock-claire ~ big=200
+Ils sont *tous cassés.* ~ Ils sont tousse cassés. ~ g-shock-claire
+Et puis, il voit rebondir *une balle.* ~ ~ @ball
+Et là, il comprend. Au centre d’une balle, *rien ne bouge.* ~ Et là, il comprend. Au centre d'une balle, rien ne bouge. ~ @ball
+Il fait flotter le moteur *à l’intérieur* du boîtier. ~ Il fait flotter le moteur à l'intérieur du boîtier. ~ g-shock-2100
+1983. La *G-Shock* est née. ~ Mille neuf cent quatre-vingt-trois. La Dji choc est née. ~ g-shock-5600,g-shock-claire ~ big=1983
+
+## 06-paul-newman | La montre donnée à 17 millions
+Il a donné sa montre au *copain de sa fille.* ~ ~ daytona-blanche
+Elle s’est vendue *17 millions* de dollars. ~ Elle s'est vendue dix-sept millions de dollars. ~ daytona-or ~ big=17 000 000 $
+Lui, c’est *Paul Newman.* Acteur, et pilote de course. ~ Lui, c'est Paul Niouman. Acteur, et pilote de course. ~ n-ny2,n-launch2
+Sa femme s’inquiète. Elle lui offre une Rolex *Daytona.* ~ Sa femme s'inquiète. Elle lui offre une Rolex Daytona. ~ daytona-blanche#.55/.6/2,daytona-blanche
+Au dos, elle fait graver : *« Conduis prudemment. Moi. »* ~ Au dos, elle fait graver : conduis prudemment. Signé : moi. ~ @grave
+1984. Le copain de sa fille *n’a pas de montre.* ~ Mille neuf cent quatre-vingt-quatre. Le copain de sa fille n'a pas de montre. ~ n-ny6 ~ big=1984
+Newman enlève la sienne. *Et lui donne.* ~ Niouman enlève la sienne. Et lui donne. ~ daytona-blanche#.3/.45/2.2,daytona-blanche
+2017. Vente aux enchères, à *New York.* ~ Deux mille dix-sept. Vente aux enchères, à New York. ~ n-ny3 ~ big=2017
+*17,75 millions.* Un record, à l’époque, pour une montre-bracelet. ~ Dix-sept millions sept cent cinquante mille dollars. Un record, à l'époque, pour une montre-bracelet. ~ daytona-or,daytona-blanche
+
+## 07-gmt-master | Deux pays, une seule montre
+Cette lunette en deux couleurs a été inventée *pour des pilotes.* ~ ~ gmt-batman
+Années 50. Les avions traversent *l’Atlantique.* ~ Années cinquante. Les avions traversent l'Atlantique. ~ n-ny5,n-ny2 ~ big=1955
+Et les équipages de la *Pan Am* sont perdus. ~ Et les équipages de la Pane Ame sont perdus. ~ l-panam,l-panam#.62/.55/1.3
+Quelle heure est-il *ici ?* Et *là-bas ?* ~ Quelle heure est-il ici ? Et là-bas ? ~ n-ny3,n-paris0
+La compagnie appelle *Rolex.* ~ ~ gmt-noire#.5/.4/1.6
+Rolex ajoute *une quatrième aiguille.* ~ ~ gmt-noire#.45/.75/1.8,gmt-noire
+Elle fait le tour du cadran en *24 heures.* ~ Elle fait le tour du cadran en vingt-quatre heures. ~ gmt-batman#.45/.62/1.45 ~ big=24 h
+Tu tournes la lunette, et tu lis *deux pays à la fois.* ~ ~ gmt-batman#.3/.2/2,n-london2
+Une couleur pour *le jour.* Une couleur pour *la nuit.* ~ ~ n-orbit4,n-london0
+La *GMT-Master* est née. ~ La Gé Ème Té Master est née. ~ gmt-batman ~ big=GMT
+
+## 08-cartier-santos | Il ne pouvait pas lire l’heure en vol
+Paris, début du vingtième siècle. Un homme *vole.* ~ ~ @ballon ~ big=PARIS
+Alberto *Santos-Dumont.* Il pilote des machines volantes. ~ Alberto Santos Dumont. Il pilote des machines volantes. ~ @ballon
+Et il a un problème très bête : il ne peut pas *lire l’heure.* ~ Et il a un problème très bête : il ne peut pas lire l'heure. ~ gousset
+Sa montre est dans sa poche. Et *ses deux mains* sont sur les commandes. ~ ~ gousset,@ballon
+Il en parle à un ami. *Louis Cartier.* ~ ~ cartier#.5/.55/1.5
+1904. Cartier lui fabrique une montre à porter *au poignet.* ~ Mille neuf cent quatre. Cartier lui fabrique une montre à porter au poignet. ~ @dial1904 ~ big=1904
+*Carrée.* À une époque où les hommes sortent encore l’heure *de leur poche.* ~ Carrée. À une époque où les hommes sortent encore l'heure de leur poche. ~ @dial1904,gousset
+Plus d’un siècle après, elle porte *toujours son nom.* ~ Plus d'un siècle après, elle porte toujours son nom. ~ @ballon ~ big=SANTOS
+
+## 09-breitling-espace | La première suisse dans l’espace
+La première montre-bracelet suisse dans l’espace… *ce n’était pas une Omega.* ~ La première montre-bracelet suisse dans l'espace, ce n'était pas une Omega. ~ n-orbit5,n-blue0
+1962. *Scott Carpenter* va faire le tour de la Terre. ~ Mille neuf cent soixante-deux. Scott Carpenter va faire le tour de la Terre. ~ n-carpl4,n-carp3 ~ big=1962
+Là-haut, le soleil se lève toutes les *90 minutes.* ~ Là-haut, le soleil se lève toutes les quatre-vingt-dix minutes. ~ n-orbit2,n-orbit4 ~ big=90 min
+Midi, ou *minuit ?* Impossible à savoir. ~ ~ n-orbit6,n-orbit3
+Alors il demande une chose à *Breitling :* un cadran sur 24 heures. ~ Alors il demande une chose à Breitling : un cadran sur vingt-quatre heures. ~ @dial24 ~ num=24
+Le 24 mai, *il décolle.* ~ Le vingt-quatre mai, il décolle. ~ n-carp4,n-carpl0
+*Trois tours* de la Terre. Puis il tombe dans l’océan. ~ Trois tours de la Terre. Puis il tombe dans l'océan. ~ n-orbit1,n-splash6
+Le voyage, la montre l’a tenu. *L’eau salée, non.* ~ Le voyage, la montre l'a tenu. L'eau salée, non. ~ n-orbit2,n-splash3
+Breitling l’a gardée *comme ça.* Abîmée. ~ Breitling l'a gardée comme ça. Abîmée. ~ @dial24,n-orbit5
+
+## 10-pourquoi-la-suisse | Pourquoi les montres sont suisses
+Pourquoi les montres sont *suisses ?* ~ ~ l-geneve
+À cause d’un homme qui détestait *les bijoux.* ~ À cause d'un homme qui détestait les bijoux. ~ datejust-chocolat
+Genève, *seizième siècle.* Jean Calvin dirige la ville. ~ ~ n-leman2,n-leman0 ~ big=GENÈVE
+Pour lui, le luxe est *un péché.* Les bijoux sont interdits. ~ ~ datejust-acier-or
+Les orfèvres n’ont *plus de travail.* ~ Les orfèvres n'ont plus de travail. ~ coffret#.35/.5/1.5
+Mais une montre… *c’est utile.* ~ Mais une montre, c'est utile. ~ gousset
+Au même moment, des horlogers protestants *fuient la France.* ~ ~ n-paris0,n-alps1
+Des mains en or. Un savoir-faire. *La même ville.* ~ ~ presage-dos,gousset
+1601. Genève crée la première corporation *d’horlogers.* ~ Mille six cent un. Genève crée la première corporation d'horlogers. ~ patek ~ big=1601
+Quatre siècles plus tard, *on en porte encore.* ~ ~ patek,submariner,speedmaster
+
+## 11-nomos | Deux mois après la chute du Mur
+Le mur de Berlin tombe. Deux mois plus tard, un photographe crée *une marque de montres.* ~ ~ n-berlin0,nomos ~ big=1989
+Roland Schwertner. Il n’est *même pas horloger.* ~ Roland Chvertner. Il n'est même pas horloger. ~ nomos
+Il va à *Glashütte,* une petite ville d’Allemagne de l’Est. ~ Il va à Glasse-hutte, une petite ville d'Allemagne de l'Est. ~ n-berlin0
+Là-bas, on fait des montres depuis *plus d’un siècle.* ~ Là-bas, on fait des montres depuis plus d'un siècle. ~ gousset
+Janvier 1990. Il dépose un nom : *Nomos.* ~ Janvier mille neuf cent quatre-vingt-dix. Il dépose un nom : Nomosse. ~ nomos ~ big=1990
+Un cadran simple. Des chiffres fins. *Rien de trop.* ~ ~ nomos,nomos#.3/.3/2,nomos#.45/.6/2.4
+Les autres sont rachetés par *des grands groupes.* ~ ~ n-ny4
+Nomos reste *indépendant.* ~ Nomosse reste indépendant. ~ nomos#.35/.7/1.8
+Et fabrique *ses propres mouvements.* ~ ~ presage-dos,nomos
+
+## 12-dix-heures-dix | Pourquoi il est toujours 10 h 10
+Regarde bien cette montre. Il est *10 h 10.* ~ Regarde bien cette montre. Il est dix heures dix. ~ nomos
+Et celle-là ? *10 h 10.* ~ Et celle-là ? Dix heures dix. ~ @oct
+Dans presque toutes *les pubs de montres,* c’est pareil. ~ Dans presque toutes les pubs de montres, c'est pareil. ~ @dial1010,@dial1904,nomos#.3/.35/1.6
+Et ce n’est pas *un hasard.* ~ Et ce n'est pas un hasard. ~ @dial1010
+Les aiguilles encadrent *le logo.* ~ ~ @dial1010
+Et surtout, regarde. *Elle sourit.* ~ ~ @smile
+Avant, on les réglait plutôt sur *8 h 20.* ~ Avant, on les réglait plutôt sur huit heures vingt. ~ @dial820
+Là, elle *fait la gueule.* ~ ~ @sad
+Des chercheurs ont testé : à 10 h 10, *on a plus envie de l’acheter.* ~ Des chercheurs ont testé : à dix heures dix, on a plus envie de l'acheter. ~ @smile
+Tu ne verras *plus jamais* une pub pareil. ~ ~ superocean,submariner-bleue
+Et maintenant, tu sais d’où vient *notre nom.* ~ Et maintenant, tu sais d'où vient notre nom. ~ @dial1010 ~ big=10-10
+
+## 13-favre-leuba | La marque de 1737 que personne ne connaît
+1737. La France a *encore un roi.* ~ Mille sept cent trente-sept. La France a encore un roi. ~ n-paris0,gousset ~ big=1737
+Et dans les montagnes suisses, Abraham Favre fabrique *déjà des montres.* ~ ~ l-montblanc,gousset#.5/.55/1.6
+C’est l’une des *plus vieilles marques* du monde. Favre-Leuba. ~ C'est l'une des plus vieilles marques du monde. Favre-Leuba. ~ favre-leuba ~ big=FAVRE-LEUBA
+1962. Elle sort une montre *un peu folle.* La Bivouac. ~ Mille neuf cent soixante-deux. Elle sort une montre un peu folle. La Bivouac. ~ n-everest2,l-alpes ~ big=1962
+Elle donne l’heure. *Et l’altitude.* ~ Elle donne l'heure. Et l'altitude. ~ @alti
+Paul-Émile Victor l’emporte en *Antarctique.* ~ Paul-Émile Victor l'emporte en Antarctique. ~ l-navire,l-antarc
+Walter Bonatti, dans les *Grandes Jorasses.* ~ ~ l-jorasses,l-jorasses#.85/.3/1.5
+Six ans plus tard, la *Bathy.* Elle, elle mesure la profondeur. ~ Six ans plus tard, la Bati. Elle, elle mesure la profondeur. ~ n-splash3#.5/.95/1.5 ~ big=1968
+Une pour la montagne. *Une pour l’océan.* ~ Une pour la montagne. Une pour l'océan. ~ l-alpes,n-splash3#.5/.95/1.5
+Et pourtant, *presque personne* ne connaît son nom. ~ ~ favre-leuba#.5/.4/1.5
+Maintenant, *toi, tu sais.* ~ ~ favre-leuba
+
+## 20-c-est-quoi-10-10 | Le réseau social des passionnés de montres
+Tu aimes les montres. Et autour de toi, *tout le monde s’en fout.* ~ Tu aimes les montres. Et autour de toi, tout le monde s'en fout. ~ submariner,datejust-poignet
+Alors on a créé *10-10.* ~ Alors on a créé dix-dix. ~ @dial1010 ~ big=10-10
+Le réseau social des *passionnés de montres.* ~ ~ speedmaster,seiko-monster
+Tu postes *ta montre.* ~ ~ speedmaster ~ tel=pub8
+On te *like.* On te *suit.* ~ On te laïke. On te suit. ~ submariner ~ tel=fil+coeurs
+Chaque jour, tu montres *ce que tu portes.* ~ ~ presage-style60s ~ tel=camera
+Tu ranges *ta collection.* ~ ~ coffret ~ tel=collection
+Tu lances *des débats.* ~ ~ nomos ~ tel=sujet
+Tu retrouves ta marque, *même la plus rare.* ~ ~ gousset ~ tel=marques
+Et bientôt, tu pourras *acheter et vendre.* ~ ~ submariner-or ~ tel=market
+L’inscription est *gratuite.* ~ L'inscription est gratuite. ~ daytona-or
+Viens nous montrer *ce que tu portes.* ~ ~ datejust-chocolat
+
+## 21-what-are-you-wearing | What are you wearing?
+Une seule question. *Tu portes quoi,* là, maintenant ? ~ ~ datejust-poignet,speedmaster
+Pas de *vieille photo.* Pas de *galerie.* ~ ~ coffret,bracelet-cuir
+Tu ouvres l’appareil. Tu montres *ton poignet.* Et c’est tout. ~ Tu ouvres l'appareil. Tu montres ton poignet. Et c'est tout. ~ presage-style60s ~ tel=camera
+Au bureau. Dans le train. *Au resto.* ~ Au bureau. Dans le train. Au resto. ~ datejust-poignet,presage-style60s,speedmaster
+Ta photo reste *24 heures.* ~ Ta photo reste vingt-quatre heures. ~ explorer ~ num=24
+Et après, *elle disparaît.* ~ ~ n-orbit4
+Et toi, tu vois ce que *les autres* portent. ~ ~ seiko-skx,tissot,daytona-blanche
+Aujourd’hui. *Pour de vrai.* ~ Aujourd'hui. Pour de vrai. ~ speedmaster
+Alors ? *Tu portes quoi ?* ~ ~ presage-style60s
+
+## 22-tes-posts | Ta montre mérite mieux que trois likes
+Sur Insta, ta montre passe entre un chat et *une recette de pâtes.* ~ ~ submariner-bleue
+Trois petits likes. Dont *celui de ta mère.* ~ Trois petits laïke. Dont celui de ta mère. ~ submariner-bleue ~ big=3 ♥
+Sur 10-10, il n’y a *que des passionnés.* ~ Sur dix-dix, il n'y a que des passionnés. ~ speedmaster,nomos
+Tu prends *ta photo.* ~ ~ speedmaster ~ tel=pub1
+Tu choisis *la marque.* ~ ~ datejust-chocolat ~ tel=pub2
+Tu choisis *le modèle.* ~ ~ speedmaster-noire ~ tel=pub6
+Et tu publies *ta photo.* ~ ~ speedmaster ~ tel=pub8
+Là, les gens savent *ce qu’ils regardent.* ~ Là, les gens savent ce qu'ils regardent. ~ submariner-macro ~ tel=fil
+Ils likent. Ils commentent. *Ils s’abonnent.* ~ Ils laïkent. Ils commentent. Ils s'abonnent. ~ submariner ~ tel=fil+coeurs
+Ta montre mérite *mieux que trois likes.* ~ Ta montre mérite mieux que trois laïkes. ~ daytona-or
+
+## 23-les-debats | T’es de quel côté ?
+*Cuir,* ou *acier ?* ~ Cuir, ou acier ? ~ bracelet-cuir,submariner
+*Automatique,* ou *quartz ?* ~ Automatique, ou quartz ? ~ presage-dos,g-shock-5600
+Une plongeuse avec un costume, *on a le droit ?* ~ ~ submariner-bleue,datejust-poignet
+Pose ces questions à table, on te regarde *bizarrement.* ~ ~ coffret
+Pose-les sur 10-10, et tu en as *pour la soirée.* ~ Pose-les sur dix-dix, et tu en as pour la soirée. ~ nomos
+Tu lances *un sujet.* ~ ~ nomos ~ tel=salons
+Les gens *répondent.* ~ ~ seiko-skx ~ tel=sujet
+Les meilleures réponses *montent.* ~ ~ seiko-skx ~ tel=sujet
+Débutant ou collectionneur, tout le monde a *son mot à dire.* ~ ~ seiko-5,patek
+Alors ? *T’es de quel côté ?* ~ Alors ? T'es de quel côté ? ~ daytona-blanche,daytona-or
+
+## 24-ta-collection | À partir de trois, c’est une collection
+Une montre, c’est *un achat.* ~ Une montre, c'est un achat. ~ seiko-5 ~ big=1
+Deux, c’est *un hasard.* ~ Deux, c'est un hasard. ~ presage ~ big=2
+À partir de trois, c’est *une collection.* ~ À partir de trois, c'est une collection. ~ coffret ~ big=3
+Et une collection, *ça se montre.* ~ ~ coffret,submariner-or
+Sur 10-10, tu ajoutes tes montres *une par une.* ~ Sur dix-dix, tu ajoutes tes montres une par une. ~ speedmaster ~ tel=collection
+La marque. Le modèle. *La référence.* ~ ~ speedmaster-noire ~ tel=pub4
+Et tu découvres combien de membres *ont la même que toi.* ~ ~ submariner ~ tel=montre
+Tu préfères rester *discret ?* ~ ~ explorer
+Un bouton, et ta collection devient *privée.* ~ ~ explorer ~ tel=reglage
+Alors, tu en as *combien ?* ~ ~ coffret,submariner
+
+## 25-500-marques | Ta marque a son salon
+Tout le monde connaît *Rolex.* ~ ~ submariner
+Mais *Favre-Leuba ?* Vulcain ? Raketa ? Doxa ? ~ ~ favre-leuba,gousset,coffret,seiko-5
+Sur 10-10, il y a plus de *500 marques.* ~ Sur dix-dix, il y a plus de cinq cents marques. ~ nomos ~ num=500
+Les géantes. *Les oubliées.* Et les toutes petites. ~ ~ daytona-or,gousset,hamilton
+Et *chacune a sa page.* ~ ~ hamilton ~ tel=marques
+Tu entres. Tu regardes. *Tu poses tes questions.* ~ ~ seiko-monster ~ tel=salon
+Ta marque *n’y est pas ?* ~ Ta marque n'y est pas ? ~ braun
+Propose-la, *on l’ajoute.* ~ Propose-la, on l'ajoute. ~ braun ~ tel=marques
+Alors, c’est quoi, *ta marque ?* ~ Alors, c'est quoi, ta marque ? ~ superocean,tissot
+
+## 26-marketplace-bientot | Le marketplace arrive bientôt
+Acheter une montre à un inconnu, *sur internet.* ~ ~ submariner-or
+T’as confiance, toi ? *Nous non plus.* ~ T'as confiance, toi ? Nous non plus. ~ fausse-datejust
+Alors on prépare *autre chose.* ~ ~ @dial1010
+Le *marketplace* 10-10. ~ Le marquète plaisse dix-dix. ~ daytona-or ~ tel=market
+Tu vois le profil du vendeur. *Sa collection.* ~ ~ coffret ~ tel=profil
+Tu discutes. *Vous tombez d’accord.* ~ Tu discutes. Vous tombez d'accord. ~ seiko-skx ~ tel=plan1
+Tu paies *par carte.* ~ ~ seiko-skx ~ tel=plan3
+Et là… *l’argent attend.* ~ Et là, l'argent attend. ~ seiko-skx ~ tel=plan4
+La montre arrive. *Tu vérifies.* ~ ~ seiko-skx ~ tel=plan5
+Et seulement après, le vendeur *est payé.* ~ ~ seiko-skx ~ tel=plan6
+Ce n’est pas encore ouvert. Mais ça arrive *bientôt.* ~ Ce n'est pas encore ouvert. Mais ça arrive bientôt. ~ submariner-acier-or ~ big=BIENTÔT
+Inscris-toi, et demande à *être prévenu.* ~ ~ submariner-or
+
+## 27-toutes-les-langues | La même montre, partout
+Tu parles français. *Lui, italien.* Elle, allemand. ~ ~ n-paris0,n-alps6,n-berlin0
+Mais vous avez *la même montre* au poignet. ~ ~ speedmaster
+Sur 10-10, la langue, *on s’en fiche.* ~ Sur dix-dix, la langue, on s'en fiche. ~ n-orbit5
+Un message que tu *ne comprends pas ?* ~ ~ n-london2 ~ tel=tr0
+Tu appuies sur *traduire.* ~ ~ n-london2 ~ tel=tr1
+Et la discussion *continue.* ~ ~ n-ny3 ~ tel=sujet
+Genève. Paris. Berlin. *Londres.* ~ ~ n-leman0,n-paris0,n-berlin0,n-london2
+*La même passion,* partout. ~ ~ n-blue0
+Quelqu’un, quelque part, cherche justement à parler *de ta montre.* ~ Quelqu'un, quelque part, cherche justement à parler de ta montre. ~ n-ny5,submariner
