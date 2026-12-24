@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { A, go, useApp } from '../lib/app';
-import { db, explain, get } from '../lib/db';
+import { db, explain, get, type Profile } from '../lib/db';
 import { HANDLE, shrink } from '../lib/util';
 import { Alerts, Install, disable } from '../install';
 import { Avatar, Icon } from '../ui';
+import { Contact, MAIL } from './Privacy';
 import { LANGS, tr, type Lang } from '../lib/i18n';
 
 const back = () => location.origin + '/compte/mot-de-passe';
@@ -34,7 +35,7 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
       {mode === 'inscription' && <Handle value={handle} set={setHandle} />}
       {mode !== 'mot-de-passe' && <label>{tr('E-mail')}<input id="a-email" name="email" type="email" required autoComplete="email" /></label>}
       {mode !== 'oubli' && <label>{tr('Mot de passe')}<input id="a-pass" name="password" type="password" required minLength={mode === 'connexion' ? 1 : 10} autoComplete={mode === 'connexion' ? 'current-password' : 'new-password'} />{mode !== 'connexion' && <small>{tr('10 caractères au moins')}</small>}</label>}
-      {mode === 'inscription' && <label className="check"><input type="checkbox" required /><span>{tr('J’ai 16 ans ou plus et j’accepte la')}{' '}<A href="/charte">{tr('charte')}</A></span></label>}
+      {mode === 'inscription' && <label className="check"><input type="checkbox" required /><span>{tr('J’ai 16 ans ou plus et j’accepte la')}{' '}<A href="/charte">{tr('charte')}</A>. <A href="/confidentialite">{tr('Voir la page Confidentialité')}</A></span></label>}
       {err && <p className="err" role="alert">{err}</p>}
       <button className="btn" disabled={busy}>{busy ? tr('Un instant…') : T[1]}</button>
       {mode === 'connexion' ? <p><A href="/compte/inscription">{tr('Créer un compte')}</A><br /><A href="/compte/oubli">{tr('Mot de passe oublié')}</A></p> : <p><A href="/compte">{tr('J’ai déjà un compte')}</A></p>}
@@ -50,6 +51,11 @@ function Handle({ value, set, own }: { value: string; set: (h: string) => void; 
 }
 /** Choisir sa langue, avec ou sans compte. */
 export function Tongue() { const { lang, setLang } = useApp(); return <div className="tongue" role="group" aria-label={tr('Langue')}>{(Object.entries(LANGS) as [Lang, string][]).map(([k, l]) => <button key={k} type="button" lang={k} aria-pressed={lang === k} onClick={() => setLang(k)}>{l}</button>)}</div>; }
+/** Un réglage du profil qui s'enregistre dès qu'on le touche. */
+function Switch({ id, on, title, text, set, said }: { id: string; on: boolean; title: string; text: string; set: (v: boolean) => Partial<Profile>; said: (v: boolean) => string }) {
+  const { me, attempt, reloadMe } = useApp(), [busy, setBusy] = useState(false);
+  return <label className="switch"><span><b>{title}</b><small>{text}</small></span><input id={id} type="checkbox" role="switch" checked={on} disabled={busy} onChange={async (e) => { const v = e.target.checked; setBusy(true); await attempt(async () => { await get(db.from('profiles').update(set(v)).eq('id', me!.id)); await reloadMe(); }, said(v)); setBusy(false); }} /></label>;
+}
 export function Settings() {
   const { me, attempt, reloadMe } = useApp(), [busy, setBusy] = useState(false), [word, setWord] = useState(''), m = me!, [handle, setHandle] = useState(m.handle);
   const avatar = (f?: File) => { if (!f) return; setBusy(true); attempt(async () => { const s = await shrink(f, 400), path = `${m.id}/avatar-${Date.now()}.jpg`, up = await db.storage.from('photos').upload(path, s.blob, { contentType: 'image/jpeg' }); if (up.error) throw new Error(tr('La photo n’a pas pu être envoyée.')); await get(db.from('profiles').update({ avatar: path }).eq('id', m.id)); if (m.avatar && !m.avatar.startsWith('site/')) await db.storage.from('photos').remove([m.avatar]); await reloadMe(); }, tr('Photo de profil changée.')).then(() => setBusy(false)); };
@@ -78,7 +84,11 @@ export function Settings() {
       <button className="btn" disabled={busy}>{tr('Enregistrer')}</button></form>
     <h2>{tr('Langue')}</h2><Tongue />
     <h2 id="alertes">{tr('Application et notifications')}</h2><Install /><Alerts />
-    <h2>{tr('Confidentialité')}</h2><label className="switch"><span><b>{tr('Collection privée')}</b><small>{tr('{0} Vos publications restent publiques.', m.closed ? tr('Personne d’autre ne voit votre collection.') : tr('Tout le monde voit votre collection.'))}</small></span><input id="s-priv" type="checkbox" role="switch" checked={m.closed} disabled={busy} onChange={async (e) => { const closed = e.target.checked; setBusy(true); await attempt(async () => { await get(db.from('profiles').update({ closed }).eq('id', m.id)); await reloadMe(); }, closed ? tr('Votre collection est privée.') : tr('Votre collection est publique.')); setBusy(false); }} /></label>
+    <h2>{tr('Confidentialité')}</h2><div className="kinds">
+      <Switch id="s-hide" on={m.hidden} title={tr('Compte privé')} text={m.hidden ? tr('Vos photos et votre collection sont réservées à vos abonnés. Vous acceptez chaque demande.') : tr('Tout le monde voit vos photos et peut s’abonner.')} set={(hidden) => ({ hidden })} said={(v) => (v ? tr('Votre compte est privé.') : tr('Votre compte est public. Les demandes en attente sont acceptées.'))} />
+      <Switch id="s-priv" on={m.closed} title={tr('Collection privée')} text={m.closed ? tr('Personne d’autre ne voit votre collection.') : m.hidden ? tr('Vos abonnés voient votre collection.') : tr('Tout le monde voit votre collection.')} set={(closed) => ({ closed })} said={(v) => (v ? tr('Votre collection est privée.') : m.hidden ? tr('Vos abonnés voient votre collection.') : tr('Votre collection est publique.'))} /></div>
+    <p className="row"><A className="btn line" href="/confidentialite"><Icon n="lock" />{tr('Confidentialité')}</A><A className="btn line" href="/charte">{tr('Charte')}</A></p>
+    <h2>{tr('Aide et contact')}</h2><p className="mut">{tr('Une question, un problème, une idée ? Écrivez-nous.')}</p><Contact />
     <h2>{tr('Session')}</h2><p className="row"><button type="button" className="btn line" onClick={() => disable().catch(() => {}).then(() => db.auth.signOut({ scope: 'local' })).then(() => go('/'))}>{tr('Se déconnecter')}</button></p>
     <h2>{tr('Supprimer mon compte')}</h2><p>{tr('Vos photos, commentaires, sujets et votre collection seront effacés pour de bon.')}</p>
     <div className="fields"><label>{tr('Pour confirmer, écrivez votre pseudo : {0}', m.handle)}<input id="s-del" value={word} onChange={(e) => setWord(e.target.value)} autoComplete="off" /></label><button type="button" className="btn danger" disabled={word !== m.handle} onClick={quit}>{tr('Supprimer définitivement')}</button></div>
@@ -90,6 +100,6 @@ export const Charter = () => <div className="wrap page narrow prose"><h1>{tr('La
   <h2>{tr('Ce qu’on publie')}</h2><p>{tr('Vos photos, de vos montres. Pas de photo prise ailleurs, pas de contrefaçon, pas d’annonce de vente tant que la marketplace n’est pas ouverte.')}</p>
   <h2>{tr('Comment on se parle')}</h2><p>{tr('On peut ne pas aimer une montre et rester courtois avec la personne qui la porte. Les insultes, le harcèlement et le démarchage sont retirés.')}</p><p>{tr('Pour lancer les discussions, 10-10 anime aussi quelques comptes. Ils ne vendent rien, et leurs photos libres de droits sont créditées.')}</p>
   <h2>{tr('Votre sécurité')}</h2><p>{tr('Une collection a de la valeur. N’indiquez pas votre adresse, évitez les numéros de série visibles et les photos qui montrent où vous habitez. La position GPS est retirée de vos photos avant l’envoi.')}</p>
-  <h2>{tr('Vos données')}</h2><p>{tr('Votre e-mail sert à vous connecter et n’est jamais affiché. Votre pseudo, votre profil, vos publications, vos reposts et vos messages sont publics. Votre collection aussi, sauf si vous la passez en privé dans les réglages : personne d’autre ne la voit alors. Les membres connectés peuvent voir qui vous suivez et qui vous suit. Les photos « What are you wearing? » ne se voient que pendant 24 heures ; l’équipe peut encore ouvrir une photo signalée tant que son auteur n’est pas revenu sur le site, puis elle est effacée. Vos photos enregistrées et les membres masqués ne sont visibles que par vous. Dans les discussions, le score est public, mais personne ne voit qui a voté. Vous pouvez tout effacer depuis les réglages.')}</p><p>{tr('Si vous activez les notifications, nous gardons l’adresse technique de votre appareil jusqu’à ce que vous les coupiez.')} {tr('Quand quelqu’un touche « Traduire », ce texte public passe par un service de traduction automatique, sans le nom de son auteur.')}</p>
-  <h2>{tr('Un problème ?')}</h2><p>{tr('Utilisez « Signaler » sous le contenu concerné : l’équipe le relit.')} {tr('Pour tout le reste, écrivez à')} <a href="mailto:contact@10-10.watch">contact@10-10.watch</a>.</p>
+  <h2>{tr('Vos données')}</h2><p>{tr('Ce que nous gardons, qui le voit et comment l’effacer :')} <A href="/confidentialite">{tr('voir la page Confidentialité')}</A>.</p>
+  <h2>{tr('Un problème ?')}</h2><p>{tr('Utilisez « Signaler » sous le contenu concerné : l’équipe le relit.')} {tr('Pour tout le reste, écrivez à')} <a href={`mailto:${MAIL}`}>{MAIL}</a>.</p>
   <h2>{tr('Marques et photos')}</h2><p>{tr('10-10 est indépendant : les noms de marques appartiennent à leurs propriétaires et servent à classer les photos. Les photos du décor viennent de photographes qui les partagent librement :')}{' '}<A href="/credits">{tr('voir les crédits')}</A>{tr('. Rien n’est en vente dans la marketplace floutée.')}</p></div>;

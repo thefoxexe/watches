@@ -15,6 +15,7 @@ import { Activity, Member, Moderation } from './pages/Member';
 import { MomentPage } from './pages/Moment';
 import { ModelPage } from './pages/Model';
 import { PhotoPage } from './pages/Photo';
+import { Privacy } from './pages/Privacy';
 import { Publish } from './pages/Publish';
 import { Salon, Salons, ThreadPage } from './pages/Salons';
 import { WatchPage } from './pages/Watch';
@@ -22,9 +23,9 @@ import { Credits } from './shots';
 import { mark, startLang, tr } from './lib/i18n';
 import { startApp } from './install';
 
-const Journal = lazy(() => import('./pages/Journal'));
+const Journal = lazy(() => import('./pages/Journal')), Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats })));
 const UUID = /^[0-9a-f-]{36}$/;
-const TITLES: Record<string, string> = { explorer: mark('Explorer les photos de montres'), publier: mark('Publier'), now: mark('What are you wearing?'), activite: mark('Activité'), compte: mark('Compte'), charte: mark('Charte'), moderation: mark('À valider') }; // les autres pages se nomment elles-mêmes
+const TITLES: Record<string, string> = { explorer: mark('Explorer les photos de montres'), publier: mark('Publier'), now: mark('What are you wearing?'), activite: mark('Activité'), compte: mark('Compte'), charte: mark('Charte'), confidentialite: mark('Confidentialité'), moderation: mark('À valider') }; // les autres pages se nomment elles-mêmes
 function Page() {
   const [, a = '', b = '', c = ''] = usePath().split('/'), { me, ready } = useApp();
   useHead(a ? TITLES[a] && `${tr(TITLES[a])} | 10-10` : tr('10-10, le réseau social des passionnés de montres'), a ? undefined : tr('Publiez vos montres, ajoutez votre collection, retrouvez les membres qui ont la même et discutez marque par marque. Gratuit, de Citizen à Patek Philippe.'));
@@ -43,11 +44,13 @@ function Page() {
     case 'marketplace': return <Market />;
     case 'explorer': return <Search />;
     case 'charte': return <Charter />;
+    case 'confidentialite': return <Privacy />;
     case 'credits': return <Credits />;
     case 'publier': return member(<Publish />);
     case 'now': return member(<MomentPage />);
     case 'activite': return member(<Activity />);
     case 'moderation': return member(me?.team ? <Moderation /> : <Missing />);
+    case 'statistiques': return member(me?.team ? <Suspense fallback={<Wait />}><Stats /></Suspense> : <Missing />);
     case 'compte': return b === 'reglages' ? member(<Settings />) : b === 'notifications' ? member(<Notifications />) : b === 'mot-de-passe' ? member(<Account mode="mot-de-passe" />) : b === 'inscription' || b === 'oubli' ? <Account mode={b} /> : b ? <Missing /> : <Account mode="connexion" />;
     default: return <Missing />;
   }

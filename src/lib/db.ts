@@ -8,7 +8,7 @@ export const db = createClient(url || 'http://localhost:1', (import.meta.env.VIT
 export interface Who { id: string; handle: string; name: string; avatar: string | null }
 /** Une photo d'un carrousel : son adresse et sa taille. */
 export interface Slide { p: string; w: number; h: number }
-export interface Profile extends Who { bio: string; city: string; closed: boolean; lang: string | null; dream: string; since: number | null; followers: number; following: number; posts: number; created_at: string }
+export interface Profile extends Who { bio: string; city: string; closed: boolean; hidden: boolean; lang: string | null; dream: string; since: number | null; followers: number; following: number; posts: number; created_at: string }
 export interface Brand { slug: string; name: string; salon: boolean; followers: number; posts: number; threads: number }
 export interface Post { id: string; photo: string; w: number; h: number; more: Slide[]; own: { id: string } | null; brand: string; model: string; caption: string; credit: string | null; likes: number; comments: number; reposts: number; created_at: string; author: Who; by?: Who; at?: string }
 export interface Note { id: string; body: string; created_at: string; author: Who }

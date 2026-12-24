@@ -19,8 +19,8 @@ export async function describe(kind, id) {
       ld: { '@type': 'DiscussionForumPosting', headline: x.title, text: x.body || x.title, datePublished: x.created_at, author: who(x.author.handle), url: `${SITE}/sujet/${id}`, comment: x.list.map((r) => ({ '@type': 'Comment', text: r.body, datePublished: r.created_at, author: who(r.author.handle) })) } };
   }
   if (kind === 'm' && HANDLE.test(id)) {
-    const [x] = await ask(`profiles?handle=eq.${id}&select=handle,bio,avatar,posts,followers`); if (!x) return null;
-    return { title: `@${x.handle} | 10-10`, text: cut(x.bio || `Les montres de @${x.handle} sur 10-10.`), image: photo(x.avatar), html: `<h1>@${esc(x.handle)}</h1>${p(x.bio)}`, noindex: !x.posts };
+    const [x] = await ask(`profiles?handle=eq.${id}&select=*`); if (!x) return null;
+    return { title: `@${x.handle} | 10-10`, text: cut(x.bio || `Les montres de @${x.handle} sur 10-10.`), image: photo(x.avatar), html: `<h1>@${esc(x.handle)}</h1>${p(x.bio)}`, noindex: !x.posts || !!x.hidden };
   }
   if (kind === 'montre' && UUID.test(id)) {
     const [x] = await ask(`watches?id=eq.${id}&select=model,ref,note,photos,brand,marque:brands!brand(name),who:profiles!owner(handle)`); if (!x) return null; const t = `${x.marque.name} ${x.model}`;

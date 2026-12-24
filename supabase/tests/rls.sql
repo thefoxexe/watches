@@ -131,5 +131,44 @@ select pg_temp.vrai((select posts = 0 from profiles where handle = 'alice'), 'co
 select delete_me(); reset role;
 select pg_temp.vrai((select count(*) = 0 from profiles where handle = 'alice'), 'compte effacé');
 select pg_temp.vrai((select following = 0 from profiles where handle = 'bob'), 'abonnement effacé');
+
+-- Compte privé et demandes d'abonnement. Carla passe en privé ; Bob demande ; Dan n'est personne pour elle.
+insert into auth.users (id, email, raw_user_meta_data) values ('cccccccc-0000-4000-8000-000000000000','c@y','{"handle":"carla","name":"Carla"}'),('dddddddd-0000-4000-8000-000000000000','d@y','{"handle":"dan","name":"Dan"}');
+set local role authenticated; set local request.jwt.claim.sub = 'cccccccc-0000-4000-8000-000000000000';
+insert into posts (photo,w,h,brand,model) values ('cccccccc-0000-4000-8000-000000000000/1.jpg',900,900,'rolex','Secret');
+insert into watches (brand, model) values ('rolex', 'Coffre'); insert into comments (post, body) select id, 'Mot secret' from posts where model = 'Secret'; insert into reposts (post) select id from posts where model = 'Secret';
+insert into moments (photo, w, h) values ('cccccccc-0000-4000-8000-000000000000/m.jpg', 900, 900); insert into storage.objects (bucket_id, name) values ('moments', 'cccccccc-0000-4000-8000-000000000000/m.jpg');
+update profiles set hidden = true where handle = 'carla';
+select pg_temp.vrai((select count(*) = 1 from posts where model = 'Secret') and (select count(*) = 1 from watches where model = 'Coffre'), 'on voit toujours les siennes');
+create function pg_temp.voit() returns int language sql as $$ select ((select count(*) from posts where model = 'Secret') + (select count(*) from watches where model = 'Coffre') + (select count(*) from comments where body = 'Mot secret') + (select count(*) from reposts where member = 'cccccccc-0000-4000-8000-000000000000') + (select count(*) from moments where author = 'cccccccc-0000-4000-8000-000000000000') + (select count(*) from storage.objects where bucket_id = 'moments'))::int $$;
+reset role; create temp table cache as select id from posts where model = 'Secret'; grant select on cache to anon, authenticated;
+set local role anon; set local request.jwt.claim.sub = ''; select pg_temp.vrai(pg_temp.voit() = 0, 'visiteur : rien d''un compte privé');
+reset role; set local role authenticated; set local request.jwt.claim.sub = 'bbbbbbbb-0000-4000-8000-000000000000';
+select pg_temp.vrai(pg_temp.voit() = 0, 'membre non abonné : rien');
+select pg_temp.refus($$insert into likes (post) select id from cache$$); select pg_temp.refus($$insert into comments (post, body) select id, 'x' from cache$$); select pg_temp.refus($$insert into saves (post) select id from cache$$); select pg_temp.refus($$insert into reposts (post) select id from cache$$);
+select pg_temp.refus($$insert into follow_requests (member, target) values (auth.uid(), 'cccccccc-0000-4000-8000-000000000000')$$);
+insert into follows (target) values ('cccccccc-0000-4000-8000-000000000000');
+select pg_temp.vrai((select count(*) = 0 from follows where target = 'cccccccc-0000-4000-8000-000000000000') and (select count(*) = 1 from follow_requests) and pg_temp.voit() = 0, 'une demande, pas un abonnement');
+select accept_follow('bbbbbbbb-0000-4000-8000-000000000000'); select pg_temp.vrai(pg_temp.voit() = 0, 'on ne s''accepte pas soi-même');
+select pg_temp.vrai((select count(*) = 0 from people('followers', 'cccccccc-0000-4000-8000-000000000000')), 'abonnés cachés');
+reset role; set local role authenticated; set local request.jwt.claim.sub = 'dddddddd-0000-4000-8000-000000000000';
+select pg_temp.vrai((select count(*) = 0 from follow_requests), 'les demandes des autres ne se voient pas'); select pg_temp.refus($$delete from follow_requests$$); select pg_temp.refus($$select stats()$$);
+insert into follows (target) values ('cccccccc-0000-4000-8000-000000000000');
+reset role; set local role authenticated; set local request.jwt.claim.sub = 'cccccccc-0000-4000-8000-000000000000';
+select pg_temp.vrai((select count(*) = 2 from notifications where kind = 'ask'), 'prévenue des demandes');
+select accept_follow('bbbbbbbb-0000-4000-8000-000000000000'); delete from follow_requests where member = 'dddddddd-0000-4000-8000-000000000000';
+select pg_temp.vrai((select count(*) = 0 from notifications where kind in ('ask', 'follow')) and (select followers = 1 from profiles where handle = 'carla'), 'acceptée, refusée, rangé');
+reset role; set local role authenticated; set local request.jwt.claim.sub = 'bbbbbbbb-0000-4000-8000-000000000000';
+select pg_temp.vrai(pg_temp.voit() = 6, 'abonné accepté : tout'); select pg_temp.vrai((select count(*) = 1 from notifications where kind = 'accepted'), 'prévenu');
+insert into likes (post) select id from cache;
+reset role; set local role authenticated; set local request.jwt.claim.sub = 'dddddddd-0000-4000-8000-000000000000'; select pg_temp.vrai(pg_temp.voit() = 0, 'demande refusée : rien');
+insert into follows (target) values ('cccccccc-0000-4000-8000-000000000000');
+reset role; insert into private.team values ('dddddddd-0000-4000-8000-000000000000'); set local role authenticated;
+select pg_temp.vrai(pg_temp.voit() = 0, 'l''équipe non plus, sans signalement');
+insert into reports (kind, target, path, reason) select 'posts', id, '/photo/x', 'à vérifier' from cache; select pg_temp.vrai((select count(*) = 1 from posts where model = 'Secret'), 'un contenu signalé s''ouvre');
+select pg_temp.vrai((select (stats() ->> 'membres')::int = (select count(*) from profiles) and jsonb_array_length(stats() -> 'jours') = 30 and (stats() ->> 'prives')::int = 1), 'statistiques');
+reset role; set local role authenticated; set local request.jwt.claim.sub = 'cccccccc-0000-4000-8000-000000000000'; update profiles set hidden = false where handle = 'carla';
+select pg_temp.vrai((select followers = 2 from profiles where handle = 'carla') and (select count(*) = 0 from follow_requests), 'redevenue publique : demandes acceptées');
+reset role; set local role anon; set local request.jwt.claim.sub = ''; select pg_temp.vrai(pg_temp.voit() = 6, 'de nouveau public'); reset role;
 rollback;
 \echo RLS OK

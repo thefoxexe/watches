@@ -10,6 +10,7 @@ import { Nudge } from '../install';
 import { Tongue } from './Account';
 import { Models } from './Model';
 import { Moments } from './Moment';
+import { MAIL } from './Privacy';
 import { tr } from '../lib/i18n';
 
 type Tab = 'tout' | 'suivi';
@@ -61,7 +62,7 @@ function Side() {
     {!!people.length && <><h3>{tr('Membres à suivre')}</h3><ul>{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={38} /><b>@{p.handle}</b></A><Follow slim kind="follows" id={p.id} /></li>)}</ul></>}
     {!!d?.[1].length && <><h3>{tr('Ça discute')}</h3><ul>{d[1].map((t) => <li key={t.id}><A className="hot" href={`/sujet/${t.id}`}>{fr(t.title)}<small>{t.replies ? plural(t.replies, 'réponse') : tr('Soyez le premier à répondre')}</small></A></li>)}</ul></>}
     <h3>{tr('Salons à suivre')}</h3><ul>{salons.map((b) => <li key={b.slug}><A className="by" href={`/salons/${b.slug}`}>{coverOf(b.slug) ? <img className="av" src={coverOf(b.slug)!.tall} alt="" width={38} height={38} loading="lazy" /> : <span className="av" style={{ width: 38, height: 38 }}>{b.name[0]}</span>}<b>{b.name}</b></A><Follow slim kind="brand_follows" id={b.slug} /></li>)}</ul>
-    <p className="legal"><A href="/journal">{tr('Le Journal')}</A><A href="/charte">{tr('Charte et données')}</A><A href="/credits">{tr('Photos et crédits')}</A><span>{tr('10-10 est indépendant des marques.')}</span></p>
+    <p className="legal"><A href="/journal">{tr('Le Journal')}</A><A href="/charte">{tr('Charte')}</A><A href="/confidentialite">{tr('Confidentialité')}</A><a href={`mailto:${MAIL}`}>{tr('Contact')}</a><A href="/credits">{tr('Photos et crédits')}</A><span>{tr('10-10 est indépendant des marques.')}</span></p>
     <Tongue />
   </aside>;
 }

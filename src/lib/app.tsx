@@ -38,8 +38,8 @@ export function useData<T>(fn: () => Promise<T>, deps: unknown[]) {
   return { ...s, load, set: (f: (d: T) => T) => set((o) => (o.data === undefined ? o : { data: f(o.data) })) };
 }
 
-type Kind = 'likes' | 'reposts' | 'saves' | 'follows' | 'brand_follows' | 'blocks';
-const KEY: Record<Kind, string> = { likes: 'post', reposts: 'post', saves: 'post', follows: 'target', brand_follows: 'brand', blocks: 'target' };
+type Kind = 'likes' | 'reposts' | 'saves' | 'follows' | 'brand_follows' | 'blocks' | 'follow_requests';
+const KEY: Record<Kind, string> = { likes: 'post', reposts: 'post', saves: 'post', follows: 'target', brand_follows: 'brand', blocks: 'target', follow_requests: 'target' };
 const NONE = () => Object.fromEntries(Object.keys(KEY).map((k) => [k, new Set<string>()])) as Record<Kind, Set<string>>;
 export type Ballot = 'thread_votes' | 'reply_votes';
 interface Ctx {
@@ -115,10 +115,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     toggle: async (k, id) => {
       const lock = k + id; if (busy.current.has(lock)) return 0; busy.current.add(lock);
       const on = mine[k].has(id), flip = (add: boolean) => setMine((m) => { const s = new Set(m[k]); if (add) s.add(id); else s.delete(id); return { ...m, [k]: s }; }), step = (add: boolean) => { flip(add); nudge(id, k, add ? 1 : -1); };
-      step(!on);
-      const { error } = on ? await db.from(k).delete().eq('member', me!.id).eq(KEY[k], id) : await db.from(k).insert({ [KEY[k]]: id } as never);
+      step(!on); let asked = false;
+      const ask = async () => { // un compte privé ne rend aucune ligne : l'abonnement est devenu une demande
+        if (k !== 'follows') return db.from(k).insert({ [KEY[k]]: id } as never);
+        const r = await db.from('follows').insert({ target: id }).select('target'); asked = !r.error && !r.data.length; return r;
+      };
+      const { error } = on ? await db.from(k).delete().eq('member', me!.id).eq(KEY[k], id) : await ask();
       busy.current.delete(lock);
       if (error && error.code !== '23505') { step(on); setMsg(explain(error)); return 0; }
+      if (asked) { step(false); setMine((m) => ({ ...m, follow_requests: new Set([...m.follow_requests, id]) })); setMsg(tr('Demande envoyée.')); return 0; }
       return on ? -1 : 1;
     },
   };

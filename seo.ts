@@ -32,6 +32,7 @@ export function pages() {
       html: `<h1>${esc(b.name)}</h1>${shot(cover(shots, b.slug))}<p>Photos, discussions et références ${esc(b.name)}.</p><h2>Modèles</h2><ul>${b.list.map((m) => li(at(m), full(m))).join('')}</ul>` });
   }
   out.push({ url: '/marketplace', title: 'Marketplace de montres entre passionnés | 10-10', text: 'Bientôt sur 10-10 : acheter et vendre des montres entre passionnés, avec un chat, des offres et un paiement gardé jusqu’à la réception.', ld: [crumb(['10-10', '/'], ['Marketplace', '/marketplace'])], html: '<h1>Marketplace</h1><p>Bientôt disponible. L’acheteur paie tout de suite, le vendeur touche l’argent une fois la montre reçue et vérifiée. Chat, offres et suivi du colis au même endroit.</p>' });
+  out.push({ url: '/confidentialite', title: 'Confidentialité | 10-10', text: 'Ce que 10-10 garde sur vous, qui peut le voir et comment l’effacer. Données hébergées à Zurich, compte privé, aucune revente.', ld: [], html: '<h1>Confidentialité</h1><p>Vos données ne sont ni vendues ni louées. La base de données et les photos sont hébergées à Zurich, en Suisse. Vous pouvez passer votre compte ou votre collection en privé, et tout effacer depuis les réglages.</p><p>Contact : contact@10-10.watch</p>' });
   out.push({ url: '/credits', title: 'Photos et crédits | 10-10', text: 'Les photographes et les licences des photos de montres utilisées par 10-10.', ld: [], html: `<h1>Photos et crédits</h1><ul>${shots.map((p) => `<li>${esc(p.label)}. ${esc(credit(p))}</li>`).join('')}</ul>` });
   // Seules les références qui ont une fiche ont leur page : une page vide ne sert ni au lecteur ni à Google.
   for (const m of all) if (m.key && m.mm && (m.cal || m.years)) {
@@ -60,7 +61,7 @@ export function seo(): Plugin {
     const xml = (tag: string, l: string[]) => `<?xml version="1.0" encoding="UTF-8"?>\n<${tag} xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${l.join('\n')}\n</${tag}>\n`;
     fs.writeFileSync(`${out}/pages.xml`, xml('urlset', list.map((p) => `<url><loc>${SITE}${p.url}</loc>${p.date ? `<lastmod>${p.date}</lastmod>` : ''}</url>`)));
     fs.writeFileSync(`${out}/sitemap.xml`, xml('sitemapindex', ['pages.xml', 'membres.xml'].map((f) => `<sitemap><loc>${SITE}/${f}</loc></sitemap>`)));
-    fs.writeFileSync(`${out}/robots.txt`, `User-agent: *\nDisallow: /compte/reglages\nDisallow: /activite\nDisallow: /moderation\nDisallow: /publier\nDisallow: /now\n\nSitemap: ${SITE}/sitemap.xml\n`);
+    fs.writeFileSync(`${out}/robots.txt`, `User-agent: *\nDisallow: /compte/reglages\nDisallow: /activite\nDisallow: /moderation\nDisallow: /statistiques\nDisallow: /publier\nDisallow: /now\n\nSitemap: ${SITE}/sitemap.xml\n`);
     console.log(`${list.length} pages pour les moteurs de recherche`);
   } };
 }

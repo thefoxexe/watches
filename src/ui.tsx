@@ -87,8 +87,9 @@ export function Save({ id }: { id: string }) {
   return <button type="button" className="act" data-k="saves" data-hit={hit > 0 && on} aria-pressed={on} aria-label={tr('Enregistrer')} onClick={() => gate(tr('Créez un compte pour garder cette photo')) && toggle('saves', id)}><Icon n="save" fill={on} /></button>;
 }
 export function Follow({ kind, id, onChange, slim }: { slim?: boolean; kind: 'follows' | 'brand_follows'; id: string; onChange?: (n: number) => void }) {
-  const { me, has, toggle, gate } = useApp(), on = has(kind, id), hit = useHit(on);
+  const { me, has, toggle, gate } = useApp(), on = has(kind, id), asked = kind === 'follows' && has('follow_requests', id), hit = useHit(on);
   if (me?.id === id) return null;
+  if (asked) return <button type="button" className={slim ? 'sub' : 'btn line'} title={tr('Annuler la demande')} aria-label={tr('Demande envoyée. Toucher pour l’annuler.')} onClick={() => toggle('follow_requests', id)}>{tr('Demandé')}</button>;
   return <button type="button" className={slim ? 'sub' : on ? 'btn line' : 'btn'} aria-pressed={on} data-hit={hit > 0 && on} onClick={async () => { if (!gate(kind === 'follows' ? tr('Créez un compte pour vous abonner à ce membre') : tr('Créez un compte pour vous abonner à ce salon'))) return; const n = await toggle(kind, id); onChange?.(n); }}>{on ? tr('Abonné') : tr('S’abonner')}{hit > 0 && on && <i key={hit} className="shine" />}</button>;
 }
 export function Report({ kind, id, path }: { kind: string; id: string; path?: string }) {
