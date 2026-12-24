@@ -9,10 +9,10 @@ Deno.serve(async (req) => {
   try {
     const s = req.headers.get('x-push'), key = Deno.env.get('RESEND_API_KEY'); if (req.method !== 'POST' || !s) return done(405, {});
     if (!key) return done(503, { manque: 'RESEND_API_KEY' }); // rien n'est noté comme envoyé tant que la clé manque
-    let sent = 0; const jobs = (await rpc('mail_due', { s })) as Job[];
+    const { essai } = await req.json().catch(() => ({})); let sent = 0; const jobs = ((await (essai ? rpc('mail_try', { s, what: essai }) : rpc('mail_due', { s }))) ?? []) as Job[];
     for (const j of jobs) { // un à un : Resend limite le nombre d'appels par seconde
-      const r = await fetch('https://api.resend.com/emails', { method: 'POST', signal: AbortSignal.timeout(8000), headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json', 'idempotency-key': `${j.kind}-${j.member}` }, body: JSON.stringify({ from: '10-10 <contact@10-10.watch>', to: [j.to], ...write(j) }) }).catch(() => null);
-      if (r?.ok) sent++; else { console.error('mail', j.kind, r?.status ?? 'réseau'); await rpc('mail_failed', { s, who: j.member, what: j.kind }); }
+      const r = await fetch('https://api.resend.com/emails', { method: 'POST', signal: AbortSignal.timeout(8000), headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json', 'idempotency-key': essai ? crypto.randomUUID() : `${j.kind}-${j.member}` }, body: JSON.stringify({ from: '10-10 <contact@10-10.watch>', to: [j.to], ...write(j) }) }).catch(() => null);
+      if (r?.ok) sent++; else { console.error('mail', j.kind, r?.status ?? 'réseau', (await r?.text())?.slice(0, 200)); if (!essai) await rpc('mail_failed', { s, who: j.member, what: j.kind }); }
     }
     return done(200, { envoyes: sent, sur: jobs.length });
   } catch (e) { console.error((e as Error).message); return done(400, {}); }
