@@ -2,7 +2,6 @@ titre: Cos’è un vero orologio subacqueo? La norma ISO 6425
 resume: Lunetta unidirezionale, leggibilità, sovrapressione: cosa garantisce la scritta «Diver’s» e cosa non dice la sola impermeabilità.
 image: seiko-monster
 date: 2026-12-23
-cache: oui
 
 Una lunetta girevole e un quadrante nero non fanno un orologio subacqueo. Esiste una norma internazionale, la ISO 6425, ed è esigente. Solo gli orologi che la rispettano possono portare la scritta **Diver’s** seguita da una profondità.
 

@@ -2,7 +2,6 @@ titre: Gangreserve: was 38, 70 oder 80 Stunden bedeuten
 resume: Warum eine Uhr am Montagmorgen steht, wie man Stunden gewinnt und ob es sich lohnt, dafür zu zahlen.
 image: presage
 date: 2026-12-23
-cache: oui
 
 Die Gangreserve ist die Zeit, in der eine voll aufgezogene mechanische Uhr weiterläuft, ohne dass man sie berührt. Sie hängt vor allem von der Länge der Feder und vom Energieverbrauch des Werks ab.
 

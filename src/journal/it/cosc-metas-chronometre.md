@@ -2,7 +2,6 @@ titre: Cronometro, COSC, METAS: quanto vale davvero la precisione?
 resume: Un cronometro non è un cronografo. Cosa misurano le certificazioni, in secondi al giorno, e cosa cambia al polso.
 image: datejust-chocolat
 date: 2026-12-23
-cache: oui
 
 Un **cronografo** misura una durata, con dei pulsanti. Un **cronometro** è un orologio la cui precisione è stata certificata da un ente indipendente. Un orologio può essere l’uno, l’altro, entrambi o nessuno dei due.
 

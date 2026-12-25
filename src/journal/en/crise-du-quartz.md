@@ -2,7 +2,6 @@ titre: The quartz crisis: how the Swiss watch almost disappeared
 resume: A Japanese watch at Christmas 1969, two thirds of the jobs lost, then a plastic watch: fifteen years that changed everything.
 image: braun
 date: 2026-12-23
-cache: oui
 
 On 25 December 1969, in Tokyo, Seiko put the Astron on sale, the first commercial quartz wristwatch. It cost as much as a small car. Nobody imagined it would shake an industry several centuries old.
 

@@ -2,7 +2,6 @@ titre: Montre GMT : comment lire et régler deux fuseaux horaires
 resume: L’aiguille de 24 heures, la lunette tournante, la différence entre une vraie GMT de voyageur et une GMT de bureau.
 image: gmt-noire
 date: 2026-12-23
-cache: oui
 
 Une montre GMT porte une quatrième aiguille qui fait un seul tour en 24 heures. Elle indique l’heure d’un autre endroit, sans ambiguïté entre le matin et le soir. Le principe s’est imposé au milieu des années 1950, avec la GMT-Master dessinée par Rolex pour les équipages de la Pan Am.
 

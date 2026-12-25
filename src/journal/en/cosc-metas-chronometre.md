@@ -2,7 +2,6 @@ titre: Chronometer, COSC, METAS: what is watch accuracy really worth?
 resume: A chronometer is not a chronograph. What the certifications measure, in seconds per day, and what it changes on the wrist.
 image: datejust-chocolat
 date: 2026-12-23
-cache: oui
 
 A **chronograph** measures a duration, with pushers. A **chronometer** is a watch whose accuracy has been checked by an independent body. A watch can be one, the other, both or neither.
 

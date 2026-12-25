@@ -2,7 +2,6 @@ titre: La crise du quartz : comment la montre suisse a failli disparaître
 resume: Une montre japonaise à Noël 1969, deux tiers des emplois perdus, puis une montre en plastique : quinze ans qui ont tout changé.
 image: braun
 date: 2026-12-23
-cache: oui
 
 Le 25 décembre 1969, Seiko met en vente à Tokyo l’Astron, la première montre-bracelet à quartz du commerce. Elle coûte le prix d’une petite voiture. Personne n’imagine qu’elle va bouleverser une industrie vieille de plusieurs siècles.
 

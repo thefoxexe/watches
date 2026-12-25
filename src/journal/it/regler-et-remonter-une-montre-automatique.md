@@ -2,7 +2,6 @@ titre: Regolare e caricare un orologio automatico senza rovinarlo
 resume: Quanti giri, quando cambiare la data, cosa fare se è fermo: il metodo, posizione per posizione della corona.
 image: seiko-sarb033
 date: 2026-12-23
-cache: oui
 
 Un automatico si carica con i movimenti del polso. Lasciato in un cassetto, si ferma dopo uno-tre giorni. Rimetterlo in marcia richiede un minuto, se si fanno le cose nell’ordine giusto.
 

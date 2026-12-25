@@ -2,7 +2,6 @@ titre: Swiss Made: what the label really guarantees on a watch
 resume: The 60%, the Swiss movement, the final inspection: the rule behind the two words at the bottom of the dial, and what it does not say.
 image: tissot
 date: 2026-12-23
-cache: oui
 
 Two small words at 6 o’clock, on either side of the marker. They have a precise legal meaning, set by a Swiss ordinance tightened in 2017.
 

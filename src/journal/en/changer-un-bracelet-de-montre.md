@@ -2,7 +2,6 @@ titre: Changing your watch strap: size, tools and mistakes to avoid
 resume: Measure the lug width, choose the material, swap without scratching: everything you need to give a watch a new face in ten minutes.
 image: militaire
 date: 2026-12-23
-cache: oui
 
 A strap changes a watch more than any other part, for a few dozen francs. You need the right measurement and a little care.
 

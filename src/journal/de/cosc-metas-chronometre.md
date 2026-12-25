@@ -2,7 +2,6 @@ titre: Chronometer, COSC, METAS: was ist Genauigkeit wirklich wert?
 resume: Ein Chronometer ist kein Chronograph. Was die Zertifikate messen, in Sekunden pro Tag, und was das am Handgelenk ändert.
 image: datejust-chocolat
 date: 2026-12-23
-cache: oui
 
 Ein **Chronograph** misst eine Dauer, mit Drückern. Ein **Chronometer** ist eine Uhr, deren Genauigkeit eine unabhängige Stelle geprüft hat. Eine Uhr kann das eine, das andere, beides oder nichts davon sein.
 

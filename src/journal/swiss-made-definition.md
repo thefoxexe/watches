@@ -2,7 +2,6 @@ titre: Swiss Made : ce que la mention garantit vraiment sur une montre
 resume: Les 60 %, le mouvement suisse, le contrôle final : la règle derrière les deux mots au bas du cadran, et ce qu’elle ne dit pas.
 image: tissot
 date: 2026-12-23
-cache: oui
 
 Deux petits mots à 6 h, de chaque côté de l’index. Ils ont un sens légal précis, fixé par une ordonnance suisse renforcée en 2017.
 

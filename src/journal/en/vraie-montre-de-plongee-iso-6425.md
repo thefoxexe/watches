@@ -2,7 +2,6 @@ titre: What makes a real dive watch? The ISO 6425 standard
 resume: Unidirectional bezel, legibility, overpressure: what the word “Diver’s” guarantees, and what water resistance alone does not say.
 image: seiko-monster
 date: 2026-12-23
-cache: oui
 
 A rotating bezel and a black dial do not make a dive watch. There is an international standard, ISO 6425, and it is demanding. Only watches that meet it may carry the word **Diver’s** followed by a depth.
 

@@ -2,7 +2,6 @@ titre: ETA, Sellita, Miyota, Seiko: welches Werk steckt in deiner Uhr?
 resume: Dieselben Kaliber ticken in Hunderten Marken. Wie du sie erkennst und was sie wirklich taugen.
 image: seiko-5
 date: 2026-12-23
-cache: oui
 
 Nur wenige Marken bauen ihre Werke selbst. Die meisten kaufen sie bei einigen Spezialisten, und das ist kein Makel: Diese Kaliber sind bekannt, überall reparierbar und in großer Zahl gebaut.
 

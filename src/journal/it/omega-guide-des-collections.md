@@ -2,7 +2,6 @@ titre: Omega: Speedmaster, Seamaster, Constellation, come orientarsi
 resume: Quattro famiglie, decine di versioni: la storia di ogni linea Omega e quella che fa per te.
 image: planet-ocean-chrono
 date: 2026-12-23
-cache: oui
 
 Il catalogo Omega è di una lunghezza impressionante. Eppure poggia su quattro famiglie, nate in epoche diverse.
 

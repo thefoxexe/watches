@@ -2,7 +2,6 @@ titre: Steel, titanium, gold, bronze, ceramic: which watch case?
 resume: Weight, scratches, allergies, price: the real strengths and weaknesses of each material, without the brochure language.
 image: submariner-acier-or
 date: 2026-12-23
-cache: oui
 
 The case material decides the weight, the comfort and how the watch will age. None of them is perfect.
 

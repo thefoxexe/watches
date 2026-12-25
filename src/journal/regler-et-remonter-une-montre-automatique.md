@@ -2,7 +2,6 @@ titre: Régler et remonter une montre automatique sans l’abîmer
 resume: Combien de tours, à quel moment changer la date, que faire quand elle s’est arrêtée : la méthode, position de couronne par position.
 image: seiko-sarb033
 date: 2026-12-23
-cache: oui
 
 Une automatique se remonte grâce aux mouvements du poignet. Quand elle reste dans un tiroir, elle s’arrête au bout d’un à trois jours. La remettre en route prend une minute, à condition de faire les gestes dans l’ordre.
 

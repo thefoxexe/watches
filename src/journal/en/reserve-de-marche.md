@@ -2,7 +2,6 @@ titre: Power reserve: what 38, 70 or 80 hours mean
 resume: Why a watch stops on Monday morning, how you gain hours of autonomy, and whether it is worth paying for.
 image: presage
 date: 2026-12-23
-cache: oui
 
 The power reserve is how long a fully wound mechanical watch keeps running without being touched. It depends mainly on the length of the spring and the energy the movement uses.
 

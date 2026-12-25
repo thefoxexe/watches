@@ -2,7 +2,6 @@ titre: Was ist eine echte Taucheruhr? Die Norm ISO 6425
 resume: Einseitig drehbare Lünette, Lesbarkeit, Überdruck: was die Aufschrift „Diver’s“ garantiert und was Wasserdichtheit allein nicht sagt.
 image: seiko-monster
 date: 2026-12-23
-cache: oui
 
 Drehlünette und schwarzes Zifferblatt machen noch keine Taucheruhr. Es gibt eine internationale Norm, die ISO 6425, und sie ist streng. Nur Uhren, die sie erfüllen, dürfen die Aufschrift **Diver’s** mit einer Tiefe tragen.
 

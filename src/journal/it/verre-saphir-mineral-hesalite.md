@@ -2,7 +2,6 @@ titre: Zaffiro, minerale, esalite: quale vetro per l’orologio?
 resume: Resistenza ai graffi e agli urti, riflessi e prezzo: le tre grandi famiglie di vetri e come riconoscere il tuo.
 image: explorer
 date: 2026-12-23
-cache: oui
 
 Il vetro è la prima cosa che tocchi, urti e graffi. Tre materiali si dividono il mercato, e il più duro non è sempre il migliore.
 

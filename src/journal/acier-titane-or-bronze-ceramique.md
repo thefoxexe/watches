@@ -2,7 +2,6 @@ titre: Acier, titane, or, bronze, céramique : quel boîtier choisir ?
 resume: Poids, rayures, allergies, prix : les qualités et les défauts réels de chaque matière, sans le vocabulaire des brochures.
 image: submariner-acier-or
 date: 2026-12-23
-cache: oui
 
 La matière du boîtier décide du poids, du confort et de la façon dont la montre va vieillir. Aucune n’est parfaite.
 

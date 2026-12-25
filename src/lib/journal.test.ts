@@ -8,7 +8,7 @@ test('chaque lien des pages mène à une page qui existe', () => {
 });
 test('articles cachés : une page et le plan du site, aucun lien depuis les pages visibles', () => {
   const hid = Object.entries(import.meta.glob<string>('../journal/*.md', { query: '?raw', import: 'default', eager: true })).filter(([, t]) => /^cache: oui$/m.test(t)).map(([p]) => `/journal/${p.replace(/^.*\/|\.md$/g, '')}`);
-  expect(hid.length).toBeGreaterThanOrEqual(20); expect(hid.filter((u) => !urls.has(u))).toEqual([]);
+  expect(hid.filter((u) => !urls.has(u))).toEqual([]);
   expect(list.filter((p) => !hid.includes(p.url.replace(/^\/(en|de|it)/, '')) && !p.url.endsWith('/plan-du-site')).flatMap((p) => hid.filter((u) => p.html.includes(`${u}"`)).map((u) => `${p.url} → ${u}`))).toEqual([]);
 });
 test('adresses et titres uniques, textes échappés', () => {

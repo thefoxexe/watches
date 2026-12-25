@@ -2,7 +2,6 @@ titre: Meine Uhr geht vor oder nach: Ursachen und Lösungen
 resume: Magnete, Lage in der Nacht, ein Schlag, trockene Öle: warum eine mechanische Uhr abweicht und wann du zum Uhrmacher solltest.
 image: gousset
 date: 2026-12-23
-cache: oui
 
 Eine mechanische Uhr weicht immer ein wenig ab. Die Frage ist, ob die Abweichung normal ist, und vor allem, ob sie stabil bleibt. Eine Uhr, die jeden Tag vier Sekunden vorgeht, ist gesund. Eine, die einmal vier und am nächsten Tag vierzig gewinnt, hat ein Problem.
 

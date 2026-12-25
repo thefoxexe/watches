@@ -2,7 +2,6 @@ titre: Riconoscere un Rolex falso: cosa tradisce e cosa non prova nulla
 resume: Peso, lancetta dei secondi, lente, incisioni, documenti: gli indizi utili, quelli che le buone copie imitano già, e l’unica verifica sicura.
 image: fausse-datejust
 date: 2026-12-23
-cache: oui
 
 Vent’anni fa bastava uno sguardo. Oggi le migliori copie ingannano dei commercianti. Ricorda questo: un solo difetto può provare che un orologio è falso, ma nessun dettaglio isolato prova che è vero.
 

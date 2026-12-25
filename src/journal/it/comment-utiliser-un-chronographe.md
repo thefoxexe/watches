@@ -2,7 +2,6 @@ titre: Usare un cronografo e la sua scala tachimetrica
 resume: Pulsanti, contatori, tachimetro, telemetro, pulsometro: a cosa serve tutto ciò che è scritto intorno al quadrante.
 image: superocean
 date: 2026-12-23
-cache: oui
 
 Tre contatori, due pulsanti, una scala graduata fino a 500: un cronografo sembra complicato. In realtà si usa con tre gesti.
 

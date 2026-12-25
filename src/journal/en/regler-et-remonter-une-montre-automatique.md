@@ -2,7 +2,6 @@ titre: Setting and winding an automatic watch without damaging it
 resume: How many turns, when to change the date, what to do when it has stopped: the method, crown position by crown position.
 image: seiko-sarb033
 date: 2026-12-23
-cache: oui
 
 An automatic winds itself with the movements of your wrist. Left in a drawer, it stops after one to three days. Getting it going again takes a minute, as long as you do things in order.
 

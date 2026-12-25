@@ -2,7 +2,6 @@ titre: Orologio GMT: leggere e regolare due fusi orari
 resume: La lancetta delle 24 ore, la lunetta girevole e la differenza tra un vero GMT da viaggiatore e un GMT da ufficio.
 image: gmt-noire
 date: 2026-12-23
-cache: oui
 
 Un orologio GMT ha una quarta lancetta che fa un solo giro in 24 ore. Indica l’ora di un altro luogo, senza confondere mattina e sera. L’idea si impose a metà degli anni Cinquanta con il GMT-Master, disegnato da Rolex per gli equipaggi della Pan Am.
 

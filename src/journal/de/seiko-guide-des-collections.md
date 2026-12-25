@@ -2,7 +2,6 @@ titre: Seiko: die Kollektionen verstehen, von Seiko 5 bis Prospex
 resume: Seiko 5, Presage, Prospex, Astron, King Seiko: was hinter jedem Namen steckt und womit du einsteigst.
 image: seiko-skx
 date: 2026-12-23
-cache: oui
 
 Wenige Marken reichen von der günstigen Automatik bis zu Uhren auf höchstem Niveau. Seiko macht das seit über einem Jahrhundert, und die Namen können verwirren.
 

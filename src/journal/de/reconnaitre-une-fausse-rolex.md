@@ -2,7 +2,6 @@ titre: Falsche Rolex erkennen: was sie verrät und was nichts beweist
 resume: Gewicht, Sekundenzeiger, Datumslupe, Gravuren, Papiere: nützliche Hinweise, solche, die gute Kopien schon nachmachen, und die einzig sichere Prüfung.
 image: fausse-datejust
 date: 2026-12-23
-cache: oui
 
 Vor zwanzig Jahren genügte ein Blick. Heute täuschen die besten Kopien sogar Händler. Merk dir: Ein einziger Fehler kann beweisen, dass eine Uhr falsch ist, aber kein einzelnes Detail beweist, dass sie echt ist.
 

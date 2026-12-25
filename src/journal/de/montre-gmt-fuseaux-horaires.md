@@ -2,7 +2,6 @@ titre: GMT-Uhr: zwei Zeitzonen ablesen und einstellen
 resume: Der 24-Stunden-Zeiger, die Drehlünette und der Unterschied zwischen einer echten Reise-GMT und einer Büro-GMT.
 image: gmt-noire
 date: 2026-12-23
-cache: oui
 
 Eine GMT-Uhr hat einen vierten Zeiger, der in 24 Stunden eine einzige Runde dreht. Er zeigt die Zeit an einem anderen Ort, ohne Verwechslung von Morgen und Abend. Durchgesetzt hat sich das Mitte der 1950er-Jahre mit der GMT-Master, die Rolex für die Crews der Pan Am entwarf.
 

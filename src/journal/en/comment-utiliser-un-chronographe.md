@@ -2,7 +2,6 @@ titre: How to use a chronograph and its tachymeter
 resume: Pushers, counters, tachymeter, telemeter, pulsometer: what everything written around your dial is for.
 image: superocean
 date: 2026-12-23
-cache: oui
 
 Three counters, two pushers, a scale running up to 500: a chronograph looks complicated. Yet it comes down to three actions.
 

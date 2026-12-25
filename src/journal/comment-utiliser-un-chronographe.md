@@ -2,7 +2,6 @@ titre: Comment utiliser un chronographe et son tachymètre
 resume: Poussoirs, compteurs, tachymètre, télémètre, pulsomètre : à quoi sert tout ce qui est écrit autour de votre cadran.
 image: superocean
 date: 2026-12-23
-cache: oui
 
 Trois compteurs, deux poussoirs, une échelle graduée jusqu’à 500 : un chronographe a l’air compliqué. Il tient pourtant en trois gestes.
 

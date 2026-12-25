@@ -2,7 +2,6 @@ titre: Cartier: Tank, Santos, Panthère, gli orologi di forma
 resume: Rettangolo, quadrato, ovale: la storia dei grandi Cartier e come scegliere tra loro.
 image: coffret
 date: 2026-12-23
-cache: oui
 
 La maggior parte dei marchi disegna orologi rotondi e cerca di distinguerli. Cartier ha fatto il contrario: prima una forma, poi l’orologio dentro. Più di un secolo dopo si riconoscono a venti metri.
 

@@ -2,7 +2,6 @@ titre: Changer le bracelet de sa montre : taille, outils et erreurs à éviter
 resume: Mesurer l’entrecorne, choisir la matière, démonter sans rayer : tout pour donner un nouveau visage à une montre en dix minutes.
 image: militaire
 date: 2026-12-23
-cache: oui
 
 Un bracelet change plus une montre que n’importe quelle autre pièce, pour quelques dizaines de francs. Il faut une bonne mesure et un peu de soin.
 

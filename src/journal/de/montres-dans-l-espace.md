@@ -2,7 +2,6 @@ titre: Uhren im All: die Speedmaster und alle anderen
 resume: Gagarin, Apollo, Skylab: die Uhren, die wirklich geflogen sind, auch jene, über die niemand spricht.
 image: speedmaster-noire
 date: 2026-12-23
-cache: oui
 
 Die Speedmaster kennt jeder. Dabei war sie weder die erste noch die einzige.
 

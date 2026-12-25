@@ -2,7 +2,6 @@ titre: Seiko : comprendre les collections, de la Seiko 5 à la Prospex
 resume: Seiko 5, Presage, Prospex, Astron, King Seiko : ce que cache chaque nom, et par laquelle entrer dans la marque.
 image: seiko-skx
 date: 2026-12-23
-cache: oui
 
 Peu de marques vont d’une automatique abordable à des montres de très haut niveau. Seiko le fait depuis plus d’un siècle, et ses noms peuvent dérouter.
 

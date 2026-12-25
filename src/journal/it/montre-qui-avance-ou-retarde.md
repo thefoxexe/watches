@@ -2,7 +2,6 @@ titre: Il mio orologio va avanti o indietro: cause e soluzioni
 resume: Magneti, posizione di notte, un colpo, oli secchi: come capire perché un meccanico scarta e quando andare dall’orologiaio.
 image: gousset
 date: 2026-12-23
-cache: oui
 
 Un orologio meccanico scarta sempre un po’. La questione è se lo scarto è normale, e soprattutto se è stabile. Un orologio che guadagna quattro secondi ogni giorno è sano. Uno che ne guadagna quattro un giorno e quaranta il giorno dopo ha un problema.
 

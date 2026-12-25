@@ -2,7 +2,6 @@ titre: Chronomètre, COSC, METAS : que vaut vraiment la précision d’une montr
 resume: Un chronomètre n’est pas un chronographe. Ce que mesurent les certifications, en secondes par jour, et ce que cela change au poignet.
 image: datejust-chocolat
 date: 2026-12-23
-cache: oui
 
 Un **chronographe** mesure une durée, avec des poussoirs. Un **chronomètre** est une montre dont la précision a été contrôlée par un organisme indépendant. Une montre peut être l’un, l’autre, les deux ou aucun.
 

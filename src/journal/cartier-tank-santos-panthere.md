@@ -2,7 +2,6 @@ titre: Cartier : Tank, Santos, Panthère, les montres à formes
 resume: Rectangle, carré, ovale : l’histoire des grandes montres Cartier, et comment choisir entre elles.
 image: coffret
 date: 2026-12-23
-cache: oui
 
 La plupart des marques dessinent des montres rondes et cherchent à les distinguer. Cartier a fait l’inverse : une forme d’abord, et la montre dedans. Plus d’un siècle plus tard, on les reconnaît à vingt mètres.
 

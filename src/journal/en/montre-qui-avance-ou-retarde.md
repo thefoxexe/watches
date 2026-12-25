@@ -2,7 +2,6 @@ titre: My watch runs fast or slow: causes and fixes
 resume: Magnets, resting position, a knock, dry oils: how to find out why a mechanical watch drifts, and when to see a watchmaker.
 image: gousset
 date: 2026-12-23
-cache: oui
 
 A mechanical watch always drifts a little. The question is whether the difference is normal, and above all whether it is stable. A watch that gains four seconds every day is fine. A watch that gains four one day and forty the next has a problem.
 

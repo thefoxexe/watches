@@ -2,7 +2,6 @@ titre: Watch complications explained simply
 resume: Moon phases, annual and perpetual calendars, tourbillon, minute repeater: what each mechanism does, and which one is really useful.
 image: trois-ponts
 date: 2026-12-23
-cache: oui
 
 In watchmaking, a complication is any function beyond hours, minutes and seconds. The date already counts. Here are the others, from the most common to the rarest.
 

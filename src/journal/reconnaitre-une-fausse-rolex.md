@@ -2,7 +2,6 @@ titre: Reconnaître une fausse Rolex : ce qui trahit, et ce qui ne prouve rien
 resume: Poids, trotteuse, loupe, gravures, papiers : les indices utiles, ceux que les bonnes copies imitent déjà, et la seule vérification sûre.
 image: fausse-datejust
 date: 2026-12-23
-cache: oui
 
 Il y a vingt ans, un coup d’œil suffisait. Aujourd’hui, les meilleures copies trompent des vendeurs. Retenez ceci : un seul défaut peut prouver qu’une montre est fausse, mais aucun détail ne prouve à lui seul qu’elle est vraie.
 

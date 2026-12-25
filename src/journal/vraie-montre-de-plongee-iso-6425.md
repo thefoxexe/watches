@@ -2,7 +2,6 @@ titre: Qu’est-ce qu’une vraie montre de plongée ? La norme ISO 6425
 resume: Lunette unidirectionnelle, lisibilité, surpression : ce que la mention « Diver’s » garantit, et ce que l’étanchéité seule ne dit pas.
 image: seiko-monster
 date: 2026-12-23
-cache: oui
 
 Une lunette tournante et un cadran noir ne font pas une montre de plongée. Il existe une norme internationale, l’ISO 6425, et elle est exigeante. Seules les montres qui la respectent peuvent porter la mention **Diver’s** suivie d’une profondeur.
 

@@ -2,7 +2,6 @@ titre: Spotting a fake Rolex: what gives it away, and what proves nothing
 resume: Weight, seconds hand, cyclops, engravings, papers: the useful clues, those good copies already imitate, and the only sure check.
 image: fausse-datejust
 date: 2026-12-23
-cache: oui
 
 Twenty years ago, a glance was enough. Today the best copies fool dealers. Remember this: a single flaw can prove a watch is fake, but no single detail proves it is real.
 

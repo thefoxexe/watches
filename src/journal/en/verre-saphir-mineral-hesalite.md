@@ -2,7 +2,6 @@ titre: Sapphire, mineral, hesalite: which crystal for your watch?
 resume: Resistance to scratches and knocks, reflections and price: the three main families of crystal, and how to recognise yours.
 image: explorer
 date: 2026-12-23
-cache: oui
 
 The crystal is what you touch, knock and scratch first. Three materials share the market, and the hardest is not always the best.
 

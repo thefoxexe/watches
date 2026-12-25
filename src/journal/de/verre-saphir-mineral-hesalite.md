@@ -2,7 +2,6 @@ titre: Saphir, Mineralglas, Hesalit: welches Glas für deine Uhr?
 resume: Kratzfestigkeit, Schläge, Reflexe und Preis: die drei großen Glasfamilien und wie du deines erkennst.
 image: explorer
 date: 2026-12-23
-cache: oui
 
 Das Glas berührst, stößt und verkratzt du als Erstes. Drei Materialien teilen sich den Markt, und das härteste ist nicht immer das beste.
 

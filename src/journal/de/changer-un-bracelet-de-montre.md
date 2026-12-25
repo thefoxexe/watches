@@ -2,7 +2,6 @@ titre: Uhrenband wechseln: Größe, Werkzeug und typische Fehler
 resume: Bandanstoß messen, Material wählen, ohne Kratzer wechseln: So bekommt eine Uhr in zehn Minuten ein neues Gesicht.
 image: militaire
 date: 2026-12-23
-cache: oui
 
 Ein Band verändert eine Uhr mehr als jedes andere Teil, für ein paar Dutzend Franken. Es braucht das richtige Maß und etwas Sorgfalt.
 

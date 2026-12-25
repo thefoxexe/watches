@@ -2,7 +2,6 @@ titre: Gli orologi nello spazio: lo Speedmaster e tutti gli altri
 resume: Gagarin, Apollo, Skylab: gli orologi che hanno volato davvero, anche quelli di cui non si parla mai.
 image: speedmaster-noire
 date: 2026-12-23
-cache: oui
 
 Lo Speedmaster lo conoscono tutti. Eppure non è stato né il primo né l’unico.
 

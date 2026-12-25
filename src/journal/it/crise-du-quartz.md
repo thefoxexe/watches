@@ -2,7 +2,6 @@ titre: La crisi del quarzo: come l’orologeria svizzera rischiò di sparire
 resume: Un orologio giapponese a Natale 1969, due terzi dei posti perduti, poi un orologio di plastica: quindici anni che hanno cambiato tutto.
 image: braun
 date: 2026-12-23
-cache: oui
 
 Il 25 dicembre 1969, a Tokyo, Seiko mette in vendita l’Astron, il primo orologio da polso al quarzo in commercio. Costa quanto una piccola automobile. Nessuno immagina che rovescerà un’industria di diversi secoli.
 

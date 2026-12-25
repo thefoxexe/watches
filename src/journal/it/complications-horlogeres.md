@@ -2,7 +2,6 @@ titre: Le complicazioni orologiere spiegate in modo semplice
 resume: Fasi lunari, calendario annuale, calendario perpetuo, tourbillon, ripetizione minuti: cosa fa ogni meccanismo e quali servono davvero.
 image: trois-ponts
 date: 2026-12-23
-cache: oui
 
 In orologeria, una complicazione è ogni funzione oltre a ore, minuti e secondi. Già la data lo è. Ecco le altre, dalla più comune alla più rara.
 

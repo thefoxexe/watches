@@ -2,7 +2,6 @@ titre: Automatikuhr stellen und aufziehen, ohne sie zu beschädigen
 resume: Wie viele Umdrehungen, wann das Datum ändern, was tun, wenn sie steht: die Methode, Kronenposition für Kronenposition.
 image: seiko-sarb033
 date: 2026-12-23
-cache: oui
 
 Eine Automatik zieht sich durch die Bewegungen am Handgelenk auf. In der Schublade bleibt sie nach ein bis drei Tagen stehen. Sie wieder in Gang zu bringen dauert eine Minute, wenn die Reihenfolge stimmt.
 

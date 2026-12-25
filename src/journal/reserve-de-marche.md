@@ -2,7 +2,6 @@ titre: Réserve de marche : ce que veulent dire 38, 70 ou 80 heures
 resume: Pourquoi une montre s’arrête le lundi matin, comment on gagne des heures d’autonomie, et si cela vaut le coup de payer pour.
 image: presage
 date: 2026-12-23
-cache: oui
 
 La réserve de marche est le temps pendant lequel une montre mécanique entièrement remontée continue de fonctionner sans qu’on y touche. Elle dépend surtout de la longueur du ressort et de l’énergie que consomme le mouvement.
 

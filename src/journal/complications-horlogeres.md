@@ -2,7 +2,6 @@ titre: Les complications horlogères expliquées simplement
 resume: Phases de lune, quantième annuel ou perpétuel, tourbillon, répétition minutes : ce que fait chaque mécanisme, et lequel sert vraiment.
 image: trois-ponts
 date: 2026-12-23
-cache: oui
 
 En horlogerie, une complication est toute fonction qui s’ajoute à l’heure, aux minutes et aux secondes. La date en est déjà une. Voici les autres, de la plus courante à la plus rare.
 

@@ -2,7 +2,6 @@ titre: Omega: Speedmaster, Seamaster, Constellation, so findest du dich zurecht
 resume: Vier Familien, Dutzende Versionen: die Geschichte jeder Omega-Linie und welche zu dir passt.
 image: planet-ocean-chrono
 date: 2026-12-23
-cache: oui
 
 Der Omega-Katalog ist beeindruckend lang. Dabei besteht er aus vier Familien, entstanden in verschiedenen Zeiten.
 

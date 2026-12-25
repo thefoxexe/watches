@@ -2,7 +2,6 @@ titre: Riserva di carica: cosa significano 38, 70 o 80 ore
 resume: Perché un orologio si ferma il lunedì mattina, come si guadagnano ore di autonomia e se vale la pena pagarle.
 image: presage
 date: 2026-12-23
-cache: oui
 
 La riserva di carica è il tempo per cui un orologio meccanico carico al massimo continua a funzionare senza che lo si tocchi. Dipende soprattutto dalla lunghezza della molla e dall’energia che il movimento consuma.
 

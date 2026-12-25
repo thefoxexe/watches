@@ -2,7 +2,6 @@ titre: Watches in space: the Speedmaster, and all the others
 resume: Gagarin, Apollo, Skylab: the watches that really flew, including the ones nobody talks about.
 image: speedmaster-noire
 date: 2026-12-23
-cache: oui
 
 Everyone knows the Speedmaster. Yet it was neither the first nor the only one.
 

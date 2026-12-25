@@ -2,7 +2,6 @@ titre: Uhren-Komplikationen einfach erklärt
 resume: Mondphase, Jahreskalender, ewiger Kalender, Tourbillon, Minutenrepetition: was jede Mechanik tut und welche wirklich nützt.
 image: trois-ponts
 date: 2026-12-23
-cache: oui
 
 In der Uhrmacherei ist eine Komplikation jede Funktion über Stunden, Minuten und Sekunden hinaus. Schon das Datum zählt dazu. Hier die anderen, von der häufigsten zur seltensten.
 

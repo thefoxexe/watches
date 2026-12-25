@@ -2,7 +2,6 @@ titre: Die Quarzkrise: wie die Schweizer Uhr fast verschwand
 resume: Eine japanische Uhr an Weihnachten 1969, zwei Drittel der Stellen weg, dann eine Uhr aus Plastik: fünfzehn Jahre, die alles veränderten.
 image: braun
 date: 2026-12-23
-cache: oui
 
 Am 25. Dezember 1969 bringt Seiko in Tokio die Astron in den Verkauf, die erste Quarz-Armbanduhr im Handel. Sie kostet so viel wie ein Kleinwagen. Niemand ahnt, dass sie eine jahrhundertealte Industrie umwerfen wird.
 
