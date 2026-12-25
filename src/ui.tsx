@@ -143,15 +143,15 @@ export function Feed({ query, k, empty, big, even, signed, fresh = 0 }: { fresh?
   return <>
     <div ref={box} data-signed={signed} className={big ? 'stream' : even ? 'feed even' : 'feed'} style={{ gridTemplateColumns: big ? undefined : `repeat(${n}, minmax(0, 1fr))` }}>{big ? cols.flat().map((p, i) => <Full key={p.id} p={p} first={i < 2} />) : even ? cols[0].map((p) => <Card key={p.id} p={p} />) : cols.map((c, i) => <div key={i}>{c.map((p) => <Card key={p.id} p={p} />)}</div>)}</div>
     <div ref={end} />
-    {state === 'load' && (posts.length ? <Sweep /> : <Ghost kind={big ? 'stream' : 'grid'} />)}
+    {state === 'load' && (posts.length ? <Sweep more /> : <Ghost kind={big ? 'stream' : 'grid'} />)}
     {state === 'error' && <p className="wait">{tr('Les photos n’ont pas pu être chargées.')}{' '}<button type="button" className="text" onClick={() => more(posts, run.current)}>{tr('Réessayer')}</button></p>}
     {state === 'end' && !posts.length && <div className="empty">{empty}</div>}
   </>;
 }
 /** La place des photos ou des sujets, le temps qu'ils arrivent. */
 export const Ghost = ({ kind }: { kind: 'stream' | 'grid' | 'rows' }) => <div className="ghost" data-kind={kind} role="status" aria-label={tr('Chargement')}>{Array.from({ length: kind === 'stream' ? 2 : kind === 'rows' ? 5 : 9 }, (_, i) => <i key={i}><b /><b /><b /></i>)}</div>;
-/** Attente : un balancier et son spiral, en 3D. */
-export const Sweep = () => <p className="sweep" role="status" aria-label={tr('Chargement')}><img src="/film/balancier.webp" alt="" width={120} height={120} /></p>;
+/** Attente : un trait doré, en haut de l'écran, ou sous la liste quand la suite arrive. */
+export const Sweep = ({ more }: { more?: boolean }) => <p className={more ? 'sweep more' : 'sweep'} role="status" aria-label={tr('Chargement')}><i /></p>;
 export const Wait = ({ error }: { error?: string }) => (error ? <p className="wait page" role="alert">{error}</p> : <Sweep />);
 export const Missing = ({ what = tr('Cette page') }: { what?: string }) => { useHead(tr('Page introuvable | 10-10'), undefined, true); return <div className="empty page"><h1>{tr('{0} n’existe pas', what)}</h1><p>{tr('Le lien est peut-être ancien, ou le contenu a été retiré.')}</p><A className="btn" href="/">{tr('Revenir au fil')}</A></div>; };
 export const Count = ({ n, one, many }: { n: number; one: string; many?: string }) => (n ? <span className="count">{plural(n, one, many)}</span> : null);
