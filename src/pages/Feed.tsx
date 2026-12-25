@@ -49,7 +49,7 @@ export function Home() {
   return <>
     <h1 className="skip">{tr('10-10, le réseau des passionnés d’horlogerie')}</h1>
     <Which value={shown} pick={pick} />
-    {pull.hint}<div className="insta" ref={pull.body}><div>{!me && <Welcome />}<Moments fresh={fresh} />{me && !me.posts ? <Start people={() => pick('suivi')} /> : <Nudge home />}{shown === 'suivi' ? <Feed big fresh={fresh} key="s" k={`s${none}`} query={followed} empty={<Suggest />} />
+    {pull.hint}<div className="insta" ref={pull.body}><div>{!me && <Welcome />}<Moments fresh={fresh} followed={shown === 'suivi'} />{me && !me.posts ? <Start people={() => pick('suivi')} /> : <Nudge home />}{shown === 'suivi' ? <Feed big fresh={fresh} key="s" k={`s${none}`} query={followed} empty={<Suggest />} />
       : <Feed big fresh={fresh} key="t" k="t" empty={<First />} query={(before, n) => { let q = db.from('posts').select(POST).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}</div><Side /></div>
   </>;
 }

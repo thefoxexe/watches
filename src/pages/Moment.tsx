@@ -38,8 +38,9 @@ async function sweep(id: string) {
 }
 
 let fresh: File | null = null; // la photo prise depuis le fil, en route vers la page de publication
-export function Moments({ fresh: turn = 0 }: { fresh?: number }) {
-  const { me, gate, toast } = useApp(), q = useMoments(), [at, setAt] = useState(-1), [from, setFrom] = useState<Point>(), [, again] = useState(0), all = q.data ?? [], mine = all.find((g) => g[0].author.id === me?.id), others = all.filter((g) => g !== mine), seen = read(), shoot = async () => { if (!gate(tr('Créez un compte pour montrer ce que vous portez'))) return; if (native()) { const f = await takePhoto(); if (!f) return; if (!justNow(f)) return toast(LATE); fresh = f; } go('/now'); };
+/** `followed` : comme le fil « Abonnements », seulement soi et les membres qu'on suit. */
+export function Moments({ fresh: turn = 0, followed }: { fresh?: number; followed?: boolean }) {
+  const { me, gate, toast, list } = useApp(), q = useMoments(), [at, setAt] = useState(-1), [from, setFrom] = useState<Point>(), [, again] = useState(0), follows = list('follows'), all = (q.data ?? []).filter((g) => !followed || g[0].author.id === me?.id || follows.includes(g[0].author.id)), mine = all.find((g) => g[0].author.id === me?.id), others = all.filter((g) => g !== mine), seen = read(), shoot = async () => { if (!gate(tr('Créez un compte pour montrer ce que vous portez'))) return; if (native()) { const f = await takePhoto(); if (!f) return; if (!justNow(f)) return toast(LATE); fresh = f; } go('/now'); };
   useEffect(() => { if (me) sweep(me.id).catch(() => {}); }, [me?.id]);
   useEffect(() => { if (turn) q.load(); }, [turn]); // eslint-disable-line
   const open = (e: MouseEvent<HTMLElement>, g: Moment[]) => { setFrom(middle(e.currentTarget.querySelector('.halo')!)); setAt(all.indexOf(g)); };
