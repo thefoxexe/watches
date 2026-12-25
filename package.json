@@ -11,13 +11,14 @@
     "test:sql": "supabase/tests/run.sh"
   },
   "dependencies": {
-    "@fontsource-variable/hanken-grotesk": "^5.3.1",
-    "@fontsource/libre-caslon-display": "^5.3.1",
+    "@fontsource-variable/archivo": "^5.3.1",
     "@supabase/supabase-js": "^2.121.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource/libre-caslon-display": "^5.3.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

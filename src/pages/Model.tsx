@@ -27,6 +27,6 @@ export function ModelPage({ brand, id }: { brand: string; id: string }) {
 }
 /** Dans l'exploration : les références trouvées. */
 export function Models({ q }: { q: string }) {
-  const { brandName } = useApp(), hits = useHunt(q, 9); if (!hits.length) return null;
-  return <><h2>{tr('Montres')}</h2><ul className="refs">{hits.map((m) => <li key={m.brand + idOf(m)}><A href={`/modele/${m.brand}/${idOf(m)}`}><span><b>{brandName(m.brand)}</b> {m.name}</span><span className="ref">{m.ref}</span>{hint(m) && <small>{hint(m)}</small>}</A></li>)}</ul></>;
+  const { brandName } = useApp(), hits = useHunt(q, 12); if (!hits.length) return null;
+  return <section><h2>{tr('Montres')}</h2><ul className="cat">{hits.map((m) => <li key={m.brand + idOf(m)}><A href={`/modele/${m.brand}/${idOf(m)}`}><span className="w"><small>{brandName(m.brand)}</small><b>{m.name}</b></span><span className="ref">{m.ref}</span>{m.mm || m.cal || m.years ? <><span className="c">{m.mm && `${mm(m.mm)} mm`}</span><span className="c">{m.cal}</span><span className="c y">{made(m.years)}</span></> : <span className="c all-r">{hint(m)}</span>}</A></li>)}</ul></section>;
 }

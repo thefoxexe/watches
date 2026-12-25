@@ -6,9 +6,7 @@ export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 export const buzz = (ms: number | number[] = 12) => { try { navigator.vibrate?.(ms); } catch { /* sans vibreur */ } };
 const css = (o: Record<string, string | number>) => o as CSSProperties;
 
-/** Douze index qui s'écartent. */
-export const Burst = () => <span className="burst" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i} data-long={i % 3 === 0} style={css({ '--a': `${i * 30}deg` })} />)}</span>;
-export const Heart = () => <svg className="gold-heart" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="or-c" x1=".2" y1="0" x2=".7" y2="1"><stop stopColor="#fff6e0" /><stop offset=".45" stopColor="#efcd90" /><stop offset="1" stopColor="#b98443" /></linearGradient></defs><path fill="url(#or-c)" d="M12 20.5S3.5 15.5 3.5 9.3A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.6c0 6.2-8.5 11.2-8.5 11.2Z" /></svg>;
+export const Heart = () => <svg className="gold-heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 20.5S3.5 15.5 3.5 9.3A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.6c0 6.2-8.5 11.2-8.5 11.2Z" /></svg>;
 /** Compte les passages à « oui » faits sous les yeux de la personne : ce qui l'était déjà ne s'anime pas. */
 export function useHit(on: boolean) {
   const was = useRef(on), [n, set] = useState(0);
@@ -48,8 +46,7 @@ export function Launch() {
   const s = useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f); }; }, () => show), ref = useRef<HTMLDialogElement>(null), on = !!s, [go, setGo] = useState(false);
   useLayoutEffect(() => { const d = ref.current!; if (!on) { if (d.open) d.close(); setGo(false); return; } if (!d.open) d.showModal(); const t = setTimeout(() => setGo(true), 40); return () => clearTimeout(t); }, [on]);
   return <dialog ref={ref} className="launch" tabIndex={-1} aria-label={tr('Publication')} data-step={s?.step} data-go={go} onCancel={(e) => e.preventDefault()} onClick={() => skip()}>{s && <>
-    <div className="dial-l" style={css({ '--n': s.ticks })}><img src={s.img} alt="" /><i className="ring" />
-      <svg viewBox="-100 -100 200 200" aria-hidden="true"><path className="h" d="M0 9-4 0 0-42 4 0Z" /><path className="m" d="M0 11-3.300 0 0-66 3.300 0Z" /><circle r="3.400" /></svg>{s.step !== 'run' && <Burst />}</div>
+    <div className="dial-l" style={css({ '--n': s.ticks })}><img src={s.img} alt="" /><i className="ring" /></div>
     <p role="status"><b key={s.step === 'run' ? 'a' : 'b'}>{s.step === 'run' ? s.wait : s.ok}</b>{s.step !== 'run' && s.sub && <span>{s.sub}</span>}</p></>}</dialog>;
 }
 

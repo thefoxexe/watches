@@ -4,6 +4,7 @@ import { db, photoUrl, type Slide } from './lib/db';
 import { shrink } from './lib/util';
 import { Camera, Crop, native, takePhoto, type Shot } from './camera';
 import { Shutter } from './choose';
+import { Film } from './film';
 import { soft } from './motion';
 import { Icon } from './ui';
 import { tr } from './lib/i18n';
@@ -48,7 +49,7 @@ export function Picker({ s, id = 'f-file', over: tag, ready, slim, children }: {
   const framed = () => { setCut(''); if (first.current) { first.current = false; ready?.(); } }; // recadrée ou gardée telle quelle : on passe à la suite
   const tools = <>{cam && <Camera ratio={.8} whole done={(shot) => { setCut(s.shoot(shot)); setCam(false); }} close={() => setCam(false)} />}{edit && <Crop key={cut} src={edit.raw ?? photoUrl(edit.p)} done={(shot) => { s.swap(cut, shot); framed(); }} close={framed} />}</>;
   const gallery = <label className="btn line">{s.busy ? tr('Préparation…') : tr('Choisir dans la galerie')}{input}</label>;
-  if (!s.pics.length) return slim ? <div className="row slim">{gallery}<button type="button" className="btn line" onClick={take}><Icon n="camera" />{tr('Photographier')}</button>{tools}</div> : <div className="drop" {...drag}><Shutter onClick={take}>{tr('Photographier')}</Shutter><div className="row">{gallery}{children}</div><small>{tr('Une photo, ou un carrousel jusqu’à {0}', s.max)}</small>{tools}</div>;
+  if (!s.pics.length) return slim ? <div className="row slim">{gallery}<button type="button" className="btn line" onClick={take}><Icon n="camera" />{tr('Photographier')}</button>{tools}</div> : <div className="drop" {...drag}><span className="aim"><Film n="viseur" /></span><div className="stack-b"><Shutter onClick={take}>{tr('Prendre une photo')}</Shutter>{gallery}{children}</div><small>{tr('Jusqu’à {0} photos. Sur ordinateur, glissez-les ici.', s.max)}</small>{tools}</div>;
   const urls = new Map(s.pics.map((x) => [x.p, seen(x)]));
   return <div className="picked" {...drag}><Slides list={s.pics} label={tr('Aperçu de vos photos')} src={(p) => urls.get(p)!} onAt={setAt}><button type="button" className="cut-it" onClick={() => setCut(now.p)}><Icon n="crop" />{tr('Recadrer')}</button>{tag}</Slides>
     <ul className="thumbs">{s.pics.map((x, i) => <li key={x.p}><button type="button" className="lead" onClick={() => s.lead(x.p)} aria-label={i ? tr('Mettre la photo {0} en premier', i + 1) : tr('Première photo')}><img src={urls.get(x.p)} alt="" /></button><button type="button" className="off" onClick={() => s.drop(x.p)} aria-label={tr('Retirer la photo {0}', i + 1)}><Icon n="x" /></button></li>)}

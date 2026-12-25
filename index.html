@@ -6,19 +6,18 @@
 <title>10-10, le réseau des passionnés d’horlogerie</title>
 <meta name="description" content="Publiez les photos de vos montres, suivez d’autres passionnés et discutez dans le salon de chaque marque.">
 <!--/tete-->
-<meta name="theme-color" content="#0a0908"><link rel="icon" href="/marque/favicon-48.png" type="image/png" sizes="48x48"><link rel="icon" href="/marque/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/marque/appli-180.png"><link rel="manifest" href="/10-10.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="10-10"><meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="preload" as="image" href="/marque/cadran.webp" media="(min-aspect-ratio: 4/5)"><link rel="preload" as="image" href="/marque/cadran-haut.webp" media="(max-aspect-ratio: 4/5)">
+<meta name="theme-color" content="#0b0b0c"><link rel="icon" href="/marque/favicon-48.png" type="image/png" sizes="48x48"><link rel="icon" href="/marque/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/marque/appli-180.png"><link rel="manifest" href="/10-10.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="10-10"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preload" as="image" href="/film/ouverture.webp">
 <style>
-/* Ouverture, une fois par visite : le cadran apparaît, la lumière passe sur l'or, puis il se referme sur les aiguilles du rail. */
-body { margin: 0; background: #0a0908; }
-.open { clip-path: circle(150% at 46px 46px); position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #0a0908; pointer-events: none; animation: open-end 1s 1.600s cubic-bezier(.7, 0, .2, 1) forwards; } .seen .open { display: none; }
-.open i { position: absolute; inset: 0; background: url(/marque/cadran.webp) 50% 50% / cover; animation: open-in 2.300s cubic-bezier(.16, .8, .2, 1) both; }
-@media (max-aspect-ratio: 4/5) { .open i { background-image: url(/marque/cadran-haut.webp); } }
-.open::after { content: ''; position: absolute; inset: -20%; background: linear-gradient(105deg, #fff0 42%, #ffe9c84d 50%, #fff0 58%); mix-blend-mode: screen; animation: open-light 1.500s .2s cubic-bezier(.5, 0, .3, 1) both; }
-@keyframes open-in { from { opacity: 0; transform: scale(1.120); } 35% { opacity: 1; } to { transform: none; } } @keyframes open-light { from { transform: translateX(-70%); } to { transform: translateX(70%); } } @keyframes open-end { 85% { opacity: 1; } to { clip-path: circle(0 at 46px 46px); opacity: 0; visibility: hidden; } }
+/* Ouverture, une fois par visite : les aiguilles s'écartent de midi et forment le logo. */
+body { margin: 0; background: #0b0b0c; }
+.open { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #0b0b0c; pointer-events: none; animation: open-end .35s 1.500s ease-in forwards; } .seen .open { display: none; }
+.open img { width: min(62vw, 300px); height: auto; } @keyframes open-end { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .open { display: none; } }
+/* La page écrite par le serveur reste lisible si le script tarde, sans clignoter avant lui. */
+.js #root > main.plain { animation: late .3s 3s both; } @keyframes late { from { opacity: 0; } }
 </style>
-<script>try { if (sessionStorage.vu || location.pathname !== '/') document.documentElement.className = 'seen'; if (location.pathname === '/') sessionStorage.vu = 1; } catch {}</script>
+<script>document.documentElement.classList.add('js'); try { if (sessionStorage.vu || location.pathname !== '/') document.documentElement.classList.add('seen'); if (location.pathname === '/') sessionStorage.vu = 1; } catch {}</script>
 </head>
-<body><div id="root"></div><div class="open" aria-hidden="true"><i></i></div><script type="module" src="/src/main.tsx"></script></body>
+<body><div id="root"></div><div class="open" aria-hidden="true"><img src="/film/ouverture.webp" alt="" width="480" height="480"></div><script type="module" src="/src/main.tsx"></script></body>
 </html>

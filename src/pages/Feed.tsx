@@ -11,7 +11,8 @@ import { Tongue } from './Account';
 import { Models } from './Model';
 import { Moments } from './Moment';
 import { MAIL } from './Privacy';
-import { tr } from '../lib/i18n';
+import { mark, tr } from '../lib/i18n';
+import { Start, Welcome } from '../welcome';
 
 type Tab = 'tout' | 'suivi';
 let kept: Tab = 'tout'; // on retrouve son filtre en revenant d'un profil
@@ -48,7 +49,7 @@ export function Home() {
   return <>
     <h1 className="skip">{tr('10-10, le réseau des passionnés d’horlogerie')}</h1>
     <Which value={shown} pick={pick} />
-    {pull.hint}<div className="insta" ref={pull.body}><div><Moments fresh={fresh} /><Nudge home />{shown === 'suivi' ? <Feed big fresh={fresh} key="s" k={`s${none}`} query={followed} empty={<Suggest />} />
+    {pull.hint}<div className="insta" ref={pull.body}><div>{!me && <Welcome />}<Moments fresh={fresh} />{me && !me.posts ? <Start people={() => pick('suivi')} /> : <Nudge home />}{shown === 'suivi' ? <Feed big fresh={fresh} key="s" k={`s${none}`} query={followed} empty={<Suggest />} />
       : <Feed big fresh={fresh} key="t" k="t" empty={<First />} query={(before, n) => { let q = db.from('posts').select(POST).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}</div><Side /></div>
   </>;
 }
@@ -68,11 +69,11 @@ function Side() {
   ]), []).data, people = (d?.[0] ?? []).filter((p) => p.id !== me?.id).slice(0, 5), salons = ['rolex', 'omega', 'seiko', 'cartier', 'vintage'].flatMap((s) => brands.filter((b) => b.slug === s));
   const col = useRef<HTMLElement>(null); useDrift(col);
   return <aside className="side" ref={col}>
-    {me ? <A className="by" href={`/m/${me.handle}`}><Avatar who={me} size={52} /><span><b>@{me.handle}</b><small>{tr('Voir mon profil')}</small></span></A> : <div className="hello"><h2>{tr('Rejoignez 10-10')}</h2><p>{tr('Montrez vos montres, suivez celles des autres.')}</p><A className="btn" href="/compte/inscription">{tr('Créer un compte')}</A></div>}
+    {me ? <A className="by" href={`/m/${me.handle}`}><Avatar who={me} size={44} /><span><b>@{me.handle}</b><small>{tr('Voir mon profil')}</small></span></A> : null}
     {!!people.length && <><h3>{tr('Membres à suivre')}</h3><ul>{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={38} /><b>@{p.handle}</b></A><Follow slim kind="follows" id={p.id} /></li>)}</ul></>}
     {!!d?.[1].length && <><h3>{tr('Ça discute')}</h3><ul>{d[1].map((t) => <li key={t.id}><A className="hot" href={`/sujet/${t.id}`}>{fr(t.title)}<small>{t.replies ? plural(t.replies, 'réponse') : tr('Soyez le premier à répondre')}</small></A></li>)}</ul></>}
     <h3>{tr('Salons à suivre')}</h3><ul>{salons.map((b) => <li key={b.slug}><A className="by" href={`/salons/${b.slug}`}>{coverOf(b.slug) ? <img className="av" src={coverOf(b.slug)!.tall} alt="" width={38} height={38} loading="lazy" /> : <span className="av" style={{ width: 38, height: 38 }}>{b.name[0]}</span>}<b>{b.name}</b></A><Follow slim kind="brand_follows" id={b.slug} /></li>)}</ul>
-    <p className="legal"><A href="/journal">{tr('Le Journal')}</A><A href="/fondateurs">{tr('Les 100 fondateurs')}</A><A href="/charte">{tr('Charte')}</A><A href="/confidentialite">{tr('Confidentialité')}</A><a href={`mailto:${MAIL}`}>{tr('Contact')}</a><A href="/credits">{tr('Photos et crédits')}</A><span>{tr('10-10 est indépendant des marques.')}</span></p>
+    <p className="legal"><A href="/comment-ca-marche">{tr('Comment ça marche')}</A><A href="/journal">{tr('Le Journal')}</A><A href="/fondateurs">{tr('Les 100 fondateurs')}</A><A href="/charte">{tr('Charte')}</A><A href="/confidentialite">{tr('Confidentialité')}</A><a href={`mailto:${MAIL}`}>{tr('Contact')}</a><A href="/credits">{tr('Photos et crédits')}</A><A href="/plan-du-site">{tr('Plan du site')}</A><span>{tr('10-10 est indépendant des marques.')}</span></p>
     <Tongue />
   </aside>;
 }
@@ -86,27 +87,35 @@ function Suggest() {
   const { me } = useApp(), r = useData(() => get<(Who & { posts: number })[]>(db.from('profiles').select(`${WHO},posts`).neq('id', me!.id).gt('posts', 0).order('followers', { ascending: false }).order('posts', { ascending: false }).limit(6)), []);
   return <><h2>{tr('Abonnez-vous à quelqu’un')}</h2><p>{tr('Ici, vous ne verrez que les membres et les salons auxquels vous êtes abonné, avec leurs reposts.')}</p><ul className="people suggest">{r.data?.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={48} /><span><b>@{p.handle}</b><small>{plural(p.posts, 'photo')}</small></span></A><Follow kind="follows" id={p.id} /></li>)}</ul></>;
 }
+const HUBS = [['/calibres', mark('Par calibre'), mark('Quel mouvement, dans quelle montre')], ['/tailles', mark('Par diamètre'), mark('De 28 à 46 mm, à votre poignet')], ['/pays', mark('Par pays'), mark('Suisse, Japon, Allemagne et les autres')], ['/glossaire', mark('Glossaire'), mark('Les mots de l’horlogerie, sans jargon')], ['/journal', mark('Le Journal'), mark('Guides et histoires de montres')]] as const;
+const TRY = ['126610LN', 'Speedmaster', 'SKX007', 'Tank', 'Batman'];
 export function Search() {
-  const { brands } = useApp(), [sort, setSort] = useState<'new' | 'top'>('new'), [q, setQ] = useState(new URLSearchParams(location.search).get('q') ?? ''), [term, setTerm] = useState(q);
+  const { brands } = useApp(), [sort, setSort] = useState<'new' | 'top'>('new'), [q, setQ] = useState(new URLSearchParams(location.search).get('q') ?? ''), [term, setTerm] = useState(q), box = useRef<HTMLInputElement>(null);
   const s = term.trim().replace(/[%_,()\\"*:]/g, ' ').trim(), like = `%${s}%`, hit = brands.filter((b) => s && b.name.toLowerCase().includes(s.toLowerCase()));
+  const put = (v: string) => { setTerm(v); history.replaceState(history.state, '', location.pathname + (v.trim() ? '?q=' + encodeURIComponent(v.trim()) : '')); };
+  useEffect(() => { if (q === term) return; const t = setTimeout(() => put(q), 220); return () => clearTimeout(t); }, [q]); // eslint-disable-line
+  useEffect(() => { const f = (e: KeyboardEvent) => { if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName)) { e.preventDefault(); box.current?.focus(); } }; addEventListener('keydown', f); return () => removeEventListener('keydown', f); }, []);
   const r = useData(async () => (s.length < 2 ? null : Promise.all([
     get<{ id: string; handle: string; name: string; avatar: string | null; city: string }[]>(db.from('profiles').select('id,handle,name,avatar,city').ilike('handle', like.replace('%@', '%')).limit(12)),
     get<Thread[]>(db.from('threads').select(THREAD).ilike('title', like).order('last_at', { ascending: false }).limit(12)),
   ])), [s]);
   const [people, threads] = r.data ?? [[], []];
-  return <div className="wrap page">
-    <form className="find" role="search" onSubmit={(e) => { e.preventDefault(); setTerm(q); history.replaceState(history.state, '', '/explorer?q=' + encodeURIComponent(q)); }}><input id="q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('Une référence, un modèle, un surnom, un membre')} aria-label={tr('Rechercher')} /><button className="btn">{tr('Chercher')}</button></form>
+  return <div className="wrap page search">
+    <form className="seek-top" role="search" onSubmit={(e) => { e.preventDefault(); put(q); box.current?.blur(); }}><Icon n="find" /><input ref={box} id="q" type="search" enterKeyHint="search" autoComplete="off" autoCapitalize="off" spellCheck={false} value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('Marque, modèle ou référence')} aria-label={tr('Rechercher')} />{q ? <button type="button" onClick={() => { setQ(''); box.current?.focus(); }} aria-label={tr('Effacer')}><Icon n="x" /></button> : <kbd aria-hidden="true">/</kbd>}</form>
     {s.length >= 2 && <>
+      {!!hit.length && <section><h2>{tr('Marques')}</h2><ul className="marks">{hit.slice(0, 8).map((b) => <li key={b.slug}><A href={`/salons/${b.slug}`}>{coverOf(b.slug) && <img src={coverOf(b.slug)!.tall} alt="" width={44} height={55} loading="lazy" />}<b>{b.name}</b><Icon n="right" /></A></li>)}</ul></section>}
       <Models q={s} />
-      {!!hit.length && <><h2>{tr('Marques')}</h2><nav className="chips">{hit.map((b) => <A key={b.slug} href={`/salons/${b.slug}`}>{b.name}</A>)}</nav></>}
-      {!!people.length && <><h2>{tr('Membres')}</h2><ul className="people">{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} /><span><b>@{p.handle}</b>{p.city && <small>{p.city}</small>}</span></A></li>)}</ul></>}
-      {!!threads.length && <><h2>{tr('Sujets')}</h2><ul className="threads">{threads.map((t) => <li key={t.id}><A href={`/sujet/${t.id}`}><b>{t.title}</b><small>{plural(t.replies, 'réponse')}</small></A></li>)}</ul></>}
-      <h2>{tr('Photos')}</h2>
-      <Feed k={s} empty={<p>{tr('Aucune photo pour « {0} ».', s)}</p>} query={(before, n) => { let x = db.from('posts').select(POST).or([`model.ilike."${like}"`, `caption.ilike."${like}"`, hit.length && `brand.in.(${hit.map((b) => b.slug)})`].filter(Boolean).join(',')).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} />
+      {!!people.length && <section><h2>{tr('Membres')}</h2><ul className="people">{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} /><span><b>@{p.handle}</b>{p.city && <small>{p.city}</small>}</span></A></li>)}</ul></section>}
+      {!!threads.length && <section><h2>{tr('Discussions')}</h2><ul className="lines">{threads.map((t) => <li key={t.id}><A href={`/sujet/${t.id}`}><b>{fr(t.title)}</b><small>{plural(t.replies, 'réponse')}</small></A></li>)}</ul></section>}
+      <section><h2>{tr('Photos')}</h2>
+      <Feed k={s} empty={<p>{tr('Aucune photo pour « {0} ».', s)}</p>} query={(before, n) => { let x = db.from('posts').select(POST).or([`model.ilike."${like}"`, `caption.ilike."${like}"`, hit.length && `brand.in.(${hit.map((b) => b.slug)})`].filter(Boolean).join(',')).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} /></section>
     </>}
     {s.length < 2 && <>
+      <p className="tries">{tr('Par exemple')} {TRY.map((t) => <button key={t} type="button" onClick={() => { setQ(t); put(t); }}>{t}</button>)}</p>
+      <div className="head"><h2>{tr('Marques')}</h2><A className="more-l" href="/salons">{tr('Toutes les marques')}</A></div>
       <Houses />
-      <div className="head"><nav className="chips" aria-label={tr('Marques')}><A href="/journal">{tr('Le Journal')}</A>{[...brands].filter((b) => b.posts).sort((a, b) => b.posts - a.posts).slice(0, 12).map((b) => <A key={b.slug} href={`/salons/${b.slug}`}>{b.name}</A>)}</nav><div className="tabs" role="group" aria-label={tr('Trier')}>{([['new', tr('Récentes')], ['top', tr('Les plus aimées')]] as [typeof sort, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => { nav.back = false; setSort(k); }}>{l}</button>)}<Ink /></div></div>
+      <h2>{tr('Le catalogue')}</h2><ul className="hubs">{HUBS.map(([h, t, d]) => <li key={h}><A href={h}><b>{tr(t)}</b><small>{tr(d)}</small></A></li>)}</ul>
+      <div className="head"><h2>{tr('Photos des membres')}</h2><div className="tabs" role="group" aria-label={tr('Trier')}>{([['new', tr('Récentes')], ['top', tr('Les plus aimées')]] as [typeof sort, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => { nav.back = false; setSort(k); }}>{l}</button>)}<Ink /></div></div>
       <Feed key={sort} k={sort} empty={<p>{tr('Aucune photo pour l’instant.')}</p>} query={async (before, n) => { let x = db.from('posts').select(POST); if (sort === 'top') { if (before) return []; return get<Post[]>(x.order('likes', { ascending: false }).order('created_at', { ascending: false }).limit(80)); } if (before) x = x.lt('created_at', before); return get<Post[]>(x.order('created_at', { ascending: false }).limit(n)); }} />
     </>}
   </div>;

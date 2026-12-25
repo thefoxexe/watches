@@ -2,13 +2,16 @@ import raw from './data/photos.txt?raw';
 import { A, useApp, useData, useHead } from './lib/app';
 import { WHO, db, get, photoUrl, type Post, type Who } from './lib/db';
 import { cover, credit, under, pics, pictured, type Pic } from './lib/photos';
-import { tr } from './lib/i18n';
+import { lang, tr } from './lib/i18n';
 
 export const PICS = pics(raw);
 export const coverOf = (brand: string) => cover(PICS, brand);
 export const pictureOf = (brand: string, name: string, ref: string) => pictured(PICS, brand, name, ref);
 /** Une photo du site, sa légende et son auteur. */
-export const Shot = ({ p, note = '', className = 'shown' }: { p: Pic; note?: string; className?: string }) => <figure className={className}><img src={p.wide} alt={p.label} width={1200} height={800} /><figcaption>{note}{p.label}.{under(p) && <> <A href="/credits">{under(p)}</A></>}</figcaption></figure>;
+export const Shot = ({ p, note = '', className = 'shown' }: { p: Pic; note?: string; className?: string }) => {
+  const fr = lang() === 'fr', c = under(p);
+  return <figure className={className}><img src={p.wide} alt={fr ? p.label : ''} width={1200} height={800} />{(fr || note || c) && <figcaption>{note}{fr && `${p.label}.`}{c && <> <A href="/credits">{c}</A></>}</figcaption>}</figure>;
+};
 export interface Face { tall: string; wide: string; label: string; by?: string; href?: string; credit: string }
 type Best = Pick<Post, 'id' | 'photo' | 'brand' | 'model'> & { author: Who };
 let best: Promise<Best[]> | undefined;

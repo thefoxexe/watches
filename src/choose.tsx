@@ -6,7 +6,7 @@ import { photoUrl, type Watch } from './lib/db';
 import { plural } from './lib/util';
 import { flat, idOf, keyOf, range, type Line, type Model } from './lib/watches';
 import { HORS, hint, specs, useHunt, type Sort } from './models';
-import { Burst, buzz, calm } from './motion';
+import { buzz, calm } from './motion';
 import { useFaces } from './shots';
 import { Icon } from './ui';
 import { tr } from './lib/i18n';
@@ -22,12 +22,8 @@ export function Name({ v }: { v: Sort }) {
 /** L'étiquette de la montre, à toucher pour la changer. */
 export const Tag = ({ v, onClick, empty = tr('Ajouter la marque') }: { v: Sort; onClick: () => void; empty?: string }) => <button type="button" className="tag" data-on={!!v.brand} onClick={onClick}>{v.brand ? <><span className="plate" key={v.brand + v.model + v.ref}><Name v={v} /></span><i>{tr('Changer')}</i></> : <><Icon n="plus" />{empty}</>}</button>;
 
-/** Un cadran pour déclencheur : on le touche, les aiguilles font un tour, l'appareil photo s'ouvre. */
-export const Shutter = ({ onClick, children }: { onClick: () => void; children: ReactNode }) => <button type="button" className="dial-b" onClick={() => { buzz(); onClick(); }}>
-  <svg viewBox="-100 -100 200 200" aria-hidden="true"><defs><radialGradient id="db-f" cx=".36" cy=".2" r=".95"><stop stopColor="#3a2f1c" /><stop offset=".5" stopColor="#17130c" /><stop offset="1" stopColor="#0b0a08" /></radialGradient><linearGradient id="db-r" x2=".7" y2="1"><stop stopColor="#fff0cf" /><stop offset=".5" stopColor="#c79a57" /><stop offset="1" stopColor="#5b4322" /></linearGradient></defs>
-    <circle r="97" fill="url(#db-f)" stroke="url(#db-r)" strokeWidth="2.4" /><circle className="t" r="87" pathLength="600" strokeDasharray="1.4 8.6" strokeDashoffset=".7" strokeWidth="5" transform="rotate(-90)" /><circle className="t big" r="83" pathLength="120" strokeDasharray=".9 9.1" strokeDashoffset=".45" strokeWidth="13" transform="rotate(-90)" />
-    <path className="h" d="M0 9-3.400 0 0-44 3.400 0Z" /><path className="m" d="M0 11-2.800 0 0-70 2.800 0Z" /><path className="s" d="M-.5 16h1L.4-76h-.8Z" /><circle className="cap" r="3.600" /></svg>
-  <span><Icon n="camera" />{children}</span></button>;
+/** Le geste principal : ouvrir l'appareil photo. */
+export const Shutter = ({ onClick, children }: { onClick: () => void; children: ReactNode }) => <button type="button" className="btn big-b" onClick={() => { buzz(); onClick(); }}><Icon n="camera" />{children}</button>;
 
 const Tile = ({ name, img, by, onClick }: { name: string; img?: string; by?: string; onClick: (e: MouseEvent<HTMLElement>) => void }) => <li><button type="button" className="tile" data-pic={!!img} onClick={onClick}>{img && <img src={img} alt="" width={560} height={700} loading="lazy" decoding="async" draggable={false} />}<b data-fly>{name}</b>{by && <i className="sig">@{by}</i>}</button></li>;
 
@@ -66,7 +62,7 @@ export function Choose({ photo, start = NONE, at = 'brand', mine = [], need, ref
   return createPortal(<dialog ref={dlg} className="choose" data-end={end} aria-labelledby="choose-t" onClose={(e) => e.target === e.currentTarget && !over.current && close()}>
     <div className="look" data-blank={!cover}><div className="frame-c">{cover && <img key={cover} src={cover} alt="" />}</div>
       <div className="between"><button type="button" className="round" onClick={back} aria-label={step === at || step === 'brand' ? tr('Fermer') : tr('Revenir en arrière')}><Icon n={step === at || step === 'brand' ? 'x' : 'left'} /></button>{step === 'brand' && !need && <button type="button" className="round wide" onClick={() => finish(NONE)}>{tr('Sans marque')}</button>}</div>
-      <p ref={plate} className="plate" role="status">{v.brand && <Name v={v} />}</p>{end && <Burst />}</div>
+      <p ref={plate} className="plate" role="status">{v.brand && <Name v={v} />}</p></div>
     <div ref={wall} className="wall" key={step} style={{ '--d': dir } as React.CSSProperties}>
       <h2 id="choose-t" ref={title} tabIndex={-1}>{ask}</h2>
       <form className="seek" onSubmit={enter}><Icon n="find" /><input id="w-find" type="text" value={q} maxLength={60} onChange={(e) => setQ(e.target.value)} autoComplete="off" autoCapitalize="off" spellCheck={false} enterKeyHint="search" placeholder={step === 'brand' ? tr('Ou tapez : Speedmaster, Hulk, 5711…') : step === 'model' ? tr('Chercher ou écrire le modèle') : tr('Chercher ou écrire la référence')} aria-label={ask} />{q && <button type="button" onClick={() => setQ('')} aria-label={tr('Effacer')}><Icon n="x" /></button>}</form>

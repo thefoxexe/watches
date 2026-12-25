@@ -1,8 +1,7 @@
 import { Founders } from './pages/Founders';
 import { Component, StrictMode, Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource/libre-caslon-display';
-import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/archivo/wdth.css';
 import './styles.css';
 import { A, AppProvider, go, useApp, useHead, usePath } from './lib/app';
 import { configured } from './lib/db';
@@ -68,14 +67,15 @@ function Shell() {
   const path = usePath(), { me, ready, gate, unseen } = useApp(), cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? ('page' as const) : undefined;
   const publish = () => (!ready || gate(tr('Créez un compte pour publier vos photos'))) && go('/publier');
   const mine = me ? `/m/${me.handle}` : '/compte';
-  const NAV = [['/', tr('Fil'), 'home'], ['/explorer', tr('Explorer'), 'find'], ['/salons', tr('Discussions'), 'chat'], ['/marketplace', tr('Marketplace'), 'bag']] as const;
+  const NAV = [['/', tr('Accueil'), 'home'], ['/explorer', tr('Explorer'), 'find'], ['/salons', tr('Discussions'), 'chat'], ['/marketplace', tr('Marketplace'), 'bag']] as const;
   const tabOf = ([h, l, i]: (typeof NAV)[number]) => <A key={h} href={h} aria-current={cur(h)}><Icon n={i} /><span>{l}</span></A>;
   return <>
     <a className="skip" href="#main">{tr('Aller au contenu')}</a>
     <header className="rail">
       <A className="brand" href="/" data-ten={ten} title={ten ? tr('Il est 10 h 10.') : undefined} aria-label={tr('10-10, accueil')}><img src="/marque/aiguilles.webp" width={62} height={25} alt="" /></A>
-      <nav aria-label={tr('Navigation principale')}>{NAV.map(tabOf)}<button type="button" onClick={publish}><Icon n="plus" />{tr('Publier')}</button><Ink /></nav>
-      <div className="end"><A className="mob" href="/marketplace" aria-current={cur('/marketplace')} aria-label={tr('Marketplace')}><Icon n="bag" /></A>{me ? <><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? tr('Activité, {0} nouvelles', unseen) : tr('Activité')}><Icon n="bell" /><span>{tr('Activité')}</span>{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label={tr('Mon profil')} aria-current={cur(mine)}><Avatar who={me} size={34} /></A></> : ready && <A className="in" href="/compte"><Icon n="user" /><span>{tr('Connexion')}</span></A>}</div>
+      <nav aria-label={tr('Navigation principale')}>{NAV.map(tabOf)}<Ink /></nav>
+      <button type="button" className="btn post" onClick={publish}><Icon n="plus" /><span>{tr('Publier')}</span></button>
+      <div className="end"><A className="mob" href="/marketplace" aria-current={cur('/marketplace')} aria-label={tr('Marketplace')}><Icon n="bag" /></A>{me ? <><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? tr('Activité, {0} nouvelles', unseen) : tr('Activité')}><Icon n="bell" /><span>{tr('Activité')}</span>{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label={tr('Mon profil')} aria-current={cur(mine)}><Avatar who={me} size={28} /><span>{tr('Profil')}</span></A></> : ready && <A className="in" href="/compte"><Icon n="user" /><span>{tr('Connexion')}</span></A>}</div>
     </header>
     <main id="main" tabIndex={-1}><Page /></main>
     <nav className="bar" aria-label={tr('Navigation mobile')}>{NAV.slice(0, 2).map(tabOf)}<button type="button" onClick={publish}><Icon n="plus" /><span>{tr('Publier')}</span></button>{NAV.slice(2, 3).map(tabOf)}<A href={mine} aria-current={cur(mine)}>{me ? <Avatar who={me} size={28} /> : <Icon n="user" />}<span>{me ? tr('Profil') : tr('Compte')}</span></A><Ink /></nav>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent, type PointerEvent } from 'react';
 import { Camera, Crop, justNow, native, takePhoto, type Shot } from '../camera';
+import { Film } from '../film';
 import { NONE, Choose, Shutter, Tag } from '../choose';
 import { A, go, useApp, useData } from '../lib/app';
 import { WHO, db, get, type Watch, type Who } from '../lib/db';
@@ -101,6 +102,6 @@ export function MomentPage() {
     {shot ? <form className="fields" onSubmit={send}><figure><img src={shot.url} alt={tr('Votre photo')} width={shot.w} height={shot.h} /><Tag v={v} empty={tr('Quelle montre ?')} onClick={() => setAsk(true)} /></figure>
       <div className="fields"><label>{tr('Un mot')}<input id="n-line" name="line" maxLength={120} placeholder={tr('Facultatif')} autoComplete="off" /></label>
         <p className="row"><button className="btn" disabled={busy}>{busy ? tr('Un instant…') : tr('Publier pour 24 heures')}</button><button type="button" className="btn line" disabled={busy} onClick={take}>{tr('Reprendre')}</button></p></div>{ask && <Choose photo={shot.url} mine={mine} done={(x) => { setV(x); setAsk(false); }} close={() => setAsk(false)} />}</form>
-    : <><p className="lede">{tr('Ce que vous portez, maintenant. La photo se prend ici, sans passer par votre galerie, et disparaît après 24 heures.')}</p><Shutter onClick={take}>{tr('Photographier')}</Shutter></>}
+    : <><p className="lede">{tr('Ce que vous portez, maintenant. La photo se prend ici, sans passer par votre galerie, et disparaît après 24 heures.')}</p><Film n="jour" /><Shutter onClick={take}>{tr('Photographier')}</Shutter></>}
     {cam && <Camera ratio={9 / 16} title={SAY} done={(s) => { keep(s); setCam(false); }} close={() => setCam(false)} />}{raw && <Crop src={raw} only={9 / 16} done={keep} close={() => setRaw(null)} />}</div>;
 }

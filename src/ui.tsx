@@ -4,7 +4,7 @@ import { db, get, photoUrl, slides, type Post, type Who } from './lib/db';
 import { feedOf, keepFeed } from './lib/keep';
 import { nav } from './lib/nav';
 import { ago, columns, plural, ratio } from './lib/util';
-import { Burst, Heart, Roll, buzz, soft, useHit, usePinch } from './motion';
+import { Heart, Roll, buzz, soft, useHit, usePinch } from './motion';
 import { Slides } from './pics';
 import { foreign, guess } from './lib/tongue';
 import { tr } from './lib/i18n';
@@ -33,7 +33,7 @@ export const alt = (p: Post, brand: string) => `${named(p) ? `${brand} ${p.model
 /** Aimer ou reposter : le compteur affiché suit la bascule sans attendre le serveur. */
 function Tally({ kind, post, label, why, icon }: { kind: 'likes' | 'reposts'; post: Post; label: string; why: string; icon: 'heart' | 'repost' }) {
   const { has, toggle, gate } = useApp(), on = has(kind, post.id), [start] = useState({ on, n: post[kind] }), n = Math.max(0, start.n + (on === start.on ? 0 : on ? 1 : -1)), hit = useHit(on);
-  return <button type="button" className="act" data-k={kind} data-hit={hit > 0 && on} aria-pressed={on} aria-label={`${label}, ${n}`} onClick={() => gate(why) && toggle(kind, post.id)}><span className="ico" key={hit}><Icon n={icon} fill={on && kind === 'likes'} />{hit > 0 && on && kind === 'likes' && <Burst />}</span>{n > 0 && <Roll n={n} />}</button>;
+  return <button type="button" className="act" data-k={kind} data-hit={hit > 0 && on} aria-pressed={on} aria-label={`${label}, ${n}`} onClick={() => gate(why) && toggle(kind, post.id)}><span className="ico" key={hit}><Icon n={icon} fill={on && kind === 'likes'} /></span>{n > 0 && <Roll n={n} />}</button>;
 }
 export function Acts({ p, onComment }: { p: Post; onComment?: () => void }) {
   const { ready, me } = useApp();
@@ -52,7 +52,7 @@ export function useDouble(id: string) {
     const now = Date.now(), twice = now - last.current < 340; last.current = now; if (!twice || (e.target as HTMLElement).closest('button')) return; if (!gate(tr('Créez un compte pour aimer cette photo')) || !me) { last.current = 0; return; }
     const b = e.currentTarget.getBoundingClientRect(); buzz(16); setPops((l) => [...l.slice(-5), { k: now, x: e.clientX - b.left, y: e.clientY - b.top, r: Math.round(Math.random() * 28 - 14) }]); if (!has('likes', id)) toggle('likes', id);
   };
-  return { onClick, pop: pops.map((p) => <span key={p.k} className="pop" aria-hidden="true" style={{ left: p.x, top: p.y, '--r': `${p.r}deg` } as CSSProperties} onAnimationEnd={(e) => e.target === e.currentTarget && setPops((l) => l.filter((x) => x.k !== p.k))}><Heart /><Burst /></span>) };
+  return { onClick, pop: pops.map((p) => <span key={p.k} className="pop" aria-hidden="true" style={{ left: p.x, top: p.y, '--r': `${p.r}deg` } as CSSProperties} onAnimationEnd={(e) => e.target === e.currentTarget && setPops((l) => l.filter((x) => x.k !== p.k))}><Heart /></span>) };
 }
 /** Une publication dans le fil : qui, la photo entière, les boutons, la légende, et de quoi commenter sans changer de page. */
 export function Full({ p, first }: { p: Post; first?: boolean }) {
@@ -64,7 +64,7 @@ export function Full({ p, first }: { p: Post; first?: boolean }) {
       <header><A className="by" href={`/m/${p.author.handle}`}><Avatar who={p.author} size={42} /><span><b>@{p.author.handle}</b><small>{ago(p.created_at)}</small></span></A><Follow slim kind="follows" id={p.author.id} /></header>
       <figure ref={box} onClick={onClick}><Slides hero={p.id} list={slides(p)} label={alt(p, brand)} shape={Math.min(1.25, ratio(p))} first={first} />{pop}</figure>
       <Acts p={{ ...p, comments: n }} />
-      <div className="cap">{named(p) && <h2><A href={`/salons/${p.brand}`}>{brand}</A> <A href={`/photo/${p.id}`}>{p.model}</A></h2>}{p.caption && <Said kind="posts" id={p.id} field="caption" text={p.caption} before={<><A href={`/m/${p.author.handle}`}><b>@{p.author.handle}</b></A> </>} />}
+      <div className="cap">{named(p) && <h2><A href={`/salons/${p.brand}`}>{brand}</A> <A className="mod" href={`/photo/${p.id}`}>{p.model}</A></h2>}{p.caption && <Said kind="posts" id={p.id} field="caption" text={p.caption} before={<><A href={`/m/${p.author.handle}`}><b>@{p.author.handle}</b></A> </>} />}
         {n > 0 && <A className="all" href={`/photo/${p.id}`}>{n > 1 ? tr('Voir les {0} commentaires', n) : tr('Voir le commentaire')}</A>}
         {said.map((t, i) => <p key={i} className="body born"><b>@{me?.handle}</b> {t}</p>)}
         {me && <form className="say" onSubmit={send}><Avatar who={me} size={28} /><input value={body} maxLength={1000} onChange={(e) => setBody(e.target.value)} placeholder={tr('Ajouter un commentaire')} aria-label={tr('Ajouter un commentaire')} />{body.trim() && <button disabled={busy}>{tr('Publier')}</button>}</form>}</div>
@@ -90,7 +90,7 @@ export function Follow({ kind, id, onChange, slim }: { slim?: boolean; kind: 'fo
   const { me, has, toggle, gate } = useApp(), on = has(kind, id), asked = kind === 'follows' && has('follow_requests', id), hit = useHit(on);
   if (me?.id === id) return null;
   if (asked) return <button type="button" className={slim ? 'sub' : 'btn line'} title={tr('Annuler la demande')} aria-label={tr('Demande envoyée. Toucher pour l’annuler.')} onClick={() => toggle('follow_requests', id)}>{tr('Demandé')}</button>;
-  return <button type="button" className={slim ? 'sub' : on ? 'btn line' : 'btn'} aria-pressed={on} data-hit={hit > 0 && on} onClick={async () => { if (!gate(kind === 'follows' ? tr('Créez un compte pour vous abonner à ce membre') : tr('Créez un compte pour vous abonner à ce salon'))) return; const n = await toggle(kind, id); onChange?.(n); }}>{on ? tr('Abonné') : tr('S’abonner')}{hit > 0 && on && <i key={hit} className="shine" />}</button>;
+  return <button type="button" className={slim ? 'sub' : on ? 'btn line' : 'btn'} aria-pressed={on} data-hit={hit > 0 && on} onClick={async () => { if (!gate(kind === 'follows' ? tr('Créez un compte pour vous abonner à ce membre') : tr('Créez un compte pour vous abonner à ce salon'))) return; const n = await toggle(kind, id); onChange?.(n); }}>{on ? tr('Abonné') : tr('S’abonner')}</button>;
 }
 export function Report({ kind, id, path }: { kind: string; id: string; path?: string }) {
   const { gate, attempt } = useApp(), ref = useRef<HTMLDialogElement>(null);
@@ -143,13 +143,15 @@ export function Feed({ query, k, empty, big, even, signed, fresh = 0 }: { fresh?
   return <>
     <div ref={box} data-signed={signed} className={big ? 'stream' : even ? 'feed even' : 'feed'} style={{ gridTemplateColumns: big ? undefined : `repeat(${n}, minmax(0, 1fr))` }}>{big ? cols.flat().map((p, i) => <Full key={p.id} p={p} first={i < 2} />) : even ? cols[0].map((p) => <Card key={p.id} p={p} />) : cols.map((c, i) => <div key={i}>{c.map((p) => <Card key={p.id} p={p} />)}</div>)}</div>
     <div ref={end} />
-    {state === 'load' && <Sweep />}
+    {state === 'load' && (posts.length ? <Sweep /> : <Ghost kind={big ? 'stream' : 'grid'} />)}
     {state === 'error' && <p className="wait">{tr('Les photos n’ont pas pu être chargées.')}{' '}<button type="button" className="text" onClick={() => more(posts, run.current)}>{tr('Réessayer')}</button></p>}
     {state === 'end' && !posts.length && <div className="empty">{empty}</div>}
   </>;
 }
-/** Attente : une trotteuse. */
-export const Sweep = () => <p className="sweep" role="status" aria-label={tr('Chargement')}><i /></p>;
+/** La place des photos ou des sujets, le temps qu'ils arrivent. */
+export const Ghost = ({ kind }: { kind: 'stream' | 'grid' | 'rows' }) => <div className="ghost" data-kind={kind} role="status" aria-label={tr('Chargement')}>{Array.from({ length: kind === 'stream' ? 2 : kind === 'rows' ? 5 : 9 }, (_, i) => <i key={i}><b /><b /><b /></i>)}</div>;
+/** Attente : un balancier et son spiral, en 3D. */
+export const Sweep = () => <p className="sweep" role="status" aria-label={tr('Chargement')}><img src="/film/balancier.webp" alt="" width={120} height={120} /></p>;
 export const Wait = ({ error }: { error?: string }) => (error ? <p className="wait page" role="alert">{error}</p> : <Sweep />);
 export const Missing = ({ what = tr('Cette page') }: { what?: string }) => { useHead(tr('Page introuvable | 10-10'), undefined, true); return <div className="empty page"><h1>{tr('{0} n’existe pas', what)}</h1><p>{tr('Le lien est peut-être ancien, ou le contenu a été retiré.')}</p><A className="btn" href="/">{tr('Revenir au fil')}</A></div>; };
 export const Count = ({ n, one, many }: { n: number; one: string; many?: string }) => (n ? <span className="count">{plural(n, one, many)}</span> : null);

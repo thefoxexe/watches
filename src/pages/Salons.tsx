@@ -5,7 +5,7 @@ import { ago, fr, heat, plural, shrink, slugify, tree, type Node } from '../lib/
 import { nav } from '../lib/nav';
 import { Ink, calm } from '../motion';
 import { Houses, useFaces } from '../shots';
-import { BrandSelect, By, Count, Feed, Follow, Icon, Missing, Mosaic, Remove, Report, Share, Vote, Wait, useSay } from '../ui';
+import { BrandSelect, By, Count, Feed, Follow, Ghost, Icon, Missing, Mosaic, Remove, Report, Share, Vote, Wait, useSay } from '../ui';
 import { tr } from '../lib/i18n';
 /** Des rangées pleines : jamais une photo seule au milieu des sujets. */
 const even = <T,>(l: T[]) => l.slice(0, l.length - (l.length % 3));
@@ -13,11 +13,11 @@ const even = <T,>(l: T[]) => l.slice(0, l.length - (l.length % 3));
 /** Un sujet dans la liste : votes à gauche, contenu à droite. */
 export function Topic({ t, brand = true }: { t: Thread; brand?: boolean }) {
   const { brandName } = useApp();
-  return <article className="topic"><Vote kind="thread_votes" id={t.id} n={t.votes} />
-    <div><p className="meta">{brand && <A className="in" href={`/salons/${t.brand}`}>{brandName(t.brand)}</A>}<A href={`/m/${t.author.handle}`}>@{t.author.handle}</A><span>{ago(t.created_at)}</span></p>
+  return <article className="topic" data-pic={!!t.photo}><div><p className="meta">{brand && <A className="in" href={`/salons/${t.brand}`}>{brandName(t.brand)}</A>}<A href={`/m/${t.author.handle}`}>@{t.author.handle}</A><span>{ago(t.created_at)}</span></p>
       <h2><A href={`/sujet/${t.id}`}>{fr(t.title)}</A></h2>
-      {t.photo ? <A className="pic" href={`/sujet/${t.id}`} tabIndex={-1}><img src={photoUrl(t.photo)} alt="" width={t.w!} height={t.h!} loading="lazy" /></A> : t.body && <p className="body cut">{fr(t.body)}</p>}
-      <p className="acts"><A className="act" href={`/sujet/${t.id}`}><Icon n="chat" />{t.replies ? plural(t.replies, 'réponse') : tr('Répondre')}</A><Share path={`/sujet/${t.id}`}>{tr('Partager')}</Share></p></div></article>;
+      {t.body && <p className="body cut">{fr(t.body)}</p>}
+      <div className="acts"><Vote kind="thread_votes" id={t.id} n={t.votes} /><A className="act" href={`/sujet/${t.id}`}><Icon n="chat" />{t.replies ? plural(t.replies, 'réponse') : tr('Répondre')}</A></div></div>
+    {t.photo && <A className="pic" href={`/sujet/${t.id}`} tabIndex={-1}><img src={photoUrl(t.photo)} alt="" width={t.w!} height={t.h!} loading="lazy" /></A>}</article>;
 }
 /** Liste de sujets, d'une marque ou de toutes, avec tri et ouverture d'un sujet. */
 function Topics({ slug, title }: { slug?: string; title?: ReactNode }) {
@@ -40,7 +40,7 @@ function Topics({ slug, title }: { slug?: string; title?: ReactNode }) {
   const rows = (t.data ?? []).filter((x) => !blocked.includes(x.author.id)).sort((a, b) => (sort === 'hot' ? heat(b) - heat(a) : Date.parse(b.created_at) - Date.parse(a.created_at)));
   return <section className="topics">{title}
     <div className="head"><div className="tabs" role="group" aria-label={tr('Trier')}>{([['hot', tr('Populaires')], ['new', tr('Récents')]] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)}>{l}</button>)}<Ink /></div><button type="button" className="btn" onClick={open}><Icon n="plus" />{tr('Ouvrir un sujet')}</button></div>
-    {!t.data ? <Wait error={t.error} /> : rows.length ? rows.map((x, i) => <Fragment key={x.id}><Topic t={x} brand={!slug} />{i % 3 === 2 && i < rows.length - 1 && <Mosaic list={even(shots.slice((i - 2) * 2, (i + 1) * 2))} />}</Fragment>) : <div className="empty"><h2>{tr('Personne n’a encore pris la parole')}</h2><p>{tr('Une question, un avis, une trouvaille : le premier sujet est pour vous.')}</p></div>}
+    {!t.data ? (t.error ? <Wait error={t.error} /> : <Ghost kind="rows" />) : rows.length ? rows.map((x, i) => <Fragment key={x.id}><Topic t={x} brand={!slug} />{i % 3 === 2 && i < rows.length - 1 && <Mosaic list={even(shots.slice((i - 2) * 2, (i + 1) * 2))} />}</Fragment>) : <div className="empty"><h2>{tr('Personne n’a encore pris la parole')}</h2><p>{tr('Une question, un avis, une trouvaille : le premier sujet est pour vous.')}</p></div>}
     {t.data && <Mosaic list={rows.length > 3 ? even(shots.slice(Math.floor((rows.length - 1) / 3) * 6)) : shots} />}
     <dialog ref={dlg} className="compose" aria-labelledby="new-t"><form onSubmit={send}><h2 id="new-t">{tr('Nouveau sujet')}</h2>
       <label>{tr('Où en parler ?')}<BrandSelect value={slug} /><small>{tr('Votre marque n’est pas dans la liste ? Prenez « Autres marques ».')}</small></label>
@@ -57,7 +57,7 @@ export function Salons() {
   const send = async (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); if (exists) return; const f = e.currentTarget, why = String(new FormData(f).get('why')).trim(); if (await attempt(() => get(db.from('salon_requests').insert({ name: name.trim(), why })), tr('Proposition envoyée. Vous serez prévenu si le salon ouvre.'))) { f.reset(); dlg.current?.close(); } };
   useHead(tr('Discussions sur les montres, marque par marque | 10-10'), tr('Questions, avis et débats entre passionnés de montres, rangés par marque : Rolex, Citizen, Seiko, Omega, Casio, Tissot et des centaines d’autres.'));
   return <div className="wrap page forum">
-    <Topics title={<><h1>{tr('Discussions')}</h1><Houses /></>} />
+    <Topics title={<><h1>{tr('Discussions')}</h1><p className="lede">{tr('Une question, un avis avant d’acheter, une trouvaille : posez-la, un passionné répond.')}</p><Houses /></>} />
     <aside data-open={all || !!s}><input id="b-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('Trouver une marque')} aria-label={tr('Trouver une marque')} />
       <ul className="dir">{(all || s ? found : first).map((b) => <li key={b.slug}><A href={`/salons/${b.slug}`}>{b.name}<small>{b.threads ? plural(b.threads, 'sujet') : ''}</small></A></li>)}</ul>
       {!s && <button type="button" className="text" onClick={() => setAll(!all)}>{all ? tr('Réduire la liste') : tr('Voir toutes les marques')}</button>}
@@ -107,9 +107,9 @@ function Talk({ t, notes, load, born }: { t: Thread; notes: Reply[]; load: (id?:
   const { me, brandName } = useApp(), id = t.id, said = useSay('threads', id, { title: t.title, body: t.body });
   return <div className="wrap page thread">
     <A className="back" href={`/salons/${t.brand}`}><Icon n="left" />{brandName(t.brand)}</A>
-    <article className="topic solo"><Vote kind="thread_votes" id={t.id} n={t.votes} /><div>
+    <article className="topic solo"><div>
       <By who={t.author}>{ago(t.created_at)}</By><h1>{fr(said.text.title)}</h1>{t.photo && <img className="shot" src={photoUrl(t.photo)} alt={tr('Photo de @{0}', t.author.handle)} width={t.w!} height={t.h!} />}{t.body && <p className="body big">{fr(said.text.body)}</p>}
-      <p className="tools"><Share path={`/sujet/${id}`}>{tr('Partager')}</Share>{said.button}{me?.id === t.author.id || me?.team ? <Remove what={tr('Supprimer le sujet')} run={async () => { await get(db.from('threads').delete().eq('id', id)); if (t.photo) await db.storage.from('photos').remove([t.photo]); go(`/salons/${t.brand}`); }} /> : <Report kind="threads" id={id} />}</p></div></article>
+      <div className="tools"><Vote kind="thread_votes" id={t.id} n={t.votes} /><Share path={`/sujet/${id}`}>{tr('Partager')}</Share>{said.button}{me?.id === t.author.id || me?.team ? <Remove what={tr('Supprimer le sujet')} run={async () => { await get(db.from('threads').delete().eq('id', id)); if (t.photo) await db.storage.from('photos').remove([t.photo]); go(`/salons/${t.brand}`); }} /> : <Report kind="threads" id={id} />}</div></div></article>
     <Write thread={id} done={load} />
     <h2>{notes.length ? plural(notes.length, 'réponse') : tr('Soyez la première réponse')}</h2>
     <ul className="notes">{tree(notes).map((n) => <Branch key={n.id} n={n} thread={id} load={load} born={born} />)}</ul>
