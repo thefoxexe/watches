@@ -2,6 +2,7 @@ titre: Caring for your watch: good habits, and those that do damage
 resume: Winding, date, magnets, cleaning, servicing: what to do, how often, and what you can forget about.
 image: hamilton
 date: 2026-12-23
+maj: 2026-12-25
 
 A well-treated mechanical watch outlives its owner. Looking after it comes down to a few habits.
 
@@ -23,6 +24,8 @@ For a water-resistant watch with the crown closed: lukewarm water, a drop of mil
 ## Servicing
 
 Oils age. For a mechanical watch, a service every five to ten years is advised, depending on brand and use. Do not wait if the rate changes suddenly, the power reserve drops or winding feels gritty. For a quartz, change the battery as soon as it is flat: a forgotten battery can leak.
+
+![usine-finition|Finishing work under a loupe in an American factory. A service calls for the same care.]
 
 ## Watch winders, useful or not?
 

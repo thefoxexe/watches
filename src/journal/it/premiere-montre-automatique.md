@@ -2,6 +2,7 @@ titre: Primo orologio automatico: cinque modelli per iniziare bene
 resume: Citizen, Seiko, Orient, Tissot, Hamilton: cosa fa bene ciascuno, cosa fa meno bene, e come scegliere.
 image: presage-style60s
 date: 2026-12-23
+maj: 2026-12-25
 
 Un primo automatico non deve per forza costare uno stipendio. I cinque orologi qui sotto sono prodotti in grande serie, facili da trovare nuovi o usati, e qualsiasi orologiaio sa curarli. I prezzi cambiano: confronta prima di comprare.
 
@@ -12,6 +13,8 @@ Bracciale integrato, 40 mm, quadranti di tutti i colori. Lo [Tsuyosa](/modele/ci
 ## Seiko 5 Sports
 
 L’erede dell’[SKX007](/modele/seiko/skx007). L’[SRPD55](/modele/seiko/srpd55) misura 42,5 mm e riprende la lunetta girevole da subacqueo, senza essere un vero orologio da immersione: è dato per 100 metri. I polsi sottili guarderanno le versioni da 38 mm. La scelta di cinturini è immensa.
+
+![seiko-5|Un vecchio Seiko 5.]
 
 ## Orient Bambino
 
@@ -31,6 +34,8 @@ Il piccolo imbroglione della lista: il [Khaki Field Mechanical](/modele/hamilton
 - Vuoi un orologio per tutto: Tissot o Citizen.
 - Ti piace cambiare cinturino: Seiko o Hamilton.
 - Il tuo polso è sotto i 16 cm: leggi prima [come scegliere la misura](/journal/quelle-taille-de-montre).
+
+![hamilton|Un Hamilton automatico con cinturino di pelle blu.]
 
 ## Cosa ti sorprenderà
 

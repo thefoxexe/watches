@@ -2,6 +2,7 @@ titre: Première montre automatique : cinq modèles pour bien commencer
 resume: Citizen, Seiko, Orient, Tissot, Hamilton : ce que chacune fait bien, ce qu’elle fait moins bien, et comment choisir.
 image: presage-style60s
 date: 2026-12-23
+maj: 2026-12-25
 
 Une première automatique n’a pas besoin de coûter un salaire. Les cinq montres ci-dessous sont fabriquées en grande série, faciles à trouver neuves ou d’occasion, et n’importe quel horloger sait s’en occuper. Les prix bougent : comparez avant d’acheter.
 
@@ -12,6 +13,8 @@ Un bracelet intégré, 40 mm, des cadrans de toutes les couleurs. La [Tsuyosa](/
 ## Seiko 5 Sports
 
 L’héritière de la [SKX007](/modele/seiko/skx007). La version [SRPD55](/modele/seiko/srpd55) mesure 42,5 mm et reprend la lunette tournante de plongée, sans être une vraie montre de plongée : elle est donnée pour 100 mètres. Les poignets fins regarderont les versions de 38 mm. Un énorme choix de bracelets existe.
+
+![seiko-5|Une Seiko 5 ancienne.]
 
 ## Orient Bambino
 
@@ -31,6 +34,8 @@ La petite tricheuse de la liste : la [Khaki Field Mechanical](/modele/hamilton/h
 - Vous voulez une seule montre pour tout : Tissot ou Citizen.
 - Vous aimez changer de bracelet : Seiko ou Hamilton.
 - Votre poignet fait moins de 16 cm : lisez d’abord [comment choisir sa taille](/journal/quelle-taille-de-montre).
+
+![hamilton|Une Hamilton automatique sur cuir bleu.]
 
 ## Ce qui va vous surprendre
 

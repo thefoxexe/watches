@@ -2,6 +2,7 @@ titre: Acheter une montre d’occasion : dix vérifications avant de payer
 resume: Vendeur, papiers, boîtier, cadran, mouvement : la liste à garder sous la main pour éviter les mauvaises surprises.
 image: coffret
 date: 2026-12-23
+maj: 2026-12-25
 
 L’occasion permet de trouver mieux pour moins cher, à condition de prendre son temps. Voici l’ordre dans lequel regarder.
 
@@ -10,6 +11,8 @@ L’occasion permet de trouver mieux pour moins cher, à condition de prendre so
 - **1. Le vendeur.** On achète d’abord une personne. Ancienneté, avis, réponses précises, numéro de téléphone : tout compte.
 - **2. Le prix.** Relevez dix annonces de la même référence dans le même état. Une affaire à moitié prix n’en est pas une.
 - **3. Les photos.** Demandez-en une avec la date du jour sur un papier. Un refus suffit pour passer son chemin.
+
+![boutique-horloger|L’horloger Elijah Jackson Crane devant sa boutique. On y vendait aussi de l’ancien.]
 
 ## Montre en main
 

@@ -2,6 +2,7 @@ titre: 30, 50, 100 oder 200 Meter: Wasserdichtheit richtig verstehen
 resume: Eine bis 30 Meter wasserdichte Uhr geht nicht auf 30 Meter. Was jede Zahl wirklich erlaubt und welche Fehler ein Zifferblatt ertränken.
 image: deepsea
 date: 2026-12-23
+maj: 2026-12-25
 
 Es ist die am häufigsten missverstandene Angabe auf dem Zifferblatt. Die Meter entsprechen einem Druck, der im Labor an einer neuen, unbewegten Uhr gemessen wurde. Sie sind keine Badetiefe.
 
@@ -17,6 +18,8 @@ Es ist die am häufigsten missverstandene Angabe auf dem Zifferblatt. Die Meter 
 Die Norm ISO 6425 verlangt mindestens 100 Meter, eine Möglichkeit, die Tauchzeit zu messen, Lesbarkeit im Dunkeln und Tests an jedem einzelnen Stück. Eine Uhr, die sie erfüllt, darf die Aufschrift „Diver’s“ tragen. Eine Drehlünette allein genügt nicht.
 
 Ein paar bekannte Referenzen: die [Seiko SKX007](/modele/seiko/skx007), die [Citizen Promaster Diver](/modele/citizen/bn015028e), die [Omega Seamaster 300M](/modele/omega/21030422003001) oder die [Tudor Black Bay 58](/modele/tudor/m79030n).
+
+![seiko-skx|Die Seiko SKX, eine Taucheruhr bis 200 Meter.]
 
 ## Die teuren Fehler
 

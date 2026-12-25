@@ -2,6 +2,7 @@ titre: Speedmaster Moonwatch: esalite o zaffiro?
 resume: Lo stesso calibro, due vetri e più differenze di quanto si creda. Come scegliere tra il 310.30.42.50.01.001 e lo 01.002.
 image: speedmaster
 date: 2026-12-23
+maj: 2026-12-25
 
 È il dibattito più antico intorno all’orologio della Luna. Le due versioni condividono cassa da 42 mm, carica manuale e calibro 3861. La scelta si gioca sul vetro e su qualche dettaglio.
 
@@ -27,6 +28,8 @@ Il [310.30.42.50.01.002](/modele/omega/31030425001002) ha vetro zaffiro davanti 
 ## Qual è quello vero?
 
 Entrambi portano lo stesso nome. La NASA ha qualificato lo Speedmaster nel 1965 con un vetro acrilico. Se ti attira la storia, è l’esalite. Se lo porti ogni giorno senza volerci pensare, lo zaffiro è più riposante.
+
+![aldrin-lune|Buzz Aldrin sulla Luna nel 1969. Il suo Speedmaster aveva il vetro in esalite.]
 
 ## E la vecchia generazione?
 

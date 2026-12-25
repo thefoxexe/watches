@@ -2,6 +2,7 @@ titre: Speedmaster Moonwatch: hesalite or sapphire?
 resume: The same calibre, two crystals and more differences than you would think. How to choose between the 310.30.42.50.01.001 and the 01.002.
 image: speedmaster
 date: 2026-12-23
+maj: 2026-12-25
 
 It is the oldest debate around the Moon watch. Both versions share the 42 mm case, hand winding and the 3861 calibre. The choice comes down to the crystal and a few details.
 
@@ -27,6 +28,8 @@ The [310.30.42.50.01.002](/modele/omega/31030425001002) has sapphire crystals fr
 ## Which is the real one?
 
 Both carry the same name. NASA qualified the Speedmaster in 1965 with an acrylic crystal. If history draws you, it is the hesalite. If you wear it every day without wanting to think about it, sapphire is more restful.
+
+![aldrin-lune|Buzz Aldrin on the Moon in 1969. His Speedmaster had a Hesalite crystal.]
 
 ## And the previous generation?
 

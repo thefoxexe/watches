@@ -2,6 +2,7 @@ titre: Die Geschichte von Breguet: die gestohlene Uhr der Marie-Antoinette
 resume: Ein Junge aus Neuenburg, das Tourbillon, eine Uhr, die 44 Jahre nach der Bestellung fertig wurde, und ein Einbruch in Jerusalem.
 image: gousset
 date: 2026-12-25
+maj: 2026-12-25
 
 Vieles, was dir an einer Uhr normal vorkommt, stammt von einem einzigen Mann: Abraham-Louis Breguet.
 
@@ -11,9 +12,13 @@ Vieles, was dir an einer Uhr normal vorkommt, stammt von einem einzigen Mann: Ab
 
 Er baut Uhren, die sich beim Gehen aufziehen, ersetzt die Glocke der Schlagwerke durch einen gewickelten Stahldraht und zeichnet feine Zeiger mit kleinem hohlem Kreis. Sie heißen bis heute Breguet-Zeiger.
 
+![neuchatel|Neuenburg um 1900, die Geburtsstadt von Abraham-Louis Breguet.]
+
 ## 1783: der Auftrag der Königin
 
 Ein Offizier der Garde von Marie-Antoinette bestellt eine Uhr mit allen bekannten Komplikationen, ohne Grenze bei Preis und Zeit. Sie trägt die Nummer 160. Die Königin wird sie nie sehen.
+
+![versailles|Schloss Versailles, um 1900. Der Hof machte Breguet berühmt.]
 
 ## Die Revolution
 

@@ -2,6 +2,7 @@ titre: Die Geschichte von Seiko: der Brand, der Quarz und die geschmuggelte Uhr
 resume: Ein Uhrmacher mit 21, 1500 kostenlos ersetzte Uhren, Weihnachten 1969 und eine Seiko, versteckt im Anzug eines Astronauten.
 image: seiko-5
 date: 2026-12-25
+maj: 2026-12-25
 
 Nur wenige Marken können alles selbst bauen. Noch weniger haben eine ganze Industrie verändert. Die Geschichte von Seiko beginnt mit einem Laden in Tokio.
 
@@ -32,6 +33,8 @@ Der Astronaut William Pogue nimmt einen gelben Chronographen, gekauft für 71 Do
 ## 1999: Spring Drive
 
 1977 hat Yoshikazu Akahane die Idee einer Uhr mit Feder, reguliert von einem Quarz, ohne Batterie. Es braucht über zwanzig Jahre und Hunderte Prototypen. Der Sekundenzeiger springt nicht, er gleitet. Der Erfinder starb kurz vor der Lancierung.
+
+![grand-seiko|Die Grand Seiko SBGA011 mit Spring Drive.]
 
 ## Und deine?
 

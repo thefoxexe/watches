@@ -2,6 +2,7 @@ titre: The history of Breguet: Marie-Antoinette’s stolen watch
 resume: A boy from Neuchâtel, the tourbillon, a watch finished 44 years after it was ordered and a burglary in Jerusalem.
 image: gousset
 date: 2026-12-25
+maj: 2026-12-25
 
 Much of what seems normal on a watch comes from one man: Abraham-Louis Breguet.
 
@@ -11,9 +12,13 @@ Born in 1747, he lost his father at 11. His mother married a watchmaker. At 15 h
 
 He made watches that wound themselves as you walked, replaced the bell in chiming watches with a coiled steel wire, and drew slender hands with a small hollow circle. They are still called Breguet hands.
 
+![neuchatel|Neuchâtel around 1900, the town where Abraham-Louis Breguet was born.]
+
 ## 1783: the queen’s order
 
 An officer of Marie-Antoinette’s guard ordered a watch with every known complication, with no limit on price or time. It carried the number 160. The queen never saw it.
+
+![versailles|The Palace of Versailles, around 1900. The court made Breguet’s name.]
 
 ## The Revolution
 

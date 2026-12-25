@@ -2,6 +2,7 @@ titre: Warum Uhren immer 10:10 zeigen
 resume: Symmetrie, freies Logo, der Eindruck eines Lächelns: woher die Zeit in der Werbung kommt und welche Legenden du vergessen kannst.
 image: nomos
 date: 2026-12-23
+maj: 2026-12-25
 
 Schlag eine Zeitschrift auf, schau in ein Schaufenster oder auf die Website einer Marke: Fast alle Zeigeruhren zeigen dieselbe Zeit, zehn nach zehn oder ein paar Minuten davor. Daher kommt auch unser Name. Das steckt hinter der Gewohnheit.
 
@@ -24,6 +25,8 @@ In der Werbung des frühen zwanzigsten Jahrhunderts sieht man viele Uhren auf 8:
 - Der Todeszeitpunkt von Abraham Lincoln: Er starb um 7:22 Uhr morgens.
 - Der Zeitpunkt des Attentats auf John F. Kennedy: 12:30 Uhr.
 - Der Zeitpunkt der Erfindung der Uhr: Den kennt niemand auf die Minute.
+
+![timex|Eine Uhr, einfach so fotografiert. Schau, wo die Zeiger stehen.]
 
 ## Und für deine Fotos?
 

@@ -2,6 +2,7 @@ titre: Buying a pre-owned watch: ten checks before you pay
 resume: Seller, papers, case, dial, movement: the list to keep at hand so you avoid nasty surprises.
 image: coffret
 date: 2026-12-23
+maj: 2026-12-25
 
 Buying pre-owned gets you a better watch for less money, as long as you take your time. Here is the order to look in.
 
@@ -10,6 +11,8 @@ Buying pre-owned gets you a better watch for less money, as long as you take you
 - **1. The seller.** You buy a person first. How long they have been around, reviews, precise answers, a phone number: it all counts.
 - **2. The price.** Find ten listings for the same reference in the same condition. A bargain at half price is not a bargain.
 - **3. The photos.** Ask for one with today’s date on a piece of paper. A refusal is reason enough to move on.
+
+![boutique-horloger|Elijah Jackson Crane’s watch and jewellery shop. The window already offered old pieces.]
 
 ## Watch in hand
 

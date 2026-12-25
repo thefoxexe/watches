@@ -2,6 +2,7 @@ titre: L’histoire de Patek Philippe : d’un soldat en exil à la montre à 31
 resume: Un officier polonais, une montre sans clé, un duel de milliardaires et un dessin fait en cinq minutes : deux siècles en dix étapes.
 image: patek
 date: 2026-12-25
+maj: 2026-12-25
 
 La montre la plus chère jamais vendue aux enchères est en acier. Et la marque qui l’a faite doit son nom à un jeune officier chassé de son pays.
 
@@ -14,6 +15,8 @@ Antoni Patek naît en 1812 dans une Pologne que ses voisins se sont partagée. I
 À l’époque, une montre se remonte avec une petite clé. En 1844, à Paris, Patek rencontre un Français, Adrien Philippe, qui a trouvé comment la remonter et la régler par la couronne. Il l’engage. Votre montre mécanique fait encore exactement cela.
 
 En 1851, à l’Exposition universelle de Londres, la reine Victoria repart avec une de leurs montres.
+
+![leman|Le lac Léman et le château de Chillon, vers 1900.]
 
 ## 1932 : la famille Stern et la Calatrava
 

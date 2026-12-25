@@ -2,6 +2,7 @@ titre: Speedmaster Moonwatch : hésalite ou saphir ?
 resume: Le même calibre, deux verres et plus de différences qu’on ne croit. Comment choisir entre la 310.30.42.50.01.001 et la 01.002.
 image: speedmaster
 date: 2026-12-23
+maj: 2026-12-25
 
 C’est le débat le plus ancien autour de la montre de la Lune. Les deux versions partagent le boîtier de 42 mm, le remontage manuel et le calibre 3861. Le choix se joue sur le verre et quelques détails.
 
@@ -27,6 +28,8 @@ La [310.30.42.50.01.002](/modele/omega/31030425001002) a un verre saphir devant 
 ## Laquelle est la vraie ?
 
 Les deux portent le même nom. La NASA a qualifié la Speedmaster en 1965, avec un verre acrylique. Si l’histoire vous attire, c’est l’hésalite. Si vous la portez tous les jours sans vouloir y penser, le saphir est plus reposant.
+
+![aldrin-lune|Buzz Aldrin sur la Lune, en 1969. Sa Speedmaster avait un verre en hésalite.]
 
 ## Et l’ancienne génération ?
 

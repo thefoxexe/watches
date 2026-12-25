@@ -2,6 +2,7 @@ titre: Die Geschichte von Cartier: eine Kette, ein Haus und ein Panzer
 resume: Drei Brüder, die erste Santos, die Tank von oben gezeichnet und die in London verbogene Crash: wie ein Juwelier zum Uhrengiganten wurde.
 image: cartier
 date: 2026-12-25
+maj: 2026-12-25
 
 Man denkt an Schmuck. Doch bei Uhren gehört Cartier zu den größten Häusern der Welt, gleich hinter Rolex. Alles beginnt in einer kleinen Pariser Werkstatt.
 
@@ -13,9 +14,13 @@ Louis-François Cartier ist 28, als er die Werkstatt seines Chefs übernimmt. Ka
 
 Der Flieger Alberto Santos-Dumont kann im Flug seine Taschenuhr nicht hervorholen. Sein Freund Louis Cartier entwirft ihm eine fürs Handgelenk, quadratisch, mit sichtbaren Schrauben. Sie ist eine der allerersten Armbanduhren, die für einen Mann gedacht waren.
 
+![santos-dumont|Alberto Santos-Dumont, der fliegende Freund von Louis Cartier.]
+
 ## 1917: ein Haus gegen eine Kette
 
 In New York will Pierre Cartier ein Stadthaus an der Fifth Avenue. Die Frau des Besitzers träumt von einer Kette aus Naturperlen im Wert von einer Million Dollar. Sie tauschen, plus hundert Dollar. Als die Zuchtperlen kommen, verliert die Kette fast ihren ganzen Wert. Das Haus steht noch an derselben Adresse.
+
+![rue-de-la-paix|Die Rue de la Paix in Paris, die Adresse von Cartier.]
 
 ## Die Tank
 
@@ -24,6 +29,8 @@ Im selben Jahr lässt sich Louis Cartier von Panzern inspirieren, von oben geseh
 ## 1967: die Crash
 
 In London verbiegen Jean-Jacques Cartier und der Gestalter Rupert Emmerson ein ovales Gehäuse. Man erzählt, sie stamme von einer Uhr, die bei einem Autounfall geschmolzen sei: eine Legende. Eine der ersten wurde 2022 für über anderthalb Millionen Dollar verkauft.
+
+![renault-1918|Renault-Panzer in Frankreich während des Ersten Weltkriegs.]
 
 ## Die Must-Linie und die Wiedervereinigung
 

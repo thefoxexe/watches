@@ -505,7 +505,6 @@
 "Marques en photos": "Marken in Fotos",
 "Photos et crédits | 10-10": "Fotos und Bildnachweise | 10-10",
 "Les photographes et les licences des photos de montres utilisées par 10-10.": "Die Fotografen und Lizenzen der Uhrenfotos auf 10-10.",
-"Les photos du décor et du Journal viennent d’Unsplash et de Wikimedia Commons, sous licence libre. Elles ont été recadrées. Celles du fil appartiennent aux membres.": "Die Fotos der Gestaltung und des Journals stammen von Unsplash und Wikimedia Commons, unter freier Lizenz. Sie wurden zugeschnitten. Die Fotos im Feed gehören den Mitgliedern.",
 "J’aime": "Gefällt mir",
 "Créez un compte pour aimer cette photo": "Erstelle ein Konto, um dieses Foto zu liken",
 "Commenter, {0}": "Kommentieren, {0}",
@@ -707,5 +706,12 @@
 "Montrez votre montre, rangez votre collection, parlez-en avec ceux qui la connaissent.": "Zeig deine Uhr, ordne deine Sammlung, sprich mit Leuten, die sie kennen.",
 "Publiez une photo de votre montre": "Poste ein Foto deiner Uhr",
 "Ajoutez une montre à votre collection": "Füge deiner Sammlung eine Uhr hinzu",
-"Suivez deux membres": "Folge zwei Mitgliedern"
+"Suivez deux membres": "Folge zwei Mitgliedern",
+"Visible dans Google": "In Google sichtbar",
+"On peut trouver votre profil en cherchant votre nom ou votre pseudo.": "Dein Profil lässt sich über deinen Namen oder Benutzernamen finden.",
+"Votre profil et vos photos ne sont pas proposés aux moteurs de recherche.": "Dein Profil und deine Fotos werden Suchmaschinen nicht angeboten.",
+"Votre profil peut apparaître dans Google.": "Dein Profil kann in Google erscheinen.",
+"Votre profil sortira des moteurs de recherche.": "Dein Profil verschwindet aus den Suchmaschinen.",
+"Un profil public peut apparaître dans Google et les autres moteurs de recherche, avec votre nom, votre pseudo, votre ville et vos photos. Vous pouvez le refuser dans les réglages. Un compte privé n’y est jamais proposé.": "Ein öffentliches Profil kann in Google und anderen Suchmaschinen erscheinen, mit Namen, Benutzernamen, Ort und Fotos. Du kannst das in den Einstellungen ausschalten. Ein privates Konto wird ihnen nie angeboten.",
+"Les photos du décor et du Journal viennent d’Unsplash et de Wikimedia Commons, sous licence libre, et des archives publiques de la Bibliothèque du Congrès et de la NASA. Elles ont été recadrées. Celles du fil appartiennent aux membres.": "Die Fotos der Gestaltung und des Journals stammen von Unsplash und Wikimedia Commons, unter freier Lizenz, sowie aus den öffentlichen Archiven der Library of Congress und der NASA. Sie wurden zugeschnitten. Die Fotos im Feed gehören den Mitgliedern."
 }

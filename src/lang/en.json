@@ -505,7 +505,6 @@
 "Marques en photos": "Brands in photos",
 "Photos et crédits | 10-10": "Photos and credits | 10-10",
 "Les photographes et les licences des photos de montres utilisées par 10-10.": "The photographers and licences behind the watch photos used by 10-10.",
-"Les photos du décor et du Journal viennent d’Unsplash et de Wikimedia Commons, sous licence libre. Elles ont été recadrées. Celles du fil appartiennent aux membres.": "The photos in the design and the Journal come from Unsplash and Wikimedia Commons, under free licences. They have been cropped. Those in the feed belong to members.",
 "J’aime": "Like",
 "Créez un compte pour aimer cette photo": "Create an account to like this photo",
 "Commenter, {0}": "Comment, {0}",
@@ -707,5 +706,12 @@
 "Montrez votre montre, rangez votre collection, parlez-en avec ceux qui la connaissent.": "Show your watch, organise your collection, talk with people who know it.",
 "Publiez une photo de votre montre": "Post a photo of your watch",
 "Ajoutez une montre à votre collection": "Add a watch to your collection",
-"Suivez deux membres": "Follow two members"
+"Suivez deux membres": "Follow two members",
+"Visible dans Google": "Visible in Google",
+"On peut trouver votre profil en cherchant votre nom ou votre pseudo.": "People can find your profile by searching for your name or username.",
+"Votre profil et vos photos ne sont pas proposés aux moteurs de recherche.": "Your profile and photos are not offered to search engines.",
+"Votre profil peut apparaître dans Google.": "Your profile can appear in Google.",
+"Votre profil sortira des moteurs de recherche.": "Your profile will drop out of search engines.",
+"Un profil public peut apparaître dans Google et les autres moteurs de recherche, avec votre nom, votre pseudo, votre ville et vos photos. Vous pouvez le refuser dans les réglages. Un compte privé n’y est jamais proposé.": "A public profile can appear in Google and other search engines, with your name, username, city and photos. You can turn this off in the settings. A private account is never offered to them.",
+"Les photos du décor et du Journal viennent d’Unsplash et de Wikimedia Commons, sous licence libre, et des archives publiques de la Bibliothèque du Congrès et de la NASA. Elles ont été recadrées. Celles du fil appartiennent aux membres.": "The photos in the design and the Journal come from Unsplash and Wikimedia Commons, under free licences, and from the public archives of the Library of Congress and NASA. They have been cropped. Those in the feed belong to members."
 }

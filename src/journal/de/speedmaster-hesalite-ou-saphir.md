@@ -2,6 +2,7 @@ titre: Speedmaster Moonwatch: Hesalit oder Saphir?
 resume: Dasselbe Kaliber, zwei Gläser und mehr Unterschiede, als man denkt. So wählst du zwischen der 310.30.42.50.01.001 und der 01.002.
 image: speedmaster
 date: 2026-12-23
+maj: 2026-12-25
 
 Es ist die älteste Debatte rund um die Monduhr. Beide Versionen teilen das Gehäuse mit 42 mm, den Handaufzug und das Kaliber 3861. Entscheidend sind das Glas und ein paar Details.
 
@@ -27,6 +28,8 @@ Die [310.30.42.50.01.002](/modele/omega/31030425001002) hat vorne und hinten Sap
 ## Welche ist die echte?
 
 Beide tragen denselben Namen. Die NASA hat die Speedmaster 1965 mit Acrylglas zugelassen. Zieht dich die Geschichte an, nimm Hesalit. Trägst du sie täglich, ohne daran denken zu wollen, ist Saphir entspannter.
+
+![aldrin-lune|Buzz Aldrin 1969 auf dem Mond. Seine Speedmaster hatte ein Hesalitglas.]
 
 ## Und die alte Generation?
 

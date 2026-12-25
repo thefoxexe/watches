@@ -2,6 +2,7 @@ titre: Automatique, manuel, quartz ou solaire : que choisir ?
 resume: Comment marche chaque type de montre, sa précision réelle, son entretien, et à qui il convient.
 image: presage-dos
 date: 2026-12-23
+maj: 2026-12-25
 
 Le mouvement, c’est le moteur de la montre. Il change la façon dont on vit avec elle, bien plus que son cadran.
 
@@ -10,6 +11,8 @@ Le mouvement, c’est le moteur de la montre. Il change la façon dont on vit av
 Un rotor tourne avec vos gestes et remonte un ressort. Pas de pile. En échange, la montre s’arrête après 40 à 80 heures sans être portée, et sa précision se compte en secondes par jour. Une automatique courante peut varier d’une vingtaine de secondes. Un chronomètre certifié par le COSC doit rester entre 4 secondes de retard et 6 d’avance par jour.
 
 Pour qui : ceux qui aiment la mécanique et portent souvent la même montre.
+
+![presage|Sur cette Seiko Presage, une ouverture laisse voir battre le balancier.]
 
 ## Remontage manuel
 
@@ -32,6 +35,8 @@ Pour qui : ceux qui veulent une montre toujours à l’heure et n’aiment pas l
 ## Et le Spring Drive ?
 
 Seiko a mélangé les deux mondes : un ressort comme dans une automatique, régulé par un quartz sans pile. L’aiguille des secondes glisse sans à-coups. On le trouve surtout chez Grand Seiko, sur la [Snowflake](/modele/grand-seiko/sbga211) par exemple.
+
+![grand-seiko|La Grand Seiko « Snowflake » utilise le Spring Drive.]
 
 ## En résumé
 

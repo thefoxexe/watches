@@ -1,0 +1,41 @@
+# Photos d’archives du Journal : nom~largeur~hauteur~source~adresse de l’original.
+usine-atelier~1200~897~Library of Congress~https://www.loc.gov/pictures/resource/thc.5a44812/
+usine-cadrans~900~1113~Library of Congress~https://www.loc.gov/pictures/resource/thc.5a39280/
+usine-finition~1197~900~Library of Congress~https://www.loc.gov/pictures/resource/thc.5a39276/
+usine-rubis~1184~900~Library of Congress~https://www.loc.gov/pictures/resource/thc.5a39272/
+usine-sertissage~900~1068~Library of Congress~https://www.loc.gov/pictures/resource/thc.5a39274/
+usine-reglage~1197~900~Library of Congress~https://www.loc.gov/pictures/resource/thc.5a39277/
+usine-tours~900~1089~Library of Congress~https://www.loc.gov/pictures/resource/thc.5a39278/
+boutique-horloger~1184~900~Library of Congress~https://www.loc.gov/pictures/resource/cph.3c18028/
+portrait-horloger~937~1150~Library of Congress~https://www.loc.gov/pictures/resource/cph.3g04072/
+horloger-inde~1200~1070~Library of Congress~https://www.loc.gov/pictures/resource/stereo.1s26933/
+freres-wright-chrono~1200~560~Library of Congress~https://www.loc.gov/pictures/resource/cph.3a46863/
+lindbergh~900~1106~Library of Congress~https://www.loc.gov/pictures/resource/cph.3a19660/
+earhart~1123~900~Library of Congress~https://www.loc.gov/pictures/resource/hec.40747/
+santos-14bis~1200~776~Library of Congress~https://www.loc.gov/pictures/resource/cph.3a18022/
+santos-dumont~906~1150~Library of Congress~https://www.loc.gov/pictures/resource/ggbain.15881/
+chef-de-train~898~1150~Library of Congress~https://www.loc.gov/pictures/resource/fsa.8d26621/
+mecanicien-locomotive~1186~900~Library of Congress~https://www.loc.gov/pictures/resource/det.4a17281/
+ederle-manche~1200~774~Library of Congress~https://www.loc.gov/pictures/resource/ggbain.37118/
+ederle-ravitaillement~1200~872~Library of Congress~https://www.loc.gov/pictures/resource/cph.3b16896/
+jeux-1932-stade~1200~522~Library of Congress~https://www.loc.gov/pictures/resource/pan.6a28351/
+indianapolis-1913~1200~866~Library of Congress~https://www.loc.gov/pictures/resource/ggbain.13113/
+indianapolis-goux~1200~799~Library of Congress~https://www.loc.gov/pictures/resource/ggbain.13112/
+polo-joueur~1200~830~Library of Congress~https://www.loc.gov/pictures/resource/ggbain.16182/
+polo-match~1156~900~Library of Congress~https://www.loc.gov/pictures/resource/cph.3c22893/
+tranchees-1918~1137~900~Library of Congress~https://www.loc.gov/pictures/resource/ds.09803/
+schaffhouse~1200~805~Library of Congress~https://www.loc.gov/pictures/resource/ppmsc.07783/
+chutes-du-rhin~1200~816~Library of Congress~https://www.loc.gov/pictures/resource/ppmsc.07775/
+dresde-1900~1200~841~Library of Congress~https://www.loc.gov/pictures/resource/ppmsca.00949/
+neuchatel~1200~851~Library of Congress~https://www.loc.gov/pictures/resource/ppmsc.07301/
+bombay-port~1200~904~Library of Congress~https://www.loc.gov/pictures/resource/ppmsca.41433/
+mer-de-glace~1200~886~Library of Congress~https://www.loc.gov/pictures/resource/ppmsc.04989/
+leman~1200~830~Library of Congress~https://www.loc.gov/pictures/resource/ppmsc.07092/
+rue-de-la-paix~1200~698~Library of Congress~https://www.loc.gov/pictures/resource/pcrd.1b05783/
+grindelwald~853~1150~Library of Congress~https://www.loc.gov/pictures/resource/ppmsc.06892/
+renault-1918~900~906~Library of Congress~https://www.loc.gov/pictures/resource/stereo.1s50338/
+aldrin-lune~1178~1150~NASA~https://images.nasa.gov/details/as11-40-5903
+himalaya~1200~674~NASA~https://images.nasa.gov/details/iss066e141209
+apollo-13-equipage~1200~794~NASA~https://images.nasa.gov/details/S70-35606
+carpenter~1200~963~NASA~https://images.nasa.gov/details/S62-03907
+versailles~1200~823~Library of Congress~https://www.loc.gov/pictures/resource/ppmsc.05387/

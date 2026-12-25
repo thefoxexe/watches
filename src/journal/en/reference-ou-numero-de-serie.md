@@ -2,6 +2,7 @@ titre: Reference or serial number: how to identify your watch
 resume: The reference tells you which model you wear, the serial number identifies yours. Where to find them, and which one never to publish.
 image: submariner-macro
 date: 2026-12-23
+maj: 2026-12-25
 
 Two numbers hide on most watches, and they are often confused. One can be shared safely. The other you keep to yourself.
 
@@ -14,6 +15,8 @@ It is the number to give when you ask for advice, look for a strap or compare pr
 ## The serial number is yours
 
 A serial number belongs to one single watch. It serves the warranty, the insurance, and the police in case of theft. Do not publish it: it can be used to make false papers or to claim a watch that belongs to someone else. If it shows in a photo, hide it.
+
+![usine-cadrans|Printing dials at the Hamilton factory. The reference is usually found on the back.]
 
 ## Where to look, brand by brand
 

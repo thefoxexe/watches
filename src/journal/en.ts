@@ -1,2 +1,3 @@
 import { sorted } from '../lib/journal';
-export default sorted(import.meta.glob<string>('./en/*.md', { query: '?raw', import: 'default', eager: true }));
+import { ART } from './photos';
+export default sorted(import.meta.glob<string>('./en/*.md', { query: '?raw', import: 'default', eager: true }), ART);

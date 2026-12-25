@@ -2,6 +2,7 @@ titre: Referenza o numero di serie: come identificare il tuo orologio
 resume: La referenza dice quale modello porti, il numero di serie indica il tuo. Dove trovarli e quale non pubblicare mai.
 image: submariner-macro
 date: 2026-12-23
+maj: 2026-12-25
 
 Sulla maggior parte degli orologi si nascondono due numeri, e si confondono spesso. Uno si può condividere senza rischi. L’altro si tiene per sé.
 
@@ -14,6 +15,8 @@ La referenza è comune a tutti gli orologi identici. [116610LV](/modele/rolex/11
 ## Il numero di serie è il tuo
 
 Un numero di serie appartiene a un solo esemplare. Serve per la garanzia, per l’assicurazione e alla polizia in caso di furto. Non pubblicarlo: permette di fabbricare documenti falsi o di rivendicare un orologio altrui. Se si vede in una foto, nascondilo.
+
+![usine-cadrans|La stampa dei quadranti da Hamilton. La referenza, invece, si cerca di solito sul retro.]
 
 ## Dove guardare, marchio per marchio
 

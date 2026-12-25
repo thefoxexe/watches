@@ -2,6 +2,7 @@ titre: 30, 50, 100 or 200 metres: watch water resistance without mistakes
 resume: A watch rated to 30 metres does not go to 30 metres. What each figure really allows, and the mistakes that drown a dial.
 image: deepsea
 date: 2026-12-23
+maj: 2026-12-25
 
 It is the most misunderstood line on the dial. The metres shown correspond to a pressure measured in a laboratory, on a new and motionless watch. They are not a swimming depth.
 
@@ -17,6 +18,8 @@ It is the most misunderstood line on the dial. The metres shown correspond to a 
 The ISO 6425 standard asks for at least 100 metres, a way of measuring dive time, legibility in the dark and tests on every single piece. A watch that meets it can carry the word “Diver’s”. A rotating bezel is not enough.
 
 A few well-known references: the [Seiko SKX007](/modele/seiko/skx007), the [Citizen Promaster Diver](/modele/citizen/bn015028e), the [Omega Seamaster 300M](/modele/omega/21030422003001) or the [Tudor Black Bay 58](/modele/tudor/m79030n).
+
+![seiko-skx|The Seiko SKX, a diver water-resistant to 200 metres.]
 
 ## The expensive mistakes
 

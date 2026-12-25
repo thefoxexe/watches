@@ -2,6 +2,7 @@ titre: La storia di Seiko: l’incendio, il quarzo e l’orologio di contrabband
 resume: Un orologiaio di 21 anni, 1500 orologi sostituiti gratis, il Natale del 1969 e un Seiko nascosto nella tuta di un astronauta.
 image: seiko-5
 date: 2026-12-25
+maj: 2026-12-25
 
 Pochi marchi sanno fare tutto da soli. Ancora meno hanno cambiato un’intera industria. La storia di Seiko comincia da un negozio di Tokyo.
 
@@ -32,6 +33,8 @@ L’astronauta William Pogue porta su Skylab, senza dirlo a nessuno, un cronogra
 ## 1999: lo Spring Drive
 
 Nel 1977 Yoshikazu Akahane immagina un orologio a molla regolato da un quarzo, senza pila. Servono più di vent’anni e centinaia di prototipi. La lancetta dei secondi non scatta, scivola. Il suo inventore morì poco prima del lancio.
+
+![grand-seiko|Il Grand Seiko SBGA011, mosso dallo Spring Drive.]
 
 ## E il tuo?
 

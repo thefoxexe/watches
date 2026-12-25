@@ -2,6 +2,7 @@ titre: Die Geschichte von Patek Philippe: vom Soldaten im Exil zur Uhr für 31 M
 resume: Ein polnischer Offizier, eine Uhr ohne Schlüssel, ein Duell der Millionäre und eine Skizze in fünf Minuten: zwei Jahrhunderte in wenigen Stationen.
 image: patek
 date: 2026-12-25
+maj: 2026-12-25
 
 Die teuerste je versteigerte Uhr ist aus Stahl. Und die Marke dahinter trägt den Namen eines jungen Offiziers, der aus seinem Land vertrieben wurde.
 
@@ -14,6 +15,8 @@ Antoni Patek kommt 1812 in einem Polen zur Welt, das die Nachbarn unter sich auf
 Damals zieht man Uhren mit einem kleinen Schlüssel auf. 1844 trifft Patek in Paris den Franzosen Adrien Philippe, der einen Weg gefunden hat, sie über die Krone aufzuziehen und zu stellen. Er stellt ihn ein. Deine mechanische Uhr macht noch heute genau das.
 
 1851, auf der Weltausstellung in London, geht Königin Victoria mit einer ihrer Uhren nach Hause.
+
+![leman|Der Genfersee und Schloss Chillon, um 1900.]
 
 ## 1932: die Familie Stern und die Calatrava
 

@@ -2,6 +2,7 @@ titre: What size watch for my wrist?
 resume: Diameter does not tell the whole story. Lug-to-lug length, thickness and the bezel matter just as much. The two-minute method.
 image: datejust-poignet
 date: 2026-12-23
+maj: 2026-12-25
 
 Two 40 mm watches can feel two sizes apart. Diameter is the figure everyone quotes, but it is not the one that decides.
 
@@ -22,6 +23,8 @@ These are landmarks, not law. A dress watch is worn smaller, a diver larger.
 The distance between the tips of the lugs, the parts that hold the strap, tells you whether the watch sits on your wrist. Lay your arm flat and measure the width of the top. If the watch hangs over, it will wobble, even with a reasonable diameter.
 
 A watch with short lugs looks smaller. An integrated bracelet, as on the [Tissot PRX](/modele/tissot/t1374071104100), does the opposite and behaves like a longer watch if the first links are stiff.
+
+![speedmaster|A Speedmaster Professional on the wrist.]
 
 ## What fools the eye
 

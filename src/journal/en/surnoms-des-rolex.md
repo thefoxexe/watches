@@ -2,6 +2,7 @@ titre: Hulk, Pepsi, Batman: Rolex nicknames explained
 resume: The small dictionary of nicknames, with the exact reference behind each one. Enough to follow a conversation between collectors.
 image: gmt-batman
 date: 2026-12-23
+maj: 2026-12-25
 
 Rolex does not use these names in its catalogues. Collectors came up with them, from a colour or a well-known face. Here are the most common, with the references that go with them.
 
@@ -27,6 +28,8 @@ To tell them apart: green dial, it is the Hulk. Black dial, look at the year and
 - **Root Beer**: brown tones, like the [126711CHNR](/modele/rolex/126711chnr).
 - **Sprite**: green and black, crown on the left, [126720VTNR](/modele/rolex/126720vtnr).
 - **Bruce Wayne**: grey and black, [126710GRNR](/modele/rolex/126710grnr).
+
+![submariner-or|A steel and gold Submariner with a blue bezel, known as the Bluesy.]
 
 ## Daytona and Explorer
 

@@ -505,7 +505,6 @@
 "Marques en photos": "Marche in foto",
 "Photos et crédits | 10-10": "Foto e crediti | 10-10",
 "Les photographes et les licences des photos de montres utilisées par 10-10.": "I fotografi e le licenze delle foto di orologi usate da 10-10.",
-"Les photos du décor et du Journal viennent d’Unsplash et de Wikimedia Commons, sous licence libre. Elles ont été recadrées. Celles du fil appartiennent aux membres.": "Le foto della grafica e del Journal vengono da Unsplash e Wikimedia Commons, con licenza libera. Sono state ritagliate. Quelle del feed appartengono ai membri.",
 "J’aime": "Mi piace",
 "Créez un compte pour aimer cette photo": "Crea un account per mettere mi piace a questa foto",
 "Commenter, {0}": "Commenta, {0}",
@@ -707,5 +706,12 @@
 "Montrez votre montre, rangez votre collection, parlez-en avec ceux qui la connaissent.": "Mostra il tuo orologio, ordina la tua collezione, parlane con chi se ne intende.",
 "Publiez une photo de votre montre": "Pubblica una foto del tuo orologio",
 "Ajoutez une montre à votre collection": "Aggiungi un orologio alla tua collezione",
-"Suivez deux membres": "Segui due membri"
+"Suivez deux membres": "Segui due membri",
+"Visible dans Google": "Visibile su Google",
+"On peut trouver votre profil en cherchant votre nom ou votre pseudo.": "Il tuo profilo si trova cercando il tuo nome o il tuo nome utente.",
+"Votre profil et vos photos ne sont pas proposés aux moteurs de recherche.": "Il tuo profilo e le tue foto non vengono proposti ai motori di ricerca.",
+"Votre profil peut apparaître dans Google.": "Il tuo profilo può apparire su Google.",
+"Votre profil sortira des moteurs de recherche.": "Il tuo profilo uscirà dai motori di ricerca.",
+"Un profil public peut apparaître dans Google et les autres moteurs de recherche, avec votre nom, votre pseudo, votre ville et vos photos. Vous pouvez le refuser dans les réglages. Un compte privé n’y est jamais proposé.": "Un profilo pubblico può apparire su Google e sugli altri motori di ricerca, con nome, nome utente, città e foto. Puoi disattivarlo nelle impostazioni. Un account privato non viene mai proposto.",
+"Les photos du décor et du Journal viennent d’Unsplash et de Wikimedia Commons, sous licence libre, et des archives publiques de la Bibliothèque du Congrès et de la NASA. Elles ont été recadrées. Celles du fil appartiennent aux membres.": "Le foto della grafica e del Journal vengono da Unsplash e Wikimedia Commons, con licenza libera, e dagli archivi pubblici della Library of Congress e della NASA. Sono state ritagliate. Quelle del feed appartengono ai membri."
 }

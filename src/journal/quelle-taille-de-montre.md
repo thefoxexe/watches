@@ -2,6 +2,7 @@ titre: Quelle taille de montre pour mon poignet ?
 resume: Le diamètre ne dit pas tout. La mesure de corne à corne, l’épaisseur et la lunette comptent autant. La méthode en deux minutes.
 image: datejust-poignet
 date: 2026-12-23
+maj: 2026-12-25
 
 Deux montres de 40 mm peuvent donner l’impression d’avoir deux tailles d’écart. Le diamètre est le chiffre que tout le monde cite, mais ce n’est pas celui qui décide.
 
@@ -22,6 +23,8 @@ Ce sont des repères, pas une loi. Une montre habillée se porte plus petite, un
 La distance entre les extrémités des cornes, celles qui tiennent le bracelet, dit si la montre tient sur le poignet. Posez votre bras à plat et mesurez la largeur du dessus. Si la montre dépasse, elle flottera, même si son diamètre est raisonnable.
 
 Une montre à cornes courtes paraît plus petite. Un bracelet intégré, comme sur la [Tissot PRX](/modele/tissot/t1374071104100), se comporte à l’inverse comme une montre plus longue si les premiers maillons sont rigides.
+
+![speedmaster|Une Speedmaster Professional au poignet.]
 
 ## Ce qui trompe l’œil
 

@@ -2,6 +2,7 @@ titre: G-Shock: which model to choose, from the square to the CasiOak
 resume: DW-5600, GW-M5610, GA-2100, GM-B2100, Frogman: what each G-Shock is for, and how not to get lost in the references.
 image: g-shock-claire
 date: 2026-12-23
+maj: 2026-12-25
 
 The first G-Shock came out in 1983. Engineer Kikuo Ibe wanted a watch that would survive a ten-metre fall, resist ten bar and run ten years on its battery. It took nearly two hundred prototypes. There are hundreds of models today, but a few families are enough to find your way.
 
@@ -13,11 +14,15 @@ A direct descendant of the 1983 [DW-5000C](/modele/casio/dw5000c), it is still t
 - [GW-M5610](/modele/casio/gwm5610): solar, and set by radio signal. For many, the best choice in the whole range.
 - [GMW-B5000](/modele/casio/gmwb5000): all steel.
 
+![g-shock-5600|The DW-5600, the square one.]
+
 ## The CasiOak
 
 The [GA-2100](/modele/casio/ga2100), released in 2019, mixes hands and display in an eight-sided case. Its nickname comes from Audemars Piguet’s Royal Oak. It is slim for a G-Shock, barely 12 mm.
 
 The [GM-2100](/modele/casio/gm2100) adds a metal bezel, and the [GM-B2100](/modele/casio/gmb2100) goes full steel, with solar charging and a phone link.
+
+![g-shock-2100|The GA-2100, nicknamed CasiOak.]
 
 ## The big ones
 

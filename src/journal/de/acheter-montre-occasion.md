@@ -2,6 +2,7 @@ titre: Gebrauchte Uhr kaufen: zehn Prüfungen vor dem Bezahlen
 resume: Verkäufer, Papiere, Gehäuse, Zifferblatt, Werk: die Liste, die dich vor bösen Überraschungen bewahrt.
 image: coffret
 date: 2026-12-23
+maj: 2026-12-25
 
 Gebraucht bekommst du mehr Uhr für weniger Geld, wenn du dir Zeit nimmst. In dieser Reihenfolge schaust du hin.
 
@@ -10,6 +11,8 @@ Gebraucht bekommst du mehr Uhr für weniger Geld, wenn du dir Zeit nimmst. In di
 - **1. Der Verkäufer.** Man kauft zuerst einen Menschen. Wie lange dabei, Bewertungen, genaue Antworten, Telefonnummer: Alles zählt.
 - **2. Der Preis.** Such zehn Inserate derselben Referenz im gleichen Zustand. Ein Schnäppchen zum halben Preis ist keines.
 - **3. Die Fotos.** Verlange eines mit dem heutigen Datum auf einem Zettel. Eine Absage genügt, um weiterzuziehen.
+
+![boutique-horloger|Das Uhren- und Schmuckgeschäft von Elijah Jackson Crane. Auch dort gab es schon Altes zu kaufen.]
 
 ## Mit der Uhr in der Hand
 

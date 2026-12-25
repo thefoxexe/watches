@@ -2,6 +2,7 @@ titre: Comprare un orologio usato: dieci controlli prima di pagare
 resume: Venditore, documenti, cassa, quadrante, movimento: la lista da seguire per evitare brutte sorprese.
 image: coffret
 date: 2026-12-23
+maj: 2026-12-25
 
 L’usato permette di avere più orologio con lo stesso budget, a patto di prendersi il tempo. Ecco l’ordine in cui guardare.
 
@@ -10,6 +11,8 @@ L’usato permette di avere più orologio con lo stesso budget, a patto di prend
 - **1. Il venditore.** Si compra prima di tutto una persona. Anzianità, recensioni, risposte precise, numero di telefono: conta tutto.
 - **2. Il prezzo.** Cerca dieci annunci della stessa referenza nello stesso stato. Un affare a metà prezzo non è un affare.
 - **3. Le foto.** Chiedine una con la data di oggi scritta su un foglio. Un rifiuto basta per passare oltre.
+
+![boutique-horloger|La bottega di orologi e gioielli di Elijah Jackson Crane. Anche lì si vendevano già pezzi vecchi.]
 
 ## Orologio in mano
 

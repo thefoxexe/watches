@@ -2,6 +2,7 @@ titre: Hulk, Pepsi, Batman: die Spitznamen der Rolex erklärt
 resume: Das kleine Wörterbuch der Spitznamen mit der genauen Referenz dahinter. Damit du beim Gespräch unter Sammlern mitkommst.
 image: gmt-batman
 date: 2026-12-23
+maj: 2026-12-25
 
 In den Katalogen von Rolex stehen diese Namen nicht. Sammler haben sie erfunden, nach einer Farbe oder einem bekannten Gesicht. Hier die gängigsten mit den passenden Referenzen.
 
@@ -27,6 +28,8 @@ So unterscheidest du sie: grünes Zifferblatt, das ist die Hulk. Schwarzes Ziffe
 - **Root Beer**: Brauntöne, wie die [126711CHNR](/modele/rolex/126711chnr).
 - **Sprite**: grün-schwarz, Krone links, [126720VTNR](/modele/rolex/126720vtnr).
 - **Bruce Wayne**: grau-schwarz, [126710GRNR](/modele/rolex/126710grnr).
+
+![submariner-or|Eine Submariner in Stahl und Gold mit blauer Lünette, genannt Bluesy.]
 
 ## Daytona und Explorer
 

@@ -2,6 +2,7 @@ titre: Why watches always show 10:10
 resume: Symmetry, a clear logo, the impression of a smile: where the time in the adverts comes from, and the legends to forget.
 image: nomos
 date: 2026-12-23
+maj: 2026-12-25
 
 Open a magazine, look in a shop window or on a brand’s site: almost every watch with hands shows the same time, ten past ten or a few minutes before. That is also where our name comes from. Here is what explains the habit.
 
@@ -24,6 +25,8 @@ In early twentieth-century adverts you see many watches set to 8:20. It is the s
 - The time of Abraham Lincoln’s death: he died at 7:22 in the morning.
 - The time of John F. Kennedy’s assassination: 12:30.
 - The time the watch was invented: nobody can date it to the minute.
+
+![timex|A watch photographed as it was. Look where the hands are.]
 
 ## And for your own photos?
 

@@ -2,6 +2,7 @@ titre: Erste Automatikuhr: fünf Modelle für einen guten Start
 resume: Citizen, Seiko, Orient, Tissot, Hamilton: was jede gut kann, was weniger, und wie du wählst.
 image: presage-style60s
 date: 2026-12-23
+maj: 2026-12-25
 
 Eine erste Automatik muss kein Monatsgehalt kosten. Die fünf Uhren hier werden in Großserie gebaut, sind neu oder gebraucht leicht zu finden, und jeder Uhrmacher kennt sie. Preise ändern sich: Vergleiche vor dem Kauf.
 
@@ -12,6 +13,8 @@ Integriertes Band, 40 mm, Zifferblätter in allen Farben. Die [Tsuyosa](/modele/
 ## Seiko 5 Sports
 
 Die Erbin der [SKX007](/modele/seiko/skx007). Die [SRPD55](/modele/seiko/srpd55) misst 42,5 mm und übernimmt die Drehlünette, ohne eine echte Taucheruhr zu sein: Sie ist bis 100 Meter angegeben. Schmale Handgelenke schauen sich die Versionen mit 38 mm an. Die Auswahl an Bändern ist riesig.
+
+![seiko-5|Eine alte Seiko 5.]
 
 ## Orient Bambino
 
@@ -31,6 +34,8 @@ Die kleine Schummlerin der Liste: Die [Khaki Field Mechanical](/modele/hamilton/
 - Du willst eine Uhr für alles: Tissot oder Citizen.
 - Du wechselst gern das Band: Seiko oder Hamilton.
 - Dein Handgelenk misst unter 16 cm: Lies zuerst, [wie du die Größe wählst](/journal/quelle-taille-de-montre).
+
+![hamilton|Eine Hamilton Automatik mit blauem Lederband.]
 
 ## Was dich überraschen wird
 

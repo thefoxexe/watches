@@ -2,6 +2,7 @@ titre: Hulk, Pepsi, Batman: i soprannomi dei Rolex spiegati
 resume: Il piccolo dizionario dei soprannomi, con la referenza esatta dietro ciascuno. Quanto basta per seguire una conversazione tra collezionisti.
 image: gmt-batman
 date: 2026-12-23
+maj: 2026-12-25
 
 Rolex non usa questi nomi nei cataloghi. Li hanno trovati i collezionisti, da un colore o da un volto noto. Ecco i più comuni, con le referenze corrispondenti.
 
@@ -27,6 +28,8 @@ Per distinguerli: quadrante verde, è l’Hulk. Quadrante nero, guarda l’anno 
 - **Root Beer**: toni marroni, come il [126711CHNR](/modele/rolex/126711chnr).
 - **Sprite**: verde e nera, corona a sinistra, [126720VTNR](/modele/rolex/126720vtnr).
 - **Bruce Wayne**: grigia e nera, [126710GRNR](/modele/rolex/126710grnr).
+
+![submariner-or|Un Submariner in acciaio e oro con lunetta blu, detto Bluesy.]
 
 ## Daytona ed Explorer
 

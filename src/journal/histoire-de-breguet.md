@@ -2,6 +2,7 @@ titre: L’histoire de Breguet : la montre volée de Marie-Antoinette
 resume: Un enfant de Neuchâtel, le tourbillon, une montre finie 44 ans après sa commande et un cambriolage à Jérusalem.
 image: gousset
 date: 2026-12-25
+maj: 2026-12-25
 
 Beaucoup de ce que vous trouvez normal sur une montre vient d’un seul homme : Abraham-Louis Breguet.
 
@@ -11,9 +12,13 @@ Né en 1747, il perd son père à 11 ans. Sa mère se remarie avec un horloger. 
 
 Il fait des montres qui se remontent en marchant, remplace la cloche des sonneries par un fil d’acier enroulé, et dessine des aiguilles fines à petit rond évidé. On les appelle toujours des aiguilles Breguet.
 
+![neuchatel|Neuchâtel vers 1900, ville natale d’Abraham-Louis Breguet.]
+
 ## 1783 : la commande de la reine
 
 Un officier de la garde de Marie-Antoinette commande une montre avec toutes les complications connues, sans limite de prix ni de délai. Elle porte le numéro 160. La reine ne la verra jamais.
+
+![versailles|Le château de Versailles, vers 1900. La cour a fait la renommée de Breguet.]
 
 ## La Révolution
 

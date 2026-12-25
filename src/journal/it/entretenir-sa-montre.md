@@ -2,6 +2,7 @@ titre: Curare l’orologio: i gesti giusti e quelli che fanno danni
 resume: Carica, data, magneti, pulizia, revisione: cosa fare, con che frequenza, e cosa si può dimenticare.
 image: hamilton
 date: 2026-12-23
+maj: 2026-12-25
 
 Un orologio meccanico trattato bene vive più a lungo del suo proprietario. La cura si riduce a qualche abitudine.
 
@@ -23,6 +24,8 @@ Per un orologio impermeabile, a corona chiusa: acqua tiepida, una goccia di sapo
 ## La revisione
 
 Gli oli invecchiano. Per un meccanico si consiglia una revisione ogni cinque-dieci anni, secondo il marchio e l’uso. Non aspettare se la marcia cambia di colpo, se la riserva di carica crolla o se la carica gratta. Per un quarzo, cambia la pila appena è scarica: dimenticata, può perdere liquido.
+
+![usine-finition|Finitura con la lente in una fabbrica americana. Una revisione richiede gli stessi gesti.]
 
 ## Il carica-orologi serve?
 

@@ -1,11 +1,12 @@
-// Plan du site des contenus publics : publications et sujets.
+// Plan du site des contenus publics : profils, publications et sujets. Un profil n'y est que s'il est public, garni, et si son membre le veut bien.
+import { listed } from './page.js';
 const DB = 'https://qgubcnffsmnbbdblgolf.supabase.co', KEY = 'sb_publishable_Umyy_kFI5R9EWSPGNOKpbw_f8XHjKnC', SITE = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'www.10-10.watch'}`;
 const ask = async (q) => { const r = await fetch(`${DB}/rest/v1/${q}`, { headers: { apikey: KEY } }); if (!r.ok) throw new Error(`base ${r.status}`); return r.json(); };
 export default async function membres(_, res) {
   try {
-    const [threads, posts] = await Promise.all([ask('threads?select=id,last_at&order=last_at.desc&limit=1000'), ask('posts?select=id,created_at&order=created_at.desc&limit=1000')]);
-    const url = (p, d) => `<url><loc>${SITE}${p}</loc><lastmod>${d.slice(0, 10)}</lastmod></url>`;
+    const [who, own, threads, posts] = await Promise.all([ask('profiles?select=id,handle,posts,bio,hidden,findable,created_at&hidden=is.false&findable=is.true&order=created_at.desc&limit=5000'), ask('watches?select=owner&limit=5000'), ask('threads?select=id,last_at&order=last_at.desc&limit=1000'), ask('posts?select=id,author,created_at&order=created_at.desc&limit=1000')]);
+    const has = new Set(own.map((w) => w.owner)), last = new Map(posts.map((x) => [x.author, x.created_at]).reverse()), people = who.filter((x) => listed(x) && (x.posts || x.bio || has.has(x.id))), quiet = new Set(who.map((x) => x.id)), url = (p, d) => `<url><loc>${SITE}${p}</loc><lastmod>${d.slice(0, 10)}</lastmod></url>`;
     res.setHeader('content-type', 'application/xml; charset=utf-8'); res.setHeader('cache-control', 'public, s-maxage=3600');
-    res.status(200).send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...threads.map((t) => url(`/sujet/${t.id}`, t.last_at)), ...posts.map((p) => url(`/photo/${p.id}`, p.created_at))].join('\n')}\n</urlset>\n`);
+    res.status(200).send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...people.map((x) => url(`/m/${x.handle}`, last.get(x.id) ?? x.created_at)), ...threads.map((t) => url(`/sujet/${t.id}`, t.last_at)), ...posts.filter((p) => quiet.has(p.author)).map((p) => url(`/photo/${p.id}`, p.created_at))].join('\n')}\n</urlset>\n`);
   } catch (e) { console.error(e); res.status(503).send(''); }
 }

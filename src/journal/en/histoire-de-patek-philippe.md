@@ -2,6 +2,7 @@ titre: The history of Patek Philippe: from exiled soldier to a 31 million franc 
 resume: A Polish officer, a watch without a key, a duel between millionaires and a five-minute sketch: two centuries in a few stops.
 image: patek
 date: 2026-12-25
+maj: 2026-12-25
 
 The most expensive watch ever sold at auction is made of steel. And the brand behind it takes its name from a young officer driven out of his country.
 
@@ -14,6 +15,8 @@ Antoni Patek was born in 1812 in a Poland its neighbours had divided up. He foug
 Watches were wound with a small key back then. In Paris in 1844, Patek met a Frenchman, Adrien Philippe, who had found a way to wind and set one by the crown. He hired him. Your mechanical watch still does exactly that.
 
 In 1851, at the Great Exhibition in London, Queen Victoria left with one of their watches.
+
+![leman|Lake Geneva and Chillon Castle, around 1900.]
 
 ## 1932: the Stern family and the Calatrava
 

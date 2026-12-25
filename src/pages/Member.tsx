@@ -16,7 +16,8 @@ export function Member({ handle }: { handle: string }) {
   const { me, brandName, has, toggle, gate, attempt, reloadMe } = useApp(), [tab, setTab] = useState<Tab>('photos'), [d, setD] = useState(0), [ppl, setPpl] = useState<'followers' | 'following' | null>(null);
   const q = useData(async () => { const p = await get<Profile | null>(db.from('profiles').select('*').eq('handle', handle).maybeSingle()); return { p, watches: p ? await get<Watch[]>(db.from('watches').select('*').eq('owner', p.id).order('created_at', { ascending: false }).limit(200)) : [] }; }, [handle, !!me]);
   const form = useWatchForm(q.load), now = useMoments(q.data?.p?.id, !q.data?.p), [look, setLook] = useState(false);
-  useHead(q.data?.p ? `@${handle} | 10-10` : undefined);
+  const shy = !!q.data?.p && (q.data.p.hidden || !q.data.p.findable || q.data.p.id.startsWith('00000000-0000-4000-8000-10000000') || !(q.data.p.posts || q.data.watches.length || q.data.p.bio)); // comme api/page.js
+  useHead(q.data?.p ? `${q.data.p.name && q.data.p.name !== handle ? `${q.data.p.name} (@${handle})` : `@${handle}`} | 10-10` : undefined, undefined, shy);
   if (!q.data) return <Wait error={q.error} />;
   const { p, watches } = q.data; if (!p) return <Missing what={tr('Ce membre')} />;
   const mine = me?.id === p.id, blocked = has('blocks', p.id), hidden = p.closed && !mine, locked = p.hidden && !mine && !has('follows', p.id), TABS: [Tab, string, 'grid' | 'watch' | 'repost' | 'save'][] = [['photos', tr('Publications'), 'grid'], ['collection', tr('Collection'), 'watch'], ['reposts', tr('Reposts'), 'repost'], ...(mine ? [['saves', tr('Enregistrées'), 'save'] as [Tab, string, 'save']] : [])];

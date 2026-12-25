@@ -2,6 +2,7 @@ titre: Referenz oder Seriennummer: so bestimmst du deine Uhr
 resume: Die Referenz nennt das Modell, die Seriennummer genau deine Uhr. Wo du sie findest und welche du nie veröffentlichst.
 image: submariner-macro
 date: 2026-12-23
+maj: 2026-12-25
 
 Auf den meisten Uhren stehen zwei Nummern, und man verwechselt sie oft. Die eine kannst du gefahrlos teilen. Die andere behältst du für dich.
 
@@ -14,6 +15,8 @@ Diese Nummer gibst du an, wenn du eine Meinung willst, ein Band suchst oder Prei
 ## Die Seriennummer ist deine
 
 Eine Seriennummer gehört zu genau einem Stück. Sie dient der Garantie, der Versicherung und bei Diebstahl der Polizei. Veröffentliche sie nicht: Damit lassen sich falsche Papiere machen oder eine fremde Uhr beanspruchen. Sieht man sie auf einem Foto, verdecke sie.
+
+![usine-cadrans|Bedrucken der Zifferblätter bei Hamilton. Die Referenz sucht man eher auf der Rückseite.]
 
 ## Wo du schaust, Marke für Marke
 

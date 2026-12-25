@@ -3,6 +3,9 @@ import { A, useApp, useData, useHead } from './lib/app';
 import { WHO, db, get, photoUrl, type Post, type Who } from './lib/db';
 import { cover, credit, under, pics, pictured, type Pic } from './lib/photos';
 import { lang, tr } from './lib/i18n';
+import { olds } from './lib/journal';
+import archives from './data/archives.txt?raw';
+export const OLD = olds(archives);
 
 export const PICS = pics(raw);
 export const coverOf = (brand: string) => cover(PICS, brand);
@@ -30,6 +33,6 @@ export function Houses() {
 }
 export function Credits() {
   useHead(tr('Photos et crédits | 10-10'), tr('Les photographes et les licences des photos de montres utilisées par 10-10.'));
-  return <div className="wrap page"><h1>{tr('Photos et crédits')}</h1><p className="lede">{tr('Les photos du décor et du Journal viennent d’Unsplash et de Wikimedia Commons, sous licence libre. Elles ont été recadrées. Celles du fil appartiennent aux membres.')}</p>
-    <ul className="press credits">{PICS.map((p) => <li key={p.name}><a href={p.from} target="_blank" rel="noreferrer"><img src={p.tall} alt="" width={560} height={700} loading="lazy" /><b>{p.label}</b><span>{credit(p)}</span></a></li>)}</ul></div>;
+  return <div className="wrap page"><h1>{tr('Photos et crédits')}</h1><p className="lede">{tr('Les photos du décor et du Journal viennent d’Unsplash et de Wikimedia Commons, sous licence libre, et des archives publiques de la Bibliothèque du Congrès et de la NASA. Elles ont été recadrées. Celles du fil appartiennent aux membres.')}</p>
+    <ul className="press credits">{PICS.map((p) => <li key={p.name}><a href={p.from} target="_blank" rel="noreferrer"><img src={p.tall} alt="" width={560} height={700} loading="lazy" /><b>{p.label}</b><span>{credit(p)}</span></a></li>)}{OLD.map((p) => <li key={p.name}><a href={p.from} target="_blank" rel="noreferrer"><img src={p.src} alt="" width={560} height={700} loading="lazy" /><span>{p.credit}</span></a></li>)}</ul></div>;
 }

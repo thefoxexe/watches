@@ -2,6 +2,7 @@ titre: Welche Uhrengröße passt zu meinem Handgelenk?
 resume: Der Durchmesser sagt nicht alles. Horn-zu-Horn-Maß, Dicke und Lünette zählen genauso. Die Methode in zwei Minuten.
 image: datejust-poignet
 date: 2026-12-23
+maj: 2026-12-25
 
 Zwei Uhren mit 40 mm können wirken, als lägen zwei Größen dazwischen. Den Durchmesser nennt jeder, aber er entscheidet nicht.
 
@@ -22,6 +23,8 @@ Das sind Anhaltspunkte, kein Gesetz. Eine elegante Uhr trägt man kleiner, eine 
 Der Abstand zwischen den Spitzen der Hörner, die das Band halten, zeigt, ob die Uhr auf dein Handgelenk passt. Leg den Arm flach hin und miss die Breite der Oberseite. Steht die Uhr über, wackelt sie, auch bei vernünftigem Durchmesser.
 
 Eine Uhr mit kurzen Hörnern wirkt kleiner. Ein integriertes Band wie bei der [Tissot PRX](/modele/tissot/t1374071104100) macht das Gegenteil: Sind die ersten Glieder steif, trägt sie sich wie eine längere Uhr.
+
+![speedmaster|Eine Speedmaster Professional am Handgelenk.]
 
 ## Was das Auge täuscht
 

@@ -2,6 +2,7 @@ titre: Perché gli orologi segnano sempre le 10:10
 resume: Simmetria, logo libero, impressione di un sorriso: da dove viene l’ora delle pubblicità e le leggende da dimenticare.
 image: nomos
 date: 2026-12-23
+maj: 2026-12-25
 
 Apri una rivista, guarda una vetrina o il sito di un marchio: quasi tutti gli orologi a lancette segnano la stessa ora, le dieci e dieci, o qualche minuto prima. Da lì viene anche il nostro nome. Ecco cosa spiega questa abitudine.
 
@@ -24,6 +25,8 @@ Nelle pubblicità di inizio Novecento si vedono molti orologi alle 8:20. È la s
 - L’ora della morte di Abraham Lincoln: morì alle 7:22 del mattino.
 - L’ora dell’attentato a John F. Kennedy: le 12:30.
 - L’ora in cui l’orologio fu inventato: nessuno può datarla al minuto.
+
+![timex|Un orologio fotografato così com’era. Guarda dove sono le lancette.]
 
 ## E per le tue foto?
 

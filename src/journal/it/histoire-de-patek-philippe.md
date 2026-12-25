@@ -2,6 +2,7 @@ titre: La storia di Patek Philippe: da un soldato in esilio all’orologio da 31
 resume: Un ufficiale polacco, un orologio senza chiave, un duello tra milionari e uno schizzo in cinque minuti: due secoli in poche tappe.
 image: patek
 date: 2026-12-25
+maj: 2026-12-25
 
 L’orologio più caro mai venduto all’asta è in acciaio. E il marchio che l’ha fatto porta il nome di un giovane ufficiale cacciato dal suo paese.
 
@@ -14,6 +15,8 @@ Antoni Patek nasce nel 1812 in una Polonia che i vicini si sono divisa. Combatte
 All’epoca un orologio si carica con una piccola chiave. Nel 1844, a Parigi, Patek incontra un francese, Adrien Philippe, che ha trovato come caricarlo e regolarlo dalla corona. Lo assume. Il tuo orologio meccanico fa ancora esattamente questo.
 
 Nel 1851, alla Grande Esposizione di Londra, la regina Vittoria se ne va con uno dei loro orologi.
+
+![leman|Il lago Lemano e il castello di Chillon, intorno al 1900.]
 
 ## 1932: la famiglia Stern e il Calatrava
 

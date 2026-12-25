@@ -2,6 +2,7 @@ titre: Référence ou numéro de série : comment identifier sa montre
 resume: La référence dit quel modèle vous portez, le numéro de série désigne la vôtre. Où les trouver, et lequel ne jamais publier.
 image: submariner-macro
 date: 2026-12-23
+maj: 2026-12-25
 
 Deux numéros se cachent sur la plupart des montres, et on les confond souvent. L’un se partage sans risque. L’autre se garde pour soi.
 
@@ -14,6 +15,8 @@ C’est elle qu’il faut donner pour demander un avis, chercher un bracelet ou 
 ## Le numéro de série, c’est la vôtre
 
 Le numéro de série n’appartient qu’à un exemplaire. Il sert à la garantie, à l’assurance et à la police en cas de vol. Ne le publiez pas : il peut servir à fabriquer de faux papiers ou à réclamer une montre qui n’est pas à soi. S’il se voit sur une photo, masquez-le.
+
+![usine-cadrans|Impression des cadrans à la manufacture Hamilton. La référence, elle, se cherche plutôt au dos.]
 
 ## Où regarder, marque par marque
 

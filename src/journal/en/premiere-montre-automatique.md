@@ -2,6 +2,7 @@ titre: First automatic watch: five models to start well
 resume: Citizen, Seiko, Orient, Tissot, Hamilton: what each does well, what it does less well, and how to choose.
 image: presage-style60s
 date: 2026-12-23
+maj: 2026-12-25
 
 A first automatic does not have to cost a month’s salary. The five watches below are mass produced, easy to find new or pre-owned, and any watchmaker knows how to look after them. Prices move: compare before you buy.
 
@@ -12,6 +13,8 @@ An integrated bracelet, 40 mm, dials in every colour. The [Tsuyosa](/modele/citi
 ## Seiko 5 Sports
 
 The heir to the [SKX007](/modele/seiko/skx007). The [SRPD55](/modele/seiko/srpd55) measures 42.5 mm and keeps the rotating dive bezel without being a true dive watch: it is rated to 100 metres. Slim wrists should look at the 38 mm versions. There is a huge choice of straps.
+
+![seiko-5|A vintage Seiko 5.]
 
 ## Orient Bambino
 
@@ -31,6 +34,8 @@ The little cheat on the list: the [Khaki Field Mechanical](/modele/hamilton/h694
 - You want one watch for everything: Tissot or Citizen.
 - You like changing straps: Seiko or Hamilton.
 - Your wrist is under 16 cm: first read [how to choose your size](/journal/quelle-taille-de-montre).
+
+![hamilton|A Hamilton automatic on blue leather.]
 
 ## What will surprise you
 

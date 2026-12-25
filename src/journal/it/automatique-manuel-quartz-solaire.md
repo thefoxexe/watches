@@ -2,6 +2,7 @@ titre: Automatico, manuale, quarzo o solare: quale orologio fa per te?
 resume: Come funziona ogni tipo di orologio, la sua precisione reale, la manutenzione che richiede e a chi si adatta.
 image: presage-dos
 date: 2026-12-23
+maj: 2026-12-25
 
 Il movimento è il motore dell’orologio. Cambia la vita con lui molto più del quadrante.
 
@@ -10,6 +11,8 @@ Il movimento è il motore dell’orologio. Cambia la vita con lui molto più del
 Una massa gira con i tuoi gesti e carica una molla. Niente pila. In cambio l’orologio si ferma dopo 40-80 ore senza essere indossato, e la sua precisione si misura in secondi al giorno. Un automatico comune può variare di una ventina di secondi. Un cronometro certificato COSC deve restare tra 4 secondi di ritardo e 6 di anticipo al giorno.
 
 Per chi: chi ama la meccanica e porta spesso lo stesso orologio.
+
+![presage|Su questo Seiko Presage un’apertura lascia vedere battere il bilanciere.]
 
 ## Carica manuale
 
@@ -32,6 +35,8 @@ Per chi: chi vuole l’ora giusta sempre e detesta cambiare le pile. Il [Citizen
 ## E lo Spring Drive?
 
 Seiko ha unito i due mondi: una molla come un automatico, regolata da un quarzo senza pila. La lancetta dei secondi scivola senza alcuno scatto. Si trova soprattutto da Grand Seiko, per esempio nello [Snowflake](/modele/grand-seiko/sbga211).
+
+![grand-seiko|Il Grand Seiko «Snowflake» usa lo Spring Drive.]
 
 ## In breve
 

@@ -2,6 +2,7 @@ titre: Pourquoi les montres affichent toujours 10 h 10
 resume: Symétrie, logo dégagé, impression de sourire : d’où vient l’heure des publicités, et les légendes qu’il faut oublier.
 image: nomos
 date: 2026-12-23
+maj: 2026-12-25
 
 Ouvrez un magazine, une vitrine ou le site d’une marque : presque toutes les montres à aiguilles indiquent la même heure, dix heures dix ou quelques minutes avant. C’est aussi de là que vient notre nom. Voici ce qui explique cette habitude.
 
@@ -24,6 +25,8 @@ Dans les publicités du début du vingtième siècle, on voit beaucoup de montre
 - L’heure de la mort d’Abraham Lincoln : il est mort à 7 h 22 du matin.
 - L’heure de l’assassinat de John F. Kennedy : 12 h 30.
 - L’heure de l’invention de la montre : personne ne peut la dater à la minute.
+
+![timex|Une montre photographiée sans mise en scène. Regardez où sont les aiguilles.]
 
 ## Et pour vos photos ?
 

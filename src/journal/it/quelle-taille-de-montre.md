@@ -2,6 +2,7 @@ titre: Che misura di orologio per il mio polso?
 resume: Il diametro non dice tutto. Lunghezza tra le anse, spessore e lunetta contano altrettanto. Il metodo in due minuti.
 image: datejust-poignet
 date: 2026-12-23
+maj: 2026-12-25
 
 Due orologi da 40 mm possono sembrare distanti due taglie. Il diametro è il numero che tutti danno, ma non è quello che decide.
 
@@ -22,6 +23,8 @@ Sono riferimenti, non una legge. Un orologio elegante si porta più piccolo, un 
 La distanza tra le punte delle anse, le parti che tengono il cinturino, dice se l’orologio poggia sul tuo polso. Metti il braccio in piano e misura la larghezza della parte superiore. Se l’orologio sporge, ballerà, anche con un diametro ragionevole.
 
 Un orologio con anse corte sembra più piccolo. Un bracciale integrato, come sul [Tissot PRX](/modele/tissot/t1374071104100), fa il contrario: si porta come un orologio più lungo se le prime maglie sono rigide.
+
+![speedmaster|Uno Speedmaster Professional al polso.]
 
 ## Cosa inganna l’occhio
 

@@ -2,6 +2,7 @@ titre: La storia di Breguet: l’orologio rubato di Maria Antonietta
 resume: Un ragazzo di Neuchâtel, il tourbillon, un orologio finito 44 anni dopo l’ordine e un furto a Gerusalemme.
 image: gousset
 date: 2026-12-25
+maj: 2026-12-25
 
 Molto di ciò che ti sembra normale in un orologio viene da un solo uomo: Abraham-Louis Breguet.
 
@@ -11,9 +12,13 @@ Nato nel 1747, perde il padre a 11 anni. La madre si risposa con un orologiaio. 
 
 Fa orologi che si caricano camminando, sostituisce la campana delle suonerie con un filo d’acciaio avvolto e disegna lancette sottili con un piccolo cerchio vuoto. Si chiamano ancora lancette Breguet.
 
+![neuchatel|Neuchâtel intorno al 1900, città natale di Abraham-Louis Breguet.]
+
 ## 1783: l’ordine della regina
 
 Un ufficiale della guardia di Maria Antonietta ordina un orologio con tutte le complicazioni conosciute, senza limiti di prezzo né di tempo. Porta il numero 160. La regina non lo vedrà mai.
+
+![versailles|La reggia di Versailles, intorno al 1900. La corte ha reso celebre Breguet.]
 
 ## La Rivoluzione
 

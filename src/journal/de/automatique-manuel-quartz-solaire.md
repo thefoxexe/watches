@@ -2,6 +2,7 @@ titre: Automatik, Handaufzug, Quarz oder Solar: was passt zu dir?
 resume: Wie jeder Uhrentyp funktioniert, wie genau er wirklich ist, was er an Pflege braucht und für wen er taugt.
 image: presage-dos
 date: 2026-12-23
+maj: 2026-12-25
 
 Das Werk ist der Motor der Uhr. Es verändert den Alltag mit ihr viel mehr als das Zifferblatt.
 
@@ -10,6 +11,8 @@ Das Werk ist der Motor der Uhr. Es verändert den Alltag mit ihr viel mehr als d
 Ein Rotor dreht sich mit deinen Bewegungen und spannt eine Feder. Keine Batterie. Dafür bleibt die Uhr nach 40 bis 80 Stunden ohne Tragen stehen, und ihre Genauigkeit misst man in Sekunden pro Tag. Eine gewöhnliche Automatik kann um rund zwanzig Sekunden abweichen. Ein COSC-zertifizierter Chronometer muss zwischen 4 Sekunden Nachgang und 6 Sekunden Vorgang pro Tag bleiben.
 
 Für wen: alle, die Mechanik lieben und oft dieselbe Uhr tragen.
+
+![presage|Bei dieser Seiko Presage sieht man durch eine Öffnung die Unruh schlagen.]
 
 ## Handaufzug
 
@@ -32,6 +35,8 @@ Für wen: alle, die immer die richtige Zeit wollen und Batterien nicht mögen. D
 ## Und Spring Drive?
 
 Seiko hat beide Welten verbunden: eine Feder wie bei einer Automatik, reguliert von einem Quarz ohne Batterie. Der Sekundenzeiger gleitet ganz ohne Schritte. Man findet das vor allem bei Grand Seiko, zum Beispiel in der [Snowflake](/modele/grand-seiko/sbga211).
+
+![grand-seiko|Die Grand Seiko „Snowflake“ arbeitet mit Spring Drive.]
 
 ## Kurz gesagt
 

@@ -2,6 +2,7 @@ titre: Entretenir sa montre : les bons gestes, et ceux qui abîment
 resume: Remontage, date, aimants, nettoyage, révision : ce qu’il faut faire, à quelle fréquence, et ce qu’on peut oublier.
 image: hamilton
 date: 2026-12-23
+maj: 2026-12-25
 
 Une montre mécanique bien traitée dure plus longtemps que son propriétaire. L’entretien tient en quelques habitudes.
 
@@ -23,6 +24,8 @@ Pour une montre étanche, couronne fermée : eau tiède, une goutte de savon dou
 ## La révision
 
 Les huiles vieillissent. Pour une mécanique, on conseille une révision tous les cinq à dix ans selon les marques et l’usage. N’attendez pas si la montre varie soudain, si la réserve de marche chute ou si le remontage gratte. Pour un quartz, changez la pile dès qu’elle est vide : une pile oubliée peut couler.
+
+![usine-finition|Finition à la loupe dans une manufacture américaine. Une révision demande les mêmes gestes.]
 
 ## Le remontoir, utile ou pas ?
 

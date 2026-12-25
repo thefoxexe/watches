@@ -3,7 +3,7 @@ import { pages, render } from '../../seo';
 
 const list = pages(), urls = new Set(list.map((p) => p.url)), OPEN = ['/publier', '/compte', '/compte/inscription'];
 test('chaque lien des pages mène à une page qui existe', () => {
-  const dead = list.flatMap((p) => [...p.html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).filter((h) => !urls.has(h) && !OPEN.includes(h)).map((h) => `${p.url} → ${h}`));
+  const dead = list.flatMap((p) => [...p.html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).filter((h) => !urls.has(h) && !OPEN.includes(h) && !/^https:\/\/(www\.loc\.gov|images\.nasa\.gov)\//.test(h)).map((h) => `${p.url} → ${h}`));
   expect(dead).toEqual([]);
 });
 test('articles cachés : une page et le plan du site, aucun lien depuis les pages visibles', () => {
@@ -20,4 +20,10 @@ test('chaque photo citée a ses fichiers, sa source et sa licence', async () => 
   const { pics } = await import('./photos'), fs = await import('node:fs'), all = pics(fs.readFileSync('src/data/photos.txt', 'utf8')), names = new Set(all.map((p) => p.wide));
   expect(names.size).toBe(all.length); expect(all.filter((p) => !p.label || !p.from.startsWith('https://') || !p.licence || !fs.existsSync(`public${p.wide}`) || !fs.existsSync(`public${p.tall}`)).map((p) => p.name)).toEqual([]);
   expect(list.filter((p) => p.image && !names.has(p.image)).map((p) => p.url)).toEqual([]);
+});
+test('chaque photo posée dans un article existe, et les quatre langues ont les mêmes', async () => {
+  const { olds } = await import('./journal'), { pics } = await import('./photos'), fs = await import('node:fs'), old = olds(fs.readFileSync('src/data/archives.txt', 'utf8')), known = new Set([...old, ...pics(fs.readFileSync('src/data/photos.txt', 'utf8'))].map((x) => x.name));
+  expect(old.filter((x) => !fs.existsSync(`public${x.src}`) || !x.from.startsWith('https://') || !x.w || !x.h).map((x) => x.name)).toEqual([]);
+  const used = (dir: string) => Object.fromEntries(fs.readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => [f, [...fs.readFileSync(`${dir}/${f}`, 'utf8').matchAll(/^!\[([^|\]]+)\|.+\]$/gm)].map((m) => m[1])])), fr = used('src/journal');
+  expect(Object.values(fr).flat().filter((n) => !known.has(n))).toEqual([]); for (const l of ['en', 'de', 'it']) expect(used(`src/journal/${l}`)).toEqual(fr);
 });

@@ -2,6 +2,7 @@ titre: The history of Seiko: the fire, the quartz and the smuggled watch
 resume: A 21-year-old watchmaker, 1,500 watches replaced for free, Christmas 1969 and a Seiko hidden in an astronaut’s suit.
 image: seiko-5
 date: 2026-12-25
+maj: 2026-12-25
 
 Few brands can make everything themselves. Fewer still have changed a whole industry. Seiko’s story begins with a shop in Tokyo.
 
@@ -32,6 +33,8 @@ Astronaut William Pogue took a yellow chronograph bought for 71 dollars to Skyla
 ## 1999: Spring Drive
 
 In 1977 Yoshikazu Akahane imagined a watch with a mainspring regulated by a quartz crystal, without a battery. It took more than twenty years and hundreds of prototypes. The seconds hand does not jump, it glides. Its inventor died shortly before the launch.
+
+![grand-seiko|The Grand Seiko SBGA011, driven by Spring Drive.]
 
 ## And yours?
 

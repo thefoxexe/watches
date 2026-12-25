@@ -2,6 +2,7 @@ titre: Automatic, manual, quartz or solar: which should you choose?
 resume: How each type of watch works, how accurate it really is, what care it needs, and who it suits.
 image: presage-dos
 date: 2026-12-23
+maj: 2026-12-25
 
 The movement is the engine of the watch. It changes how you live with it, far more than the dial does.
 
@@ -10,6 +11,8 @@ The movement is the engine of the watch. It changes how you live with it, far mo
 A rotor turns as you move and winds a spring. No battery. In return, the watch stops after 40 to 80 hours off the wrist, and its accuracy is counted in seconds per day. An ordinary automatic can drift by twenty seconds or so. A COSC-certified chronometer must stay between 4 seconds slow and 6 fast per day.
 
 For whom: people who love mechanics and often wear the same watch.
+
+![presage|On this Seiko Presage, an opening shows the balance beating.]
 
 ## Hand-wound
 
@@ -32,6 +35,8 @@ For whom: people who want a watch that is always right and dislike batteries. Th
 ## What about Spring Drive?
 
 Seiko blended both worlds: a spring as in an automatic, regulated by a quartz crystal without a battery. The seconds hand glides with no steps. You find it mostly at Grand Seiko, in the [Snowflake](/modele/grand-seiko/sbga211) for example.
+
+![grand-seiko|The Grand Seiko “Snowflake” uses Spring Drive.]
 
 ## In short
 

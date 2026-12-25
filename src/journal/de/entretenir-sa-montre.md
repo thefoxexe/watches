@@ -2,6 +2,7 @@ titre: Uhr pflegen: gute Gewohnheiten und solche, die schaden
 resume: Aufziehen, Datum, Magnete, Reinigung, Revision: was zu tun ist, wie oft, und was du vergessen kannst.
 image: hamilton
 date: 2026-12-23
+maj: 2026-12-25
 
 Eine gut behandelte mechanische Uhr überlebt ihren Besitzer. Die Pflege besteht aus ein paar Gewohnheiten.
 
@@ -23,6 +24,8 @@ Bei einer wasserdichten Uhr mit geschlossener Krone: lauwarmes Wasser, ein Tropf
 ## Die Revision
 
 Öle altern. Bei einer mechanischen Uhr empfiehlt man je nach Marke und Gebrauch alle fünf bis zehn Jahre eine Revision. Warte nicht, wenn der Gang plötzlich schwankt, die Gangreserve einbricht oder das Aufziehen kratzt. Bei Quarz wechsle die Batterie, sobald sie leer ist: Eine vergessene kann auslaufen.
+
+![usine-finition|Endarbeit unter der Lupe in einer amerikanischen Fabrik. Eine Revision verlangt dieselbe Sorgfalt.]
 
 ## Uhrenbeweger, nützlich oder nicht?
 

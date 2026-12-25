@@ -2,6 +2,7 @@ titre: Impermeabile a 30, 50, 100 o 200 metri: cosa significa davvero
 resume: Un orologio impermeabile a 30 metri non scende a 30 metri. Cosa permette ogni numero e gli errori che allagano un quadrante.
 image: deepsea
 date: 2026-12-23
+maj: 2026-12-25
 
 È la scritta più fraintesa del quadrante. I metri corrispondono a una pressione provata in laboratorio, su un orologio nuovo e immobile. Non sono una profondità da raggiungere a nuoto.
 
@@ -17,6 +18,8 @@ date: 2026-12-23
 La norma ISO 6425 chiede almeno 100 metri, un modo per misurare il tempo di immersione, una lettura al buio e prove su ogni pezzo. Un orologio che la rispetta può portare la scritta «Diver’s». Una lunetta girevole da sola non basta.
 
 Alcune referenze conosciute: il [Seiko SKX007](/modele/seiko/skx007), il [Citizen Promaster Diver](/modele/citizen/bn015028e), l’[Omega Seamaster 300M](/modele/omega/21030422003001) o il [Tudor Black Bay 58](/modele/tudor/m79030n).
+
+![seiko-skx|Il Seiko SKX, un subacqueo impermeabile fino a 200 metri.]
 
 ## Gli errori che costano cari
 

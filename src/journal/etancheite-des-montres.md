@@ -2,6 +2,7 @@ titre: 30, 50, 100 ou 200 mètres : l’étanchéité des montres sans se trompe
 resume: Une montre étanche à 30 mètres ne va pas à 30 mètres. Ce que chaque chiffre permet vraiment, et les erreurs qui noient un cadran.
 image: deepsea
 date: 2026-12-23
+maj: 2026-12-25
 
 C’est l’inscription la plus mal comprise du cadran. Les mètres indiqués correspondent à une pression mesurée en laboratoire, sur une montre neuve et immobile. Ils ne donnent pas une profondeur de baignade.
 
@@ -17,6 +18,8 @@ C’est l’inscription la plus mal comprise du cadran. Les mètres indiqués co
 La norme ISO 6425 demande au moins 100 mètres, un moyen de mesurer le temps de plongée, une lecture dans le noir et des tests sur chaque pièce. Une montre qui la respecte peut porter la mention « Diver’s ». Une lunette tournante ne suffit pas.
 
 Quelques références connues : la [Seiko SKX007](/modele/seiko/skx007), la [Citizen Promaster Diver](/modele/citizen/bn015028e), l’[Omega Seamaster 300M](/modele/omega/21030422003001) ou la [Tudor Black Bay 58](/modele/tudor/m79030n).
+
+![seiko-skx|La Seiko SKX, une plongeuse étanche à 200 mètres.]
 
 ## Les erreurs qui coûtent cher
 

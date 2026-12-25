@@ -1,11 +1,12 @@
 import { use, type MouseEvent } from 'react';
 import { A, go, useHead } from '../lib/app';
+import { ART } from '../journal/photos';
 import { sorted, type Article } from '../lib/journal';
 import { PICS, Shot } from '../shots';
 import { Icon, Missing, Share } from '../ui';
 import { lang, tr, locale, type Lang } from '../lib/i18n';
 
-const FR = sorted(import.meta.glob<string>('../journal/*.md', { query: '?raw', import: 'default', eager: true }));
+const FR = sorted(import.meta.glob<string>('../journal/*.md', { query: '?raw', import: 'default', eager: true }), ART);
 /** Le Journal de la langue affichée ; à défaut, en français. */
 const LOAD = { en: () => import('../journal/en'), de: () => import('../journal/de'), it: () => import('../journal/it') };
 const sets: Partial<Record<Lang, Article[]>> = { fr: FR };

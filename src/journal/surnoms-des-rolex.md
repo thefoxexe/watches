@@ -2,6 +2,7 @@ titre: Hulk, Pepsi, Batman : les surnoms des Rolex expliqués
 resume: Le petit dictionnaire des surnoms, avec la référence exacte derrière chacun. De quoi suivre une conversation de collectionneurs.
 image: gmt-batman
 date: 2026-12-23
+maj: 2026-12-25
 
 Rolex n’utilise pas ces noms dans ses catalogues. Ce sont les collectionneurs qui les ont donnés, à partir d’une couleur ou d’un visage connu. Voici les plus courants, avec les références qui vont avec.
 
@@ -27,6 +28,8 @@ Pour les distinguer : cadran vert, c’est la Hulk. Cadran noir, regardez l’an
 - **Root Beer** : tons bruns, comme la [126711CHNR](/modele/rolex/126711chnr).
 - **Sprite** : verte et noire, couronne à gauche, [126720VTNR](/modele/rolex/126720vtnr).
 - **Bruce Wayne** : grise et noire, [126710GRNR](/modele/rolex/126710grnr).
+
+![submariner-or|Une Submariner en acier et or à lunette bleue, dite Bluesy.]
 
 ## Daytona et Explorer
 
