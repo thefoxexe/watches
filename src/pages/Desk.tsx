@@ -1,29 +1,39 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { NONE, Choose, Tag, type Step } from '../choose';
+import { Camera, Crop, native, takePhoto, type Shot } from '../camera';
+import { NONE, Choose, Shutter, Tag, type Step } from '../choose';
+import { Film } from '../film';
 import { A, useApp, useData } from '../lib/app';
 import { db, get, photoUrl, slides, type Post, type Who } from '../lib/db';
 import type { Sort } from '../models';
 import { Picker, sendPics, usePics } from '../pics';
 import { Avatar, By, Wait } from '../ui';
 
-/* Les comptes animés par 10-10 : publier à leur nom, maintenant ou plus tard. Réservé à l'équipe, la base refuse tout autre compte. Page interne, en français. */
+/* Les comptes animés par 10-10 : publier ou mettre une story à leur nom, maintenant ou plus tard. Réservé à l'équipe, la base refuse tout autre compte. Page interne, en français. */
 type Mine = Who & { posts: number };
-type Plan = Pick<Post, 'id' | 'photo' | 'w' | 'h' | 'more' | 'brand' | 'model' | 'caption'> & { at: string; author: Who };
+type Plan = Pick<Post, 'id' | 'photo' | 'w' | 'h' | 'more' | 'model' | 'caption'> & { brand: string | null; story: boolean; at: string; author: Who; url: string };
+type Live = { id: string; photo: string; author: string; created_at: string };
+const box = () => db.storage.from('moments');
 const when = (d: string) => new Date(d).toLocaleString('fr-CH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const local = (d: Date) => new Date(+d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 
 export function Desk() {
-  const q = useData(() => Promise.all([
+  const q = useData(async () => { const [mine, plans, live] = await Promise.all([
     get<Mine[]>(db.from('profiles').select('id,handle,name,avatar,posts').gte('id', '00000000-0000-4000-8000-100000000000').lte('id', '00000000-0000-4000-8000-1000000000ff')),
-    get<Plan[]>(db.from('planned').select('id,photo,w,h,more,brand,model,caption,at,author:profiles!author(id,handle,name,avatar)').order('at')),
-  ]), []);
-  const [who, setWho] = useState(''), [turn, setTurn] = useState(0);
+    get<Plan[]>(db.from('planned').select('id,photo,w,h,more,brand,model,caption,story,at,author:profiles!author(id,handle,name,avatar)').order('at')),
+    get<Live[]>(db.from('moments').select('id,photo,author,created_at').gte('author', '00000000-0000-4000-8000-100000000000').lte('author', '00000000-0000-4000-8000-1000000000ff')),
+  ]);
+    const old = live.filter((x) => Date.now() - +new Date(x.created_at) > 864e5), now = live.filter((x) => !old.includes(x)), secret = plans.filter((p) => p.story).map((p) => p.photo);
+    if (old.length) box().remove(old.map((x) => x.photo)).then((r) => { if (!r.error) return get(db.from('moments').delete().in('id', old.map((x) => x.id))); }).catch(() => {}); // passées : effacées pour de bon
+    const urls = new Map((secret.length ? (await box().createSignedUrls(secret, 3600)).data ?? [] : []).map((x) => [x.path, x.signedUrl]));
+    return [mine, plans.map((p) => ({ ...p, url: p.story ? urls.get(p.photo) ?? '' : photoUrl(p.photo) })), now] as const; }, []);
+  const [who, setWho] = useState(''), [turn, setTurn] = useState(0), [story, setStory] = useState(false);
   if (!q.data) return <Wait error={q.error} />;
-  const [all, plans] = q.data, mine = [...all].sort((a, b) => a.name.localeCompare(b.name, 'fr')), one = mine.find((m) => m.id === who);
+  const [all, plans, live] = q.data, mine = [...all].sort((a, b) => a.name.localeCompare(b.name, 'fr')), one = mine.find((m) => m.id === who), done = () => { setTurn((n) => n + 1); q.load(); };
   return <div className="wrap page desk"><div className="head"><h1>Mes comptes</h1><A className="btn line" href="/statistiques">Statistiques</A></div>
     <p className="mut">Choisissez un compte, puis publiez à son nom. Vous seul voyez cette page.</p>
-    <div className="who" role="group" aria-label="Compte">{mine.map((m) => { const n = plans.filter((p) => p.author.id === m.id).length; return <button key={m.id} type="button" aria-pressed={who === m.id} onClick={() => setWho(m.id)}><Avatar who={m} size={44} /><span><b>{m.name}</b><small>{m.posts} photo{m.posts > 1 ? 's' : ''}{n ? `, ${n} prévue${n > 1 ? 's' : ''}` : ''}</small></span></button>; })}</div>
-    {one && <Write key={turn} who={one} done={() => { setTurn((n) => n + 1); q.load(); }} />}
+    <div className="who" role="group" aria-label="Compte">{mine.map((m) => { const n = plans.filter((p) => p.author.id === m.id).length, s = live.filter((x) => x.author === m.id).length; return <button key={m.id} type="button" aria-pressed={who === m.id} onClick={() => setWho(m.id)}><Avatar who={m} size={44} /><span><b>{m.name}</b><small>{m.posts} photo{m.posts > 1 ? 's' : ''}{n ? `, ${n} prévue${n > 1 ? 's' : ''}` : ''}{s ? `, ${s} story en ligne` : ''}</small></span></button>; })}</div>
+    {one && <><div className="kind" role="group" aria-label="Que publier ?"><button type="button" aria-pressed={!story} onClick={() => setStory(false)}><b>Publication</b><small>Reste sur le profil</small></button><button type="button" aria-pressed={story} onClick={() => setStory(true)}><b>Story</b><small>Visible 24 heures</small></button></div>
+      {story ? <Tell key={`s${turn}`} who={one} done={done} /> : <Write key={turn} who={one} done={done} />}</>}
     <h2>Publications prévues</h2>{plans.length ? <ul className="plans">{plans.map((p) => <Row key={p.id} p={p} load={q.load} />)}</ul> : <p className="mut">Rien de prévu.</p>}</div>;
 }
 function Write({ who, done }: { who: Mine; done: () => void }) {
@@ -45,9 +55,36 @@ function Write({ who, done }: { who: Mine; done: () => void }) {
       <button className="btn go" disabled={busy || s.busy}>{busy ? 'Envoi…' : later ? 'Prévoir' : 'Publier maintenant'}</button></div>}
     {ask && <Choose key={ask} photo={s.pics[0]?.p} start={v} at={ask} done={(x) => { setV(x); setAsk(''); }} close={() => setAsk('')} />}</form>;
 }
+/** Une story au nom du compte : une seule photo, en hauteur, prise ou choisie. */
+function Tell({ who, done }: { who: Mine; done: () => void }) {
+  const { attempt, toast, brandName } = useApp(), [raw, setRaw] = useState<Blob | null>(null), [shot, setShot] = useState<(Shot & { url: string }) | null>(null), [cam, setCam] = useState(false), [v, setV] = useState<Sort>(NONE), [ask, setAsk] = useState<Step | ''>(''), [line, setLine] = useState(''), [later, setLater] = useState(false), [at, setAt] = useState(() => local(new Date(Date.now() + 36e5))), [busy, setBusy] = useState(false);
+  useEffect(() => () => { if (shot) URL.revokeObjectURL(shot.url); }, [shot]);
+  const keep = (s: Shot) => setShot({ ...s, url: URL.createObjectURL(s.blob) }), take = async () => { if (!native()) return setCam(true); const f = await takePhoto(); if (f) setRaw(f); };
+  const file = <input id="s-file" type="file" accept="image/*" onChange={(e) => { setRaw(e.target.files?.[0] ?? null); e.target.value = ''; }} />;
+  const send = async (e: FormEvent) => {
+    e.preventDefault(); if (busy || !shot) return;
+    const day = new Date(at), photo = `${who.id}/${crypto.randomUUID()}.jpg`; if (later && !(+day > Date.now())) return toast('Choisissez une date à venir.');
+    setBusy(true);
+    const ok = await attempt(async () => {
+      const up = await box().upload(photo, shot.blob, { contentType: 'image/jpeg' }); if (up.error) throw new Error('La photo n’a pas pu être envoyée. Réessayez.');
+      try { await get(db.rpc('story_as', { who: who.id, photo, w: shot.w, h: shot.h, brand: v.brand || null, model: v.model, line, at: later ? day.toISOString() : null })); } catch (err) { await box().remove([photo]); throw err; }
+    });
+    setBusy(false); if (ok) { toast(later ? `Story prévue pour ${when(day.toISOString())}.` : `Story de ${who.name} en ligne pour 24 heures.`); done(); }
+  };
+  return <form className="as-one tell" onSubmit={send}>
+    {shot ? <figure><img src={shot.url} alt="Aperçu de la story" width={shot.w} height={shot.h} /><Tag v={v} empty="Quelle montre ?" onClick={() => setAsk('brand')} /></figure> : <div className="drop"><span className="aim"><Film n="viseur" /></span><div className="stack-b"><Shutter onClick={take}>Prendre une photo</Shutter><label className="btn line">Choisir dans la galerie{file}</label></div></div>}
+    {shot && <div className="fields"><p>Story de <b>{who.name}</b> <span className="mut">@{who.handle}</span></p>
+      <div className="two"><div>Marque<button type="button" className="pick" onClick={() => setAsk('brand')}>{v.brand ? brandName(v.brand) : 'Facultatif'}</button></div><div>Modèle<button type="button" className="pick" disabled={!v.brand} onClick={() => setAsk('model')}>{v.model || 'Facultatif'}</button></div></div>
+      <label>Un mot, si vous voulez<input maxLength={120} autoComplete="off" value={line} onChange={(e) => setLine(e.target.value)} /></label>
+      <label className="switch"><span><b>Prévoir pour plus tard</b><small>Elle paraîtra toute seule, à la minute choisie, pour 24 heures</small></span><input type="checkbox" role="switch" checked={later} onChange={(e) => setLater(e.target.checked)} /></label>
+      {later && <label>Date et heure<input type="datetime-local" required min={local(new Date())} value={at} onChange={(e) => setAt(e.target.value)} /></label>}
+      <button className="btn go" disabled={busy}>{busy ? 'Envoi…' : later ? 'Prévoir la story' : 'Mettre en story'}</button><label className="btn line">Changer de photo{file}</label></div>}
+    {cam && <Camera ratio={9 / 16} title="Story" done={(s) => { keep(s); setCam(false); }} close={() => setCam(false)} />}{raw && <Crop src={raw} only={9 / 16} done={keep} close={() => setRaw(null)} />}
+    {ask && <Choose key={ask} photo={shot?.url} start={v} at={ask} done={(x) => { setV(x); setAsk(''); }} close={() => setAsk('')} />}</form>;
+}
 function Row({ p, load }: { p: Plan; load: () => void }) {
   const { attempt, toast, brandName } = useApp(), [sure, setSure] = useState(false);
   const drop = async () => { if (!sure) return setSure(true); let gone: { id: string }[] = []; if (!(await attempt(async () => { gone = await get(db.from('planned').delete().eq('id', p.id).select('id')); }))) return;
-    if (!gone.length) toast('Elle vient de paraître.'); else { const own = slides({ ...p } as unknown as Post).map((x) => x.p).filter((x) => !/^(site|montres)\//.test(x)); if (own.length) db.storage.from('photos').remove(own); toast('Publication annulée.'); } load(); };
-  return <li><img src={photoUrl(p.photo)} alt="" width={84} height={84} loading="lazy" /><div><By who={p.author}>{when(p.at)}</By><p><b>{brandName(p.brand)}</b> {p.model}{p.caption && <><br />{p.caption}</>}</p></div><button type="button" className="btn line" onClick={drop} onBlur={() => setSure(false)}>{sure ? 'Confirmer' : 'Annuler'}</button></li>;
+    if (!gone.length) toast('Elle vient de paraître.'); else if (p.story) { box().remove([p.photo]); toast('Story annulée.'); } else { const own = slides({ ...p } as unknown as Post).map((x) => x.p).filter((x) => !/^(site|montres)\//.test(x)); if (own.length) db.storage.from('photos').remove(own); toast('Publication annulée.'); } load(); };
+  return <li><img src={p.url} alt="" width={84} height={84} loading="lazy" /><div><By who={p.author}>{when(p.at)}</By><p>{p.story && <span className="mut">Story </span>}<b>{p.brand && brandName(p.brand)}</b> {p.model}{p.caption && <><br />{p.caption}</>}</p></div><button type="button" className="btn line" onClick={drop} onBlur={() => setSure(false)}>{sure ? 'Confirmer' : 'Annuler'}</button></li>;
 }
