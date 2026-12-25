@@ -1,15 +1,19 @@
-import type { MouseEvent } from 'react';
+import { use, type MouseEvent } from 'react';
 import { A, go, useHead } from '../lib/app';
-import { sorted } from '../lib/journal';
+import { sorted, type Article } from '../lib/journal';
 import { PICS, Shot } from '../shots';
 import { Icon, Missing, Share } from '../ui';
-import { tr, locale } from '../lib/i18n';
+import { lang, tr, locale, type Lang } from '../lib/i18n';
 
-const ALL = sorted(import.meta.glob<string>('../journal/*.md', { query: '?raw', import: 'default', eager: true })), SHOWN = ALL.filter((a) => !a.hidden);
+const FR = sorted(import.meta.glob<string>('../journal/*.md', { query: '?raw', import: 'default', eager: true }));
+/** Le Journal de la langue affichée ; à défaut, en français. */
+const LOAD = { en: () => import('../journal/en'), de: () => import('../journal/de'), it: () => import('../journal/it') };
+const sets: Partial<Record<Lang, Article[]>> = { fr: FR };
+const press = (l: Lang) => sets[l] ?? use((wait[l] ??= LOAD[l as keyof typeof LOAD]().then((m) => (sets[l] = m.default.length ? m.default : FR)))), wait: Partial<Record<Lang, Promise<Article[]>>> = {};
 export const day = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' });
-const List = ({ list }: { list: typeof ALL }) => <ul className="press">{list.map((a) => <li key={a.slug}><A href={`/journal/${a.slug}`}><img src={a.image} alt="" width={1200} height={800} loading="lazy" /><b>{a.title}</b><span>{a.summary}</span></A></li>)}</ul>;
+const List = ({ list }: { list: Article[] }) => <ul className="press">{list.map((a) => <li key={a.slug}><A href={`/journal/${a.slug}`}><img src={a.image} alt="" width={1200} height={800} loading="lazy" /><b>{a.title}</b><span>{a.summary}</span></A></li>)}</ul>;
 export default function Journal({ slug }: { slug: string }) {
-  const a = ALL.find((x) => x.slug === slug);
+  const ALL = press(lang()), SHOWN = ALL.filter((a) => !a.hidden), a = ALL.find((x) => x.slug === slug);
   useHead(a ? `${a.title} | 10-10` : tr('Le Journal : guides et histoires de montres | 10-10'), a?.summary ?? tr('Guides d’achat, références, entretien et histoires : le journal de 10-10, le réseau des passionnés de montres.'));
   if (!slug) return <div className="wrap page"><h1>{tr('Le Journal')}</h1><p className="lede">{tr('Des guides courts pour choisir, reconnaître et garder ses montres.')}</p><List list={SHOWN} /></div>;
   if (!a) return <Missing what={tr('Cet article')} />;

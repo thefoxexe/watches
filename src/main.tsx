@@ -6,7 +6,8 @@ import '@fontsource-variable/hanken-grotesk';
 import './styles.css';
 import { A, AppProvider, go, useApp, useHead, usePath } from './lib/app';
 import { configured } from './lib/db';
-import { startNav } from './lib/nav';
+import { settle, startNav } from './lib/nav';
+import { Guide } from './pages/Guide';
 import { Ink } from './motion';
 import { Avatar, Icon, Missing, Wait } from './ui';
 import { Account, Charter, Notifications, Settings } from './pages/Account';
@@ -49,6 +50,7 @@ function Page() {
     case 'desabonner': return <Unsubscribe />;
     case 'fondateurs': return <Founders />;
     case 'credits': return <Credits />;
+    case 'plan-du-site': case 'calibres': case 'tailles': case 'pays': case 'glossaire': case 'collection-de-montres': case 'comment-ca-marche': return c ? <Missing /> : <Guide key={a + b} />;
     case 'publier': return member(<Publish />);
     case 'now': return member(<MomentPage />);
     case 'activite': return member(<Activity />);
@@ -87,4 +89,4 @@ class Guard extends Component<{ children: ReactNode }, { bad: boolean }> {
 /** Changer de langue redessine tout. */
 const Root = () => <Shell key={useApp().lang} />;
 startNav(); startApp();
-startLang().then(() => createRoot(document.getElementById('root')!).render(<StrictMode><Guard><AppProvider><Root /></AppProvider></Guard></StrictMode>));
+startLang().then(settle).then(() => createRoot(document.getElementById('root')!).render(<StrictMode><Guard><AppProvider><Root /></AppProvider></Guard></StrictMode>));

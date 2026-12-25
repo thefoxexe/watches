@@ -2,15 +2,18 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { Launch } from '../motion';
 import { configured, db, explain, get, type Brand, type Profile } from './db';
 import { clear, nudge } from './keep';
-import { go } from './nav';
+import { bare, go, local, settle } from './nav';
 import { isLang, lang as spoken, speak, tr, type Lang } from './i18n';
 
 export { go };
 declare const __SITE__: string;
+/** La page telle que le serveur l'a envoyée : son titre et son texte, écrits pour elle, restent les siens. */
+const served = document.querySelector('link[rel=canonical]') && document.querySelector('#root main') ? { path: location.pathname, title: document.title, text: document.querySelector('meta[name=description]')?.getAttribute('content') ?? '', html: document.querySelector('#root main')!.innerHTML } : null;
+export const first = () => (served?.path === location.pathname ? served : null);
 /** Titre, description et adresse officielle de la page. Sans titre : rien (les données arrivent). */
 export function useHead(title?: string, text?: string, hide = false) {
   useEffect(() => {
-    if (!title) return; document.title = title;
+    if (!title) return; const s = hide ? null : first(); if (s) { title = s.title; text = s.text; } document.title = title;
     const tag = (q: string, make: string, k: string, v: string) => { let e = document.head.querySelector(q); if (!e) { document.head.insertAdjacentHTML('beforeend', make); e = document.head.querySelector(q)!; } e.setAttribute(k, v); };
     if (text) tag('meta[name=description]', '<meta name="description">', 'content', text);
     tag('link[rel=canonical]', '<link rel="canonical">', 'href', __SITE__ + (location.pathname.replace(/\/$/, '') || '/'));
@@ -18,12 +21,12 @@ export function useHead(title?: string, text?: string, hide = false) {
   }, [title, text, hide]);
 }
 export function usePath() {
-  const [p, set] = useState(location.pathname);
-  useEffect(() => { const f = () => set(location.pathname); addEventListener('voie', f); return () => removeEventListener('voie', f); }, []);
+  const [p, set] = useState(() => bare(location.pathname));
+  useEffect(() => { const f = () => set(bare(location.pathname)); addEventListener('voie', f); return () => removeEventListener('voie', f); }, []);
   return p;
 }
 export function A({ href = '/', onClick, ...p }: AnchorHTMLAttributes<HTMLAnchorElement>) {
-  return <a href={href} {...p} onClick={(e) => { onClick?.(e); if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(href); }} />;
+  return <a href={local(href)} {...p} onClick={(e) => { onClick?.(e); if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(href); }} />;
 }
 
 /* Données : recharge à la demande, ignore les réponses dépassées. */
@@ -70,7 +73,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       ]);
       if (uid.current !== id) return;
       // La langue du compte l'emporte ; un compte qui n'en a pas garde celle de l'écran.
-      if (p && isLang(p.lang)) { if (p.lang !== spoken()) { await speak(p.lang); tell(p.lang); } } else if (p) db.from('profiles').update({ lang: spoken() }).eq('id', id).then(() => {});
+      if (p && isLang(p.lang)) { if (p.lang !== spoken()) { await speak(p.lang); settle(); tell(p.lang); } } else if (p) db.from('profiles').update({ lang: spoken() }).eq('id', id).then(() => {});
       setMe(p && { ...p, team }); setUnseen(n.count ?? 0); setBallots(Object.fromEntries(v.flat())); setMine({ ...NONE(), ...Object.fromEntries(sets) });
     } catch (e) { setMsg((e as Error).message); }
     setReady(true);
@@ -98,7 +101,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const v: Ctx = {
     ready, me, lang, brands, reloadBrands, unseen, setUnseen, toast: setMsg,
     brandName: (s) => brands.find((b) => b.slug === s)?.name ?? s,
-    setLang: async (l) => { try { await speak(l); tell(l); if (me) { setMe({ ...me, lang: l }); await db.from('profiles').update({ lang: l }).eq('id', me.id); } } catch { setMsg(tr('Connexion impossible. Vérifiez votre réseau et réessayez.')); } },
+    setLang: async (l) => { try { await speak(l); settle(); tell(l); if (me) { setMe({ ...me, lang: l }); await db.from('profiles').update({ lang: l }).eq('id', me.id); } } catch { setMsg(tr('Connexion impossible. Vérifiez votre réseau et réessayez.')); } },
     reloadMe: () => loadUser(uid.current),
     has: (k, id) => mine[k].has(id), list: (k) => [...mine[k]],
     gate: (w) => { if (me) return true; if (uid.current) setMsg(tr('Un instant, votre profil se charge.')); else setWhy(w); return false; },

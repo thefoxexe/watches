@@ -3,15 +3,27 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/:kind(photo|sujet|m|montre)/:id",
+      "source": "/:kind(photo|sujet|m|montre|salons)/:id",
       "destination": "/api/page?kind=:kind&id=:id"
+    },
+    {
+      "source": "/:l(en|de|it)/salons/:id",
+      "destination": "/api/page?kind=salons&id=:id&l=:l"
     },
     {
       "source": "/membres.xml",
       "destination": "/api/membres"
     },
     {
-      "source": "/((?!api/|assets/|photos/|.*\\..*).*)",
+      "source": "/:a(publier|now|activite|moderation|comptes|statistiques|desabonner|compte|modele)/:b*",
+      "destination": "/app"
+    },
+    {
+      "source": "/:a(publier|now|activite|moderation|comptes|statistiques|desabonner|compte)",
+      "destination": "/app"
+    },
+    {
+      "source": "/:l(en|de|it)/modele/:b*",
       "destination": "/app"
     }
   ],

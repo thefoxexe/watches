@@ -19,8 +19,10 @@ export const word = (n: number, one: string, many = one + 's') => { const [a, b]
 /** Première visite : la première langue du navigateur que l'on parle, sinon l'anglais. Un robot d'indexation lit la version française. */
 export const prefer = (list: readonly string[], agent = ''): Lang => (/bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(agent) ? 'fr' : list.map((l) => l.slice(0, 2).toLowerCase()).find(isLang) ?? 'en');
 const kept = () => { try { const l = localStorage.getItem('langue'); return isLang(l) ? l : null; } catch { return null; } };
-export async function speak(l: Lang) {
+export async function speak(l: Lang, keep = true) {
   dict = l === 'fr' ? {} : (await LOAD[l]()).default; now = l; document.documentElement.lang = l;
-  try { localStorage.setItem('langue', l); } catch { /* navigation privée */ }
+  if (keep) try { localStorage.setItem('langue', l); } catch { /* navigation privée */ }
 }
-export const startLang = () => speak(kept() ?? prefer(navigator.languages ?? [navigator.language], navigator.userAgent)).catch(() => {});
+/** L'adresse décide d'abord (/en, /de, /it), puis le choix gardé, puis le navigateur. */
+const asked = () => { const l = location.pathname.split('/')[1]; return l !== 'fr' && isLang(l) ? l : null; };
+export const startLang = () => speak(asked() ?? kept() ?? prefer(navigator.languages ?? [navigator.language], navigator.userAgent), !asked()).catch(() => {});

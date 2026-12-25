@@ -1,0 +1,271 @@
+# marque~année de fondation~ville de fondation~pays de la marque aujourd'hui. Vide : on ne l'affirme pas.
+rolex~1905~Londres~ch
+patek-philippe~1839~Genève~ch
+audemars-piguet~1875~Le Brassus~ch
+vacheron-constantin~1755~Genève~ch
+a-lange-sohne~1845~Glashütte~de
+omega~1848~La Chaux-de-Fonds~ch
+cartier~1847~Paris~fr
+jaeger-lecoultre~1833~Le Sentier~ch
+iwc~1868~Schaffhouse~ch
+panerai~1860~Florence~it
+tudor~1926~Genève~ch
+tag-heuer~1860~Saint-Imier~ch
+breitling~1884~Saint-Imier~ch
+zenith~1865~Le Locle~ch
+hublot~1980~Nyon~ch
+richard-mille~2001~Les Breuleux~ch
+blancpain~1735~Villeret~ch
+breguet~1775~Paris~ch
+chopard~1860~Sonvilier~ch
+piaget~1874~La Côte-aux-Fées~ch
+girard-perregaux~1791~Genève~ch
+ulysse-nardin~1846~Le Locle~ch
+longines~1832~Saint-Imier~ch
+tissot~1853~Le Locle~ch
+hamilton~1892~Lancaster~ch
+oris~1904~Hölstein~ch
+rado~1917~Longeau~ch
+mido~1918~Soleure~ch
+certina~1888~Granges~ch
+swatch~1983~Bienne~ch
+seiko~1881~Tokyo~jp
+grand-seiko~1960~Tokyo~jp
+credor~1974~Tokyo~jp
+citizen~1918~Tokyo~jp
+casio~1946~Tokyo~jp
+orient~1950~Tokyo~jp
+nomos-glashutte~1990~Glashütte~de
+glashutte-original~~Glashütte~de
+sinn~1961~Francfort~de
+junghans~1861~Schramberg~de
+bell-ross~1992~Paris~fr
+baume-mercier~1830~Les Bois~ch
+montblanc~1906~Hambourg~de
+frederique-constant~1988~Genève~ch
+maurice-lacroix~1975~Saignelégier~ch
+raymond-weil~1976~Genève~ch
+norqain~2018~Nidau~ch
+doxa~1889~Le Locle~ch
+eterna~1856~Granges~ch
+fortis~1912~Granges~ch
+zodiac~1882~Le Locle~ch
+squale~1959~Neuchâtel~ch
+universal-geneve~1894~Le Locle~ch
+h-moser-cie~1828~Saint-Pétersbourg~ch
+f-p-journe~1999~Genève~ch
+mb-f~2005~Genève~ch
+de-bethune~2002~L’Auberson~ch
+parmigiani-fleurier~1996~Fleurier~ch
+urwerk~1997~~ch
+czapek~1845~Genève~ch
+jacob-co~1986~New York~us
+franck-muller~1991~Genève~ch
+roger-dubuis~1995~Genève~ch
+bulgari~1884~Rome~it
+chanel~1910~Paris~fr
+hermes~1837~Paris~fr
+louis-vuitton~1854~Paris~fr
+van-cleef-arpels~1906~Paris~fr
+baltic~2016~Paris~fr
+yema~1948~Besançon~fr
+lip~1867~Besançon~fr
+christopher-ward~2004~Maidenhead~gb
+studio-underd0g~2021~Brighton~gb
+ming~2017~Kuala Lumpur~my
+timex~1854~Waterbury~us
+bulova~1875~New York~us
+fossil~1984~Richardson~us
+festina~1902~La Chaux-de-Fonds~es
+braun~1921~Francfort~de
+vostok~1942~Tchistopol~ru
+raketa~1721~Saint-Pétersbourg~ru
+seagull~1955~Tianjin~cn
+corum~1955~La Chaux-de-Fonds~ch
+ebel~1911~La Chaux-de-Fonds~ch
+movado~1881~La Chaux-de-Fonds~us
+perrelet~1777~Le Locle~ch
+titoni~1919~Granges~ch
+victorinox~1884~Ibach~ch
+mondaine~1951~~ch
+garmin~1989~Lenexa~us
+apple~1976~Los Altos~us
+accutron~~~us
+aerowatch~1910~Neuchâtel~ch
+angelus~1891~Le Locle~ch
+anonimo~1997~Florence~ch
+aquastar~1962~Genève~ch
+archimede~~Pforzheim~de
+armin-strom~~~ch
+arnold-son~1764~Londres~ch
+atelier-wen~2018~~cn
+autodromo~2011~New York~us
+ball~1891~Cleveland~ch
+benrus~1921~New York~us
+bovet~1822~Londres~ch
+bremont~2002~Londres~gb
+buren~1873~Büren an der Aare~ch
+candino~1947~Herbetswil~ch
+carl-f-bucherer~1888~Lucerne~ch
+charriol~1983~Genève~ch
+chaumet~1780~Paris~fr
+boucheron~1858~Paris~fr
+chronoswiss~1983~Munich~ch
+cimier~1924~~ch
+claude-bernard~1973~Les Genevez~ch
+concord~1908~Bienne~ch
+cuervo-y-sobrinos~1882~La Havane~ch
+cyma~1862~~ch
+damasko~1994~Barbing~de
+davosa~1861~Tramelan~ch
+delma~1924~Longeau~ch
+dodane~1857~~fr
+edox~1884~Bienne~ch
+elgin~1864~Elgin~us
+enicar~1914~~ch
+epos~1983~~ch
+farer~2015~~gb
+favre-leuba~1737~Le Locle~ch
+fears~1846~Bristol~gb
+ferdinand-berthoud~~~ch
+formex~1999~~ch
+furlan-marri~2021~~ch
+gerald-charles~2000~~ch
+glycine~1914~Bienne~ch
+greubel-forsey~2004~La Chaux-de-Fonds~ch
+gronefeld~2008~Oldenzaal~nl
+gruen~1894~Cincinnati~us
+gucci~1921~Florence~it
+hanhart~1882~Diessenhofen~de
+harry-winston~1932~New York~ch
+herbelin~1947~Charquemont~fr
+hmt~1961~Bangalore~in
+hajime-asaoka~~Tokyo~jp
+illinois~1870~Springfield~us
+invicta~1837~La Chaux-de-Fonds~us
+jaquet-droz~1738~La Chaux-de-Fonds~ch
+juvenia~1860~~ch
+konstantin-chaykin~2003~~ru
+kurono~2019~Tokyo~jp
+laco~1925~Pforzheim~de
+laurent-ferrier~2009~Genève~ch
+lemania~1884~~ch
+leonidas~1841~Saint-Imier~ch
+locman~1986~~it
+lorier~2018~New York~us
+lorus~1982~~jp
+louis-erard~1929~La Chaux-de-Fonds~ch
+louis-moinet~2004~Saint-Blaise~ch
+luminox~1989~~ch
+marathon~1939~~ca
+meistersinger~2001~Münster~de
+minerva~1858~Villeret~ch
+moeris~~Saint-Imier~ch
+moritz-grossmann~2008~Glashütte~de
+muhle-glashutte~1869~Glashütte~de
+nivada~1926~Granges~ch
+ollech-wajs~1956~Zurich~ch
+pequignet~1973~Morteau~fr
+philip-watch~1858~Naples~it
+philippe-dufour~~~ch
+pierre-lannier~1977~~fr
+poljot~~Moscou~ru
+porsche-design~1972~Stuttgart~de
+prim~~~cz
+pulsar~~~jp
+resco-instruments~2009~~us
+rexhep-rexhepi~~Genève~ch
+rgm~1992~Mount Joy~us
+roamer~1888~Soleure~ch
+romain-gauthier~2005~~ch
+rotary~1895~La Chaux-de-Fonds~gb
+sarpaneva~2003~Helsinki~fi
+schofield~2011~~gb
+sevenfriday~2012~Zurich~ch
+shinola~2011~Detroit~us
+skagen~1989~~dk
+smiths~1851~Londres~gb
+speake-marin~2002~~ch
+steinhart~2001~Augsbourg~de
+stowa~1927~Hornberg~de
+straton~~~ch
+tiffany~1837~New York~us
+titan~1984~~in
+trilobe~2018~Paris~fr
+tutima~1927~Glashütte~de
+u-boat~2000~~it
+union-glashutte~1893~Glashütte~de
+urban-jurgensen~1773~Copenhague~dk
+venezianico~2017~Venise~it
+vertex~1916~Londres~gb
+voutilainen~2002~Môtiers~ch
+vulcain~1858~La Chaux-de-Fonds~ch
+waltham~1850~Roxbury~us
+wempe~1878~Elsfleth~de
+wittnauer~1885~New York~us
+zelos~2014~~sg
+zeno~~Bâle~ch
+anordain~2015~Glasgow~gb
+akrivia~2012~Genève~ch
+alpina~1883~Winterthour~ch
+aristo~1907~Pforzheim~de
+askania~1871~Berlin~de
+atlantic~1888~Bettlach~ch
+beuchat~1934~Marseille~fr
+bruno-sohnle~2000~Glashütte~de
+botta-design~~~de
+christophe-claret~~Le Locle~ch
+christiaan-van-der-klaauw~1974~~nl
+circula~1955~Pforzheim~de
+habring~2004~Völkermarkt~at
+haldimann~~Thoune~ch
+kikuchi-nakagawa~~~jp
+kudoke~2005~~de
+lang-heyne~2001~Dresde~de
+halios~~Vancouver~ca
+garrick~2014~~gb
+marloe~2015~~gb
+nodus~2017~Los Angeles~us
+nixon~1998~Encinitas~us
+otsuka-lotec~~Tokyo~jp
+serica~2019~Paris~fr
+sternglas~2016~Hambourg~de
+suunto~1936~~fi
+withings~2008~~fr
+xiaomi~2010~Pékin~cn
+san-martin~2016~~cn
+pagani-design~~~cn
+shanghai~1955~Shanghai~cn
+beijing~1958~Pékin~cn
+bangalore-watch-company~2018~Bangalore~in
+j-n-shapiro~~~us
+weiss~2013~~us
+wolbrook~1949~~fr
+zeppelin~1987~~de
+traser~1989~Berne~ch
+elka~1877~~ch
+airain~~~fr
+sartory-billard~~~fr
+charlie-paris~2014~Paris~fr
+depancel~2018~~fr
+akteo~~~fr
+clemence~~~gb
+clerc~1874~~ch
+michael-kors~1981~New York~us
+ice-watch~2007~~be
+raidillon~~~be
+diesel~1978~~it
+armani~1975~Milan~it
+versace~1978~Milan~it
+gaga-milano~2004~Milan~it
+dior~1946~Paris~fr
+burberry~1856~Basingstoke~gb
+calvin-klein~1968~New York~us
+ralph-lauren~1967~New York~us
+tommy-hilfiger~1985~~us
+guess~1981~Los Angeles~us
+lacoste~1933~~fr
+nautica~1983~New York~us
+samsung~1938~~kr
+google~1998~~us
+huawei~1987~Shenzhen~cn

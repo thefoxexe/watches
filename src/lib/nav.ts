@@ -1,5 +1,13 @@
 import { flushSync } from 'react-dom';
 import { calm, launching } from '../motion';
+import { lang } from './i18n';
+
+/** Les pages qui existent dans chaque langue : /en, /de et /it devant l'adresse. Le reste (membres, photos, réglages) n'a qu'une adresse. */
+const SHARED = new Set(['', 'salons', 'modele', 'journal', 'explorer', 'marketplace', 'fondateurs', 'charte', 'confidentialite', 'credits', 'plan-du-site', 'calibres', 'tailles', 'pays', 'glossaire', 'collection-de-montres', 'comment-ca-marche']), PREFIX = /^\/(en|de|it)(?=\/|$)/;
+export const bare = (p: string) => p.replace(PREFIX, '') || '/';
+export const local = (href: string) => { if (href[0] !== '/') return href; const [, p, rest] = /^([^?#]*)(.*)$/.exec(href)!, b = bare(p); return lang() === 'fr' || !SHARED.has(b.split('/')[1]) ? b + rest : `/${lang()}${b === '/' ? '' : b}${rest}`; };
+/** L'adresse suit la langue affichée. */
+export const settle = () => { const p = local(location.pathname + location.search + location.hash); if (p !== location.pathname + location.search + location.hash) { history.replaceState(history.state, '', p); at = where(); } };
 
 /* Navigation : vraies adresses, transitions entre les pages, et chaque page retrouve sa hauteur au retour. */
 export const nav = { back: false }; let soon = 0;
@@ -27,7 +35,8 @@ function restore(y: number) {
   let n = 0, stop = false; const quit = () => { stop = true; }; for (const k of ['wheel', 'touchstart', 'keydown']) addEventListener(k, quit, { once: true, passive: true });
   const f = () => { if (stop) return; scrollTo(0, y); if (scrollY < y - 2 && n++ < 120) requestAnimationFrame(f); }; f();
 }
-export function go(path: string, replace = false) {
+export function go(to: string, replace = false) {
+  const path = local(to);
   if (path === where() && !replace) { if (scrollY > 40) scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); else dispatchEvent(new Event('encore')); return; } // déjà là : on remonte, puis on actualise
   const from = at; nav.back = false; if (!replace) cur = id();
   history[replace ? 'replaceState' : 'pushState']({ k: cur }, '', path); at = where(); turn(from, () => scrollTo(0, 0));

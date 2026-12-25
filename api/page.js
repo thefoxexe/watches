@@ -19,19 +19,23 @@ export async function describe(kind, id) {
       ld: { '@type': 'DiscussionForumPosting', headline: x.title, text: x.body || x.title, datePublished: x.created_at, author: who(x.author.handle), url: `${SITE}/sujet/${id}`, comment: x.list.map((r) => ({ '@type': 'Comment', text: r.body, datePublished: r.created_at, author: who(r.author.handle) })) } };
   }
   if (kind === 'm' && HANDLE.test(id)) {
-    const [x] = await ask(`profiles?handle=eq.${id}&select=*`); if (!x) return null;
-    return { title: `@${x.handle} | 10-10`, text: cut(x.bio || `Les montres de @${x.handle} sur 10-10.`), image: photo(x.avatar), html: `<h1>@${esc(x.handle)}</h1>${p(x.bio)}`, noindex: !x.posts || !!x.hidden };
+    const [x] = await ask(`profiles?handle=eq.${id}&select=*`); if (!x) return null; const shots = x.hidden ? [] : await ask(`posts?author=eq.${x.id}&select=id,photo,model,caption,marque:brands!brand(name)&order=created_at.desc&limit=24`);
+    return { title: `@${x.handle} | 10-10`, text: cut(x.bio || `Les montres de @${x.handle} sur 10-10.`), image: photo(x.avatar || shots[0]?.photo), html: `<h1>@${esc(x.handle)}</h1>${p(x.bio)}${shots.length ? `<h2>Ses montres</h2><ul>${shots.map((s) => `<li><a href="/photo/${s.id}">${esc([s.marque.name, s.model].filter(Boolean).join(' '))}</a>${p(s.caption)}</li>`).join('')}</ul>` : ''}`, ld: { '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: `@${x.handle}`, alternateName: x.handle, url: `${SITE}/m/${x.handle}` } }, noindex: !x.posts || !!x.hidden };
   }
   if (kind === 'montre' && UUID.test(id)) {
     const [x] = await ask(`watches?id=eq.${id}&select=model,ref,note,photos,brand,marque:brands!brand(name),who:profiles!owner(handle)`); if (!x) return null; const t = `${x.marque.name} ${x.model}`;
     return { title: `${t}${x.ref ? ` ${x.ref}` : ''} de @${x.who.handle} | 10-10`, text: cut(x.note || `Dans la collection de @${x.who.handle}.`), image: photo(x.photos[0]?.p), html: `<h1>${esc(t)}</h1>${p(x.ref)}${p(x.note)}`, noindex: true };
+  }
+  if (kind === 'salons' && /^[a-z0-9-]{1,60}$/.test(id)) { // une marque ajoutée après la mise en ligne
+    const [x] = await ask(`brands?slug=eq.${id}&select=name`); if (!x) return null;
+    return { title: `${x.name} : photos et avis de passionnés | 10-10`, text: `Le salon ${x.name} : photos des membres, discussions et références.`, image: photo(), html: `<h1>${esc(x.name)}</h1><p>Le salon ${esc(x.name)} : photos des membres, discussions et références.</p>` };
   }
   return null;
 }
 export function fill(shell, x, url) {
   const head = x ? `<title>${esc(x.title)}</title><meta name="description" content="${esc(x.text)}"><link rel="canonical" href="${SITE}${esc(url)}">${x.noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:site_name" content="10-10"><meta property="og:type" content="article"><meta property="og:url" content="${SITE}${esc(url)}"><meta property="og:title" content="${esc(x.title)}"><meta property="og:description" content="${esc(x.text)}"><meta property="og:image" content="${esc(x.image)}"><meta name="twitter:card" content="summary_large_image">${x.ld ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...x.ld }).replace(/</g, '\\u003c')}</script>` : ''}` : '<title>Page introuvable | 10-10</title><meta name="robots" content="noindex">';
-  return shell.replace(/<!--tete-->[\s\S]*?<!--\/tete-->/, () => head).replace('<div id="root"></div>', () => `<div id="root">${x ? `<main class="wrap page prose plain">${x.html}</main>` : ''}</div>`).replace(/<link rel="preload"[^>]*>/g, '').replace('<div class="open" aria-hidden="true"><i></i></div>', '');
+  return shell.replace('<meta name="robots" content="noindex"><!--/tete-->', '<!--/tete-->').replace(/<!--tete-->[\s\S]*?<!--\/tete-->/, () => head).replace('<div id="root"></div>', () => `<div id="root">${x ? `<main class="wrap page prose plain">${x.html}</main>` : ''}</div>`).replace(/<link rel="preload"[^>]*>/g, '').replace('<div class="open" aria-hidden="true"><i></i></div>', '');
 }
 let shell;
 export default async function page(req, res) {
