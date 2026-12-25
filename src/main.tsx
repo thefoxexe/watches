@@ -22,11 +22,11 @@ import { Salon, Salons, ThreadPage } from './pages/Salons';
 import { WatchPage } from './pages/Watch';
 import { Credits } from './shots';
 import { mark, startLang, tr } from './lib/i18n';
-import { startApp } from './install';
+import { Unsubscribe, startApp } from './install';
 
 const Journal = lazy(() => import('./pages/Journal')), Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats }))), Desk = lazy(() => import('./pages/Desk').then((m) => ({ default: m.Desk })));
 const UUID = /^[0-9a-f-]{36}$/;
-const TITLES: Record<string, string> = { explorer: mark('Explorer les photos de montres'), publier: mark('Publier'), now: mark('What are you wearing?'), activite: mark('Activité'), compte: mark('Compte'), charte: mark('Charte'), confidentialite: mark('Confidentialité'), fondateurs: mark('Les 100 fondateurs'), moderation: mark('À valider') }; // les autres pages se nomment elles-mêmes
+const TITLES: Record<string, string> = { explorer: mark('Explorer les photos de montres'), publier: mark('Publier'), now: mark('What are you wearing?'), activite: mark('Activité'), compte: mark('Compte'), charte: mark('Charte'), confidentialite: mark('Confidentialité'), fondateurs: mark('Les 100 fondateurs'), desabonner: mark('Me désinscrire'), moderation: mark('À valider') }; // les autres pages se nomment elles-mêmes
 function Page() {
   const [, a = '', b = '', c = ''] = usePath().split('/'), { me, ready } = useApp();
   useHead(a ? TITLES[a] && `${tr(TITLES[a])} | 10-10` : tr('10-10, le réseau social des passionnés de montres'), a ? undefined : tr('Publiez vos montres, ajoutez votre collection, retrouvez les membres qui ont la même et discutez marque par marque. Gratuit, de Citizen à Patek Philippe.'));
@@ -46,6 +46,7 @@ function Page() {
     case 'explorer': return <Search />;
     case 'charte': return <Charter />;
     case 'confidentialite': return <Privacy />;
+    case 'desabonner': return <Unsubscribe />;
     case 'fondateurs': return <Founders />;
     case 'credits': return <Credits />;
     case 'publier': return member(<Publish />);

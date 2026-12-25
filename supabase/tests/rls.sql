@@ -10,7 +10,7 @@ select pg_temp.refus($$insert into auth.users (email, raw_user_meta_data) values
 select pg_temp.refus($$insert into auth.users (email, raw_user_meta_data) values ('c@x','{"handle":"alice","name":"C"}')$$);
 select pg_temp.vrai((select count(*) = 5 from posts where author::text like '00000000-%') and not exists (select 1 from moments where author::text like '00000000-%') and not exists (select 1 from watches where owner::text like '00000000-%'), 'comptes de lancement : cinq photos, aucune story, aucune collection');
 select pg_temp.vrai((select count(distinct num) = 7 and max(num) <= 9 from profiles where id::text like '00000000-%'), 'comptes de lancement : numérotés');
-select pg_temp.vrai((select count(*) = 4 from planned), 'quatre publications prévues'); update planned set at = now() - interval '1 minute' where photo like '%polerouter%'; select private.publish_due(); select private.publish_due();
+select pg_temp.vrai((select count(*) = 4 from planned), 'quatre publications prévues'); update planned set at = now() + interval '1 day'; update planned set at = now() - interval '1 minute' where photo like '%polerouter%'; select private.publish_due(); select private.publish_due();
 select pg_temp.vrai((select count(*) = 1 from posts where photo like '%polerouter%') and (select count(*) = 3 from planned), 'une publication prévue paraît une fois');
 delete from profiles where id::text like '00000000-%'; -- le reste de l'essai part d'un site vide
 set local role anon;
@@ -204,5 +204,33 @@ create temp table dus as select mail_due(secret) j from cle;
 select pg_temp.vrai((select jsonb_array_length(j) = 2 and j @> '[{"kind":"bienvenue","handle":"num-5"},{"kind":"rappel","handle":"num-6"}]' from dus), 'bienvenue au nouveau, rappel à celui qui n''a rien publié');
 select pg_temp.vrai((select bool_and((e ->> 'num')::int = x.num) from dus, jsonb_array_elements(j) e join private.seats x on x.member = (e ->> 'member')::uuid), 'le mail porte le numéro réservé à cette personne');
 select pg_temp.vrai((select mail_due(secret) = '[]' from cle), 'jamais deux fois'); select mail_failed(secret, (select id from profiles where handle = 'num-5'), 'bienvenue') from cle; select pg_temp.vrai((select jsonb_array_length(mail_due(secret)) = 1 from cle), 'un envoi raté redevient dû'); select pg_temp.refus($$select mail_due('faux')$$);
+-- Notifications par canal : mail groupé, une seule fois, rien de ce qui est déjà vu ou coupé, rien la nuit.
+create function pg_temp.fuseau(h int) returns text language sql as $$ select 'Etc/GMT' || case when d > 0 then '-' || d when d < 0 then '+' || -d else '' end from (select case when x > 14 then x - 24 when x < -12 then x + 24 else x end d from (select h - extract(hour from now() at time zone 'UTC')::int x) a) b $$;
+create temp table deux as select (select id from profiles where handle = 'num-5') a, (select id from profiles where handle = 'num-8') b;
+delete from notifications; delete from push_prefs; update private.reach set last = 0, news_at = null, week_at = null;
+insert into push_prefs (member, tz) select id, pg_temp.fuseau(12) from profiles p where exists (select 1 from auth.users u where u.id = p.id);
+insert into posts (id, author, photo, w, h, brand) select '99999999-0000-4000-8000-000000000001', a, 'x', 900, 900, 'rolex' from deux;
+insert into comments (post, author, body) select '99999999-0000-4000-8000-000000000001', b, 'Superbe <b>cadran</b>' from deux; insert into likes (post, member) select '99999999-0000-4000-8000-000000000001', b from deux;
+select pg_temp.vrai((select news_due(secret) = '[]' from cle), 'on laisse un quart d’heure pour voir dans l’application');
+update notifications set created_at = now() - interval '20 minutes';
+create temp table n1 as select news_due(secret) j from cle; select pg_temp.vrai((select jsonb_array_length(j) = 1 and jsonb_array_length(j -> 0 -> 'items') = 2 and j -> 0 -> 'items' -> 0 ->> 'said' = 'Superbe <b>cadran</b>' and j -> 0 ->> 'to' = 'n5@z' from n1), 'un seul mail, le commentaire d’abord, le j’aime avec');
+select pg_temp.vrai((select news_due(secret) = '[]' from cle), 'jamais deux fois');
+select news_failed(secret, a, 'activite', 0) from cle, deux; update private.reach set news_at = null; select pg_temp.vrai((select jsonb_array_length(news_due(secret)) = 1 from cle), 'un envoi raté repart');
+update private.reach set last = 0, news_at = null; update push_prefs set mail_comments = false; select pg_temp.vrai((select news_due(secret) = '[]' from cle), 'un j’aime seul attend le soir');
+update push_prefs set tz = pg_temp.fuseau(19); select pg_temp.vrai((select jsonb_array_length(news_due(secret) -> 0 -> 'items') = 1 from cle), 'le soir, il part, sans les commentaires coupés');
+update private.reach set last = 0, news_at = null; update push_prefs set mail_comments = true, tz = pg_temp.fuseau(23); select pg_temp.vrai((select news_due(secret) = '[]' from cle), 'rien la nuit');
+update push_prefs set tz = pg_temp.fuseau(12); update notifications set seen = true; select pg_temp.vrai((select news_due(secret) = '[]' from cle), 'ce qui est vu ne part pas'); update notifications set seen = false;
+set local role anon; select pg_temp.vrai(not mail_stop(gen_random_uuid(), 'activite'), 'jeton inconnu'); select pg_temp.refus($$select news_due('x')$$); select pg_temp.refus($$select push_nudge(1, 'x')$$); reset role;
+create temp table jeton as select token from private.reach, deux where member = a; grant select on jeton to anon; set local role anon; select pg_temp.vrai((select mail_stop(token, 'activite') from jeton), 'désinscription sans compte'); reset role;
+select pg_temp.vrai((select news_due(secret) = '[]' from cle) and (select not mail and mail_weekly from push_prefs, deux where member = a), 'désinscrit : plus rien'); update push_prefs set mail = true;
+-- Une photo prévient les abonnés une fois par jour ; antidatée, jamais.
+delete from notifications; insert into follows (member, target) select b, a from deux on conflict do nothing; delete from notifications;
+insert into posts (author, photo, w, h, brand, created_at) select a, 'y', 900, 900, 'rolex', now() - interval '3 days' from deux; select pg_temp.vrai((select count(*) = 0 from notifications), 'photo antidatée : silence');
+insert into posts (author, photo, w, h, brand) select a, 'z' || g, 900, 900, 'rolex' from deux, generate_series(1, 3) g; select pg_temp.vrai((select count(*) = 1 and min(kind) = 'post' from notifications), 'une alerte par auteur et par jour');
+-- Rappels du téléphone.
+insert into push_subs (member, endpoint, p256dh, auth) select b, 'https://fcm.googleapis.com/fcm/send/b', repeat('A', 87), repeat('B', 22) from deux;
+update push_prefs set tz = pg_temp.fuseau(8); update notifications set created_at = now() - interval '2 hours'; select pg_temp.vrai(private.nudge() = 1 and private.nudge() = 0, 'le matin, une seule fois'); select pg_temp.vrai((select kind = 'matin' and n = 1 from private.nudges), 'ce qui est arrivé la nuit');
+select pg_temp.vrai((select push_nudge(x.id, secret) ->> 'kind' = 'matin' from cle, private.nudges x), 'contenu du rappel');
+select pg_temp.refus($$update push_prefs set tz = 'Mars/Olympus'$$);
 rollback;
 \echo RLS OK
