@@ -11,7 +11,6 @@ import { Ink } from './motion';
 import { Avatar, Icon, Missing, Wait } from './ui';
 import { Account, Charter, Notifications, Settings } from './pages/Account';
 import { Home, Search } from './pages/Feed';
-import { Market } from './pages/Market';
 import { Activity, Member, Moderation } from './pages/Member';
 import { MomentPage } from './pages/Moment';
 import { ModelPage } from './pages/Model';
@@ -24,7 +23,7 @@ import { Credits } from './shots';
 import { mark, startLang, tr } from './lib/i18n';
 import { Unsubscribe, startApp } from './install';
 
-const Journal = lazy(() => import('./pages/Journal')), Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats }))), Desk = lazy(() => import('./pages/Desk').then((m) => ({ default: m.Desk })));
+const Journal = lazy(() => import('./pages/Journal')), Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats }))), Shop = lazy(() => import('./pages/Shop').then((m) => ({ default: m.Shop }))), Desk = lazy(() => import('./pages/Desk').then((m) => ({ default: m.Desk })));
 const UUID = /^[0-9a-f-]{36}$/;
 const TITLES: Record<string, string> = { explorer: mark('Explorer les photos de montres'), publier: mark('Publier'), now: mark('What are you wearing?'), activite: mark('Activité'), compte: mark('Compte'), charte: mark('Charte'), confidentialite: mark('Confidentialité'), fondateurs: mark('Les 100 fondateurs'), desabonner: mark('Me désinscrire'), moderation: mark('À valider') }; // les autres pages se nomment elles-mêmes
 function Page() {
@@ -42,7 +41,7 @@ function Page() {
     case 'montre': return UUID.test(b) ? <WatchPage key={b} id={b} /> : <Missing what={tr('Cette montre')} />;
     case 'modele': return b && /^[a-z0-9-]+$/.test(c) ? <ModelPage key={b + c} brand={b} id={c} /> : <Missing what={tr('Cette référence')} />;
     case 'salons': return b ? <Salon key={b} slug={b} /> : <Salons />;
-    case 'marketplace': return <Market />;
+    case 'marketplace': return <Suspense fallback={<Wait />}><Shop b={b} c={c} /></Suspense>;
     case 'explorer': return <Search />;
     case 'charte': return <Charter />;
     case 'confidentialite': return <Privacy />;

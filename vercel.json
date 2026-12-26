@@ -25,6 +25,14 @@
     {
       "source": "/:l(en|de|it)/modele/:b*",
       "destination": "/app"
+    },
+    {
+      "source": "/marketplace/:b+",
+      "destination": "/app"
+    },
+    {
+      "source": "/:l(en|de|it)/marketplace/:b+",
+      "destination": "/app"
     }
   ],
   "headers": [
