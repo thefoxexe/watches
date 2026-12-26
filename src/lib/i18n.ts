@@ -1,13 +1,14 @@
 /** Langues du site. Il est écrit en français : chaque phrase française sert de clé dans src/lang. */
 export const LANGS = { fr: 'Français', en: 'English', de: 'Deutsch', it: 'Italiano' } as const;
 export type Lang = keyof typeof LANGS;
-const TAG: Record<Lang, string> = { fr: 'fr-CH', en: 'en-GB', de: 'de-CH', it: 'it-CH' };
+const TAG: Record<Lang, string> = { fr: 'fr-FR', en: 'en-GB', de: 'de-DE', it: 'it-IT' };
 const LOAD: Record<Exclude<Lang, 'fr'>, () => Promise<{ default: Record<string, string> }>> = { en: () => import('../lang/en.json'), de: () => import('../lang/de.json'), it: () => import('../lang/it.json') };
 let now: Lang = 'fr', dict: Record<string, string> = {};
 export const isLang = (x: unknown): x is Lang => typeof x === 'string' && Object.hasOwn(LANGS, x);
 export const lang = () => now;
 /** Pour les dates et les nombres. */
-export const locale = () => TAG[now];
+/** Dates et nombres : comme dans le pays réglé sur l'appareil, s'il parle la langue affichée. */
+export const locale = () => (typeof navigator === 'undefined' ? undefined : navigator.languages?.find((l) => l.startsWith(`${now}-`))) ?? TAG[now];
 
 /** La phrase dans la langue de la personne ; {0}, {1}… sont remplacés par les valeurs. */
 export const tr = (key: string, ...args: (string | number)[]) => { const s = dict[key] ?? key; return args.length ? s.replace(/\{(\d)\}/g, (_, i) => String(args[+i] ?? '')) : s; };
