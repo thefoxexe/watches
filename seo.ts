@@ -94,7 +94,7 @@ export function render(shell: string, p: Page) {
 <meta property="og:site_name" content="10-10"><meta property="og:locale" content="${SAY[l].tag}"><meta property="og:type" content="${p.type ?? 'website'}"><meta property="og:url" content="${SITE}${p.url}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.text)}"><meta property="og:image" content="${image}"><meta name="twitter:card" content="summary_large_image">
 ${p.ld.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': p.ld }).replace(/</g, '\\u003c')}</script>` : ''}`;
   let h = shell.replace('<html lang="fr">', `<html lang="${l}">`).replace(/<!--tete-->[\s\S]*?<!--\/tete-->/, () => meta).replace('<div id="root"></div>', () => `<div id="root"><main class="wrap page prose plain">${p.html}</main></div>`);
-  if (p.url !== at(l, '/')) h = h.replace(/<link rel="preload"[^>]*>/g, '').replace('<div class="open" aria-hidden="true"><i></i></div>', '');
+  if (p.url !== at(l, '/')) h = h.replace(/<link rel="preload"[^>]*>/g, '').replace(/<div class="open".*?<\/div>/, '');
   return h;
 }
 export function seo(): Plugin {

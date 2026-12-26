@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { A, go, useApp, useData } from '../lib/app';
 import { db, explain, get, type Profile } from '../lib/db';
-import { HANDLE, shrink } from '../lib/util';
+import { HANDLE } from '../lib/util';
 import { Alerts, Install, disable } from '../install';
 import { Avatar, Icon } from '../ui';
+import { Crop, type Shot } from '../camera';
 import { Contact, MAIL } from './Privacy';
 import { LANGS, tr, type Lang } from '../lib/i18n';
 
@@ -59,8 +60,8 @@ function Switch({ id, on, title, text, set, said }: { id: string; on: boolean; t
   return <label className="switch"><span><b>{title}</b><small>{text}</small></span><input id={id} type="checkbox" role="switch" checked={on} disabled={busy} onChange={async (e) => { const v = e.target.checked; setBusy(true); await attempt(async () => { await get(db.from('profiles').update(set(v)).eq('id', me!.id)); await reloadMe(); }, said(v)); setBusy(false); }} /></label>;
 }
 export function Settings() {
-  const { me, attempt, reloadMe } = useApp(), [busy, setBusy] = useState(false), [word, setWord] = useState(''), m = me!, [handle, setHandle] = useState(m.handle);
-  const avatar = (f?: File) => { if (!f) return; setBusy(true); attempt(async () => { const s = await shrink(f, 400), path = `${m.id}/avatar-${Date.now()}.jpg`, up = await db.storage.from('photos').upload(path, s.blob, { contentType: 'image/jpeg' }); if (up.error) throw new Error(tr('La photo n’a pas pu être envoyée.')); await get(db.from('profiles').update({ avatar: path }).eq('id', m.id)); if (m.avatar && !m.avatar.startsWith('site/')) await db.storage.from('photos').remove([m.avatar]); await reloadMe(); }, tr('Photo de profil changée.')).then(() => setBusy(false)); };
+  const { me, attempt, reloadMe } = useApp(), [busy, setBusy] = useState(false), [word, setWord] = useState(''), m = me!, [handle, setHandle] = useState(m.handle), [raw, setRaw] = useState<File | null>(null);
+  const avatar = (s: Shot) => { setBusy(true); attempt(async () => { const path = `${m.id}/avatar-${Date.now()}.jpg`, up = await db.storage.from('photos').upload(path, s.blob, { contentType: 'image/jpeg' }); if (up.error) throw new Error(tr('La photo n’a pas pu être envoyée.')); await get(db.from('profiles').update({ avatar: path }).eq('id', m.id)); if (m.avatar && !m.avatar.startsWith('site/')) await db.storage.from('photos').remove([m.avatar]); await reloadMe(); }, tr('Photo de profil changée.')).then(() => setBusy(false)); };
   const save = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault(); if (busy) return; const f = new FormData(e.currentTarget), s = (k: string) => String(f.get(k) ?? '').trim(); setBusy(true);
     const ok = await attempt(async () => {
@@ -77,7 +78,7 @@ export function Settings() {
   return <div className="wrap page narrow settings"><h1>{tr('Réglages')}</h1>
     <p className="row jump"><A className="btn line" href="/compte/notifications"><Icon n="bell" />{tr('Notifications')}</A></p>
     <h2>{tr('Mon profil')}</h2>
-    <div className="row"><Avatar who={m} size={88} /><label className="btn line">{busy ? tr('Envoi…') : tr('Changer la photo')}<input id="s-av" className="hid" type="file" accept="image/*" disabled={busy} onChange={(e) => avatar(e.target.files?.[0])} /></label></div>
+    <div className="row"><Avatar who={m} size={88} /><label className="btn line">{busy ? tr('Envoi…') : tr('Changer la photo')}<input id="s-av" className="hid" type="file" accept="image/*" disabled={busy} onChange={(e) => { setRaw(e.target.files?.[0] ?? null); e.target.value = ''; }} /></label></div>{raw && <Crop src={raw} only={1} round done={avatar} close={() => setRaw(null)} />}
     <form className="fields" onSubmit={save}><Handle value={handle} set={setHandle} own={m.handle} />
       <label>{tr('Nom')}<input id="s-name" name="name" maxLength={40} defaultValue={m.name === m.handle ? '' : m.name} placeholder={tr('Facultatif')} autoComplete="name" /></label>
       <label>{tr('Ville')}<input id="s-city" name="city" maxLength={60} defaultValue={m.city} placeholder={tr('Lausanne, Suisse')} /><small>{tr('La ville seulement, jamais votre adresse. Elle aidera les acheteurs quand vous vendrez une montre.')}</small></label>

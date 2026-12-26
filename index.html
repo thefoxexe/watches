@@ -9,15 +9,15 @@
 <meta name="theme-color" content="#0b0b0c"><link rel="icon" href="/marque/favicon-48.png" type="image/png" sizes="48x48"><link rel="icon" href="/marque/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/marque/appli-180.png"><link rel="manifest" href="/10-10.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="10-10"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preload" as="image" href="/film/ouverture.webp">
 <style>
-/* Ouverture, une fois par visite : les aiguilles s'écartent de midi et forment le logo. */
+/* Ouverture, une fois par visite : la lumière passe sur le logo, les aiguilles s'ouvrent. Si l'image tarde, on n'attend pas. */
 body { margin: 0; background: #0b0b0c; }
-.open { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #0b0b0c; pointer-events: none; animation: open-end .35s 1.500s ease-in forwards; } .seen .open { display: none; }
-.open img { width: min(62vw, 300px); height: auto; } @keyframes open-end { to { opacity: 0; visibility: hidden; } }
+.open { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #0c0c0c; pointer-events: none; animation: open-end .35s 1.3s ease-in forwards; } .open.go { animation: open-go .35s 1.75s ease-in forwards; } .seen .open { display: none; }
+.open img { width: min(84vw, 440px); height: auto; } @keyframes open-end { to { opacity: 0; visibility: hidden; } } @keyframes open-go { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .open { display: none; } }
 /* La page écrite par le serveur reste lisible si le script tarde, sans clignoter avant lui. */
 .js #root > main.plain { animation: late .3s 3s both; } @keyframes late { from { opacity: 0; } }
 </style>
 <script>document.documentElement.classList.add('js'); try { if (sessionStorage.vu || location.pathname !== '/') document.documentElement.classList.add('seen'); if (location.pathname === '/') sessionStorage.vu = 1; } catch {}</script>
 </head>
-<body><div id="root"></div><div class="open" aria-hidden="true"><img src="/film/ouverture.webp" alt="" width="480" height="480"></div><script type="module" src="/src/main.tsx"></script></body>
+<body><div id="root"></div><div class="open" aria-hidden="true"><img src="/film/ouverture.webp" alt="" width="540" height="540" onload="getComputedStyle(this.parentNode).opacity==='1'&&this.parentNode.classList.add('go')"></div><script type="module" src="/src/main.tsx"></script></body>
 </html>

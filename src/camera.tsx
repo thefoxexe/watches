@@ -52,14 +52,15 @@ export function Camera({ ratio, whole, title, done, close }: { ratio: number; wh
 }
 
 const SHAPES: [string, number][] = [[mark('Original'), 0], ['4:5', .8], ['1:1', 1], ['16:9', 16 / 9]];
-/** Recadrer : on déplace et on pince la photo sous un cadre fixe. */
-export function Crop({ src, only, done, close }: { src: Blob | string; only?: number; done: (s: Shot) => void; close: () => void }) {
+/** Recadrer : on déplace et on pince la photo sous un cadre fixe. `round` : photo de profil, le cercle montre ce qui sera visible. */
+export function Crop({ src, only, round, done, close }: { src: Blob | string; only?: number; round?: boolean; done: (s: Shot) => void; close: () => void }) {
   const { attempt } = useApp(), dlg = useRef<HTMLDialogElement>(null), cv = useRef<HTMLCanvasElement>(null), [img, setImg] = useState<HTMLCanvasElement | null>(null), [ratio, setRatio] = useState(only ?? .8), [a, setA] = useState<Aim>({ x: .5, y: .5, z: 1 }), [busy, setBusy] = useState(false), fingers = useRef(new Map<number, { x: number; y: number }>());
   useEffect(() => { dlg.current?.showModal(); dlg.current?.focus(); let gone = false;
     attempt(async () => { const b = await createImageBitmap(typeof src === 'string' ? await fetch(src).then((r) => r.blob()) : src, { imageOrientation: 'from-image' }), s = Math.min(1, 3200 / Math.max(b.width, b.height)), c = document.createElement('canvas'); c.width = Math.round(b.width * s); c.height = Math.round(b.height * s); const g = c.getContext('2d')!; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(b, 0, 0, c.width, c.height); b.close(); if (!gone) setImg(c); }).then((ok) => { if (!ok && !gone) dlg.current?.close(); });
     return () => { gone = true; }; }, []);
   const iw = img?.width ?? 1, ih = img?.height ?? 1, k = area(iw, ih, ratio, a), aim = (f: (o: Aim) => Aim) => setA((o) => settle(iw, ih, ratio, f(o)));
-  useEffect(() => { const c = cv.current; if (!c || !img) return; const W = 1000, H = Math.round(W * k.h / k.w); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } c.getContext('2d')!.drawImage(img, k.x, k.y, k.w, k.h, 0, 0, W, H); }, [img, k.x, k.y, k.w, k.h]);
+  useEffect(() => { const c = cv.current; if (!c || !img) return; const W = 1000, H = Math.round(W * k.h / k.w); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } c.getContext('2d')!.drawImage(img, k.x, k.y, k.w, k.h, 0, 0, W, H);
+    if (round) { const g = c.getContext('2d')!; g.beginPath(); g.rect(0, 0, W, H); g.arc(W / 2, H / 2, W / 2 - 3, 0, Math.PI * 2); g.fillStyle = 'rgba(5, 5, 5, .72)'; g.fill('evenodd'); g.beginPath(); g.arc(W / 2, H / 2, W / 2 - 3, 0, Math.PI * 2); g.strokeStyle = '#f3f2ef'; g.lineWidth = 5; g.stroke(); } }, [img, k.x, k.y, k.w, k.h]);
   // La molette zoome la photo, pas la page.
   useEffect(() => { const c = cv.current; if (!c) return; const f = (e: WheelEvent) => { e.preventDefault(); aim((o) => ({ ...o, z: o.z * Math.exp(-e.deltaY / 500) })); }; c.addEventListener('wheel', f, { passive: false }); return () => c.removeEventListener('wheel', f); });
   const spread = () => { const [p, q] = [...fingers.current.values()]; return q ? Math.hypot(p.x - q.x, p.y - q.y) : 0; };
@@ -71,8 +72,8 @@ export function Crop({ src, only, done, close }: { src: Blob | string; only?: nu
   const up = (e: PointerEvent) => { fingers.current.delete(e.pointerId); };
   const keys = (e: KeyboardEvent) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); aim((o) => ({ ...o, x: o.x + d[0] * .03, y: o.y + d[1] * .03 })); };
   const spin = () => { if (!img) return; const c = document.createElement('canvas'); c.width = img.height; c.height = img.width; const g = c.getContext('2d')!; g.translate(c.width, 0); g.rotate(Math.PI / 2); g.drawImage(img, 0, 0); setImg(c); setA({ x: 1 - a.y, y: a.x, z: a.z }); };
-  const save = async () => { if (!img || busy) return; setBusy(true); if (await attempt(async () => { if (Math.min(k.w, k.h) < 300) throw new Error(tr('Ce cadrage est trop serré : la photo serait floue.')); done(await jpeg(img, k, only ? 1920 : 2048)); })) dlg.current?.close(); else setBusy(false); };
-  return createPortal(<dialog ref={dlg} tabIndex={-1} className="cropper" aria-labelledby="crop-t" onClose={close}>
+  const save = async () => { if (!img || busy) return; setBusy(true); if (await attempt(async () => { if (Math.min(k.w, k.h) < (round ? 150 : 300)) throw new Error(tr('Ce cadrage est trop serré : la photo serait floue.')); done(await jpeg(img, k, round ? 640 : only ? 1920 : 2048)); })) dlg.current?.close(); else setBusy(false); };
+  return createPortal(<dialog ref={dlg} tabIndex={-1} className="cropper" data-round={round} aria-labelledby="crop-t" onClose={close}>
     <div className="between"><button type="button" className="text" onClick={() => dlg.current?.close()}>{tr('Annuler')}</button><h2 id="crop-t">{tr('Recadrer')}</h2><button type="button" className="btn" disabled={!img || busy} onClick={save}>{tr('Valider')}</button></div>
     <div className="stage"><canvas ref={cv} tabIndex={0} role="img" aria-label={tr('Photo à recadrer. Les flèches la déplacent.')} style={{ aspectRatio: `${k.w} / ${k.h}`, '--r': k.w / k.h } as React.CSSProperties} onKeyDown={keys} onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* pointeur déjà levé */ } fingers.current.set(e.pointerId, { x: e.clientX, y: e.clientY }); }} onPointerMove={move} onPointerUp={up} onPointerCancel={up} /></div>
     <div className="shapes" role="group" aria-label={tr('Format')}>{!only && SHAPES.map(([l, r]) => <button key={l} type="button" aria-pressed={ratio === r} onClick={() => { setRatio(r); setA((o) => settle(iw, ih, r, o)); }}>{tr(l)}</button>)}<button type="button" onClick={spin} aria-label={tr('Pivoter')}><Icon n="spin" /></button></div>
