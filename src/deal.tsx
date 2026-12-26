@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { calm } from './motion';
 import { tr } from './lib/i18n';
 
@@ -28,4 +28,8 @@ export function How() {
   const list = [[tr('L’acheteur paie'), tr('Par carte, au prix affiché ou à celui convenu dans le chat.')], [tr('Le vendeur prépare le colis'), tr('Il l’envoie avec un numéro de suivi.')], [tr('La montre voyage'), tr('Chacun suit le colis depuis sa commande.')], [tr('L’acheteur ouvre et valide'), tr('Un problème ? Il le signale ici et 10-10 s’en occupe.')]];
   return <div className="how" ref={box}><Case open={i === 3} /><div className="how-x"><Journey status={TURN[i]} photo="/photos/montres/seiko-skx-v.jpg" />
     <ol>{list.map(([t, d], k) => <li key={k}><button type="button" aria-current={k === i ? 'step' : undefined} data-auto={auto && seen} onClick={() => { setAuto(false); setI(k); }}><b>{t}</b><span>{d}</span></button></li>)}</ol></div></div>;
+}
+/** La carte du portefeuille : un cadran noir « soleil », la lumière le balaie une fois. Rendu dans Blender. */
+export function Plate({ children }: { children: ReactNode }) {
+  return <div className="plate">{calm() ? <img src="/film/carte.webp" alt="" /> : <video src="/film/carte.mp4" poster="/film/carte.webp" muted playsInline autoPlay aria-hidden="true" />}<img className="hands" src="/marque/aiguilles.webp" alt="" />{children}</div>;
 }

@@ -1042,5 +1042,10 @@
 "Retiré": "Ausgezahlt",
 "Retirable": "Auszahlbar",
 "Le montant est dans votre portefeuille, vous pouvez le retirer.": "Der Betrag ist in deinem Guthaben, du kannst ihn auszahlen lassen.",
-"Voir mon portefeuille": "Mein Guthaben ansehen"
+"Voir mon portefeuille": "Mein Guthaben ansehen",
+"Retirer {0}": "{0} auszahlen",
+"Le montant devient retirable quand l’acheteur valide la réception.": "Der Betrag ist auszahlbar, sobald der Käufer den Empfang bestätigt.",
+"L’argent de vos ventes arrivera ici.": "Das Geld aus deinen Verkäufen landet hier.",
+"Où envoyer votre argent ?": "Wohin sollen wir dein Geld senden?",
+"Débloqué au plus tard le {0}": "Spätestens am {0} freigegeben"
 }

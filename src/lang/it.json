@@ -1042,5 +1042,10 @@
 "Retiré": "Prelevato",
 "Retirable": "Prelevabile",
 "Le montant est dans votre portefeuille, vous pouvez le retirer.": "L’importo è nel tuo portafoglio, puoi prelevarlo.",
-"Voir mon portefeuille": "Vedi il mio portafoglio"
+"Voir mon portefeuille": "Vedi il mio portafoglio",
+"Retirer {0}": "Preleva {0}",
+"Le montant devient retirable quand l’acheteur valide la réception.": "L’importo diventa prelevabile quando l’acquirente conferma la ricezione.",
+"L’argent de vos ventes arrivera ici.": "I soldi delle tue vendite arriveranno qui.",
+"Où envoyer votre argent ?": "Dove inviamo i tuoi soldi?",
+"Débloqué au plus tard le {0}": "Sbloccato al più tardi il {0}"
 }

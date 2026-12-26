@@ -1042,5 +1042,10 @@
 "Retiré": "Withdrawn",
 "Retirable": "Available to withdraw",
 "Le montant est dans votre portefeuille, vous pouvez le retirer.": "The amount is in your wallet, you can withdraw it.",
-"Voir mon portefeuille": "See my wallet"
+"Voir mon portefeuille": "See my wallet",
+"Retirer {0}": "Withdraw {0}",
+"Le montant devient retirable quand l’acheteur valide la réception.": "The amount can be withdrawn once the buyer confirms delivery.",
+"L’argent de vos ventes arrivera ici.": "The money from your sales will arrive here.",
+"Où envoyer votre argent ?": "Where should we send your money?",
+"Débloqué au plus tard le {0}": "Released by {0} at the latest"
 }
