@@ -5,7 +5,7 @@ import { ago, fr, heat, plural, shrink, slugify, tree, type Node } from '../lib/
 import { nav } from '../lib/nav';
 import { Ink, calm } from '../motion';
 import { Houses, useFaces } from '../shots';
-import { BrandSelect, By, Count, Feed, Follow, Ghost, Icon, Missing, Mosaic, Remove, Report, Share, Vote, Wait, useSay } from '../ui';
+import { BrandSelect, By, Count, Feed, Follow, Ghost, Heard, Icon, Missing, Mosaic, Remove, Report, Share, Vote, Wait, useSay } from '../ui';
 import { tr } from '../lib/i18n';
 /** Des rangées pleines : jamais une photo seule au milieu des sujets. */
 const even = <T,>(l: T[]) => l.slice(0, l.length - (l.length % 3));
@@ -14,8 +14,8 @@ const even = <T,>(l: T[]) => l.slice(0, l.length - (l.length % 3));
 export function Topic({ t, brand = true }: { t: Thread; brand?: boolean }) {
   const { brandName } = useApp();
   return <article className="topic" data-pic={!!t.photo}><div><p className="meta">{brand && <A className="in" href={`/salons/${t.brand}`}>{brandName(t.brand)}</A>}<A href={`/m/${t.author.handle}`}>@{t.author.handle}</A><span>{ago(t.created_at)}</span></p>
-      <h2><A href={`/sujet/${t.id}`}>{fr(t.title)}</A></h2>
-      {t.body && <p className="body cut">{fr(t.body)}</p>}
+      <h2><A href={`/sujet/${t.id}`}><Heard t={t} part="title" /></A></h2>
+      {t.body && <p className="body cut"><Heard t={t} part="body" /></p>}
       <div className="acts"><Vote kind="thread_votes" id={t.id} n={t.votes} /><A className="act" href={`/sujet/${t.id}`}><Icon n="chat" />{t.replies ? plural(t.replies, 'réponse') : tr('Répondre')}</A></div></div>
     {t.photo && <A className="pic" href={`/sujet/${t.id}`} tabIndex={-1}><img src={photoUrl(t.photo)} alt="" width={t.w!} height={t.h!} loading="lazy" /></A>}</article>;
 }
@@ -88,7 +88,7 @@ function Write({ thread, parent, done, focus }: { thread: string; parent?: strin
 function Branch({ n, thread, load, born, deep = 0 }: { n: Node<Reply>; thread: string; load: (id?: string) => Promise<unknown>; born: string; deep?: number }) {
   const { me, gate, list } = useApp(), [open, setOpen] = useState(false), hidden = list('blocks').includes(n.author.id), row = useRef<HTMLLIElement>(null);
   useEffect(() => { if (n.id === born) row.current?.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }); }, [born, n.id]); // la réponse qu'on vient d'écrire
-  const said = useSay('replies', n.id, { body: n.body });
+  const said = useSay('replies', n.id, { body: n.body }, n.author?.id);
   return <li ref={row} className="branch" data-born={n.id === born}><By who={n.author} size={30}>{ago(n.created_at)}</By>{hidden ? <p className="mut">{tr('Réponse d’un membre masqué.')}</p> : <p className="body">{fr(said.text.body)}</p>}
     <div className="tools"><Vote kind="reply_votes" id={n.id} n={n.votes} /><button type="button" className="text" onClick={() => gate(tr('Créez un compte pour répondre')) && setOpen(!open)}>{tr('Répondre')}</button>{!hidden && said.button}{me?.id === n.author.id || me?.team ? <Remove run={async () => { await get(db.from('replies').delete().eq('id', n.id)); await load(); }} /> : <Report kind="replies" id={n.id} />}</div>
     {open && <Write focus thread={thread} parent={n.id} done={async (id) => { setOpen(false); await load(id); }} />}
@@ -104,7 +104,7 @@ export function ThreadPage({ id }: { id: string }) {
   return <Talk key={t.id} t={t} notes={notes} load={load} born={born.current} />;
 }
 function Talk({ t, notes, load, born }: { t: Thread; notes: Reply[]; load: (id?: string) => Promise<unknown>; born: string }) {
-  const { me, brandName } = useApp(), id = t.id, said = useSay('threads', id, { title: t.title, body: t.body });
+  const { me, brandName } = useApp(), id = t.id, said = useSay('threads', id, { title: t.title, body: t.body }, t.author?.id);
   return <div className="wrap page thread">
     <A className="back" href={`/salons/${t.brand}`}><Icon n="left" />{brandName(t.brand)}</A>
     <article className="topic solo"><div>

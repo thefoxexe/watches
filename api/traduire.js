@@ -1,5 +1,5 @@
 // Traduit un texte public (sujet, réponse, commentaire, légende). On reçoit son identifiant, jamais un texte libre : personne ne peut se servir d'ici pour autre chose.
-// Chaque traduction reste en cache sept jours chez Vercel : dix mille lecteurs, une seule demande.
+// Chaque traduction reste en cache trente jours chez Vercel : dix mille lecteurs, une seule demande.
 const DB = 'https://qgubcnffsmnbbdblgolf.supabase.co', KEY = 'sb_publishable_Umyy_kFI5R9EWSPGNOKpbw_f8XHjKnC', UUID = /^[0-9a-f-]{36}$/;
 const FIELDS = { threads: ['title', 'body'], replies: ['body'], comments: ['body'], posts: ['caption'] }, TO = { fr: 'French', en: 'English', de: 'German', it: 'Italian' };
 const MODELS = ['google/gemini-2.5-flash-lite', 'mistral/mistral-small'];
@@ -27,6 +27,6 @@ export default async function traduire(req, res) {
     const q = await fetch(`${DB}/rest/v1/${kind}?id=eq.${id}&select=${fields}`, { headers: { apikey: KEY }, signal: AbortSignal.timeout(4000) }); if (!q.ok) throw new Error(`base ${q.status}`);
     const [x] = await q.json(); if (!x) return res.status(404).json({});
     const out = await Promise.all(fields.map((f) => (x[f] ? translate(x[f], to, token) : '')));
-    res.setHeader('cache-control', 'public, max-age=3600, s-maxage=604800'); return res.status(200).json(Object.fromEntries(fields.map((f, i) => [f, out[i]])));
+    res.setHeader('cache-control', 'public, max-age=3600, s-maxage=2592000'); return res.status(200).json(Object.fromEntries(fields.map((f, i) => [f, out[i]])));
   } catch (e) { console.error(e.message); res.setHeader('cache-control', 'no-store'); return res.status(503).json({ raison: e.message }); }
 }

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { A, useApp, type Ballot, useHead } from './lib/app';
-import { db, get, photoUrl, slides, type Post, type Who } from './lib/db';
+import { db, get, photoUrl, slides, type Post, type Thread, type Who } from './lib/db';
 import { feedOf, keepFeed } from './lib/keep';
 import { nav } from './lib/nav';
-import { ago, columns, plural, ratio } from './lib/util';
+import { ago, columns, fr, plural, ratio } from './lib/util';
 import { Heart, Roll, buzz, soft, useHit, usePinch } from './motion';
 import { Slides } from './pics';
 import { foreign, guess } from './lib/tongue';
@@ -64,7 +64,7 @@ export function Full({ p, first }: { p: Post; first?: boolean }) {
       <header><A className="by" href={`/m/${p.author.handle}`}><Avatar who={p.author} size={42} /><span><b>@{p.author.handle}</b><small>{ago(p.created_at)}</small></span></A><Follow slim kind="follows" id={p.author.id} /></header>
       <figure ref={box} onClick={onClick}><Slides hero={p.id} list={slides(p)} label={alt(p, brand)} shape={Math.min(1.25, ratio(p))} first={first} />{pop}</figure>
       <Acts p={{ ...p, comments: n }} />
-      <div className="cap">{named(p) && <h2><A href={`/salons/${p.brand}`}>{brand}</A> <A className="mod" href={`/photo/${p.id}`}>{p.model}</A></h2>}{p.caption && <Said kind="posts" id={p.id} field="caption" text={p.caption} before={<><A href={`/m/${p.author.handle}`}><b>@{p.author.handle}</b></A> </>} />}
+      <div className="cap">{named(p) && <h2><A href={`/salons/${p.brand}`}>{brand}</A> <A className="mod" href={`/photo/${p.id}`}>{p.model}</A></h2>}{p.caption && <Said kind="posts" id={p.id} field="caption" text={p.caption} by={p.author.id} before={<><A href={`/m/${p.author.handle}`}><b>@{p.author.handle}</b></A> </>} />}
         {n > 0 && <A className="all" href={`/photo/${p.id}`}>{n > 1 ? tr('Voir les {0} commentaires', n) : tr('Voir le commentaire')}</A>}
         {said.map((t, i) => <p key={i} className="body born"><b>@{me?.handle}</b> {t}</p>)}
         {me && <form className="say" onSubmit={send}><Avatar who={me} size={28} /><input value={body} maxLength={1000} onChange={(e) => setBody(e.target.value)} placeholder={tr('Ajouter un commentaire')} aria-label={tr('Ajouter un commentaire')} />{body.trim() && <button disabled={busy}>{tr('Publier')}</button>}</form>}</div>
@@ -164,22 +164,34 @@ export function BrandSelect({ value }: { value?: string }) {
 interface OnDevice { create: (o: { sourceLanguage: string; targetLanguage: string }) => Promise<{ translate: (t: string) => Promise<string> }> }
 const device = () => (window as { Translator?: OnDevice }).Translator;
 let able: Promise<boolean> | undefined;
+/** Déjà traduit pendant cette visite : revenir en arrière ne redemande rien. La fin de l'adresse change si le texte est modifié. */
+const done = new Map<string, Promise<Record<string, string> | null>>(), mark32 = (s: string) => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0; return h.toString(36); };
+const robot = /bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(navigator.userAgent);
 const canSay = () => (able ??= fetch('/api/traduire?etat').then(async (r) => r.ok && (await r.json()).ok === true).catch(() => false));
 async function say<T extends Record<string, string>>(kind: string, id: string, own: T, to: string): Promise<T> {
-  if (await canSay()) { const r = await fetch(`/api/traduire?kind=${kind}&id=${id}&to=${to}`); if (r.ok) return r.json(); }
+  if (await canSay()) { const u = `/api/traduire?kind=${kind}&id=${id}&to=${to}&v=${mark32(Object.values(own).join('\n'))}`, p = done.get(u) ?? fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null); done.set(u, p); const t = await p; if (t) return t as T; done.delete(u); }
   const from = guess(Object.values(own).join(' ')), d = device(); if (!d || from.length !== 2) throw new Error();
   const t = await d.create({ sourceLanguage: from, targetLanguage: to }); return Object.fromEntries(await Promise.all(Object.entries(own).map(async ([k, v]) => [k, v && (await t.translate(v))]))) as T;
 }
-/** « Traduire » sous un texte écrit dans une autre langue, puis « Voir l'original ». */
-export function useSay<T extends Record<string, string>>(kind: 'threads' | 'replies' | 'comments' | 'posts', id: string, own: T) {
-  const { lang, toast } = useApp(), [got, setGot] = useState<{ to: string; t: T }>(), [on, setOn] = useState(false), [busy, setBusy] = useState(false), there = on && got?.to === lang;
-  const flip = async () => {
-    if (there) return setOn(false); if (got?.to === lang) return setOn(true); if (busy) return; setBusy(true);
-    try { setGot({ to: lang, t: await say(kind, id, own, lang) }); setOn(true); } catch { toast(tr('Traduction impossible pour l’instant. Réessayez plus tard.')); } setBusy(false);
+/** Un texte écrit dans une autre langue se traduit tout seul en approchant de l'écran ; « Voir l'original » dessous. Si la langue est incertaine, ou si le texte est le sien, on propose seulement « Traduire ». */
+export function useSay<T extends Record<string, string>>(kind: 'threads' | 'replies' | 'comments' | 'posts', id: string, own: T, by?: string) {
+  const { lang, toast, me } = useApp(), [got, setGot] = useState<{ to: string; t: T }>(), [on, setOn] = useState(false), [busy, setBusy] = useState(false), there = on && got?.to === lang;
+  const hand = useRef(false), at = useRef<HTMLButtonElement>(null);
+  const flip = async (auto = false) => {
+    if (!auto) { hand.current = true; if (there) return setOn(false); } if (got?.to === lang) return setOn(true); if (busy) return; setBusy(true);
+    try { setGot({ to: lang, t: await say(kind, id, own, lang) }); setOn(true); } catch { if (!auto) toast(tr('Traduction impossible pour l’instant. Réessayez plus tard.')); } setBusy(false);
   };
   const text = there ? { ...own, ...got!.t } : own, need = foreign(Object.values(own).join(' '), lang), [ready, setReady] = useState(false);
   useEffect(() => { if (!need) return; if (device()) return setReady(true); let live = true; canSay().then((y) => { if (live) setReady(y); }); return () => { live = false; }; }, [need]);
-  return { text, button: need && ready && <button type="button" className="text say" aria-busy={busy} onClick={flip}>{busy ? tr('Traduction…') : there ? tr('Voir l’original') : tr('Traduire')}</button> };
+  const all = Object.values(own).join(' '), auto = need && ready && !robot && guess(all) !== '' && !(by && me?.id === by);
+  useEffect(() => { const el = at.current; if (!auto || !el || hand.current) return; let o: IntersectionObserver | undefined, live = true; canSay().then((y) => { if (!y || !live) return; o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o?.disconnect(); if (!hand.current) flip(true); } }, { rootMargin: '900px 0px' }); o.observe(el); }); return () => { live = false; o?.disconnect(); }; }, [auto, lang, all]);
+  return { text, button: need && ready && <button ref={at} type="button" className="text say" aria-busy={busy} onClick={() => flip()}>{busy ? tr('Traduction…') : there ? tr('Voir l’original') : tr('Traduire')}</button> };
+}
+/** Le titre ou le début d'un sujet, dans une liste : traduit tout seul en approchant de l'écran, sans bouton. L'original est sur la page du sujet. */
+export function Heard({ t, part }: { t: Thread; part: 'title' | 'body' }) {
+  const { lang, me } = useApp(), at = useRef<HTMLSpanElement>(null), [got, setGot] = useState<{ to: string; s: string }>(), { id, title, body } = t, all = `${title} ${body}`, l = guess(all), auto = !robot && !!l && l !== lang && t.author?.id !== me?.id;
+  useEffect(() => { if (!auto) return; let live = true; const o = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; o.disconnect(); canSay().then((y) => (y ? say('threads', id, { title, body }, lang) : null)).then((x) => { if (live && x?.[part]) setGot({ to: lang, s: x[part] }); }).catch(() => {}); }, { rootMargin: '900px 0px' }); o.observe(at.current!); return () => { live = false; o.disconnect(); }; }, [auto, lang, id, title, body, part]);
+  return <span ref={at}>{fr(auto && got?.to === lang ? got.s : t[part])}</span>;
 }
 /** Un texte de membre et son bouton, quand il n'y a pas d'autre rangée d'actions. */
-export const Said = ({ kind, id, field, text, before }: { kind: 'comments' | 'posts'; id: string; field: string; text: string; before?: ReactNode }) => { const s = useSay(kind, id, { [field]: text }); return <><p className="body">{before}{s.text[field]}</p>{s.button}</>; };
+export const Said = ({ kind, id, field, text, by, before }: { kind: 'comments' | 'posts'; id: string; field: string; text: string; by?: string; before?: ReactNode }) => { const s = useSay(kind, id, { [field]: text }, by); return <><p className="body">{before}{s.text[field]}</p>{s.button}</>; };

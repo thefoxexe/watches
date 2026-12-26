@@ -59,12 +59,15 @@ function Page() {
     default: return <Missing />;
   }
 }
+const held = () => { try { return Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k)); } catch { return false; } };
 /** Deux fois par jour, il est 10 h 10. */
 const tenTen = () => { const d = new Date(); return d.getHours() % 12 === 10 && d.getMinutes() === 10; };
 function Shell() {
   const [ten, setTen] = useState(tenTen); useEffect(() => { const t = setInterval(() => setTen(tenTen()), 5000); return () => clearInterval(t); }, []);
   const path = usePath(), { me, ready, gate, unseen } = useApp(), cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? ('page' as const) : undefined;
   const publish = () => (!ready || gate(tr('Créez un compte pour publier vos photos'))) && go('/publier');
+  // Pas de compte : « Rejoindre » à la place de « Publier ». Une session gardée sur l'appareil évite que le bouton change pendant le chargement.
+  const guest = !me && (ready || !held()), post = guest ? () => go('/compte/inscription') : publish, face = <><Icon n={guest ? 'watch' : 'plus'} /><span>{guest ? tr('Rejoindre') : tr('Publier')}</span></>;
   const mine = me ? `/m/${me.handle}` : '/compte';
   const NAV = [['/', tr('Accueil'), 'home'], ['/explorer', tr('Explorer'), 'find'], ['/salons', tr('Discussions'), 'chat'], ['/marketplace', tr('Marketplace'), 'bag']] as const;
   const tabOf = ([h, l, i]: (typeof NAV)[number]) => <A key={h} href={h} aria-current={cur(h)}><Icon n={i} /><span>{l}</span></A>;
@@ -73,11 +76,11 @@ function Shell() {
     <header className="rail">
       <A className="brand" href="/" data-ten={ten} title={ten ? tr('Il est 10 h 10.') : undefined} aria-label={tr('10-10, accueil')}><img src="/marque/aiguilles.webp" width={62} height={25} alt="" /></A>
       <nav aria-label={tr('Navigation principale')}>{NAV.map(tabOf)}<Ink /></nav>
-      <button type="button" className="btn post" onClick={publish}><Icon n="plus" /><span>{tr('Publier')}</span></button>
+      <button type="button" className="btn post" onClick={post}>{face}</button>
       <div className="end"><A className="mob" href="/marketplace" aria-current={cur('/marketplace')} aria-label={tr('Marketplace')}><Icon n="bag" /></A>{me ? <><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? tr('Activité, {0} nouvelles', unseen) : tr('Activité')}><Icon n="bell" /><span>{tr('Activité')}</span>{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label={tr('Mon profil')} aria-current={cur(mine)}><Avatar who={me} size={28} /><span>{tr('Profil')}</span></A></> : ready && <A className="in" href="/compte"><Icon n="user" /><span>{tr('Connexion')}</span></A>}</div>
     </header>
     <main id="main" tabIndex={-1}><Page /></main>
-    <nav className="bar" aria-label={tr('Navigation mobile')}>{NAV.slice(0, 2).map(tabOf)}<button type="button" onClick={publish}><Icon n="plus" /><span>{tr('Publier')}</span></button>{NAV.slice(2, 3).map(tabOf)}<A href={mine} aria-current={cur(mine)}>{me ? <Avatar who={me} size={28} /> : <Icon n="user" />}<span>{me ? tr('Profil') : tr('Compte')}</span></A><Ink /></nav>
+    <nav className="bar" aria-label={tr('Navigation mobile')}>{NAV.slice(0, 2).map(tabOf)}<button type="button" onClick={post}>{face}</button>{NAV.slice(2, 3).map(tabOf)}<A href={mine} aria-current={cur(mine)}>{me ? <Avatar who={me} size={28} /> : <Icon n="user" />}<span>{me || !guest ? tr('Profil') : tr('Connexion')}</span></A><Ink /></nav>
   </>;
 }
 class Guard extends Component<{ children: ReactNode }, { bad: boolean }> {

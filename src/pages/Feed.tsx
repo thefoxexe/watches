@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { A, go, useApp, useData } from '../lib/app';
 import { POST, THREAD, db, get, type Post, type Thread, type Who, WHO } from '../lib/db';
-import { fr, plural } from '../lib/util';
+import { plural } from '../lib/util';
 import { nav } from '../lib/nav';
 import { Ink, usePull } from '../motion';
 import { Houses, coverOf } from '../shots';
-import { Avatar, Feed, Follow, Icon } from '../ui';
+import { Avatar, Feed, Follow, Heard, Icon } from '../ui';
 import { Nudge } from '../install';
 import { Tongue } from './Account';
 import { Models } from './Model';
@@ -71,7 +71,7 @@ function Side() {
   return <aside className="side" ref={col}>
     {me ? <A className="by" href={`/m/${me.handle}`}><Avatar who={me} size={44} /><span><b>@{me.handle}</b><small>{tr('Voir mon profil')}</small></span></A> : null}
     {!!people.length && <><h3>{tr('Membres à suivre')}</h3><ul>{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={38} /><b>@{p.handle}</b></A><Follow slim kind="follows" id={p.id} /></li>)}</ul></>}
-    {!!d?.[1].length && <><h3>{tr('Ça discute')}</h3><ul>{d[1].map((t) => <li key={t.id}><A className="hot" href={`/sujet/${t.id}`}>{fr(t.title)}<small>{t.replies ? plural(t.replies, 'réponse') : tr('Soyez le premier à répondre')}</small></A></li>)}</ul></>}
+    {!!d?.[1].length && <><h3>{tr('Ça discute')}</h3><ul>{d[1].map((t) => <li key={t.id}><A className="hot" href={`/sujet/${t.id}`}><Heard t={t} part="title" /><small>{t.replies ? plural(t.replies, 'réponse') : tr('Soyez le premier à répondre')}</small></A></li>)}</ul></>}
     <h3>{tr('Salons à suivre')}</h3><ul>{salons.map((b) => <li key={b.slug}><A className="by" href={`/salons/${b.slug}`}>{coverOf(b.slug) ? <img className="av" src={coverOf(b.slug)!.tall} alt="" width={38} height={38} loading="lazy" /> : <span className="av" style={{ width: 38, height: 38 }}>{b.name[0]}</span>}<b>{b.name}</b></A><Follow slim kind="brand_follows" id={b.slug} /></li>)}</ul>
     <p className="legal"><A href="/comment-ca-marche">{tr('Comment ça marche')}</A><A href="/journal">{tr('Le Journal')}</A><A href="/fondateurs">{tr('Les 100 fondateurs')}</A><A href="/charte">{tr('Charte')}</A><A href="/confidentialite">{tr('Confidentialité')}</A><a href={`mailto:${MAIL}`}>{tr('Contact')}</a><A href="/credits">{tr('Photos et crédits')}</A><A href="/plan-du-site">{tr('Plan du site')}</A><span>{tr('10-10 est indépendant des marques.')}</span></p>
     <Tongue />
@@ -106,7 +106,7 @@ export function Search() {
       {!!hit.length && <section><h2>{tr('Marques')}</h2><ul className="marks">{hit.slice(0, 8).map((b) => <li key={b.slug}><A href={`/salons/${b.slug}`}>{coverOf(b.slug) && <img src={coverOf(b.slug)!.tall} alt="" width={44} height={55} loading="lazy" />}<b>{b.name}</b><Icon n="right" /></A></li>)}</ul></section>}
       <Models q={s} />
       {!!people.length && <section><h2>{tr('Membres')}</h2><ul className="people">{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} /><span><b>@{p.handle}</b>{p.city && <small>{p.city}</small>}</span></A></li>)}</ul></section>}
-      {!!threads.length && <section><h2>{tr('Discussions')}</h2><ul className="lines">{threads.map((t) => <li key={t.id}><A href={`/sujet/${t.id}`}><b>{fr(t.title)}</b><small>{plural(t.replies, 'réponse')}</small></A></li>)}</ul></section>}
+      {!!threads.length && <section><h2>{tr('Discussions')}</h2><ul className="lines">{threads.map((t) => <li key={t.id}><A href={`/sujet/${t.id}`}><b><Heard t={t} part="title" /></b><small>{plural(t.replies, 'réponse')}</small></A></li>)}</ul></section>}
       <section><h2>{tr('Photos')}</h2>
       <Feed k={s} empty={<p>{tr('Aucune photo pour « {0} ».', s)}</p>} query={(before, n) => { let x = db.from('posts').select(POST).or([`model.ilike."${like}"`, `caption.ilike."${like}"`, hit.length && `brand.in.(${hit.map((b) => b.slug)})`].filter(Boolean).join(',')).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} /></section>
     </>}
