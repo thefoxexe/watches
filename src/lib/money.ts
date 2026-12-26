@@ -13,3 +13,9 @@ export function home(tags: readonly string[] = navigator.languages) {
   const c = tags.map((t) => t.split('-').at(-1)!).find((r) => LANDS.includes(r)) ?? ({ de: 'DE', it: 'IT', es: 'ES', en: 'US' } as Record<string, string>)[tags[0]?.slice(0, 2)] ?? 'FR';
   return { land: c, cur: c === 'CH' || c === 'LI' ? 'CHF' : c === 'GB' ? 'GBP' : c === 'US' ? 'USD' : 'EUR' };
 }
+/** Un IBAN bien formé : la clé de contrôle évite les fautes de frappe. */
+export function iban(raw: string) {
+  const v = raw.replace(/\s/g, '').toUpperCase(); if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(v)) return '';
+  let m = 0; for (const c of v.slice(4) + v.slice(0, 4)) m = Number(`${m}${parseInt(c, 36)}`) % 97;
+  return m === 1 ? v : '';
+}
