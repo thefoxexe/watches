@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),fs=require('fs');const [,,mode,W='1']=process.argv;(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']}),D=__dirname;
+const open=async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+D+'/ad.html');await p.evaluate(()=>load());return p};
+if(mode!=='all'){const p=await open();for(const t of mode.split(',')){await p.evaluate(t=>draw(t),+t);await p.evaluate(()=>Promise.all([...document.images].map(i=>i.src&&i.decode().catch(()=>{}))));await p.screenshot({path:`${D}/s${t}.jpg`,type:'jpeg',quality:85})}}
+else{fs.mkdirSync(D+'/out',{recursive:true});const N=600,K=+W;await Promise.all([...Array(K)].map(async(_,k)=>{const p=await open();for(let i=k;i<N;i+=K){await p.evaluate(t=>draw(t),i/30+.0001);await p.evaluate(()=>Promise.all([...document.images].map(i=>i.src&&i.decode().catch(()=>{}))));await p.screenshot({path:`${D}/out/${String(i).padStart(4,'0')}.jpg`,type:'jpeg',quality:94})}}))}
+await b.close()})()
