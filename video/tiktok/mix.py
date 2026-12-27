@@ -5,7 +5,7 @@ def put(o,x,at,g=1,fi=.006,fo=.012):
     x=x.copy(); a,b=int(fi*R),int(fo*R); x[:a]*=np.linspace(0,1,a)[:,None]; x[-b:]*=np.linspace(1,0,b)[:,None]; i=int(at*R); n=min(len(x),N-i); o[i:i+n]+=x[:n]*g
 sl=lambda x,a,b:x[int(a*R):int(b*R)]
 V=np.zeros((N,2)); put(V,A,0,(np.abs(Bv).mean()/np.abs(A).mean())**.5)
-for a,b,d in((8.385,10.82,-1.88),(10.82,14.76,-1.63),(14.76,16.66,-1.36),(16.68,17.74,-.08),(17.74,18.4,.0)): put(V,sl(Bv,a,b),a+d)
+for a,b,d in((8.29,10.77,-1.88),(10.77,14.63,-1.63),(14.63,16.53,-1.36),(16.53,17.63,-.03),(17.63,18.4,.02)): put(V,sl(Bv,a,b),a+d)
 M=np.zeros((N,2)); put(M,sl(m,0,3.5),0,.45); put(M,sl(m,8,15.012),3.5); put(M,sl(m,11,17.012),10.5); put(M,sl(m,17,20),16.5,1.15)
 rng=np.random.default_rng(3); X=np.zeros((N,2)); T=lambda d:np.arange(int(d*R))/R
 def fx(x,at,g,p=0):
