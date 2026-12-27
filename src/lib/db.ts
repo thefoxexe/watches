@@ -13,12 +13,12 @@ export interface Brand { slug: string; name: string; salon: boolean; followers: 
 export interface Post { id: string; photo: string; w: number; h: number; more: Slide[]; own: { id: string } | null; brand: string; model: string; caption: string; credit: string | null; likes: number; comments: number; reposts: number; created_at: string; author: Who; by?: Who; at?: string }
 export interface Note { id: string; body: string; created_at: string; author: Who }
 export interface Reply extends Note { parent: string | null; votes: number }
-export interface Thread { id: string; brand: string; title: string; body: string; photo: string | null; w: number | null; h: number | null; votes: number; replies: number; last_at: string; created_at: string; author: Who }
+export interface Thread { id: string; brand: string; title: string; body: string; photo: string | null; w: number | null; h: number | null; votes: number; replies: number; last_at: string; created_at: string; week?: string | null; author: Who }
 export interface Watch { id: string; brand: string; model: string; year: number | null; ref: string; note: string; photos: Slide[] }
 
 export const WHO = 'id,handle,name,avatar';
 export const POST = `id,photo,w,h,more,own:watches!watch(id),brand,model,caption,credit,likes,comments,reposts,created_at,author:profiles!author(${WHO})`;
-export const THREAD = `id,brand,title,body,photo,w,h,votes,replies,last_at,created_at,author:profiles!author(${WHO})`;
+export const THREAD = `id,brand,title,body,photo,w,h,votes,replies,last_at,created_at,week,author:profiles!author(${WHO})`;
 
 /** Adresse d'une photo : « site/… » et « montres/… » viennent du site, le reste du stockage des membres. */
 export const photoUrl = (p: string) => (/^(site|montres)\//.test(p) ? `/photos/${p}` : db.storage.from('photos').getPublicUrl(p).data.publicUrl);

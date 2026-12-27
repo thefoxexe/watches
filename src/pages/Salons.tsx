@@ -11,9 +11,9 @@ import { tr } from '../lib/i18n';
 const even = <T,>(l: T[]) => l.slice(0, l.length - (l.length % 3));
 
 /** Un sujet dans la liste : votes à gauche, contenu à droite. */
-export function Topic({ t, brand = true }: { t: Thread; brand?: boolean }) {
+export function Topic({ t, brand = true, pin }: { t: Thread; brand?: boolean; pin?: boolean }) {
   const { brandName } = useApp();
-  return <article className="topic" data-pic={!!t.photo}><div><p className="meta">{brand && <A className="in" href={`/salons/${t.brand}`}>{brandName(t.brand)}</A>}<A href={`/m/${t.author.handle}`}>@{t.author.handle}</A><span>{ago(t.created_at)}</span></p>
+  return <article className="topic" data-pic={!!t.photo}><div><p className="meta">{pin ? <b className="pin">{tr('Le sujet de la semaine')}</b> : brand && <A className="in" href={`/salons/${t.brand}`}>{brandName(t.brand)}</A>}<A href={`/m/${t.author.handle}`}>@{t.author.handle}</A><span>{ago(t.created_at)}</span></p>
       <h2><A href={`/sujet/${t.id}`}><Heard t={t} part="title" /></A></h2>
       {t.body && <p className="body cut"><Heard t={t} part="body" /></p>}
       <div className="acts"><Vote kind="thread_votes" id={t.id} n={t.votes} /><A className="act" href={`/sujet/${t.id}`}><Icon n="chat" />{t.replies ? plural(t.replies, 'réponse') : tr('Répondre')}</A></div></div>
@@ -38,9 +38,11 @@ function Topics({ slug, title }: { slug?: string; title?: ReactNode }) {
     }); setBusy(false);
   };
   const rows = (t.data ?? []).filter((x) => !blocked.includes(x.author.id)).sort((a, b) => (sort === 'hot' ? heat(b) - heat(a) : Date.parse(b.created_at) - Date.parse(a.created_at)));
+  // Le sujet du lundi reste en tête pendant sa semaine.
+  const now = slug ? undefined : rows.find((x) => x.week && Date.now() - Date.parse(x.created_at) < 7.5 * 864e5); if (now) rows.splice(0, rows.length, now, ...rows.filter((x) => x !== now));
   return <section className="topics">{title}
     <div className="head"><div className="tabs" role="group" aria-label={tr('Trier')}>{([['hot', tr('Populaires')], ['new', tr('Récents')]] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)}>{l}</button>)}<Ink /></div><button type="button" className="btn" onClick={open}><Icon n="plus" />{tr('Ouvrir un sujet')}</button></div>
-    {!t.data ? (t.error ? <Wait error={t.error} /> : <Ghost kind="rows" />) : rows.length ? rows.map((x, i) => <Fragment key={x.id}><Topic t={x} brand={!slug} />{i % 3 === 2 && i < rows.length - 1 && <Mosaic list={even(shots.slice((i - 2) * 2, (i + 1) * 2))} />}</Fragment>) : <div className="empty"><h2>{tr('Personne n’a encore pris la parole')}</h2><p>{tr('Une question, un avis, une trouvaille : le premier sujet est pour vous.')}</p></div>}
+    {!t.data ? (t.error ? <Wait error={t.error} /> : <Ghost kind="rows" />) : rows.length ? rows.map((x, i) => <Fragment key={x.id}><Topic t={x} brand={!slug} pin={x === now} />{i % 3 === 2 && i < rows.length - 1 && <Mosaic list={even(shots.slice((i - 2) * 2, (i + 1) * 2))} />}</Fragment>) : <div className="empty"><h2>{tr('Personne n’a encore pris la parole')}</h2><p>{tr('Une question, un avis, une trouvaille : le premier sujet est pour vous.')}</p></div>}
     {t.data && <Mosaic list={rows.length > 3 ? even(shots.slice(Math.floor((rows.length - 1) / 3) * 6)) : shots} />}
     <dialog ref={dlg} className="compose" aria-labelledby="new-t"><form onSubmit={send}><h2 id="new-t">{tr('Nouveau sujet')}</h2>
       <label>{tr('Où en parler ?')}<BrandSelect value={slug} /><small>{tr('Votre marque n’est pas dans la liste ? Prenez « Autres marques ».')}</small></label>
