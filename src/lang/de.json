@@ -1060,5 +1060,8 @@
 "Ils l’ont repostée": "Repostet von",
 "Vos j’aime et vos reposts portent votre nom : les membres qui voient la photo peuvent voir qui a réagi.": "Deine „Gefällt mir“ und Reposts tragen deinen Namen: Mitglieder, die das Foto sehen, können auch sehen, wer reagiert hat.",
 "Voir qui aime, {0}": "Sehen, wem es gefällt, {0}",
-"Voir qui a reposté, {0}": "Sehen, wer es repostet hat, {0}"
+"Voir qui a reposté, {0}": "Sehen, wer es repostet hat, {0}",
+"vue|vues": "Aufruf|Aufrufe",
+"Ils ont vu cette photo": "Gesehen von",
+"Quand vous regardez la photo du jour d’un membre, il voit que vous l’avez vue. Cette information disparaît avec la photo.": "Wenn du das Tagesfoto eines Mitglieds ansiehst, sieht es, dass du es angesehen hast. Diese Information verschwindet mit dem Foto."
 }

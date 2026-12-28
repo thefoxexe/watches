@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent, type PointerEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { Camera, Crop, justNow, native, takePhoto, type Shot } from '../camera';
 import { Film } from '../film';
 import { NONE, Choose, Shutter, Tag } from '../choose';
 import { A, go, useApp, useData } from '../lib/app';
 import { WHO, db, get, type Watch, type Who } from '../lib/db';
-import { ago } from '../lib/util';
+import { ago, plural } from '../lib/util';
 import { calm, launch } from '../motion';
-import { Avatar, Icon, Remove, Report } from '../ui';
+import { Avatar, By, Icon, Remove, Report, Wait } from '../ui';
 import { tr, mark } from '../lib/i18n';
 
 /** « What are you wearing? » : prise sur le moment, jamais importée, visible 24 heures. */
@@ -63,6 +64,8 @@ export function Viewer({ all, start, from, close, changed }: { all: Moment[][]; 
   const [pos, setPos] = useState(() => [start, firstNew(all[start])]), [hold, setHold] = useState(false), [ready, setReady] = useState(false), down = useRef(0), dir = useRef(0), p0 = useRef<Point>([0, 0]), drag = useRef<Point>([0, 0]), g = all[pos[0]], x = g?.[Math.min(pos[1], g.length - 1)];
   useEffect(() => { dlg.current?.showModal(); dlg.current?.focus(); }, []);
   useEffect(() => { if (x) saw(x.id); setReady(false); setHold(false); }, [x?.id]);
+  const own = !!x && x.author.id === me?.id;
+  useEffect(() => { if (x && me && !own) db.rpc('saw', { what: x.id }).then(() => {}, () => {}); }, [x?.id, me?.id]); // eslint-disable-line
   if (!x) return null;
   const quit = () => { const d = dlg.current; if (!d || 'bye' in d.dataset) return; d.dataset.bye = ''; setTimeout(() => d.close(), calm() ? 0 : 300); };
   const step = (d: number) => { const [i, j] = pos; if (g[j + d]) setPos([i, j + d]); else hop(d, d > 0 ? undefined : -1); };
@@ -79,8 +82,19 @@ export function Viewer({ all, start, from, close, changed }: { all: Moment[][]; 
       <div className="over-v"><p className="bars" aria-hidden="true">{g.map((m, i) => <i key={m.id} data-past={i < pos[1]}>{i === pos[1] && <b key={x.id} style={{ animationPlayState: hold || !ready ? 'paused' : 'running' }} onAnimationEnd={() => step(1)} />}</i>)}</p>
         <div className="between"><A className="by" href={`/m/${x.author.handle}`}><Avatar who={x.author} size={36} /><span><b>@{x.author.handle}</b><small>{ago(x.created_at)}</small></span></A><button type="button" className="shut-v" onClick={quit} aria-label={tr('Fermer')}><Icon n="x" /></button></div></div>
       <div className="under-v">{x.brand && <A href={`/salons/${x.brand}`}><b>{brandName(x.brand)}</b> {x.model}</A>}{x.line && <p>{x.line}</p>}
-        <p className="tools" onClickCapture={() => setHold(true)}>{(x.author.id === me?.id || me?.team) && <Remove run={async () => { const r = await box().remove([x.photo]); if (r.error) throw new Error(tr('La photo n’a pas pu être effacée.')); await get(db.from('moments').delete().eq('id', x.id)); await changed(); quit(); }} />}{x.author.id !== me?.id && <Report kind="moments" id={x.id} path={`/m/${x.author.handle}`} />}</p></div>
+        <p className="tools" onClickCapture={() => setHold(true)}>{(own || (me?.team && ours(x.author.id))) && <Views key={x.id} id={x.id} back={() => setHold(false)} />}{(x.author.id === me?.id || me?.team) && <Remove run={async () => { const r = await box().remove([x.photo]); if (r.error) throw new Error(tr('La photo n’a pas pu être effacée.')); await get(db.from('moments').delete().eq('id', x.id)); await changed(); quit(); }} />}{x.author.id !== me?.id && <Report kind="moments" id={x.id} path={`/m/${x.author.handle}`} />}</p></div>
     </div></dialog>;
+}
+
+const ours = (id: string) => id.startsWith('00000000-0000-4000-8000-10000000');
+/** Le nombre de vues, et qui : seul l'auteur les voit. Tout s'arrête pendant qu'on lit la liste. */
+function Views({ id, back }: { id: string; back: () => void }) {
+  const { has } = useApp(), [open, setOpen] = useState(false), ref = useRef<HTMLDialogElement>(null);
+  const q = useData(async () => (await get<{ created_at: string; who: Who }[]>(db.from('moment_views').select(`created_at,who:profiles!member(${WHO})`).eq('moment', id).order('created_at', { ascending: false }).limit(1000))).filter((v) => !has('blocks', v.who.id)), [id]), n = q.data?.length ?? 0;
+  useEffect(() => { if (open) ref.current?.showModal(); }, [open]);
+  return <><button type="button" className="eyes" disabled={!q.data} onClick={() => setOpen(true)}><Icon n="eye" />{q.data ? plural(n, 'vue') : ' '}</button>
+    {open && createPortal(<dialog ref={ref} className="folk" aria-labelledby="seen-t" onCancel={(e) => e.stopPropagation()} onClose={(e) => { e.stopPropagation(); setOpen(false); back(); }}><div className="between"><h2 id="seen-t">{tr('Ils ont vu cette photo')}</h2><button type="button" onClick={() => ref.current?.close()} aria-label={tr('Fermer')}><Icon n="x" /></button></div>
+      {!q.data ? <Wait error={q.error} /> : n ? <ul>{q.data.map((v) => <li key={v.who.id}><By who={v.who} size={44} /><small className="mut">{ago(v.created_at)}</small></li>)}</ul> : <p className="mut">{tr('Personne pour l’instant.')}</p>}</dialog>, document.body)}</>;
 }
 
 /** Prendre la sienne : appareil photo d'abord, le reste est facultatif. */
