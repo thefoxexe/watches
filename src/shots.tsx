@@ -1,7 +1,7 @@
 import raw from './data/photos.txt?raw';
 import { A, useApp, useData, useHead } from './lib/app';
 import { WHO, db, get, photoUrl, type Post, type Who } from './lib/db';
-import { cover, credit, under, pics, pictured, type Pic } from './lib/photos';
+import { cover, showcase, credit, under, pics, pictured, type Pic } from './lib/photos';
 import { Logo, hasLogo } from './logo';
 import { lang, tr } from './lib/i18n';
 import { olds } from './lib/journal';
@@ -9,6 +9,7 @@ import archives from './data/archives.txt?raw';
 export const OLD = olds(archives);
 
 export const PICS = pics(raw);
+export const showcaseOf = (brand: string) => showcase(PICS, brand);
 export const coverOf = (brand: string) => cover(PICS, brand);
 export const pictureOf = (brand: string, name: string, ref: string) => pictured(PICS, brand, name, ref);
 /** Une photo du site, sa légende et son auteur. */

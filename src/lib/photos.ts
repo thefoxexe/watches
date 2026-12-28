@@ -8,4 +8,7 @@ export const pics = (text: string): Pic[] => text.split('\n').filter((l) => l &&
 export const under = (p: Pic) => (p.from.includes('wikimedia') ? credit(p) : '');
 export const credit = (p: Pic) => p.by === '10-10' ? 'Photo 10-10' : `Photo${p.by ? ` ${p.by},` : ''} ${p.from.includes('wikimedia') ? `Wikimedia Commons, ${p.licence}` : 'Unsplash'}`;
 export const cover = (all: Pic[], brand: string) => all.find((p) => p.brand === brand);
+/** Les photos dignes d'une vitrine : elles seules ouvrent la page d'une marque. Les autres marques y montrent leur logo. */
+const FINE = new Set(['explorer', 'speedmaster-noire', 'presage', 'superocean', 'g-shock-2100', 'nomos', 'citizen', 'timex', 'trois-ponts', 'grand-seiko', 'patek', 'reverso']);
+export const showcase = (all: Pic[], brand: string) => all.find((p) => p.brand === brand && FINE.has(p.name));
 export const pictured = (all: Pic[], brand: string, name: string, ref: string) => all.find((p) => p.brand === brand && p.fits?.test(`${name} ${ref}`.trim()));
