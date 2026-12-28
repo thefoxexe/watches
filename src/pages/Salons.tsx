@@ -1,3 +1,4 @@
+import { Plus } from './Guide';
 import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode, Suspense, lazy } from 'react';
 import { offer } from '../lib/keep';
 import { A, go, useApp, useData, useHead } from '../lib/app';
@@ -80,7 +81,7 @@ export function Salon({ slug }: { slug: string }) {
   return <>
     <header className="wrap house" data-pic>{pic ? <><img src={pic.wide} alt={pic.label} width={1200} height={800} />{pic.credit && <A className="sig" href={pic.href ?? '/credits'}>{pic.credit}</A>}</> : <><img src="/photos/site/salon.jpg" alt="" width={1600} height={1067} /><A className="sig" href="/publier">{tr('Votre photo ici ?')}</A></>}<A className="back" href="/salons"><Icon n="left" />{tr('Discussions')}</A><div className="between"><h1>{b.name}</h1><Follow kind="brand_follows" id={slug} onChange={(n) => setD((x) => x + n)} /></div><p><Count n={b.threads} one="sujet" /><Count n={b.posts} one="photo" /><Count n={b.followers + d} one="abonné" /></p></header>
     {b.salon && <div className="filter" role="group" aria-label={tr('Contenu du salon')}>{([['sujets', tr('Discussions')], ['photos', tr('Photos')]] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => { nav.back = false; setTab(k); }}>{l}</button>)}<Ink /></div>}
-    <div className="wrap end-page">{show === 'sujets' ? <Topics slug={slug} /> : <Feed even signed k={slug} empty={<><h2>{tr('Pas encore de photo {0}', b.name)}</h2><p>{tr('La vôtre peut être la première.')}</p><A className="btn" href="/publier">{tr('Publier')}</A></>} query={(before, n) => { let q = db.from('posts').select(POST).eq('brand', slug).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}</div>
+    <div className="wrap end-page">{show === 'sujets' ? <Topics slug={slug} /> : <Feed even signed k={slug} empty={<><h2>{tr('Pas encore de photo {0}', b.name)}</h2><p>{tr('La vôtre peut être la première.')}</p><A className="btn" href="/publier">{tr('Publier')}</A></>} query={(before, n) => { let q = db.from('posts').select(POST).eq('brand', slug).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}<Plus key={slug} n={0} /></div>
   </>;
 }
 const Voice = lazy(() => import('../as').then((m) => ({ default: m.Voice })));

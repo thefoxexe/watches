@@ -58,3 +58,7 @@ aerowatch~Aerowatch, chronographe à quartz 1942~Mgloor~https://commons.wikimedi
 aquadive~Aquadive Time-Depth, 1972~Patrizia Santi~https://commons.wikimedia.org/wiki/File:1972_Aquadive_Time-Depth_wrist_watch.jpg~CC BY-SA 4.0~aquadive~
 askania~Askania Elly Beinhorn, automatique~Raimond Spekking~https://commons.wikimedia.org/wiki/File:Askania-Automatikuhr_Elly_Beinhorn-3760.jpg~CC BY-SA 4.0~askania~
 atlantic~Une Atlantic ancienne~Kanderstegen~https://commons.wikimedia.org/wiki/File:Atlantic_wristwatch.jpg~CC BY 3.0~atlantic~
+orient-bambino~Orient Bambino, cadran crème, au poignet~10-10~https://www.10-10.watch/salons/orient~Tous droits réservés~orient~^Bambino$
+panthere-poignet~Cartier Panthère, acier et or, au poignet~10-10~https://www.10-10.watch/salons/cartier~Tous droits réservés~cartier~^Panthère
+datejust-argent~Rolex Datejust 36, cadran argent, bracelet Jubilé~10-10~https://www.10-10.watch/salons/rolex~Tous droits réservés~~
+seiko-5-poignet~Une Seiko 5 ancienne sur cuir brun~10-10~https://www.10-10.watch/salons/seiko~Tous droits réservés~~

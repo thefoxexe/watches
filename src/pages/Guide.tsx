@@ -12,6 +12,17 @@ export function Guide() {
     return () => { on = false; };
   }, []); // eslint-disable-line
   useHead(p.title, p.text);
-  const click = (e: MouseEvent) => { const h = (e.target as HTMLElement).closest('a')?.getAttribute('href'); if (h?.[0] === '/' && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); go(h); } };
   return p.bad ? <Missing what={tr('Cette page')} /> : p.html ? <div className="wrap page prose plain guide" onClick={click} dangerouslySetInnerHTML={{ __html: p.html }} /> : <Wait />;
+}
+const click = (e: MouseEvent) => { const h = (e.target as HTMLElement).closest('a')?.getAttribute('href'); if (h?.[0] === '/' && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); go(h); } };
+/** Une fiche ou un salon a aussi un texte écrit d'avance (les parties « data-plus » de seo.ts). On le garde à l'écran : le lecteur et Google lisent la même page. */
+const parts = new Map<string, Promise<string[]>>(), cut = (html: string) => [...new DOMParser().parseFromString(html, 'text/html').querySelectorAll('[data-plus]')].map((x) => x.innerHTML);
+export function Plus({ n }: { n: number }) {
+  const [all, set] = useState<string[]>(() => cut(first()?.html ?? '')), path = location.pathname;
+  useEffect(() => {
+    if (all.length) return; let on = true;
+    if (!parts.has(path)) parts.set(path, fetch(path).then(async (r) => (r.ok ? cut(await r.text()) : [])).catch(() => []));
+    void parts.get(path)!.then((x) => on && set(x)); return () => { on = false; };
+  }, [path]); // eslint-disable-line
+  return all[n] ? <section className="prose plain lore" onClick={click} dangerouslySetInnerHTML={{ __html: all[n] }} /> : null;
 }

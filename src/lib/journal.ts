@@ -16,4 +16,6 @@ export function article(slug: string, text: string, art: Stock = new Map()): Art
   const html = body.split(/\n\n+/).map((b) => (b.startsWith('![') ? figure(b) : b.startsWith('## ') ? `<h2>${inline(b.slice(3))}</h2>` : b.startsWith('- ') ? `<ul>${b.split('\n').map((l) => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>` : `<p>${inline(b.replace(/\n/g, ' '))}</p>`)).join('\n');
   return { slug, title: tight(head.titre), summary: tight(head.resume), image: `/photos/montres/${head.image}.jpg`, date: head.date, html, shots, fresh: head.maj ?? head.date, hidden: head.cache === 'oui', minutes: Math.max(1, Math.round(body.split(/\s+/).length / 220)) };
 }
+/** L’article en deux morceaux, coupé avant son deuxième intertitre : l’invitation à rejoindre 10-10 se place entre les deux. */
+export const halves = (html: string): [string, string] => { const i = html.indexOf('<h2>', html.indexOf('<h2>') + 4); return i < 0 || !html.includes('<h2>') ? [html, ''] : [html.slice(0, i), html.slice(i)]; };
 export const sorted = (files: Record<string, string>, art?: Stock) => Object.entries(files).map(([p, t]) => article(p.replace(/^.*\/|\.md$/g, ''), t, art)).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'fr'));

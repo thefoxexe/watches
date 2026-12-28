@@ -6,6 +6,6 @@ export const pics = (text: string): Pic[] => text.split('\n').filter((l) => l &&
 });
 /** Unsplash n'exige pas de crédit sous la photo : la page des crédits suffit. Les licences Creative Commons, si. */
 export const under = (p: Pic) => (p.from.includes('wikimedia') ? credit(p) : '');
-export const credit = (p: Pic) => `Photo${p.by ? ` ${p.by},` : ''} ${p.from.includes('wikimedia') ? `Wikimedia Commons, ${p.licence}` : 'Unsplash'}`;
+export const credit = (p: Pic) => p.by === '10-10' ? 'Photo 10-10' : `Photo${p.by ? ` ${p.by},` : ''} ${p.from.includes('wikimedia') ? `Wikimedia Commons, ${p.licence}` : 'Unsplash'}`;
 export const cover = (all: Pic[], brand: string) => all.find((p) => p.brand === brand);
 export const pictured = (all: Pic[], brand: string, name: string, ref: string) => all.find((p) => p.brand === brand && p.fits?.test(`${name} ${ref}`.trim()));

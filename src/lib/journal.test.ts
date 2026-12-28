@@ -27,3 +27,7 @@ test('chaque photo posée dans un article existe, et les quatre langues ont les 
   const used = (dir: string) => Object.fromEntries(fs.readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => [f, [...fs.readFileSync(`${dir}/${f}`, 'utf8').matchAll(/^!\[([^|\]]+)\|.+\]$/gm)].map((m) => m[1])])), fr = used('src/journal');
   expect(Object.values(fr).flat().filter((n) => !known.has(n))).toEqual([]); for (const l of ['en', 'de', 'it']) expect(used(`src/journal/${l}`)).toEqual(fr);
 });
+test('chaque article invite à rejoindre 10-10, chaque fiche et chaque salon garde son texte à l’écran', () => {
+  expect(list.filter((p) => p.type === 'article' && p.html.split('class="call"').length !== 2).map((p) => p.url)).toEqual([]);
+  expect(list.filter((p) => /^(\/(en|de|it))?\/(modele|salons)\/./.test(p.url) && !p.html.includes('<section data-plus>')).map((p) => p.url)).toEqual([]);
+});

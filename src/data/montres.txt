@@ -369,7 +369,7 @@ cartier~WSBB0025~Ballon Bleu de Cartier~40~1847 MC~2017-~
 cartier~W69012Z4~Ballon Bleu de Cartier~42~049~2007-2020~
 cartier~W69016Z4~Ballon Bleu de Cartier~42~1847 MC~2007-~
 cartier~W6920046~Ballon Bleu de Cartier~36.6~076~2007-2020~
-cartier~WSPN0007~Panthère de Cartier~30~quartz~2017-~moyen modèle
+cartier~WSPN0007~Panthère de Cartier~36.5~quartz~2017-~moyen modèle
 cartier~W7100056~Calibre de Cartier Diver~42~1904-PS MC~2014-2019~plongée
 cartier~WSPA0010~Pasha de Cartier~35~1847 MC~2020-~
 cartier~WSPA0009~Pasha de Cartier~41~1847 MC~2020-~
