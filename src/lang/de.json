@@ -1064,5 +1064,8 @@
 "vue|vues": "Aufruf|Aufrufe",
 "Ils ont vu cette photo": "Gesehen von",
 "Quand vous regardez la photo du jour d’un membre, il voit que vous l’avez vue. Cette information disparaît avec la photo.": "Wenn du das Tagesfoto eines Mitglieds ansiehst, sieht es, dass du es angesehen hast. Diese Information verschwindet mit dem Foto.",
-"Réponse à @{0}": "Antwort an @{0}"
+"Réponse à @{0}": "Antwort an @{0}",
+"Aimer ce commentaire, {0}": "Kommentar gefällt mir, {0}",
+"Créez un compte pour aimer ce commentaire": "Erstelle ein Konto, um diesen Kommentar zu liken",
+"aime votre commentaire": "gefällt dein Kommentar"
 }

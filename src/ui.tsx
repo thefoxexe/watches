@@ -50,6 +50,14 @@ export function Acts({ p, onComment }: { p: Post; onComment?: () => void }) {
     <Save id={p.id} />
   </div>;
 }
+/** Le petit cœur d'un commentaire, à droite, avec son nombre. */
+export function NoteHeart({ id, likes }: { id: string; likes: number }) {
+  const { ready, me } = useApp(); return <HeartOf key={`${ready}${me?.id}${likes}`} id={id} likes={likes} />;
+}
+function HeartOf({ id, likes }: { id: string; likes: number }) {
+  const { has, toggle, gate } = useApp(), on = has('comment_likes', id), [was] = useState(on), hit = useHit(on), n = Math.max(0, likes + (on === was ? 0 : on ? 1 : -1));
+  return <button type="button" className="act heart" data-k="likes" data-hit={hit > 0 && on} aria-pressed={on} aria-label={tr('Aimer ce commentaire, {0}', n)} onClick={() => gate(tr('Créez un compte pour aimer ce commentaire')) && toggle('comment_likes', id)}><span className="ico" key={hit}><Icon n="heart" fill={on} /></span>{n > 0 && <Roll n={n} />}</button>;
+}
 /** Qui a aimé ou reposté, dans une fenêtre. */
 function Reactors({ kind, post, close }: { kind: 'likes' | 'reposts'; post: string; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null), { me } = useApp(), q = useData(() => get<Who[]>(db.rpc('reactions', { kind, what: post })), []);

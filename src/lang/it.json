@@ -1064,5 +1064,8 @@
 "vue|vues": "visualizzazione|visualizzazioni",
 "Ils ont vu cette photo": "Visto da",
 "Quand vous regardez la photo du jour d’un membre, il voit que vous l’avez vue. Cette information disparaît avec la photo.": "Quando guardi la foto del giorno di un membro, questi vede che l’hai vista. L’informazione sparisce con la foto.",
-"Réponse à @{0}": "Risposta a @{0}"
+"Réponse à @{0}": "Risposta a @{0}",
+"Aimer ce commentaire, {0}": "Mi piace questo commento, {0}",
+"Créez un compte pour aimer ce commentaire": "Crea un account per mettere mi piace a questo commento",
+"aime votre commentaire": "mette mi piace al tuo commento"
 }

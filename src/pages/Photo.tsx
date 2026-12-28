@@ -5,7 +5,7 @@ import { POST, WHO, db, get, slides, type Note, type Post } from '../lib/db';
 import { forget, known } from '../lib/keep';
 import { ago, plural } from '../lib/util';
 import { Loupe, usePinch } from '../motion';
-import { Acts, By, Follow, Icon, Missing, Remove, Report, Wait, alt, named, useDouble, Said } from '../ui';
+import { Acts, By, Follow, NoteHeart, Icon, Missing, Remove, Report, Wait, alt, named, useDouble, Said } from '../ui';
 import { Slides } from '../pics';
 import { tr } from '../lib/i18n';
 
@@ -14,7 +14,7 @@ const AsOne = lazy(() => import('../as').then((m) => ({ default: m.AsOne })));
 
 export function PhotoPage({ id }: { id: string }) {
   const { me, brandName, gate, attempt, list } = useApp(), [body, setBody] = useState(''), [sending, setSending] = useState(false), [voice, setVoice] = useState(''), { pop, onClick } = useDouble(id), box = usePinch<HTMLElement>(), [loupe, setLoupe] = useState(false), born = useRef(''), [to, setTo] = useState<Note | null>(null);
-  const q = useData(() => Promise.all([get<Post | null>(db.from('posts').select(POST).eq('id', id).maybeSingle()), get<Note[]>(db.from('comments').select(`id,body,parent,created_at,author:profiles!author(${WHO})`).eq('post', id).order('created_at').limit(300))]), [id]);
+  const q = useData(() => Promise.all([get<Post | null>(db.from('posts').select(POST).eq('id', id).maybeSingle()), get<Note[]>(db.from('comments').select(`id,body,parent,likes,created_at,author:profiles!author(${WHO})`).eq('post', id).order('created_at').limit(300))]), [id]);
   const post = q.data ? q.data[0] : known(id); useHead(post ? `${alt(post, brandName(post.brand))} | 10-10` : undefined, post?.caption || undefined);
   if (!post) return q.data ? <Missing what={tr('Cette photo')} /> : <Wait error={q.error} />;
   const p = post, notes = q.data?.[1] ?? [];
@@ -24,7 +24,7 @@ export function PhotoPage({ id }: { id: string }) {
   const shown = notes.filter((n) => !blocked.includes(n.author.id)), by = new Map(shown.map((n) => [n.id, n])), root = (n: Note): Note => { const u = n.parent ? by.get(n.parent) : undefined; return u ? root(u) : n; };
   const answer = (n: Note) => { if (!gate(tr('Créez un compte pour commenter'))) return; flushSync(() => { setTo(n); setBody(root(n) === n ? '' : `@${n.author.handle} `); }); const el = document.getElementById('c-body') as HTMLTextAreaElement | null; el?.focus(); el?.setSelectionRange(el.value.length, el.value.length); };
   const remove = async () => { await get(db.from('posts').delete().eq('id', id)); forget(id); await db.storage.from('photos').remove(slides(p).map((x) => x.p)); go(`/m/${p.author.handle}`); };
-  const note = (n: Note) => <><By who={n.author}>{ago(n.created_at)}</By><Said kind="comments" id={n.id} field="body" text={n.body} by={n.author.id} /><button type="button" className="text answer" onClick={() => answer(n)}>{tr('Répondre')}</button>{me?.id === n.author.id || team ? <Remove run={async () => { await get(db.from('comments').delete().eq('id', n.id)); if (to && (to.id === n.id || root(to).id === n.id)) setTo(null); await q.load(); }} /> : <Report kind="comments" id={n.id} />}</>;
+  const note = (n: Note) => <><By who={n.author}>{ago(n.created_at)}</By><NoteHeart id={n.id} likes={n.likes ?? 0} /><Said kind="comments" id={n.id} field="body" text={n.body} by={n.author.id} /><button type="button" className="text answer" onClick={() => answer(n)}>{tr('Répondre')}</button>{me?.id === n.author.id || team ? <Remove run={async () => { await get(db.from('comments').delete().eq('id', n.id)); if (to && (to.id === n.id || root(to).id === n.id)) setTo(null); await q.load(); }} /> : <Report kind="comments" id={n.id} />}</>;
   const form = <form className="write" onSubmit={send}>{to && <p className="to">{tr('Réponse à @{0}', to.author.handle)}<button type="button" className="text" onClick={() => { setTo(null); setBody(''); }}>{tr('Annuler')}</button></p>}{team && <Suspense fallback={null}><Voice value={voice} pick={setVoice} /></Suspense>}<textarea id="c-body" aria-label={to ? tr('Votre réponse') : tr('Votre commentaire')} value={body} maxLength={1000} rows={2} placeholder={to ? tr('Votre réponse') : notes.length ? tr('Votre commentaire') : tr('Lancez la conversation')} onChange={(e) => setBody(e.target.value)} onFocus={(e) => { if (!me) { e.target.blur(); gate(tr('Créez un compte pour commenter')); } }} /><button className="btn" disabled={sending}>{tr('Envoyer')}</button></form>;
   return (
     <div className="photo">

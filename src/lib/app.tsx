@@ -41,8 +41,8 @@ export function useData<T>(fn: () => Promise<T>, deps: unknown[]) {
   return { ...s, load, set: (f: (d: T) => T) => set((o) => (o.data === undefined ? o : { data: f(o.data) })) };
 }
 
-type Kind = 'likes' | 'reposts' | 'saves' | 'follows' | 'brand_follows' | 'blocks' | 'follow_requests';
-const KEY: Record<Kind, string> = { likes: 'post', reposts: 'post', saves: 'post', follows: 'target', brand_follows: 'brand', blocks: 'target', follow_requests: 'target' };
+type Kind = 'likes' | 'reposts' | 'saves' | 'follows' | 'brand_follows' | 'blocks' | 'follow_requests' | 'comment_likes';
+const KEY: Record<Kind, string> = { likes: 'post', reposts: 'post', saves: 'post', follows: 'target', brand_follows: 'brand', blocks: 'target', follow_requests: 'target', comment_likes: 'comment' };
 const NONE = () => Object.fromEntries(Object.keys(KEY).map((k) => [k, new Set<string>()])) as Record<Kind, Set<string>>;
 export type Ballot = 'thread_votes' | 'reply_votes';
 interface Ctx {
