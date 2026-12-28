@@ -78,7 +78,7 @@ function Answer({ r, from, as, load }: { r: Word; from: Who; as: Who; load: () =
   const { attempt, toast } = useApp(), [body, setBody] = useState(''), [busy, setBusy] = useState(false), talk = r.kind === 'reply';
   const send = async (e: FormEvent) => {
     e.preventDefault(); const say = body.trim(); if (!say || busy) return; setBusy(true);
-    if (await attempt(async () => { await get(talk ? db.rpc('reply_as', { who: as.id, what: r.thread, say, parent: r.id }) : db.rpc('comment_as', { who: as.id, what: r.post, say: say.includes(`@${from.handle}`) ? say : `@${from.handle} ${say}` })); if (r.post) nudge(r.post, 'comments', 1); })) { setBody(''); toast(`Réponse de @${as.handle} publiée.`); await load(); }
+    if (await attempt(async () => { await get(talk ? db.rpc('reply_as', { who: as.id, what: r.thread, say, parent: r.id }) : db.rpc('comment_as', { who: as.id, what: r.post, say, parent: r.id })); if (r.post) nudge(r.post, 'comments', 1); })) { setBody(''); toast(`Réponse de @${as.handle} publiée.`); await load(); }
     setBusy(false);
   };
   return <li><div className="between"><By who={from}>{ago(r.created_at)}</By><A className="where" href={talk ? `/sujet/${r.thread}` : `/photo/${r.post}`}>{r.photo && <img src={photoUrl(r.photo)} alt="" width={44} height={44} loading="lazy" />}<span>{talk ? r.about : 'Voir la photo'}</span></A></div><p className="said">{r.body}</p>

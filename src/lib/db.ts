@@ -11,7 +11,7 @@ export interface Slide { p: string; w: number; h: number }
 export interface Profile extends Who { bio: string; city: string; closed: boolean; hidden: boolean; findable: boolean; num: number | null; lang: string | null; dream: string; since: number | null; followers: number; following: number; posts: number; created_at: string }
 export interface Brand { slug: string; name: string; salon: boolean; followers: number; posts: number; threads: number }
 export interface Post { id: string; photo: string; w: number; h: number; more: Slide[]; own: { id: string } | null; brand: string; model: string; caption: string; credit: string | null; likes: number; comments: number; reposts: number; created_at: string; author: Who; by?: Who; at?: string }
-export interface Note { id: string; body: string; created_at: string; author: Who }
+export interface Note { id: string; body: string; created_at: string; author: Who; parent?: string | null }
 export interface Reply extends Note { parent: string | null; votes: number }
 export interface Thread { id: string; brand: string; title: string; body: string; photo: string | null; w: number | null; h: number | null; votes: number; replies: number; last_at: string; created_at: string; week?: string | null; author: Who }
 export interface Watch { id: string; brand: string; model: string; year: number | null; ref: string; note: string; photos: Slide[] }

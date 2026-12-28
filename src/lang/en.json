@@ -1063,5 +1063,6 @@
 "Voir qui a reposté, {0}": "See who reposted, {0}",
 "vue|vues": "view|views",
 "Ils ont vu cette photo": "Seen by",
-"Quand vous regardez la photo du jour d’un membre, il voit que vous l’avez vue. Cette information disparaît avec la photo.": "When you view a member’s photo of the day, they can see that you viewed it. This information disappears with the photo."
+"Quand vous regardez la photo du jour d’un membre, il voit que vous l’avez vue. Cette information disparaît avec la photo.": "When you view a member’s photo of the day, they can see that you viewed it. This information disappears with the photo.",
+"Réponse à @{0}": "Replying to @{0}"
 }
