@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { Crop, type Shot } from './camera';
 import { A, useApp, useData } from './lib/app';
 import { POST, THREAD, db, get, photoUrl, type Post, type Thread, type Watch, type Who } from './lib/db';
@@ -107,14 +108,21 @@ export function ProfileAs({ who, load }: { who: Who; load: () => unknown }) {
 }
 /** La collection d'un de mes comptes : ajouter, modifier, retirer une montre à son nom. */
 export function CollectionAs({ who }: { who: Who }) {
-  const q = useData(() => get<Watch[]>(db.from('watches').select('*').eq('owner', who.id).order('created_at', { ascending: false })), [who.id]), form = useWatchForm(q.load, undefined, undefined, who);
+  const q = useData(() => Promise.all([get<Watch[]>(db.from('watches').select('*').eq('owner', who.id).order('created_at', { ascending: false })), get<Post[]>(db.from('posts').select(POST).eq('author', who.id).is('watch', null).order('created_at', { ascending: false }).limit(60))]), [who.id]), form = useWatchForm(q.load, undefined, undefined, who);
   if (!q.data) return <Wait error={q.error} />;
+  const [own, posts] = q.data;
   return <section className="own-as"><div className="between"><h2>Collection de {who.name}</h2><button type="button" className="btn" onClick={form.open}>Ajouter une montre</button></div>
-    {q.data.length ? <ul className="plans">{q.data.map((w) => <OwnAs key={w.id} w={w} who={who} load={q.load} />)}</ul> : <p className="mut">Aucune montre pour l’instant.</p>}{form.dialog}</section>;
+    {own.length ? <ul className="plans">{own.map((w) => <OwnAs key={w.id} w={w} who={who} load={q.load} />)}</ul> : <p className="mut">Aucune montre pour l’instant.</p>}
+    {!!posts.length && <><h3>Ajouter depuis ses publications</h3><p className="mut">Touchez une photo déjà publiée : la montre passe dans la collection.</p><ul className="from-p">{posts.map((p) => <FromPost key={p.id} p={p} who={who} load={q.load} />)}</ul></>}{form.dialog}</section>;
+}
+function FromPost({ p, who, load }: { p: Post; who: Who; load: () => Promise<unknown> }) {
+  const { brandName } = useApp(), known = p.model && !['horlogerie', 'vintage', 'autres'].includes(p.brand), name = [p.brand !== 'horlogerie' && brandName(p.brand), p.model].filter(Boolean).join(' ') || 'Montre à préciser';
+  const form = useWatchForm(load, undefined, known ? { brand: p.brand, model: p.model, ref: '' } : undefined, who, p);
+  return <li><button type="button" onClick={form.open}><img src={photoUrl(p.photo)} alt="" width={160} height={160} loading="lazy" /><span>{name}</span></button>{createPortal(form.dialog, document.body)}</li>;
 }
 function OwnAs({ w, who, load }: { w: Watch; who: Who; load: () => Promise<unknown> }) {
   const { brandName } = useApp(), form = useWatchForm(load, w, undefined, who);
-  return <li>{w.photos[0] ? <img src={photoUrl(w.photos[0].p)} alt="" width={84} height={84} loading="lazy" /> : <span className="void" aria-hidden="true" />}<div><p><A href={`/montre/${w.id}`}><b>{brandName(w.brand)}</b> {w.model}</A></p><p className="mut">{[w.ref, w.year].filter(Boolean).join(', ')}</p><p className="row"><button type="button" className="text" onClick={form.open}>Modifier</button><Remove what="Retirer" yes="Oui, retirer" done="Retirée de la collection." run={async () => { await get(db.rpc('unwatch_as', { who: who.id, what: w.id })); if (w.photos.length) await db.storage.from('photos').remove(w.photos.map((x) => x.p)); await load(); }} /></p></div>{form.dialog}</li>;
+  return <li>{w.photos[0] ? <img src={photoUrl(w.photos[0].p)} alt="" width={84} height={84} loading="lazy" /> : <span className="void" aria-hidden="true" />}<div><p><A href={`/montre/${w.id}`}><b>{brandName(w.brand)}</b> {w.model}</A></p><p className="mut">{[w.ref, w.year].filter(Boolean).join(', ')}</p><p className="row"><button type="button" className="text" onClick={form.open}>Modifier</button><Remove what="Retirer" yes="Oui, retirer" done="Retirée de la collection." run={async () => { await get(db.rpc('unwatch_as', { who: who.id, what: w.id })); if (w.photos.length) await db.storage.from('photos').remove(w.photos.map((x) => x.p)); await load(); }} /></p></div>{createPortal(form.dialog, document.body)}</li>;
 }
 /** Ajouter un compte à gérer. */
 export function NewAs({ made, close }: { made: (id: string) => unknown; close: () => void }) {

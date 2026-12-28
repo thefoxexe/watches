@@ -1,24 +1,27 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { A, go, useApp, useData, useHead } from '../lib/app';
-import { POST, WHO, db, get, photoUrl, type Post, type Watch, type Who } from '../lib/db';
+import { POST, WHO, db, get, photoUrl, slides, type Post, type Watch, type Who } from '../lib/db';
 import { NONE, Choose, Tag } from '../choose';
 import { ago, plural } from '../lib/util';
 import { catalog } from '../lib/catalog';
 import { find, keyOf, made } from '../lib/watches';
 import { Census, members, modelPath, same, type Sort } from '../models';
 import { launch } from '../motion';
-import { Picker, Slides, sendPics, usePics } from '../pics';
+import { Picker, Slides, sendPics, usePics, type Pic } from '../pics';
 import { By, Feed, Icon, Missing, Remove, Report, Share, Wait } from '../ui';
 import { tr } from '../lib/i18n';
 
+/** La photo d'une publication, copiée : retirer la montre plus tard ne doit pas vider la publication. */
+const copy = async (x: Pic): Promise<Pic> => { if (x.blob) return x; const r = await fetch(photoUrl(x.p)); if (!r.ok) throw new Error('La photo de la publication n’a pas pu être reprise. Réessayez.'); return { ...x, blob: await r.blob() }; };
 /** Ajouter une montre à sa collection, ou la modifier : la photo, puis la montre, puis ses détails. « as » : au nom d'un de mes comptes. */
-export function WatchForm({ w, start, as, done, close }: { w?: Watch; start?: Sort; as?: Who; done: () => Promise<unknown>; close: () => void }) {
-  const { me, attempt, toast } = useApp(), s = usePics(w?.photos), [busy, setBusy] = useState(false), [v, setV] = useState<Sort>(w ? { brand: w.brand, model: w.model, ref: w.ref } : start ?? NONE), [ask, setAsk] = useState(false), on = !!v.brand;
+export function WatchForm({ w, start, as, post, done, close }: { w?: Watch; start?: Sort; as?: Who; post?: Post; done: () => Promise<unknown>; close: () => void }) {
+  const { me, attempt, toast } = useApp(), s = usePics(w?.photos ?? (post && slides(post))), [busy, setBusy] = useState(false), [v, setV] = useState<Sort>(w ? { brand: w.brand, model: w.model, ref: w.ref } : start ?? NONE), [ask, setAsk] = useState(false), on = !!v.brand;
   const save = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault(); if (busy || s.busy || !on) return; const f = new FormData(e.currentTarget), x = (k: string) => String(f.get(k) ?? '').trim(); setBusy(true); const sort = { ...v, ref: v.ref.trim() };
-    const show = !w && !as && s.pics.length > 0, work = () => attempt(() => sendPics(as?.id ?? me!.id, s.pics, async (photos) => {
+    const show = !w && !as && s.pics.length > 0, work = () => attempt(async () => sendPics(as?.id ?? me!.id, post ? await Promise.all(s.pics.map(copy)) : s.pics, async (photos) => {
       const row = { ...sort, year: Number(x('year')) || null, note: x('note'), photos };
-      await get(as ? db.rpc('watch_as', { who: as.id, what: w?.id ?? null, ...row }) : w ? db.from('watches').update(row).eq('id', w.id) : db.from('watches').insert(row));
+      if (as) { const id = await get<string>(db.rpc('watch_as', { who: as.id, what: w?.id ?? null, ...row })); if (post) await get(db.rpc('link_as', { who: as.id, what: post.id, watch: id })).catch(() => {}); }
+      else await get(w ? db.from('watches').update(row).eq('id', w.id) : db.from('watches').insert(row));
       const gone = (w?.photos ?? []).filter((o) => !photos.some((y) => y.p === o.p)).map((o) => o.p); if (gone.length) await db.storage.from('photos').remove(gone);
     }), w ? tr('Montre modifiée.') : show ? undefined : as ? `Ajoutée à la collection de ${as.name}.` : tr('Ajoutée à votre collection.'));
     const ok = show ? await launch({ img: s.pics[0].p, ticks: 60, wait: tr('Un instant…'), ok: tr('Dans votre collection.'), sub: sort.model }, work) : await work();
@@ -37,9 +40,9 @@ export function WatchForm({ w, start, as, done, close }: { w?: Watch; start?: So
     {ask && <Choose photo={now && (now.blob ? now.p : photoUrl(now.p))} need refs done={(x) => { setV(x); setAsk(false); }} close={() => setAsk(false)} />}</form>;
 }
 /** La fenêtre du formulaire ; rend de quoi l'ouvrir. */
-export function useWatchForm(done: () => Promise<unknown>, w?: Watch, start?: Sort, as?: Who) {
+export function useWatchForm(done: () => Promise<unknown>, w?: Watch, start?: Sort, as?: Who, post?: Post) {
   const ref = useRef<HTMLDialogElement>(null), [n, setN] = useState(0);
-  return { open: () => { setN((x) => x + 1); ref.current?.showModal(); }, dialog: <dialog ref={ref} className="compose" aria-labelledby="watch-t">{n > 0 && <WatchForm key={n} w={w} start={start} as={as} done={done} close={() => ref.current?.close()} />}</dialog> };
+  return { open: () => { setN((x) => x + 1); ref.current?.showModal(); }, dialog: <dialog ref={ref} className="compose" aria-labelledby="watch-t">{n > 0 && <WatchForm key={n} w={w} start={start} as={as} post={post} done={done} close={() => ref.current?.close()} />}</dialog> };
 }
 export const Dial = ({ w }: { w: Pick<Watch, 'photos' | 'brand' | 'model'> }) => { const { brandName } = useApp(); return w.photos[0] ? <Slides list={w.photos.slice(0, 1)} label={`${brandName(w.brand)} ${w.model}`} shape={1.25} /> : <span className="blank" aria-hidden="true">{brandName(w.brand)}</span>; };
 
