@@ -22,6 +22,7 @@ import { WatchPage } from './pages/Watch';
 import { Credits } from './shots';
 import { mark, startLang, tr } from './lib/i18n';
 import { Unsubscribe, startApp, Offer } from './install';
+import { Analytics, type BeforeSendEvent } from '@vercel/analytics/react';
 import { startSource } from './lib/source';
 
 const Journal = lazy(() => import('./pages/Journal')), Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats }))), Shop = lazy(() => import('./pages/Shop').then((m) => ({ default: m.Shop }))), Desk = lazy(() => import('./pages/Desk').then((m) => ({ default: m.Desk })));
@@ -92,4 +93,6 @@ class Guard extends Component<{ children: ReactNode }, { bad: boolean }> {
 /** Changer de langue redessine tout. */
 const Root = () => <Shell key={useApp().lang} />;
 startNav(); startApp(); startSource(!held());
-startLang().then(settle).then(() => createRoot(document.getElementById('root')!).render(<StrictMode><Guard><AppProvider><Root /></AppProvider></Guard></StrictMode>));
+/** Mesure d'audience de Vercel : jamais les pages privées, et une adresse sans ses paramètres (sauf ceux des publicités). */
+const count = (e: BeforeSendEvent) => { const u = new URL(e.url); if (/^(\/(en|de|it))?\/(compte|comptes|activite|statistiques|moderation|publier|desabonner|now|marketplace\/.)/.test(u.pathname)) return null; for (const k of [...u.searchParams.keys()]) if (!/^(pub|utm_\w+)$/.test(k)) u.searchParams.delete(k); return { ...e, url: u.href }; };
+startLang().then(settle).then(() => createRoot(document.getElementById('root')!).render(<StrictMode><Guard><AppProvider><Root /></AppProvider></Guard><Analytics beforeSend={count} /></StrictMode>));
