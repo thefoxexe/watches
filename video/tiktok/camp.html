@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:A;src:url(a/archivo-latin-wght-normal.woff2);font-weight:100 900}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:A;color:#f6f4ef;position:relative}
+#bg{position:absolute;width:1080px;height:1920px;object-fit:cover}#dk{position:absolute;inset:0;background:#060606}
+#gr{position:absolute;inset:0;background:linear-gradient(#0000 48%,#000b 66%,#000d)}
+#cap{position:absolute;z-index:20;left:70px;right:70px;text-align:center;font-weight:800;line-height:1.05;letter-spacing:-.03em;text-shadow:0 0 40px #000,0 3px 16px #000;text-wrap:balance}#cap i{font-style:normal;color:#f0c57e}
+.k{position:absolute;left:100px;width:880px;background:#0d0d0eee;border:2px solid #ffffff1c;border-radius:44px;overflow:hidden;box-shadow:0 60px 120px #000c;visibility:hidden}
+.by{display:flex;align-items:center;gap:24px;padding:32px 40px}.av{width:80px;height:80px;border-radius:50%;background:#2a2a2e;display:grid;place-items:center;font-size:36px;font-weight:650;flex:none}.by b{font-size:36px;font-weight:680;display:block}.by small{font-size:28px;color:#9a999d}
+.ic{display:flex;align-items:center;gap:20px;padding:28px 40px;font-size:38px;font-weight:650}
+.t{padding:44px 48px}.t .c{font-size:30px;color:#f0c57e;font-weight:650}.t h2{font-size:66px;line-height:1.08;letter-spacing:-.03em;font-weight:760;margin:18px 0 26px}.t p{font-size:36px;color:#c9c7c3;line-height:1.35}.f{display:flex;gap:44px;margin-top:34px;font-size:33px;color:#9a999d;font-weight:560}
+.r{position:absolute;left:100px;width:880px;background:#151517f2;border:2px solid #ffffff18;border-radius:36px;padding:28px 36px;display:flex;gap:24px;align-items:flex-start;box-shadow:0 30px 70px #000a;visibility:hidden}.r b{font-size:30px;color:#a9a7a3;font-weight:620}.r p{font-size:42px;font-weight:560;line-height:1.22;margin-top:6px}
+#ex{position:absolute;left:0;right:0;top:1472px;text-align:center;font-size:25px;color:#fff8;font-weight:480}
+.e{position:absolute;left:0;right:0;text-align:center}
+.ph{position:absolute;inset:0;background-size:cover;visibility:hidden}
+#st{position:absolute;left:0;right:0;top:1180px;text-align:center;font-weight:820;font-size:250px;letter-spacing:-.055em;line-height:1;color:#f0c57e;text-shadow:0 0 60px #000,0 4px 24px #000c;font-variant-numeric:tabular-nums;opacity:0}
+#fl{position:absolute;inset:0;background:#fff3d6;opacity:0;z-index:30}
+.v{margin-left:auto;font-size:36px;font-weight:680;color:#f0c57e;flex:none;padding-top:22px}.sp{position:absolute;left:0;width:1080px;height:960px;overflow:hidden;visibility:hidden}.sp img{position:absolute;width:1500px;left:-210px}.sp b{position:absolute;left:0;right:0;text-align:center;font-size:190px;font-weight:850;letter-spacing:-.05em;text-shadow:0 0 50px #000,0 4px 24px #000}
+#ex{top:1530px}</style><div id=w style="position:absolute;inset:0"><img id=bg></div>
+<div class=sp id=s1 style="top:0"><img src=f/0055.jpg style="top:-880px"><b style="bottom:60px">ACIER</b></div><div class=sp id=s2 style="top:960px"><img src=f/0012.jpg style="top:-860px"><b style="top:40px;color:#f0c57e">CUIR</b></div>
+<div id=dk></div><div id=gr></div>
+<div class=k id=k2 style="top:270px"><div class=t><div class=c>Horlogerie en général</div><h2 style="margin-bottom:0">Cuir ou acier : vous êtes de quel côté ?</h2></div></div>
+<div class=r id=r1><span class=av>M</span><div><b>@marc</b><p>Acier. Toute l’année, même à la plage.</p></div><span class=v id=v1></span></div><div class=r id=r2><span class=av>L</span><div><b>@lea</b><p>Cuir, sans hésiter.</p></div><span class=v id=v2></span></div><div class=r id=r3><span class=av>H</span><div><b>@hugo</b><p>Les deux. Le bracelet se change en deux minutes.</p></div><span class=v id=v3></span></div>
+<div id=ex>Exemples d’affichage</div>
+<div id=fin><div class=e id=l1 style="top:560px"><img src=a/10-10-or.png style="width:640px"></div><div class=e id=l2 style="top:1080px;font-size:112px;font-weight:800;letter-spacing:-.04em">10-10.watch</div><div class=e id=l3 style="top:1230px;font-size:46px;color:#e6e2da;font-weight:560;line-height:1.35">Le réseau des passionnés de montres.<br>L’inscription est gratuite.</div></div>
+<div id=cap></div><div id=fl></div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),E=x=>1-(1-cl(x))**4,IO=x=>{x=cl(x);return x*x*(3-2*x)},pad=n=>String(n).padStart(4,'0');
+window.load=async()=>{await Promise.all(['a/10-10-or.png','f/0055.jpg','f/0012.jpg'].map(u=>new Promise(r=>{const m=new Image();m.onload=m.onerror=()=>r();m.src=u})));await document.fonts.load('800 20px A');await document.fonts.ready};
+const G=9.45,F=17.45,D=15.95;
+const C=[[-.3,.68,'<i>Cuir,</i>',1330,170],[.70,1.95,'ou <i>acier ?</i>',1330,170],[1.95,2.9,'<i>Automatique,</i>',1330,130],[2.9,4.1,'ou <i>quartz ?</i>',1330,150],[4.1,5.9,'On a le droit de porter <i>une plongeuse…</i>',1330,88],[5.9,6.75,'avec <i>un costume ?</i>',1330,112],[6.80,8.05,'Pose ces questions <i>à table…</i>',1330,92],[8.05,9.40,'on te regarde <i>bizarrement.</i>',1330,88],[9.45,10.62,'Pose-les sur <i>10-10…</i>',1300,112],[10.62,11.95,'et tu en as <i>pour la soirée.</i>',1300,100],[12.05,13.2,'Tu lances <i>un sujet.</i>',1352,92],[13.22,14.28,'Les gens <i>répondent.</i>',1352,88],[14.3,15.85,'Les <i>meilleures réponses</i> montent.',1340,76]];
+const pose=(i,a,b,t,y0,y)=>{const e=$(i),u=(t-a)/.42,o=(t-b)/.18,on=t>=a&&t<b+.18;e.style.visibility=on?'visible':'hidden';if(!on)return;const k=E(u);e.style.transform=`perspective(1800px) translateY(${(1-k)*y0-(o>0?cl(o)**2*500:0)}px) rotateX(${(1-k)*-20}deg)`;if(y)e.style.top=y+'px';e.style.opacity=o>0?1-cl(o):cl(u*3)};
+window.draw=t=>{const ui=t>=12&&t<D,sp=t>=D&&t<F,end=t>=F;
+ $('bg').src=t>=1.95&&t<2.9?`../mk/f/${pad(30+Math.floor((t-1.95)*30+.01))}.jpg`:`f/${pad(Math.min(359,Math.floor(t*30+.01)))}.jpg`;
+ let z=1,x=0,y=0,fl=0;for(const [h,g] of[[1.27,.5],[G,1],[D,.6],[F,1]]){const u=t-h;if(u>=0&&u<.45){const d=Math.exp(-u*9)*g;z+=.05*d;x+=13*d*Math.sin(u*95);y+=17*d*Math.cos(u*80);fl=Math.max(fl,.4*g*Math.exp(-u*17))}}
+ for(const h of[1.95,2.9,4.1]){const u=t-h;if(u>=0&&u<.3)fl=Math.max(fl,.10*Math.exp(-u*18))}
+ $('w').style.transform=`translate(${x}px,${y}px) scale(${z})`;$('fl').style.opacity=fl;
+ $('bg').style.filter=ui?`blur(${7*IO((t-12)/.3)}px)`:end?'blur(9px)':'none';$('bg').style.transform=ui||end?'scale(1.04)':'none';$('dk').style.opacity=ui?.5*IO((t-12)/.3):end?.74:0;$('gr').style.opacity=sp||end?0:.85;
+ for(const [i,d] of[['s1',-1],['s2',1]]){const e=$(i),k=E((t-D)/.32);e.style.visibility=sp?'visible':'hidden';e.style.transform=`translateX(${(1-k)*d*1080}px)`;e.firstChild.style.transform=`scale(${1+.05*(t-D)})`}
+ const c=C.find(c=>t>=c[0]&&t<c[1]),k=$('cap');if(c){k.innerHTML=c[2];k.style.top=c[3]+'px';k.style.fontSize=c[4]+'px';const p=E((t-c[0])/.18);k.style.opacity=p;k.style.transform=`translateY(${(1-p)*26}px)`}else k.style.opacity=0;
+ const m=IO((t-14.38)/.5),Y=[640,870,1050]; // la meilleure réponse passe en tête
+ pose('k2',12.05,15.85,t,700);pose('r1',13.25,15.85,t,70,Y[0]+230*m);pose('r2',13.52,15.85,t,70,Y[1]+230*m);pose('r3',13.80,15.85,t,70,Y[2]-410*m);$('r3').style.zIndex=5;$('r3').style.borderColor=`rgba(240,197,126,${.1+.8*m})`;$('r3').style.scale=1+.04*Math.sin(Math.PI*m);
+ $('v1').textContent='▲ 6';$('v2').textContent='▲ 4';$('v3').textContent='▲ '+Math.round(2+21*IO((t-14.0)/.9));$('ex').style.opacity=t>12.3&&t<15.95?1:0;
+ const g=(i,a)=>{const x=(t-a)/.4;$(i).style.opacity=cl(x*2.5);$(i).style.transform=`translateY(${(1-E(x))*46}px)`};g('l1',F);g('l2',F+.30);g('l3',F+.75)};
+</script>
