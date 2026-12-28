@@ -1,4 +1,7 @@
 # Photos du site : nom~légende~photographe (s’il est connu)~source~licence~marque illustrée~modèles illustrés (expression, sur « nom référence »)
+hublot-square-bang~Hublot Square Bang dans son écrin~~https://www.pexels.com/photo/27132434/~Pexels~hublot~
+longines-master~Longines Master à cadran argenté~~https://www.pexels.com/photo/3910031/~Pexels~longines~
+tissot-mouvement~Mouvement automatique Tissot~~https://www.pexels.com/photo/39620227/~Pexels~tissot~
 zenith-squelette~Zenith à cadran squelette, or rose~Alan Wang~https://www.pexels.com/photo/39620398/~Pexels~zenith~
 tag-carrera~TAG Heuer Carrera Seafarer~Alan Wang~https://www.pexels.com/photo/39620352/~Pexels~tag-heuer~
 tissot-prx~Tissot PRX Powermatic 80, cadran gaufré~Alan Wang~https://www.pexels.com/photo/39640291/~Pexels~tissot~
