@@ -62,3 +62,7 @@ orient-bambino~Orient Bambino, cadran crème, au poignet~10-10~https://www.10-10
 panthere-poignet~Cartier Panthère, acier et or, au poignet~10-10~https://www.10-10.watch/salons/cartier~Tous droits réservés~cartier~^Panthère
 datejust-argent~Rolex Datejust 36, cadran argent, bracelet Jubilé~10-10~https://www.10-10.watch/salons/rolex~Tous droits réservés~~
 seiko-5-poignet~Une Seiko 5 ancienne sur cuir brun~10-10~https://www.10-10.watch/salons/seiko~Tous droits réservés~~
+casio-f91w~Casio F-91W~Multicherry~https://commons.wikimedia.org/wiki/File:Casio_F-91W_watch_(2023)_(front_closeup_-_time)_(minor_retouch).jpg~CC BY-SA 4.0~casio~^F-91W
+moonswatch~MoonSwatch Mission to Earthphase au poignet~UnDeuxTroisCatsSank~https://commons.wikimedia.org/wiki/File:Omega_x_Swatch_Mission_to_Earthphase_watch.jpg~CC BY-SA 4.0~swatch~
+moonswatch-coffret~Les onze premières MoonSwatch~Bricetofly~https://commons.wikimedia.org/wiki/File:MoonSwatch_collection.jpg~CC BY-SA 4.0~~
+tissot-seastar~Tissot Seastar 1000, cadran argenté~Minzoblate~https://commons.wikimedia.org/wiki/File:Wikipedia-Tissot-Seastar-1000-Autom-Silver.jpg~CC BY-SA 3.0~~

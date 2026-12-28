@@ -1,6 +1,10 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/calibres/1120", "destination": "/calibres", "permanent": true },
+    { "source": "/:l(en|de|it)/calibres/1120", "destination": "/:l/calibres", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/:kind(photo|sujet|m|montre|salons)/:id",

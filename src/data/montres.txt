@@ -267,7 +267,7 @@ vacheron-constantin~47040~Overseas~42~1126~2004-2016~
 vacheron-constantin~42042~Overseas~37~~1996-2004~
 vacheron-constantin~4300V~Overseas Quantième perpétuel~41.5~1120 QP~2016-~
 vacheron-constantin~4200H~Historiques 222~37~2455~2022-~Jumbo or jaune acier Hysek
-vacheron-constantin~44018~222~37~1120~1977-1985~Jumbo Hysek vintage
+vacheron-constantin~44018~222~37~VC 1120~1977-1985~Jumbo Hysek vintage
 vacheron-constantin~82035~Historiques American 1921~40~4400~2008-~conducteur
 vacheron-constantin~81180~Patrimony~40~1400~2004-~extra-plat manuel
 vacheron-constantin~85180~Patrimony~40~2450~2007-~automatique

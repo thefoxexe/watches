@@ -1,11 +1,13 @@
 /** Les villes et les pays, là où le nom change d'une langue à l'autre : français~anglais~allemand~italien. */
 export const L = ['fr', 'en', 'de', 'it'] as const;
 export type Lang = (typeof L)[number];
-const T = `Augsbourg~Augsburg~Augsburg~Augusta
+const T = `Anvers~Antwerp~Antwerpen~Anversa
+Augsbourg~Augsburg~Augsburg~Augusta
 Bâle~Basel~Basel~Basilea
 Berlin~Berlin~Berlin~Berlino
 Berne~Bern~Bern~Berna
 Bienne~Biel~Biel~Bienne
+Bruxelles~Brussels~Brüssel~Bruxelles
 Copenhague~Copenhagen~Kopenhagen~Copenaghen
 Dresde~Dresden~Dresden~Dresda
 Florence~Florence~Florenz~Firenze
@@ -34,6 +36,7 @@ Tchistopol~Chistopol~Tschistopol~Čistopol’
 Thoune~Thun~Thun~Thun
 Tokyo~Tokyo~Tokio~Tokyo
 Venise~Venice~Venedig~Venezia
+Vienne~Vienna~Wien~Vienna
 Winterthour~Winterthur~Winterthur~Winterthur
 Zurich~Zurich~Zürich~Zurigo`.split('\n').map((l) => l.split('~'));
 export const town = (city: string, l: Lang) => T.find((t) => t[0] === city)?.[L.indexOf(l)] ?? city;
@@ -47,7 +50,14 @@ gb~Royaume-Uni~Marques de montres britanniques~United Kingdom~British watch bran
 it~Italie~Marques de montres italiennes~Italy~Italian watch brands~Italien~Italienische Uhrenmarken~Italia~Marche di orologi italiane
 cn~Chine~Marques de montres chinoises~China~Chinese watch brands~China~Chinesische Uhrenmarken~Cina~Marche di orologi cinesi
 ru~Russie~Marques de montres russes~Russia~Russian watch brands~Russland~Russische Uhrenmarken~Russia~Marche di orologi russe
+au~Australie~~Australia~~Australien~~Australia~
 at~Autriche~~Austria~~Österreich~~Austria~
+by~Biélorussie~~Belarus~~Belarus~~Bielorussia~
+is~Islande~~Iceland~~Island~~Islanda~
+no~Norvège~~Norway~~Norwegen~~Norvegia~
+nz~Nouvelle-Zélande~~New Zealand~~Neuseeland~~Nuova Zelanda~
+pt~Portugal~~Portugal~~Portugal~~Portogallo~
+se~Suède~~Sweden~~Schweden~~Svezia~
 be~Belgique~~Belgium~~Belgien~~Belgio~
 ca~Canada~~Canada~~Kanada~~Canada~
 cz~République tchèque~~Czech Republic~~Tschechien~~Repubblica Ceca~
