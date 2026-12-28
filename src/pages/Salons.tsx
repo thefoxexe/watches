@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode, Suspense, lazy } from 'react';
+import { offer } from '../lib/keep';
 import { A, go, useApp, useData, useHead } from '../lib/app';
 import { POST, THREAD, WHO, db, get, photoUrl, type Brand, type Post, type Reply, type Thread } from '../lib/db';
 import { ago, fr, heat, plural, shrink, slugify, tree, type Node } from '../lib/util';
@@ -85,7 +86,7 @@ export function Salon({ slug }: { slug: string }) {
 const Voice = lazy(() => import('../as').then((m) => ({ default: m.Voice })));
 function Write({ thread, parent, done, focus }: { thread: string; parent?: string; done: (id: string) => Promise<unknown>; focus?: boolean }) {
   const { me, gate, attempt } = useApp(), [body, setBody] = useState(''), [as, setAs] = useState(''), [busy, setBusy] = useState(false);
-  const send = async (e: FormEvent) => { e.preventDefault(); if (busy || !gate(tr('Créez un compte pour répondre')) || !body.trim()) return; setBusy(true); let id = ''; if (await attempt(async () => { id = as ? await get<string>(db.rpc('reply_as', { who: as, what: thread, say: body.trim(), parent: parent ?? null })) : (await get<{ id: string }>(db.from('replies').insert({ thread, body: body.trim(), ...(parent ? { parent } : {}) }).select('id').single())).id; })) { setBody(''); await done(id); } setBusy(false); };
+  const send = async (e: FormEvent) => { e.preventDefault(); if (busy || !gate(tr('Créez un compte pour répondre')) || !body.trim()) return; setBusy(true); let id = ''; if (await attempt(async () => { id = as ? await get<string>(db.rpc('reply_as', { who: as, what: thread, say: body.trim(), parent: parent ?? null })) : (await get<{ id: string }>(db.from('replies').insert({ thread, body: body.trim(), ...(parent ? { parent } : {}) }).select('id').single())).id; })) { setBody(''); if (!as) offer('mot'); await done(id); } setBusy(false); };
   return <form className="write" onSubmit={send}>{me?.team && <Suspense fallback={null}><Voice value={as} pick={setAs} /></Suspense>}<textarea id={parent ? undefined : 'r-body'} autoFocus={focus} aria-label={tr('Votre réponse')} rows={parent ? 2 : 3} maxLength={5000} value={body} placeholder={tr('Votre réponse')} onChange={(e) => setBody(e.target.value)} onFocus={(e) => { if (!me) { e.target.blur(); gate(tr('Créez un compte pour répondre')); } }} /><button className="btn" disabled={busy}>{tr('Répondre')}</button></form>;
 }
 function Branch({ n, thread, load, born, deep = 0 }: { n: Node<Reply>; thread: string; load: (id?: string) => Promise<unknown>; born: string; deep?: number }) {

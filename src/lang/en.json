@@ -1067,5 +1067,10 @@
 "Réponse à @{0}": "Replying to @{0}",
 "Aimer ce commentaire, {0}": "Like this comment, {0}",
 "Créez un compte pour aimer ce commentaire": "Create an account to like this comment",
-"aime votre commentaire": "likes your comment"
+"aime votre commentaire": "likes your comment",
+"On vous prévient si quelqu’un commente ?": "Want to know when someone comments?",
+"On vous prévient si quelqu’un répond ?": "Want to know when someone replies?",
+"Une alerte sur cet appareil, et le silence la nuit.": "An alert on this device, and silence at night.",
+"Me prévenir": "Notify me",
+"Si vous arrivez par une publicité ou un autre site, nous retenons lequel au moment de l’inscription, pour savoir ce qui nous fait connaître. Nous comptons aussi les visites et les étapes de l’inscription, sans savoir de qui il s’agit. Rien n’est transmis aux régies publicitaires.": "If you arrive from an ad or another site, we record which one when you sign up, to learn how people find us. We also count visits and sign-up steps, without knowing who they belong to. Nothing is passed on to advertising networks."
 }

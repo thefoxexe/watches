@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { A, useApp, useData, type Ballot, useHead } from './lib/app';
 import { db, get, photoUrl, slides, type Post, type Thread, type Who } from './lib/db';
-import { feedOf, keepFeed, stale } from './lib/keep';
+import { feedOf, keepFeed, stale, offer } from './lib/keep';
 import { nav } from './lib/nav';
 import { ago, columns, fr, plural, ratio } from './lib/util';
 import { Heart, Roll, buzz, soft, useHit, usePinch } from './motion';
@@ -77,7 +77,7 @@ export function useDouble(id: string) {
 /** Une publication dans le fil : qui, la photo entière, les boutons, la légende, et de quoi commenter sans changer de page. */
 export function Full({ p, first }: { p: Post; first?: boolean }) {
   const { me, brandName, attempt } = useApp(), { pop, onClick } = useDouble(p.id), brand = brandName(p.brand), [said, setSaid] = useState<string[]>([]), [body, setBody] = useState(''), [busy, setBusy] = useState(false), n = p.comments + said.length, box = usePinch<HTMLElement>();
-  const send = async (e: FormEvent) => { e.preventDefault(); const t = body.trim(); if (!t || busy) return; setBusy(true); if (await attempt(() => get(db.from('comments').insert({ post: p.id, body: t })))) { setSaid([...said, t]); setBody(''); } setBusy(false); };
+  const send = async (e: FormEvent) => { e.preventDefault(); const t = body.trim(); if (!t || busy) return; setBusy(true); if (await attempt(() => get(db.from('comments').insert({ post: p.id, body: t })))) { setSaid([...said, t]); setBody(''); offer('mot'); } setBusy(false); };
   return (
     <article className="full">
       {p.by && <A className="via" href={`/m/${p.by.handle}`}><Icon n="repost" />{tr('@{0} a reposté', p.by.handle)}</A>}

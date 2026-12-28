@@ -21,7 +21,8 @@ import { Salon, Salons, ThreadPage } from './pages/Salons';
 import { WatchPage } from './pages/Watch';
 import { Credits } from './shots';
 import { mark, startLang, tr } from './lib/i18n';
-import { Unsubscribe, startApp } from './install';
+import { Unsubscribe, startApp, Offer } from './install';
+import { startSource } from './lib/source';
 
 const Journal = lazy(() => import('./pages/Journal')), Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats }))), Shop = lazy(() => import('./pages/Shop').then((m) => ({ default: m.Shop }))), Desk = lazy(() => import('./pages/Desk').then((m) => ({ default: m.Desk })));
 const UUID = /^[0-9a-f-]{36}$/;
@@ -79,7 +80,7 @@ function Shell() {
       <button type="button" className="btn post" onClick={post}>{face}</button>
       <div className="end"><A className="mob" href="/marketplace" aria-current={cur('/marketplace')} aria-label={tr('Marketplace')}><Icon n="bag" /></A>{me ? <><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? tr('Activité, {0} nouvelles', unseen) : tr('Activité')}><Icon n="bell" /><span>{tr('Activité')}</span>{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label={tr('Mon profil')} aria-current={cur(mine)}><Avatar who={me} size={28} /><span>{tr('Profil')}</span></A></> : ready && <A className="in" href="/compte"><Icon n="user" /><span>{tr('Connexion')}</span></A>}</div>
     </header>
-    <main id="main" tabIndex={-1}><Page /></main>
+    <main id="main" tabIndex={-1}><Page /></main><Offer />
     <nav className="bar" aria-label={tr('Navigation mobile')}>{NAV.slice(0, 2).map(tabOf)}<button type="button" onClick={post}>{face}</button>{NAV.slice(2, 3).map(tabOf)}<A href={mine} aria-current={cur(mine)}>{me ? <Avatar who={me} size={28} /> : <Icon n="user" />}<span>{me || !guest ? tr('Profil') : tr('Connexion')}</span></A><Ink /></nav>
   </>;
 }
@@ -90,5 +91,5 @@ class Guard extends Component<{ children: ReactNode }, { bad: boolean }> {
 }
 /** Changer de langue redessine tout. */
 const Root = () => <Shell key={useApp().lang} />;
-startNav(); startApp();
+startNav(); startApp(); startSource(!held());
 startLang().then(settle).then(() => createRoot(document.getElementById('root')!).render(<StrictMode><Guard><AppProvider><Root /></AppProvider></Guard></StrictMode>));

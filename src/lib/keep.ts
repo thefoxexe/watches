@@ -12,3 +12,5 @@ export const nudge = (id: string, k: string, d: number) => { if (k === 'likes' |
 export const stale = () => feeds.clear();
 export const clear = () => { seen.clear(); feeds.clear(); };
 export const forget = (id: string) => { seen.delete(id); for (const x of feeds.values()) x.posts = x.posts.filter((p) => p.id !== id); };
+/** Après un commentaire, une réponse ou une photo : le bon moment pour proposer les notifications. */
+export const offer = (what: 'photo' | 'mot') => { dispatchEvent(new CustomEvent('prevenir', { detail: what })); };

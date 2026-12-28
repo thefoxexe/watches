@@ -2,7 +2,7 @@ import { Suspense, lazy, useRef, useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { A, go, useApp, useData, useHead } from '../lib/app';
 import { POST, WHO, db, get, slides, type Note, type Post } from '../lib/db';
-import { forget, known } from '../lib/keep';
+import { forget, known, offer } from '../lib/keep';
 import { ago, plural } from '../lib/util';
 import { Loupe, usePinch } from '../motion';
 import { Acts, By, Follow, NoteHeart, Icon, Missing, Remove, Report, Wait, alt, named, useDouble, Said } from '../ui';
@@ -19,7 +19,7 @@ export function PhotoPage({ id }: { id: string }) {
   if (!post) return q.data ? <Missing what={tr('Cette photo')} /> : <Wait error={q.error} />;
   const p = post, notes = q.data?.[1] ?? [];
   const team = me?.team, blocked = list('blocks');
-  const send = async (e: FormEvent) => { e.preventDefault(); if (sending || !gate(tr('Créez un compte pour commenter')) || !body.trim()) return; setSending(true); if (await attempt(async () => { born.current = voice ? await get<string>(db.rpc('comment_as', { who: voice, what: id, say: body.trim(), parent: to?.id ?? null })) : (await get<{ id: string }>(db.from('comments').insert({ post: id, body: body.trim(), parent: to?.id ?? null }).select('id').single())).id; })) { setBody(''); setTo(null); await q.load(); } setSending(false); };
+  const send = async (e: FormEvent) => { e.preventDefault(); if (sending || !gate(tr('Créez un compte pour commenter')) || !body.trim()) return; setSending(true); if (await attempt(async () => { born.current = voice ? await get<string>(db.rpc('comment_as', { who: voice, what: id, say: body.trim(), parent: to?.id ?? null })) : (await get<{ id: string }>(db.from('comments').insert({ post: id, body: body.trim(), parent: to?.id ?? null }).select('id').single())).id; })) { setBody(''); setTo(null); if (!voice) offer('mot'); await q.load(); } setSending(false); };
   // Une réponse se range sous le premier commentaire du fil ; à quelqu'un d'autre que son auteur, on garde le @pseudo.
   const shown = notes.filter((n) => !blocked.includes(n.author.id)), by = new Map(shown.map((n) => [n.id, n])), root = (n: Note): Note => { const u = n.parent ? by.get(n.parent) : undefined; return u ? root(u) : n; };
   const answer = (n: Note) => { if (!gate(tr('Créez un compte pour commenter'))) return; flushSync(() => { setTo(n); setBody(root(n) === n ? '' : `@${n.author.handle} `); }); const el = document.getElementById('c-body') as HTMLTextAreaElement | null; el?.focus(); el?.setSelectionRange(el.value.length, el.value.length); };

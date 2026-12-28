@@ -103,6 +103,21 @@ export function Nudge({ home }: { home?: boolean }) {
   return <div className="app-in nudge"><img src="/marque/favicon-192.png" alt="" width={48} height={48} />{add ? <p><b>{tr('10-10 sur votre écran d’accueil')}</b><small>{tr('Une icône sur votre écran d’accueil, en plein écran.')}</small></p> : <p><b>{tr('Soyez prévenu tout de suite')}</b><small>{tr('Commentaires, réponses et nouveaux abonnés, sur cet appareil.')}</small></p>}
     {add ? <button type="button" className="btn" onClick={() => (ask ? prompt() : setOpen(true))}>{ask ? tr('Installer') : tr('Comment faire')}</button> : <button type="button" className="btn" disabled={busy} onClick={start}>{tr('Activer')}</button>}<button type="button" className="shut-x" onClick={shut} aria-label={tr('Fermer')}><Icon n="x" /></button>{open && <Sheet close={() => setOpen(false)} />}{sheet}</div>;
 }
+/** Juste après un commentaire ou une photo : proposer d'être prévenu. Deux fois au plus, à deux semaines d'écart. */
+const LATER = 14 * 864e5, offers = () => { try { return JSON.parse(localStorage.getItem('alerte-apres') ?? '[]') as number[]; } catch { return [0, 0]; } };
+export function Offer() {
+  const [what, setWhat] = useState('');
+  useEffect(() => { let t = 0; const f = (e: Event) => { const l = offers(), d = (e as CustomEvent<string>).detail; clearTimeout(t); if (l.length < 2 && Date.now() - (l.at(-1) ?? 0) > LATER) t = window.setTimeout(() => setWhat(d), 1200); }; addEventListener('prevenir', f); return () => { clearTimeout(t); removeEventListener('prevenir', f); }; }, []);
+  return what ? <Offered what={what} close={() => setWhat('')} /> : null;
+}
+function Offered({ what, close }: { what: string; close: () => void }) {
+  const { me } = useApp(), { on, busy, start, sheet } = useAlerts(), [gone, setGone] = useState(false), ok = !!me && on === false && (can() || ios()) && !('Notification' in window && Notification.permission === 'denied');
+  useEffect(() => { if (on === undefined) return; if (!ok) close(); else try { localStorage.setItem('alerte-apres', JSON.stringify([...offers(), Date.now()])); } catch { /* navigation privée */ } }, [on === undefined]); // eslint-disable-line
+  useEffect(() => { if (on) close(); }, [on]); // eslint-disable-line
+  if (gone) return sheet || null; if (!ok) return null;
+  return <><section className="offer" aria-labelledby="offer-t"><Icon n="bell" /><div><h2 id="offer-t">{what === 'photo' ? tr('On vous prévient si quelqu’un commente ?') : tr('On vous prévient si quelqu’un répond ?')}</h2><p>{tr('Une alerte sur cet appareil, et le silence la nuit.')}</p></div>
+    <div className="row"><button type="button" className="btn" disabled={busy} onClick={() => { start(); if (!can() || (phone() && !installed() && (ask || ios()))) setGone(true); }}>{tr('Me prévenir')}</button><button type="button" className="text" onClick={close}>{tr('Plus tard')}</button></div></section>{sheet}</>;
+}
 /** Le lien au bas des mails : couper sans se connecter. Un bouton, car certaines messageries ouvrent les liens toutes seules. */
 export function Unsubscribe() {
   const { attempt } = useApp(), q = new URLSearchParams(location.search), [t] = useState(q.get('t') ?? ''), week = q.get('q') === 'semaine', [done, setDone] = useState(false), [busy, setBusy] = useState(false);

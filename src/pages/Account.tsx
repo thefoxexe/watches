@@ -2,15 +2,18 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { A, go, useApp, useData } from '../lib/app';
 import { db, explain, get, type Profile } from '../lib/db';
 import { HANDLE } from '../lib/util';
+import { source, step } from '../lib/source';
 import { Alerts, Install, disable } from '../install';
 import { Avatar, Icon } from '../ui';
 import { Crop, type Shot } from '../camera';
 import { Contact, MAIL } from './Privacy';
 import { LANGS, tr, type Lang } from '../lib/i18n';
 
+/** Le champ qui empêche d'envoyer le formulaire. */
+const STUCK: Record<string, string> = { 'a-handle': 'bloque-pseudo', 'a-email': 'bloque-email', 'a-pass': 'bloque-mot' };
 const back = () => location.origin + '/compte/mot-de-passe';
 export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' | 'mot-de-passe' }) {
-  const { toast, me } = useApp(), tried = useRef(false), [err, setErr] = useState(''), [busy, setBusy] = useState(false), [sent, setSent] = useState(''), [handle, setHandle] = useState('');
+  const { toast, me, ready } = useApp(), tried = useRef(false), [err, setErr] = useState(''), [busy, setBusy] = useState(false), [sent, setSent] = useState(''), [handle, setHandle] = useState('');
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault(); if (busy) return; setErr(''); setBusy(true);
     tried.current = true;
@@ -19,9 +22,9 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
       const ok = (r: { error: { message: string; code?: string } | null }) => { if (r.error) throw new Error(explain(r.error)); };
       if (mode === 'connexion') { ok(await db.auth.signInWithPassword({ email, password })); go('/', true); }
       else if (mode === 'inscription') {
-        if (!HANDLE.test(handle)) throw new Error(tr('Pseudo : 3 à 20 caractères, lettres sans accent, chiffres et tirets.'));
-        if (!(await get<boolean>(db.rpc('handle_free', { h: handle })))) throw new Error(tr('Ce pseudo est déjà pris.'));
-        const r = await db.auth.signUp({ email, password, options: { data: { handle, name: handle }, emailRedirectTo: location.origin } }); ok(r);
+        if (!HANDLE.test(handle)) { step('bloque-pseudo'); throw new Error(tr('Pseudo : 3 à 20 caractères, lettres sans accent, chiffres et tirets.')); }
+        if (!(await get<boolean>(db.rpc('handle_free', { h: handle })))) { step('pseudo-pris'); throw new Error(tr('Ce pseudo est déjà pris.')); }
+        const r = await db.auth.signUp({ email, password, options: { data: { handle, name: handle, source: source() }, emailRedirectTo: location.origin } }); if (r.error) step(/already|exists/.test(r.error.code ?? r.error.message) ? 'email-pris' : 'erreur'); ok(r);
         if (r.data.session) { toast(tr('Bienvenue sur 10-10.')); go(`/m/${handle}`, true); } else setSent(tr('Un lien de confirmation vient de partir vers {0}. Ouvrez-le pour activer votre compte.', email));
       } else if (mode === 'oubli') { ok(await db.auth.resetPasswordForEmail(email, { redirectTo: back() })); setSent(tr('Si un compte existe pour {0}, un lien vient de partir pour choisir un nouveau mot de passe.', email)); }
       else { ok(await db.auth.updateUser({ password })); toast(tr('Mot de passe changé.')); go('/', true); }
@@ -29,9 +32,10 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
     setBusy(false);
   };
   useEffect(() => { if (me && !tried.current && (mode === 'connexion' || mode === 'inscription')) go(`/m/${me.handle}`, true); }, [me, mode]); // déjà connecté : rien à faire ici
+  const join = mode === 'inscription'; useEffect(() => { if (join && ready && !me) step('ouvert'); }, [join, ready, me]);
   const T = { connexion: [tr('Bon retour'), tr('Se connecter')], inscription: [tr('Rejoindre 10-10'), tr('Créer mon compte')], oubli: [tr('Mot de passe oublié'), tr('Recevoir un lien')], 'mot-de-passe': [tr('Nouveau mot de passe'), tr('Enregistrer')] }[mode];
   return <div className="sign"><figure><img src="/photos/site/connexion.jpg" alt="" /></figure><div><img src="/marque/aiguilles.webp" width={104} height={42} alt="" />
-    {sent ? <><h1>{tr('Regardez vos e-mails')}</h1><p className="lead">{sent}</p><p className="mut">{tr('Rien reçu ? Vérifiez les courriers indésirables.')}</p></> : <form className="fields" onSubmit={submit} key={mode}>
+    {sent ? <><h1>{tr('Regardez vos e-mails')}</h1><p className="lead">{sent}</p><p className="mut">{tr('Rien reçu ? Vérifiez les courriers indésirables.')}</p></> : <form className="fields" onSubmit={submit} key={mode} onInput={() => join && step('ecrit')} onInvalid={(e) => join && step(STUCK[(e.target as HTMLElement).id] ?? 'bloque-case')}>
       <h1>{T[0]}</h1>
       {mode === 'inscription' && <Places />}{mode === 'inscription' && <Handle value={handle} set={setHandle} />}
       {mode !== 'mot-de-passe' && <label>{tr('E-mail')}<input id="a-email" name="email" type="email" required autoComplete="email" /></label>}
