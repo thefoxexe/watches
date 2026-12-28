@@ -25,7 +25,7 @@ def cam_at(o,pos,to): o.location=pos; o.rotation_euler=(Vector(to)-Vector(pos)).
 if plan=='fixes':
     for i,n in enumerate(STILL):
         if i%mod!=k: continue
-        c=dict(S[n][0]); c['time']=(10,10,35); r=common(c,bg=tuple(x*.6 for x in S[n][2]),key=.8); r.rotation_euler=(0,0,radians(-6 if i%2 else 6)); area((3,3,8),(0,0,0),1,9,300)
+        c=dict(S[n][0]); c['time']=(10,10,35); r=common(c,bg=tuple(x*.6 for x in S[n][3]),key=.8); r.rotation_euler=(0,0,radians(-6 if i%2 else 6)); area((3,3,8),(0,0,0),1,9,300)
         o=camera((0,-5.4,11.4),(0,-.45,.1),62); o.data.sensor_fit='HORIZONTAL'; o.data.sensor_width=28.8; render(f'{out}/{n}.jpg',W,W*16//9,spp); print(n,flush=True)
     sys.exit()
 c,t0,t1,ts,cams,lens,rz=P[plan]; c=dict(c); c['time']=(10,10,35); c.pop('date',None); r=common(c); f0,f1=round(t0*FPS),round(t1*FPS)
