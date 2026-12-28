@@ -12,7 +12,7 @@ const LOAD = { en: () => import('../journal/en'), de: () => import('../journal/d
 const sets: Partial<Record<Lang, Article[]>> = { fr: FR };
 const press = (l: Lang) => sets[l] ?? use((wait[l] ??= LOAD[l as keyof typeof LOAD]().then((m) => (sets[l] = m.default.length ? m.default : FR)))), wait: Partial<Record<Lang, Promise<Article[]>>> = {};
 export const day = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' });
-const List = ({ list }: { list: Article[] }) => <ul className="press">{list.map((a) => <li key={a.slug}><A href={`/journal/${a.slug}`}><img src={a.image} alt="" width={1200} height={800} loading="lazy" /><b>{a.title}</b><span>{a.summary}</span></A></li>)}</ul>;
+const List = ({ list }: { list: Article[] }) => <ul className="press">{list.map((a) => <li key={a.slug}><A href={`/journal/${a.slug}`}><img src={a.image} alt={a.title} width={1200} height={800} loading="lazy" /><b>{a.title}</b><span>{a.summary}</span></A></li>)}</ul>;
 export default function Journal({ slug }: { slug: string }) {
   const { me } = useApp(), ALL = press(lang()), SHOWN = ALL.filter((a) => !a.hidden), a = ALL.find((x) => x.slug === slug);
   useHead(a ? `${a.title} | 10-10` : tr('Le Journal : guides et histoires de montres | 10-10'), a?.summary ?? tr('Guides d’achat, références, entretien et histoires : le journal de 10-10, le réseau des passionnés de montres.'));

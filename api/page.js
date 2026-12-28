@@ -3,7 +3,7 @@ const { VITE_SUPABASE_URL: DB, VITE_SUPABASE_KEY: KEY } = { VITE_SUPABASE_URL: '
 const SITE = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'www.10-10.watch'}`, UUID = /^[0-9a-f-]{36}$/, HANDLE = /^[a-z0-9-]{3,20}$/;
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cut = (s, n = 155) => { const t = String(s).replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1).replace(/\s\S*$/, '') + '…' : t; };
-const photo = (p) => (p ? (/^(site|montres)\//.test(p) ? `${SITE}/photos/${p}` : `${DB}/storage/v1/object/public/photos/${p.split('/').map(encodeURIComponent).join('/')}`) : `${SITE}/photos/site/partage.jpg`);
+export const photo = (p) => (p ? (/^(site|montres)\//.test(p) ? `${SITE}/photos/${p}` : `${DB}/storage/v1/object/public/photos/${p.split('/').map(encodeURIComponent).join('/')}`) : `${SITE}/photos/site/partage.jpg`);
 const ask = async (q) => { const r = await fetch(`${DB}/rest/v1/${q}`, { headers: { apikey: KEY }, signal: AbortSignal.timeout(4000) }); if (!r.ok) throw new Error(`base ${r.status}`); return r.json(); };
 /** Le profil d'un membre dans les moteurs : public, avec quelque chose à montrer, et seulement s'il le veut. Les comptes animés par 10-10 n'y sont pas. */
 export const listed = (x) => !x.hidden && x.findable !== false && !String(x.id).startsWith('00000000-0000-4000-8000-10000000');
@@ -11,9 +11,9 @@ const named = (x) => (x.name && x.name !== x.handle ? `${x.name} (@${x.handle})`
 const p = (s) => (s ? `<p>${esc(s)}</p>` : '');
 export async function describe(kind, id) {
   if (kind === 'photo' && UUID.test(id)) {
-    const [x] = await ask(`posts?id=eq.${id}&select=photo,model,caption,created_at,brand,marque:brands!brand(name),author:profiles!author(id,handle,name,hidden,findable),comments:comments!post(body,author:profiles!author(handle))&comments.limit=20`); if (!x) return null;
+    const [x] = await ask(`posts?id=eq.${id}&select=photo,more,model,caption,created_at,brand,marque:brands!brand(name),author:profiles!author(id,handle,name,hidden,findable),comments:comments!post(body,author:profiles!author(handle))&comments.limit=20`); if (!x) return null;
     const t = x.brand === 'horlogerie' && !x.model ? 'Montre' : [x.marque.name, x.model].filter(Boolean).join(' ');
-    return { title: `${t}, photo de @${x.author.handle} | 10-10`, text: cut(x.caption || `La ${t} de @${x.author.handle} sur 10-10, le réseau des passionnés de montres.`), image: photo(x.photo), html: `<h1>${esc(t)}</h1><p>Par <a href="/m/${esc(x.author.handle)}">${esc(named(x.author))}</a></p><img src="${esc(photo(x.photo))}" alt="${esc(t)}">${p(x.caption)}${x.comments.map((c) => p(`@${c.author.handle} : ${c.body}`)).join('')}<p><a href="/salons/${esc(x.brand)}">${esc(x.marque.name)}</a></p>`, noindex: x.author.findable === false,
+    return { title: `${t}, photo de @${x.author.handle} | 10-10`, text: cut(x.caption || `La ${t} de @${x.author.handle} sur 10-10, le réseau des passionnés de montres.`), image: photo(x.photo), html: `<h1>${esc(t)}</h1><p>Par <a href="/m/${esc(x.author.handle)}">${esc(named(x.author))}</a></p><img src="${esc(photo(x.photo))}" alt="${esc(`${t}, photo de @${x.author.handle}`)}">${x.more.map((s, i) => `<img src="${esc(photo(s.p))}" alt="${esc(`${t}, photo ${i + 2} de @${x.author.handle}`)}" loading="lazy">`).join('')}${p(x.caption)}${x.comments.map((c) => p(`@${c.author.handle} : ${c.body}`)).join('')}<p><a href="/salons/${esc(x.brand)}">${esc(x.marque.name)}</a></p>`, noindex: x.author.findable === false,
       ld: { '@type': 'ImageObject', contentUrl: photo(x.photo), name: t, caption: x.caption || t, uploadDate: x.created_at, creditText: `@${x.author.handle}`, creator: { '@type': 'Person', name: named(x.author), url: `${SITE}/m/${x.author.handle}` } } };
   }
   if (kind === 'sujet' && UUID.test(id)) {
@@ -42,7 +42,7 @@ export async function describe(kind, id) {
   return null;
 }
 export function fill(shell, x, url) {
-  const head = x ? `<title>${esc(x.title)}</title><meta name="description" content="${esc(x.text)}"><link rel="canonical" href="${SITE}${esc(url)}">${x.noindex ? '<meta name="robots" content="noindex">' : ''}
+  const head = x ? `<title>${esc(x.title)}</title><meta name="description" content="${esc(x.text)}"><link rel="canonical" href="${SITE}${esc(url)}">${x.noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
 <meta property="og:site_name" content="10-10"><meta property="og:type" content="${x.type || 'article'}"><meta property="og:url" content="${SITE}${esc(url)}"><meta property="og:title" content="${esc(x.title)}"><meta property="og:description" content="${esc(x.text)}"><meta property="og:image" content="${esc(x.image)}"><meta name="twitter:card" content="summary_large_image">${x.ld ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...x.ld }).replace(/</g, '\\u003c')}</script>` : ''}` : '<title>Page introuvable | 10-10</title><meta name="robots" content="noindex">';
   return shell.replace('<meta name="robots" content="noindex"><!--/tete-->', '<!--/tete-->').replace(/<!--tete-->[\s\S]*?<!--\/tete-->/, () => head).replace('<div id="root"></div>', () => `<div id="root">${x ? `<main class="wrap page prose plain">${x.html}</main>` : ''}</div>`).replace(/<link rel="preload"[^>]*>/g, '').replace('<div class="open" aria-hidden="true"><i></i></div>', '');
 }
