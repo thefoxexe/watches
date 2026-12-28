@@ -1,5 +1,5 @@
 import { Film } from '../film';
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { A, useApp, useData, useHead } from '../lib/app';
 import { POST, WHO, db, get, photoUrl, type Post, type Profile, type Watch, type Who } from '../lib/db';
 import { nav } from '../lib/nav';
@@ -11,6 +11,7 @@ import { SAY as WEAR, Viewer, useMoments } from './Moment';
 import { Dial, useWatchForm } from './Watch';
 import { tr, mark, word, locale } from '../lib/i18n';
 
+const JoinAs = lazy(() => import('../as').then((m) => ({ default: m.JoinAs })));
 type Tab = 'photos' | 'collection' | 'reposts' | 'saves';
 export function Member({ handle }: { handle: string }) {
   const { me, brandName, has, toggle, gate, attempt, reloadMe } = useApp(), [tab, setTab] = useState<Tab>('photos'), [d, setD] = useState(0), [ppl, setPpl] = useState<'followers' | 'following' | null>(null);
@@ -29,6 +30,7 @@ export function Member({ handle }: { handle: string }) {
       <p className="do">{mine ? <><A className="btn line" href="/compte/reglages">{tr('Modifier le profil')}</A><Share path={`/m/${p.handle}`}>{tr('Partager')}</Share>{me?.team && <><A className="btn line" href="/moderation">{tr('À valider')}</A><A className="btn line" href="/statistiques">Statistiques</A><A className="btn line" href="/comptes">Mes comptes</A></>}</> : <><Follow kind="follows" id={p.id} onChange={(n) => setD((x) => x + n)} /><Share path={`/m/${p.handle}`}>{tr('Partager')}</Share></>}</p></div>
       <p className="nums"><span>{few(p.posts, 'publication')}</span>{count('followers', few(Math.max(0, p.followers + d), 'abonné'))}{count('following', few(p.following, 'abonnement'))}</p>
       <div className="bio">{(p.name !== p.handle || !!p.num) && <p className="name">{p.name !== p.handle && <span>{p.name}</span>}{p.num && <Number n={p.num} />}</p>}{!p.num && mine && <Seat />}{(p.city || p.since) && <p className="at">{[p.city, p.since && tr('passionné depuis {0}', p.since)].filter(Boolean).join(', ')}</p>}{p.bio && <p className="body">{p.bio}</p>}{p.dream && <p className="dream">{tr('Rêve de')} <b>{p.dream}</b></p>}</div></header>
+    {!mine && me?.team && <Suspense fallback={null}><JoinAs target={p.id} handle={p.handle} load={q.load} /></Suspense>}
     {!blocked && !locked && (mine || watches.length > 0) && <ul className="reel" aria-label={tr('Collection')}>{mine && <li><button type="button" onClick={form.open}><span className="disc add"><Icon n="plus" /></span>{tr('Ajouter')}</button></li>}{watches.map((w) => <li key={w.id}><A href={`/montre/${w.id}`}><span className="disc">{w.photos[0] ? <img src={photoUrl(w.photos[0].p)} alt="" loading="lazy" /> : <i>{brandName(w.brand)[0]}</i>}</span>{w.model}</A></li>)}</ul>}
     {!locked && <div className="filter icons" role="group" aria-label={tr('Contenu du profil')}>{TABS.map(([k, l, i]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => { nav.back = false; setTab(k); }}><Icon n={i} /><span>{l}</span></button>)}<Ink /></div>}
     {blocked ? <div className="empty shut"><p>{tr('Vous avez masqué ce membre.')}</p></div>
