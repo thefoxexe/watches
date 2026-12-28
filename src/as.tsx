@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import { Crop, type Shot } from './camera';
 import { A, useApp, useData } from './lib/app';
-import { POST, THREAD, db, get, photoUrl, type Post, type Thread, type Who } from './lib/db';
+import { POST, THREAD, db, get, photoUrl, type Post, type Thread, type Watch, type Who } from './lib/db';
 import { nudge, stale } from './lib/keep';
 import { HANDLE, ago } from './lib/util';
-import { Avatar, BrandSelect, By, Icon, Wait } from './ui';
+import { useWatchForm } from './pages/Watch';
+import { Avatar, BrandSelect, By, Icon, Remove, Wait } from './ui';
 
 /* Aimer et commenter au nom d'un compte animé par 10-10. Réservé à l'équipe, la base refuse tout autre compte. Interne, en français. */
 type Like = { post: string; member: string };
@@ -52,7 +53,7 @@ export function Subs({ who }: { who: Who }) {
   if (!q.data) return <Wait error={q.error} />;
   const [all, subs] = q.data, w = find.trim().toLowerCase().replace(/^@/, ''), of = (id: string) => subs.find((l) => l.member === who.id && l.target === id), rows = all.filter((x) => !w || x.handle.includes(w) || x.name.toLowerCase().includes(w));
   const go = async (x: Who, on: boolean) => { if (busy) return; setBusy(x.id); if (await attempt(async () => { await get(db.rpc('follow_as', { who: who.id, target: x.id, yes: !on })); })) await q.load(); setBusy(''); };
-  return <><h2>Abonnements de {who.name}</h2><input className="seek" type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Chercher un membre" aria-label="Chercher un membre" />
+  return <><h2>Abonnements de {who.name}</h2><input className="seek-a" type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Chercher un membre" aria-label="Chercher un membre" />
     {rows.length ? <ul className="people subs">{rows.map((x) => { const l = of(x.id); return <li key={x.id}><By who={x}>{x.name}</By><button type="button" className={l ? 'btn line' : 'btn'} aria-pressed={!!l} disabled={busy === x.id} aria-label={l ? `Désabonner ${who.name} de @${x.handle}` : `Abonner ${who.name} à @${x.handle}`} onClick={() => go(x, !!l)}>{l ? (l.asked ? 'Demandé' : 'Abonné') : 'S’abonner'}</button></li>; })}</ul> : <p className="mut">Aucun membre à ce nom.</p>}</>;
 }
 /** Sur « Mes comptes » : les dernières photos des autres, prêtes à aimer et commenter. */
@@ -103,6 +104,17 @@ export function ProfileAs({ who, load }: { who: Who; load: () => unknown }) {
   const face = (s: Shot) => run(async () => { const path = `${who.id}/avatar-${Date.now()}.jpg`; if ((await db.storage.from('photos').upload(path, s.blob, { contentType: 'image/jpeg' })).error) throw new Error('La photo n’a pas pu être envoyée.'); await get(db.rpc('avatar_as', { who: who.id, path })); await drop(); }, 'Photo de profil changée.');
   return <form className="fields" onSubmit={save}><h2>Profil de {who.name}</h2><div className="row"><Avatar who={who} size={72} /><label className="btn line">Changer la photo<input className="hid" type="file" accept="image/*" disabled={busy} onChange={(e) => { setRaw(e.target.files?.[0] ?? null); e.target.value = ''; }} /></label>{who.avatar && <button type="button" className="text" onClick={() => run(async () => { await get(db.rpc('avatar_as', { who: who.id, path: null })); await drop(); }, 'Photo retirée.')}>Retirer la photo</button>}</div>{raw && <Crop src={raw} only={1} round done={face} close={() => setRaw(null)} />}
     <label>Nom<input name="name" required maxLength={40} defaultValue={who.name} /></label><label>Pseudo<input value={handle} maxLength={20} autoCapitalize="none" autoCorrect="off" spellCheck={false} onChange={(e) => setHandle(clean(e.target.value))} /></label><label>Ville<input name="city" maxLength={60} defaultValue={q.data.city} /></label><label>Bio<textarea name="bio" rows={3} maxLength={240} defaultValue={q.data.bio} /></label><div className="row"><button className="btn" disabled={busy}>Enregistrer</button><A className="btn line" href={`/m/${who.handle}`}>Voir le profil</A></div></form>;
+}
+/** La collection d'un de mes comptes : ajouter, modifier, retirer une montre à son nom. */
+export function CollectionAs({ who }: { who: Who }) {
+  const q = useData(() => get<Watch[]>(db.from('watches').select('*').eq('owner', who.id).order('created_at', { ascending: false })), [who.id]), form = useWatchForm(q.load, undefined, undefined, who);
+  if (!q.data) return <Wait error={q.error} />;
+  return <section className="own-as"><div className="between"><h2>Collection de {who.name}</h2><button type="button" className="btn" onClick={form.open}>Ajouter une montre</button></div>
+    {q.data.length ? <ul className="plans">{q.data.map((w) => <OwnAs key={w.id} w={w} who={who} load={q.load} />)}</ul> : <p className="mut">Aucune montre pour l’instant.</p>}{form.dialog}</section>;
+}
+function OwnAs({ w, who, load }: { w: Watch; who: Who; load: () => Promise<unknown> }) {
+  const { brandName } = useApp(), form = useWatchForm(load, w, undefined, who);
+  return <li>{w.photos[0] ? <img src={photoUrl(w.photos[0].p)} alt="" width={84} height={84} loading="lazy" /> : <span className="void" aria-hidden="true" />}<div><p><A href={`/montre/${w.id}`}><b>{brandName(w.brand)}</b> {w.model}</A></p><p className="mut">{[w.ref, w.year].filter(Boolean).join(', ')}</p><p className="row"><button type="button" className="text" onClick={form.open}>Modifier</button><Remove what="Retirer" yes="Oui, retirer" done="Retirée de la collection." run={async () => { await get(db.rpc('unwatch_as', { who: who.id, what: w.id })); if (w.photos.length) await db.storage.from('photos').remove(w.photos.map((x) => x.p)); await load(); }} /></p></div>{form.dialog}</li>;
 }
 /** Ajouter un compte à gérer. */
 export function NewAs({ made, close }: { made: (id: string) => unknown; close: () => void }) {

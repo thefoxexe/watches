@@ -31,5 +31,5 @@ export function How() {
 }
 /** La carte du portefeuille : un cadran noir « soleil », la lumière le balaie une fois. Rendu dans Blender. */
 export function Plate({ children }: { children: ReactNode }) {
-  return <div className="plate">{calm() ? <img src="/film/carte.webp" alt="" /> : <video src="/film/carte.mp4" poster="/film/carte.webp" muted playsInline autoPlay aria-hidden="true" />}<img className="hands" src="/marque/aiguilles.webp" alt="" />{children}</div>;
+  return <div className="cash-card">{calm() ? <img src="/film/carte.webp" alt="" /> : <video src="/film/carte.mp4" poster="/film/carte.webp" muted playsInline autoPlay aria-hidden="true" />}<img className="hands" src="/marque/aiguilles.webp" alt="" />{children}</div>;
 }

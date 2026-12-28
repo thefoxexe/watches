@@ -11,35 +11,35 @@ import { Picker, Slides, sendPics, usePics } from '../pics';
 import { By, Feed, Icon, Missing, Remove, Report, Share, Wait } from '../ui';
 import { tr } from '../lib/i18n';
 
-/** Ajouter une montre à sa collection, ou la modifier : la photo, puis la montre, puis ses détails. */
-export function WatchForm({ w, start, done, close }: { w?: Watch; start?: Sort; done: () => Promise<unknown>; close: () => void }) {
+/** Ajouter une montre à sa collection, ou la modifier : la photo, puis la montre, puis ses détails. « as » : au nom d'un de mes comptes. */
+export function WatchForm({ w, start, as, done, close }: { w?: Watch; start?: Sort; as?: Who; done: () => Promise<unknown>; close: () => void }) {
   const { me, attempt, toast } = useApp(), s = usePics(w?.photos), [busy, setBusy] = useState(false), [v, setV] = useState<Sort>(w ? { brand: w.brand, model: w.model, ref: w.ref } : start ?? NONE), [ask, setAsk] = useState(false), on = !!v.brand;
   const save = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault(); if (busy || s.busy || !on) return; const f = new FormData(e.currentTarget), x = (k: string) => String(f.get(k) ?? '').trim(); setBusy(true); const sort = { ...v, ref: v.ref.trim() };
-    const show = !w && s.pics.length > 0, work = () => attempt(() => sendPics(me!.id, s.pics, async (photos) => {
+    const show = !w && !as && s.pics.length > 0, work = () => attempt(() => sendPics(as?.id ?? me!.id, s.pics, async (photos) => {
       const row = { ...sort, year: Number(x('year')) || null, note: x('note'), photos };
-      await get(w ? db.from('watches').update(row).eq('id', w.id) : db.from('watches').insert(row));
+      await get(as ? db.rpc('watch_as', { who: as.id, what: w?.id ?? null, ...row }) : w ? db.from('watches').update(row).eq('id', w.id) : db.from('watches').insert(row));
       const gone = (w?.photos ?? []).filter((o) => !photos.some((y) => y.p === o.p)).map((o) => o.p); if (gone.length) await db.storage.from('photos').remove(gone);
-    }), w ? tr('Montre modifiée.') : show ? undefined : tr('Ajoutée à votre collection.'));
+    }), w ? tr('Montre modifiée.') : show ? undefined : as ? `Ajoutée à la collection de ${as.name}.` : tr('Ajoutée à votre collection.'));
     const ok = show ? await launch({ img: s.pics[0].p, ticks: 60, wait: tr('Un instant…'), ok: tr('Dans votre collection.'), sub: sort.model }, work) : await work();
     if (ok) {
       await done(); close();
-      if (!w) same(sort).then((l) => { const n = members(l).filter((o) => o.id !== me!.id).length; if (n) toast(tr('Ajoutée. {0} la même.', plural(n, 'autre membre a', 'autres membres ont'))); }, () => {});
+      if (!w && !as) same(sort).then((l) => { const n = members(l).filter((o) => o.id !== me!.id).length; if (n) toast(tr('Ajoutée. {0} la même.', plural(n, 'autre membre a', 'autres membres ont'))); }, () => {});
     }
     setBusy(false);
   };
   const tag = <Tag v={v} empty={tr('Quelle montre ?')} onClick={() => setAsk(true)} />, now = s.pics[0];
-  return <form onSubmit={save} data-on={on}><div className="between"><h2 id="watch-t">{w ? tr('Modifier la montre') : tr('Ajouter à ma collection')}</h2><button type="button" className="round" onClick={close} aria-label={tr('Fermer')}><Icon n="x" /></button></div>
+  return <form onSubmit={save} data-on={on}><div className="between"><h2 id="watch-t">{w ? tr('Modifier la montre') : as ? `Collection de ${as.name}` : tr('Ajouter à ma collection')}</h2><button type="button" className="round" onClick={close} aria-label={tr('Fermer')}><Icon n="x" /></button></div>
     <Picker s={s} id="w-file" slim={on} over={tag} ready={() => { if (!on) setAsk(true); }}><button type="button" className="btn line" onClick={() => setAsk(true)}>{tr('Sans photo pour l’instant')}</button></Picker>
     {on && <>{!now && tag}<div className="two"><label>{tr('Référence')}<input id="w-ref" maxLength={40} value={v.ref} onChange={(e) => setV({ ...v, ref: e.target.value })} autoComplete="off" spellCheck={false} placeholder={tr('Facultatif')} /></label><label>{tr('Année')}<input name="year" type="number" min={1700} max={2100} inputMode="numeric" defaultValue={w?.year ?? ''} placeholder={tr('Facultatif')} /></label></div>
       <label>{tr('Son histoire')}<textarea name="note" rows={2} maxLength={200} defaultValue={w?.note} placeholder={tr('Reçue de mon grand-père')} /></label>
-      <button className="btn go" disabled={busy || s.busy}>{busy ? tr('Un instant…') : w ? tr('Enregistrer') : tr('Ajouter à ma collection')}</button></>}
+      <button className="btn go" disabled={busy || s.busy}>{busy ? tr('Un instant…') : w ? tr('Enregistrer') : as ? 'Ajouter à la collection' : tr('Ajouter à ma collection')}</button></>}
     {ask && <Choose photo={now && (now.blob ? now.p : photoUrl(now.p))} need refs done={(x) => { setV(x); setAsk(false); }} close={() => setAsk(false)} />}</form>;
 }
 /** La fenêtre du formulaire ; rend de quoi l'ouvrir. */
-export function useWatchForm(done: () => Promise<unknown>, w?: Watch, start?: Sort) {
+export function useWatchForm(done: () => Promise<unknown>, w?: Watch, start?: Sort, as?: Who) {
   const ref = useRef<HTMLDialogElement>(null), [n, setN] = useState(0);
-  return { open: () => { setN((x) => x + 1); ref.current?.showModal(); }, dialog: <dialog ref={ref} className="compose" aria-labelledby="watch-t">{n > 0 && <WatchForm key={n} w={w} start={start} done={done} close={() => ref.current?.close()} />}</dialog> };
+  return { open: () => { setN((x) => x + 1); ref.current?.showModal(); }, dialog: <dialog ref={ref} className="compose" aria-labelledby="watch-t">{n > 0 && <WatchForm key={n} w={w} start={start} as={as} done={done} close={() => ref.current?.close()} />}</dialog> };
 }
 export const Dial = ({ w }: { w: Pick<Watch, 'photos' | 'brand' | 'model'> }) => { const { brandName } = useApp(); return w.photos[0] ? <Slides list={w.photos.slice(0, 1)} label={`${brandName(w.brand)} ${w.model}`} shape={1.25} /> : <span className="blank" aria-hidden="true">{brandName(w.brand)}</span>; };
 
