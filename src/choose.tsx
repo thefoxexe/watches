@@ -8,6 +8,7 @@ import { flat, idOf, keyOf, range, type Line, type Model } from './lib/watches';
 import { HORS, hint, specs, useHunt, type Sort } from './models';
 import { buzz, calm } from './motion';
 import { useFaces } from './shots';
+import { Logo } from './logo';
 import { Icon } from './ui';
 import { tr } from './lib/i18n';
 
@@ -25,7 +26,7 @@ export const Tag = ({ v, onClick, empty = tr('Ajouter la marque') }: { v: Sort; 
 /** Le geste principal : ouvrir l'appareil photo. */
 export const Shutter = ({ onClick, children }: { onClick: () => void; children: ReactNode }) => <button type="button" className="btn big-b" onClick={() => { buzz(); onClick(); }}><Icon n="camera" />{children}</button>;
 
-const Tile = ({ name, img, by, onClick }: { name: string; img?: string; by?: string; onClick: (e: MouseEvent<HTMLElement>) => void }) => <li><button type="button" className="tile" data-pic={!!img} onClick={onClick}>{img && <img src={img} alt="" width={560} height={700} loading="lazy" decoding="async" draggable={false} />}<b data-fly>{name}</b>{by && <i className="sig">@{by}</i>}</button></li>;
+const Tile = ({ slug, name, onClick }: { slug: string; name: string; onClick: (e: MouseEvent<HTMLElement>) => void }) => <li><button type="button" className="tile" onClick={onClick}><i className="spot"><Logo brand={slug} /></i><b data-fly>{name}</b></button></li>;
 
 /** La montre, du doigt : la marque, le modèle, puis la référence. Chaque nom choisi s'envole et se pose sur la photo. */
 export function Choose({ photo, start = NONE, at = 'brand', mine = [], need, refs, done, close }: { photo?: string; start?: Sort; at?: Step; mine?: Watch[]; need?: boolean; refs?: boolean; done: (v: Sort, w?: Watch) => void; close: () => void }) {
@@ -68,7 +69,7 @@ export function Choose({ photo, start = NONE, at = 'brand', mine = [], need, ref
       <form className="seek" onSubmit={enter}><Icon n="find" /><input id="w-find" type="text" value={q} maxLength={60} onChange={(e) => setQ(e.target.value)} autoComplete="off" autoCapitalize="off" spellCheck={false} enterKeyHint="search" placeholder={step === 'brand' ? tr('Ou tapez : Speedmaster, Hulk, 5711…') : step === 'model' ? tr('Chercher ou écrire le modèle') : tr('Chercher ou écrire la référence')} aria-label={ask} />{q && <button type="button" onClick={() => setQ('')} aria-label={tr('Effacer')}><Icon n="x" /></button>}</form>
       {step === 'brand' && (f ? <ul className="found">{named.map((b) => <li key={b.slug}><button type="button" className="line-c" onClick={(e) => brand(b.slug, e)}><b data-fly>{b.name}</b></button></li>)}{hits.map((m) => <li key={m.brand + idOf(m)}><button type="button" className="line-c" onClick={(e) => whole(m, e)}><span data-fly><b>{brandName(m.brand)}</b> {m.name}</span><small>{[m.ref, hint(m)].filter(Boolean).join(', ')}</small></button></li>)}{!named.some((b) => flat(b.name) === f) && free}</ul>
         : <>{!!mine.length && <><h3>{tr('Dans votre collection')}</h3><ul className="reel">{mine.map((w) => <li key={w.id}><button type="button" onClick={(e) => { from(e); finish({ brand: w.brand, model: w.model, ref: w.ref }, w); }}><span className="disc">{w.photos[0] ? <img src={photoUrl(w.photos[0].p)} alt="" loading="lazy" /> : <i>{brandName(w.brand)[0]}</i>}</span><span data-fly>{w.model}</span></button></li>)}</ul></>}
-          <ul className="tiles">{tiles.map((b) => <Tile key={b.slug} name={b.name} img={face(b.slug)?.tall} by={face(b.slug)?.by} onClick={(e) => brand(b.slug, e)} />)}</ul>
+          <ul className="tiles">{tiles.map((b) => <Tile key={b.slug} slug={b.slug} name={b.name} onClick={(e) => brand(b.slug, e)} />)}</ul>
           <h3>{tr('De A à Z')}</h3><Index names={brands.filter((b) => !HORS.includes(b.slug))} pick={brand} />
           <ul className="pills">{HORS.slice(1).map((s) => <li key={s}><button type="button" onClick={(e) => brand(s, e)}>{brandName(s)}</button></li>)}</ul></>)}
       {step === 'model' && <><ul className="found names">{some.map((l) => <li key={l.name}><button type="button" className="line-c" onClick={(e) => model(l, e)}><span data-fly>{l.name}</span>{l.refs.length > 1 && <small>{plural(l.refs.length, 'référence')}</small>}</button></li>)}{!some.some((l) => flat(l.name) === f) && free}</ul>

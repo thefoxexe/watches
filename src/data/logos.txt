@@ -1,0 +1,3 @@
+# Logos des marques : marque~largeur/hauteur~fichier d'origine. Fichiers dans public/logos.
+casio~5.27~npm @thesvg/icons
+omega~2.04~npm @thesvg/icons

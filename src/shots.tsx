@@ -2,6 +2,7 @@ import raw from './data/photos.txt?raw';
 import { A, useApp, useData, useHead } from './lib/app';
 import { WHO, db, get, photoUrl, type Post, type Who } from './lib/db';
 import { cover, credit, under, pics, pictured, type Pic } from './lib/photos';
+import { Logo, hasLogo } from './logo';
 import { lang, tr } from './lib/i18n';
 import { olds } from './lib/journal';
 import archives from './data/archives.txt?raw';
@@ -26,10 +27,10 @@ export function useFaces() {
     const x = rows.find((r) => r.brand === brand && !blocked.includes(r.author.id)), u = x && photoUrl(x.photo); return x && { tall: u!, wide: u!, label: `${x.model || tr('Montre')}, ${tr('photo de @{0}', x.author.handle)}`, by: x.author.handle, href: `/photo/${x.id}`, credit: `@${x.author.handle}` };
   };
 }
-/** Les marques en photos, à faire défiler : celles du site, puis celles que les membres ont montrées. */
+/** Les marques, à faire défiler : celles qui ont leur logo, puis celles que les membres ont montrées. */
 export function Houses() {
-  const { brands } = useApp(), face = useFaces(), first = [...new Set(PICS.map((p) => p.brand).filter(Boolean))], all = [...first, ...brands.filter((b) => b.salon && b.posts > 0 && !first.includes(b.slug)).sort((a, b) => b.posts - a.posts).map((b) => b.slug)];
-  return <ul className="houses" aria-label={tr('Marques en photos')}>{all.flatMap((s) => { const b = brands.find((x) => x.slug === s), f = face(s); return b && f ? [<li key={s}><A href={`/salons/${s}`}><img src={f.tall} alt="" width={560} height={700} loading="lazy" /><b>{b.name}</b>{f.by && <i className="sig">@{f.by}</i>}</A></li>] : []; })}</ul>;
+  const { brands } = useApp(), first = [...new Set(PICS.map((p) => p.brand).filter(Boolean))].sort((a, b) => +hasLogo(b) - +hasLogo(a)), all = [...first, ...brands.filter((b) => b.salon && b.posts > 0 && !first.includes(b.slug)).sort((a, b) => b.posts - a.posts).map((b) => b.slug)];
+  return <ul className="houses" aria-label={tr('Marques')}>{all.flatMap((s) => { const b = brands.find((x) => x.slug === s); return b ? [<li key={s}><A href={`/salons/${s}`}><i className="spot"><Logo brand={s} /></i><b>{b.name}</b></A></li>] : []; })}</ul>;
 }
 export function Credits() {
   useHead(tr('Photos et crédits | 10-10'), tr('Les photographes et les licences des photos de montres utilisées par 10-10.'));
