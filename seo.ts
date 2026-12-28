@@ -5,7 +5,7 @@ import type { Plugin } from 'vite';
 import { KIND } from './seo/univers';
 import { PLUS } from './seo/plus';
 import { halves, olds, sorted, stock } from './src/lib/journal';
-import { credit, cover, showcase, pics, pictured, under, type Pic } from './src/lib/photos';
+import { credit, showcase, pics, pictured, under, type Pic } from './src/lib/photos';
 import { idOf, parse, type Model } from './src/lib/watches';
 import { CAL } from './seo/calibres';
 import { SAY } from './seo/textes';
