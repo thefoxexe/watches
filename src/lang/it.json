@@ -1049,10 +1049,6 @@
 "Où envoyer votre argent ?": "Dove inviamo i tuoi soldi?",
 "Débloqué au plus tard le {0}": "Sbloccato al più tardi il {0}",
 "Le sujet de la semaine": "L’argomento della settimana",
-"Trouvez ceux qui ont exactement la même montre que vous.": "Trova chi ha esattamente il tuo stesso orologio.",
-"Votre référence, par exemple 1680": "La tua referenza, per esempio 1680",
-"Chercher par référence ou modèle": "Cerca per referenza o modello",
-"Voir tous les résultats": "Vedi tutti i risultati",
 "@{0} a reposté": "@{0} ha ripubblicato",
 "Repostée. Elle remonte en haut du fil, à votre nom.": "Ripubblicata. Torna in cima al feed, con il tuo nome.",
 "Créez un compte pour voir qui a réagi": "Crea un account per vedere chi ha reagito",
@@ -1072,5 +1068,8 @@
 "On vous prévient si quelqu’un répond ?": "Ti avvisiamo se qualcuno risponde?",
 "Une alerte sur cet appareil, et le silence la nuit.": "Un avviso su questo dispositivo, e silenzio di notte.",
 "Me prévenir": "Avvisami",
-"Si vous arrivez par une publicité ou un autre site, nous retenons lequel au moment de l’inscription, pour savoir ce qui nous fait connaître. Nous comptons aussi les visites et les étapes de l’inscription, sans savoir de qui il s’agit. Rien n’est transmis aux régies publicitaires.": "Se arrivi da una pubblicità o da un altro sito, al momento dell’iscrizione registriamo quale, per sapere come ci scoprono. Contiamo anche le visite e i passaggi dell’iscrizione, senza sapere di chi si tratta. Nulla viene trasmesso alle reti pubblicitarie."
+"Si vous arrivez par une publicité ou un autre site, nous retenons lequel au moment de l’inscription, pour savoir ce qui nous fait connaître. Nous comptons aussi les visites et les étapes de l’inscription, sans savoir de qui il s’agit. Rien n’est transmis aux régies publicitaires.": "Se arrivi da una pubblicità o da un altro sito, al momento dell’iscrizione registriamo quale, per sapere come ci scoprono. Contiamo anche le visite e i passaggi dell’iscrizione, senza sapere di chi si tratta. Nulla viene trasmesso alle reti pubblicitarie.",
+"Montrez la vôtre et découvrez celles des autres.": "Mostra il tuo e scopri quelli degli altri.",
+"Rejoindre gratuitement": "Iscriviti gratis",
+"Encore {0} numéros de fondateur": "Ancora {0} numeri da fondatore"
 }

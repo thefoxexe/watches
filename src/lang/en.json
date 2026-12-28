@@ -1049,10 +1049,6 @@
 "Où envoyer votre argent ?": "Where should we send your money?",
 "Débloqué au plus tard le {0}": "Released by {0} at the latest",
 "Le sujet de la semaine": "Topic of the week",
-"Trouvez ceux qui ont exactement la même montre que vous.": "Find people who own the exact same watch as you.",
-"Votre référence, par exemple 1680": "Your reference, for example 1680",
-"Chercher par référence ou modèle": "Search by reference or model",
-"Voir tous les résultats": "See all results",
 "@{0} a reposté": "@{0} reposted",
 "Repostée. Elle remonte en haut du fil, à votre nom.": "Reposted. It goes back to the top of the feed, with your name.",
 "Créez un compte pour voir qui a réagi": "Create an account to see who reacted",
@@ -1072,5 +1068,8 @@
 "On vous prévient si quelqu’un répond ?": "Want to know when someone replies?",
 "Une alerte sur cet appareil, et le silence la nuit.": "An alert on this device, and silence at night.",
 "Me prévenir": "Notify me",
-"Si vous arrivez par une publicité ou un autre site, nous retenons lequel au moment de l’inscription, pour savoir ce qui nous fait connaître. Nous comptons aussi les visites et les étapes de l’inscription, sans savoir de qui il s’agit. Rien n’est transmis aux régies publicitaires.": "If you arrive from an ad or another site, we record which one when you sign up, to learn how people find us. We also count visits and sign-up steps, without knowing who they belong to. Nothing is passed on to advertising networks."
+"Si vous arrivez par une publicité ou un autre site, nous retenons lequel au moment de l’inscription, pour savoir ce qui nous fait connaître. Nous comptons aussi les visites et les étapes de l’inscription, sans savoir de qui il s’agit. Rien n’est transmis aux régies publicitaires.": "If you arrive from an ad or another site, we record which one when you sign up, to learn how people find us. We also count visits and sign-up steps, without knowing who they belong to. Nothing is passed on to advertising networks.",
+"Montrez la vôtre et découvrez celles des autres.": "Show yours and discover what others wear.",
+"Rejoindre gratuitement": "Join for free",
+"Encore {0} numéros de fondateur": "{0} founder numbers left"
 }

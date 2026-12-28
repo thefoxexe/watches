@@ -49,7 +49,7 @@ export function Home() {
   return <>
     <h1 className="skip">{tr('10-10, le réseau des passionnés d’horlogerie')}</h1>
     <Which value={shown} pick={pick} />
-    {pull.hint}<div className="insta" ref={pull.body}><div>{!me && <Welcome />}<Moments fresh={fresh} followed={shown === 'suivi'} />{me && !me.posts ? <Start people={() => pick('suivi')} /> : <Nudge home />}{shown === 'suivi' ? <Feed big fresh={fresh} key="s" k={`s${none}`} query={(b, n) => read('my_feed', b, n)} empty={<Suggest />} />
+    {pull.hint}<div className="insta" ref={pull.body}><div>{!me && <Welcome />}<Moments fresh={fresh} followed={shown === 'suivi'} />{me && !me.posts ? <Start people={() => pick('suivi')} /> : me && <Nudge home />}{shown === 'suivi' ? <Feed big fresh={fresh} key="s" k={`s${none}`} query={(b, n) => read('my_feed', b, n)} empty={<Suggest />} />
       : <Feed big fresh={fresh} key="t" k="t" empty={<First />} query={(b, n) => read('all_feed', b, n)} />}</div><Side /></div>
   </>;
 }
