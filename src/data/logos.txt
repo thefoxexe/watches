@@ -25,6 +25,7 @@ dior~2.53~worldvectorlogo dior
 doxa~4.25~worldvectorlogo doxa
 ebel~3.66~worldvectorlogo ebel
 edox~2.82~worldvectorlogo edox
+favre-leuba~5.33~fourni par 10-10
 festina~1.62~worldvectorlogo festina
 fossil~1.77~worldvectorlogo fossil
 garmin~5.52~worldvectorlogo garmin-1
@@ -81,4 +82,5 @@ universal-geneve~2.34~worldvectorlogo universal-geneve
 vacheron-constantin~4.40~worldvectorlogo vacheron-constantin
 versace~5.00~worldvectorlogo versace
 wenger~1.13~worldvectorlogo wenger
+zenith~2.70~fourni par 10-10
 zodiac~1.50~worldvectorlogo zodiac
