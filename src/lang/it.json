@@ -1056,9 +1056,9 @@
 "@{0} a reposté": "@{0} ha ripubblicato",
 "Repostée. Elle remonte en haut du fil, à votre nom.": "Ripubblicata. Torna in cima al feed, con il tuo nome.",
 "Créez un compte pour voir qui a réagi": "Crea un account per vedere chi ha reagito",
-"j’aime|j’aime": "mi piace|mi piace",
 "Ils aiment cette photo": "Piace a",
 "Ils l’ont repostée": "Ripubblicata da",
 "Vos j’aime et vos reposts portent votre nom : les membres qui voient la photo peuvent voir qui a réagi.": "I tuoi mi piace e le tue ripubblicazioni portano il tuo nome: i membri che vedono la foto possono vedere chi ha reagito.",
-"repost|reposts": "repost|repost"
+"Voir qui aime, {0}": "Vedi a chi piace, {0}",
+"Voir qui a reposté, {0}": "Vedi chi ha ripubblicato, {0}"
 }

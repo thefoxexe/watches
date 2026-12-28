@@ -1056,9 +1056,9 @@
 "@{0} a reposté": "@{0} reposted",
 "Repostée. Elle remonte en haut du fil, à votre nom.": "Reposted. It goes back to the top of the feed, with your name.",
 "Créez un compte pour voir qui a réagi": "Create an account to see who reacted",
-"j’aime|j’aime": "like|likes",
 "Ils aiment cette photo": "Liked by",
 "Ils l’ont repostée": "Reposted by",
 "Vos j’aime et vos reposts portent votre nom : les membres qui voient la photo peuvent voir qui a réagi.": "Your likes and reposts carry your name: members who can see the photo can see who reacted.",
-"repost|reposts": "repost|reposts"
+"Voir qui aime, {0}": "See who likes this, {0}",
+"Voir qui a reposté, {0}": "See who reposted, {0}"
 }

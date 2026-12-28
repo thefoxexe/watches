@@ -32,30 +32,24 @@ export const alt = (p: Post, brand: string) => `${named(p) ? `${brand} ${p.model
 
 /** Le compteur affiché suit la bascule sans attendre le serveur. */
 function useTally(kind: 'likes' | 'reposts', post: Post) { const on = useApp().has(kind, post.id), [start] = useState({ on, n: post[kind] }); return [on, Math.max(0, start.n + (on === start.on ? 0 : on ? 1 : -1))] as const; }
-/** Aimer ou reposter. Une photo repostée remonte en haut du fil. */
+/** Aimer ou reposter : l'icône agit, le chiffre montre qui. Une photo repostée remonte en haut du fil. */
 function Tally({ kind, post, label, why, icon }: { kind: 'likes' | 'reposts'; post: Post; label: string; why: string; icon: 'heart' | 'repost' }) {
-  const { toggle, gate, toast } = useApp(), [on, n] = useTally(kind, post), hit = useHit(on);
+  const { toggle, gate, toast } = useApp(), [on, n] = useTally(kind, post), hit = useHit(on), [open, setOpen] = useState(false);
   const go = async () => { if (gate(why) && await toggle(kind, post.id) > 0 && kind === 'reposts') { stale(); toast(tr('Repostée. Elle remonte en haut du fil, à votre nom.')); } };
-  return <button type="button" className="act" data-k={kind} data-hit={hit > 0 && on} aria-pressed={on} aria-label={`${label}, ${n}`} onClick={go}><span className="ico" key={hit}><Icon n={icon} fill={on && kind === 'likes'} /></span>{n > 0 && <Roll n={n} />}</button>;
+  return <span className="tally"><button type="button" className="act" data-k={kind} data-hit={hit > 0 && on} aria-pressed={on} aria-label={label} onClick={go}><span className="ico" key={hit}><Icon n={icon} fill={on && kind === 'likes'} /></span></button>
+    {n > 0 && <button type="button" className="act tot" aria-label={kind === 'likes' ? tr('Voir qui aime, {0}', n) : tr('Voir qui a reposté, {0}', n)} onClick={() => gate(tr('Créez un compte pour voir qui a réagi')) && setOpen(true)}><Roll n={n} /></button>}{open && <Reactors kind={kind} post={post.id} close={() => setOpen(false)} />}</span>;
 }
 export function Acts({ p, onComment }: { p: Post; onComment?: () => void }) {
   const { ready, me } = useApp();
-  const key = `${ready}${me?.id}${p.likes}${p.reposts}`;
-  return <><div className="acts" key={key}>
+  return <div className="acts" key={`${ready}${me?.id}${p.likes}${p.reposts}`}>
     <Tally kind="likes" post={p} label={tr('J’aime')} why={tr('Créez un compte pour aimer cette photo')} icon="heart" />
     {onComment ? <button type="button" className="act" onClick={onComment} aria-label={tr('Commenter, {0}', p.comments)}><Icon n="chat" />{p.comments > 0 && <Roll n={p.comments} />}</button> : <A className="act" href={`/photo/${p.id}`} aria-label={tr('Commentaires, {0}', p.comments)}><Icon n="chat" />{p.comments > 0 && <Roll n={p.comments} />}</A>}
     <Tally kind="reposts" post={p} label={tr('Reposter')} why={tr('Créez un compte pour reposter cette photo')} icon="repost" />
     <Share path={`/photo/${p.id}`} />
     <Save id={p.id} />
-  </div><Reacted key={`r${key}`} p={p} /></>;
+  </div>;
 }
-/** « 3 j'aime, 1 repost » : toucher montre qui. */
-function Reacted({ p }: { p: Post }) {
-  const { gate } = useApp(), [, likes] = useTally('likes', p), [, reposts] = useTally('reposts', p), [open, setOpen] = useState<'likes' | 'reposts' | ''>('');
-  if (!likes && !reposts) return null;
-  const see = (k: 'likes' | 'reposts') => { if (gate(tr('Créez un compte pour voir qui a réagi'))) setOpen(k); };
-  return <div className="reacted">{likes > 0 && <button type="button" onClick={() => see('likes')}>{plural(likes, 'j’aime', 'j’aime')}</button>}{reposts > 0 && <button type="button" onClick={() => see('reposts')}>{plural(reposts, 'repost')}</button>}{open && <Reactors kind={open} post={p.id} close={() => setOpen('')} />}</div>;
-}
+/** Qui a aimé ou reposté, dans une fenêtre. */
 function Reactors({ kind, post, close }: { kind: 'likes' | 'reposts'; post: string; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null), { me } = useApp(), q = useData(() => get<Who[]>(db.rpc('reactions', { kind, what: post })), []);
   useEffect(() => { ref.current?.showModal(); }, []);

@@ -1056,9 +1056,9 @@
 "@{0} a reposté": "@{0} hat repostet",
 "Repostée. Elle remonte en haut du fil, à votre nom.": "Repostet. Es steht wieder oben im Feed, mit deinem Namen.",
 "Créez un compte pour voir qui a réagi": "Erstelle ein Konto, um zu sehen, wer reagiert hat",
-"j’aime|j’aime": "„Gefällt mir“|„Gefällt mir“",
 "Ils aiment cette photo": "Gefällt",
 "Ils l’ont repostée": "Repostet von",
 "Vos j’aime et vos reposts portent votre nom : les membres qui voient la photo peuvent voir qui a réagi.": "Deine „Gefällt mir“ und Reposts tragen deinen Namen: Mitglieder, die das Foto sehen, können auch sehen, wer reagiert hat.",
-"repost|reposts": "Repost|Reposts"
+"Voir qui aime, {0}": "Sehen, wem es gefällt, {0}",
+"Voir qui a reposté, {0}": "Sehen, wer es repostet hat, {0}"
 }
