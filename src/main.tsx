@@ -66,7 +66,7 @@ const held = () => { try { return Object.keys(localStorage).some((k) => /^sb-.*-
 const tenTen = () => { const d = new Date(); return d.getHours() % 12 === 10 && d.getMinutes() === 10; };
 function Shell() {
   const [ten, setTen] = useState(tenTen); useEffect(() => { const t = setInterval(() => setTen(tenTen()), 5000); return () => clearInterval(t); }, []);
-  const path = usePath(), { me, ready, gate, unseen } = useApp(), cur = (p: string) => (p === '/' ? path === '/' : path.startsWith(p)) ? ('page' as const) : undefined;
+  const path = usePath(), { me, ready, gate, unseen } = useApp(), brand = path.startsWith('/salons/'), cur = (p: string) => (p === '/' ? path === '/' : brand ? p === '/explorer' : path.startsWith(p)) ? ('page' as const) : undefined;
   const publish = () => (!ready || gate(tr('Créez un compte pour publier vos photos'))) && go('/publier');
   // Pas de compte : « Rejoindre » à la place de « Publier ». Une session gardée sur l'appareil évite que le bouton change pendant le chargement.
   const guest = !me && (ready || !held()), post = guest ? () => go('/compte/inscription') : publish, face = <><Icon n={guest ? 'watch' : 'plus'} /><span>{guest ? tr('Rejoindre') : tr('Publier')}</span></>;

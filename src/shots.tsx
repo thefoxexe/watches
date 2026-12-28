@@ -28,9 +28,10 @@ export function useFaces() {
   };
 }
 /** Les marques, à faire défiler : celles qui ont leur logo, puis celles que les membres ont montrées. */
-export function Houses() {
-  const { brands } = useApp(), first = [...new Set(PICS.map((p) => p.brand).filter(Boolean))].sort((a, b) => +hasLogo(b) - +hasLogo(a)), all = [...first, ...brands.filter((b) => b.salon && b.posts > 0 && !first.includes(b.slug)).sort((a, b) => b.posts - a.posts).map((b) => b.slug)];
-  return <ul className="houses" aria-label={tr('Marques')}>{all.flatMap((s) => { const b = brands.find((x) => x.slug === s); return b ? [<li key={s}><A href={`/salons/${s}`}><i className="spot"><Logo brand={s} /></i><b>{b.name}</b></A></li>] : []; })}</ul>;
+export function Houses({ mark }: { mark?: string }) {
+  const { brands } = useApp(), talk = mark !== undefined, first = [...new Set(PICS.map((p) => p.brand).filter(Boolean))].sort((a, b) => +hasLogo(b) - +hasLogo(a)), all = [...first, ...brands.filter((b) => b.salon && b.posts > 0 && !first.includes(b.slug)).sort((a, b) => b.posts - a.posts).map((b) => b.slug)];
+  if (talk) { const n = (s: string) => (s === mark ? 1e6 : brands.find((b) => b.slug === s)?.threads ?? 0); for (const b of brands) if (b.salon && (b.threads || b.slug === mark) && !all.includes(b.slug)) all.push(b.slug); all.sort((a, b) => n(b) - n(a)); }
+  return <ul className="houses" data-talk={talk} aria-label={talk ? tr('Filtrer par marque') : tr('Marques')}>{all.flatMap((s) => { const b = brands.find((x) => x.slug === s); return b ? [<li key={s}><A href={talk ? (s === mark ? '/salons' : `/salons?marque=${s}`) : `/salons/${s}`} aria-current={s === mark || undefined}><i className="spot"><Logo brand={s} /></i><b>{b.name}</b></A></li>] : []; })}</ul>;
 }
 export function Credits() {
   useHead(tr('Photos et crédits | 10-10'), tr('Les photographes et les licences des photos de montres utilisées par 10-10.'));

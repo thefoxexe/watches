@@ -37,7 +37,7 @@ export async function describe(kind, id) {
   }
   if (kind === 'salons' && /^[a-z0-9-]{1,60}$/.test(id)) { // une marque ajoutée après la mise en ligne
     const [x] = await ask(`brands?slug=eq.${id}&select=name`); if (!x) return null;
-    return { title: `${x.name} : photos et avis de passionnés | 10-10`, text: `Le salon ${x.name} : photos des membres, discussions et références.`, image: photo(), html: `<h1>${esc(x.name)}</h1><p>Le salon ${esc(x.name)} : photos des membres, discussions et références.</p>` };
+    return { title: `${x.name} : histoire, modèles et photos | 10-10`, text: `${x.name} sur 10-10 : les modèles et les photos des membres.`, image: photo(), html: `<h1>${esc(x.name)}</h1><p>${esc(x.name)} sur 10-10 : les modèles et les photos des membres.</p>` };
   }
   return null;
 }

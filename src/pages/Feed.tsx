@@ -92,7 +92,8 @@ const HUBS = [['/calibres', mark('Par calibre'), mark('Quel mouvement, dans quel
 const TRY = ['126610LN', 'Speedmaster', 'SKX007', 'Tank', 'Batman'];
 export function Search() {
   const { brands } = useApp(), [sort, setSort] = useState<'new' | 'top'>('new'), [q, setQ] = useState(new URLSearchParams(location.search).get('q') ?? ''), [term, setTerm] = useState(q), box = useRef<HTMLInputElement>(null);
-  const s = term.trim().replace(/[%_,()\\"*:]/g, ' ').trim(), like = `%${s}%`, hit = brands.filter((b) => s && b.name.toLowerCase().includes(s.toLowerCase()));
+  const s = term.trim().replace(/[%_,()\\"*:]/g, ' ').trim(), like = `%${s}%`, at = (b: { name: string }) => ` ${b.name.toLowerCase()}`.indexOf(` ${s.toLowerCase()}`),
+    hit = s ? brands.filter((b) => b.name.toLowerCase().includes(s.toLowerCase())).sort((a, b) => Number(at(b) === 0) - Number(at(a) === 0) || Number(at(b) > 0) - Number(at(a) > 0) || Number(hasLogo(b.slug)) - Number(hasLogo(a.slug))) : [];
   const put = (v: string) => { setTerm(v); history.replaceState(history.state, '', location.pathname + (v.trim() ? '?q=' + encodeURIComponent(v.trim()) : '')); };
   useEffect(() => { if (q === term) return; const t = setTimeout(() => put(q), 220); return () => clearTimeout(t); }, [q]); // eslint-disable-line
   useEffect(() => { const f = (e: KeyboardEvent) => { if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName)) { e.preventDefault(); box.current?.focus(); } }; addEventListener('keydown', f); return () => removeEventListener('keydown', f); }, []);

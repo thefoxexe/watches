@@ -25,6 +25,12 @@ export function usePath() {
   useEffect(() => { const f = () => set(bare(location.pathname)); addEventListener('voie', f); return () => removeEventListener('voie', f); }, []);
   return p;
 }
+/** La marque choisie dans Discussions (« ?marque=omega »). */
+export function useMark() {
+  const read = () => new URLSearchParams(location.search).get('marque') ?? '', [m, set] = useState(read);
+  useEffect(() => { const f = () => set(read()); addEventListener('voie', f); return () => removeEventListener('voie', f); }, []);
+  return m;
+}
 export function A({ href = '/', onClick, ...p }: AnchorHTMLAttributes<HTMLAnchorElement>) {
   return <a href={local(href)} {...p} onClick={(e) => { onClick?.(e); if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(href); }} />;
 }
