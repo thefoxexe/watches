@@ -5,12 +5,14 @@ export const keyOf = (ref: string) => ref.toLowerCase().replace(/[^a-z0-9]/g, ''
 export const flat = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const model = (brand: string, ref: string, name: string, nick = '', mm = '', cal = '', years = ''): Model => ({ brand, ref, name, mm, cal, years, nick, key: keyOf(ref), hay: ` ${flat(`${brand} ${name} ${nick}`)}` });
 /** Références (montres.txt), puis lignes de chaque marque (lignes.txt). Chez Casio, le nom de la ligne est la référence. */
-export function parse(refs: string, lines = ''): Model[] {
+export function parse(refs: string, lines = '', more = ''): Model[] {
   const all = refs.split('\n').filter((l) => l && l[0] !== '#').map((l) => { const [brand, ref, name, mm, cal, years, nick] = l.split('~'); return model(brand, ref, name, nick, mm, cal, years); }), seen = new Set(all.map((m) => m.brand + m.key));
   for (const l of lines.split('\n')) {
     const [head, list = ''] = l.split('>'), [brand, label = ''] = head.split('=');
     for (const x of list.split(';').filter(Boolean)) { const [, name, nick = ''] = /^(.*?)(?: \((.*)\))?$/.exec(x)!, code = brand === 'casio' ? (/\b[A-Z]{1,4}-?[A-Z]*\d+[A-Z]*\b/.exec(name)?.[0] ?? '') : ''; if (!code || !seen.has(brand + keyOf(code))) all.push(model(brand, code, name, `${label} ${nick}`)); }
   }
+  // autres.txt : marque~modèle~références, séparées par « ; », avec au besoin la taille et le calibre : « réf=43=H874 ».
+  for (const l of more.split('\n')) { if (!l || l[0] === '#') continue; const [brand, name, list] = l.split('~'), one = model(brand, '', name); for (const x of list.split(';')) { const [ref, mm = '', cal = ''] = x.split('='); all.push({ ...one, ref, mm, cal, key: keyOf(ref) }); } }
   return all;
 }
 /** Une ligne sans référence a pour adresse « nom-… ». */
@@ -35,7 +37,7 @@ export function search(all: Model[], q: string, n = 8): Model[] {
     let s = m.key === whole ? 100 : m.key.startsWith(whole) ? 60 : whole.length > 3 && m.key.includes(whole) ? 45 : 0;
     if (!s) for (const w of words) { const p = m.key.startsWith(w) && w.length > 2 ? 20 : m.hay.includes(` ${w}`) ? 10 : w.length > 3 && m.key.includes(w) ? 8 : 0; if (!p) { s = 0; break; } s += p; }
     if (s && !m.key && flat(m.name) === flat(q)) s += 30; // la ligne exacte avant ses références
-    if (s) hits.push([s + (m.years.endsWith('-') ? 1 : 0) - (m.key ? 0 : 2), m]);
+    if (s) hits.push([s + (m.years.endsWith('-') ? 1 : 0) - (!m.key ? 2 : m.mm ? 0 : 1), m]);
   }
   return hits.sort((a, b) => b[0] - a[0]).slice(0, n).map((x) => x[1]);
 }
