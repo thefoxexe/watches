@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { Suspense, lazy, useRef, useState, type FormEvent } from 'react';
 import { A, go, useApp, useData, useHead } from '../lib/app';
 import { POST, WHO, db, get, slides, type Note, type Post } from '../lib/db';
 import { forget, known } from '../lib/keep';
@@ -7,6 +7,8 @@ import { Loupe, usePinch } from '../motion';
 import { Acts, By, Follow, Icon, Missing, Remove, Report, Wait, alt, named, useDouble, Said } from '../ui';
 import { Slides } from '../pics';
 import { tr } from '../lib/i18n';
+
+const AsOne = lazy(() => import('../as').then((m) => ({ default: m.AsOne })));
 
 export function PhotoPage({ id }: { id: string }) {
   const { me, brandName, gate, attempt, list } = useApp(), [body, setBody] = useState(''), [sending, setSending] = useState(false), { pop, onClick } = useDouble(id), box = usePinch<HTMLElement>(), [loupe, setLoupe] = useState(false), born = useRef('');
@@ -31,6 +33,7 @@ export function PhotoPage({ id }: { id: string }) {
         {q.error && <p className="mut" role="alert">{q.error}</p>}
         <ul className="notes">{notes.filter((n) => !blocked.includes(n.author.id)).map((n) => <li key={n.id} data-born={n.id === born.current}><By who={n.author}>{ago(n.created_at)}</By><Said kind="comments" id={n.id} field="body" text={n.body} by={n.author.id} />{me?.id === n.author.id || team ? <Remove run={async () => { await get(db.from('comments').delete().eq('id', n.id)); await q.load(); }} /> : <Report kind="comments" id={n.id} />}</li>)}</ul>
         <form className="write" onSubmit={send}><textarea id="c-body" aria-label={tr('Votre commentaire')} value={body} maxLength={1000} rows={2} placeholder={notes.length ? tr('Votre commentaire') : tr('Lancez la conversation')} onChange={(e) => setBody(e.target.value)} onFocus={(e) => { if (!me) { e.target.blur(); gate(tr('Créez un compte pour commenter')); } }} /><button className="btn" disabled={sending}>{tr('Envoyer')}</button></form>
+        {team && <Suspense fallback={null}><AsOne post={id} load={q.load} /></Suspense>}
         <p className="tools">{me?.id === p.author.id || team ? <Remove what={tr('Supprimer la photo')} run={remove} /> : <Report kind="posts" id={id} />}</p>
       </div>
     </div>

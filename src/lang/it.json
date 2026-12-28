@@ -511,7 +511,6 @@
 "Commentaires, {0}": "Commenti, {0}",
 "Reposter": "Ripubblica",
 "Créez un compte pour reposter cette photo": "Crea un account per ripubblicare questa foto",
-"Reposté par @{0}": "Ripubblicato da @{0}",
 "Voir les {0} commentaires": "Vedi tutti i {0} commenti",
 "Voir le commentaire": "Vedi il commento",
 "Ajouter un commentaire": "Aggiungi un commento",
@@ -1053,5 +1052,13 @@
 "Trouvez ceux qui ont exactement la même montre que vous.": "Trova chi ha esattamente il tuo stesso orologio.",
 "Votre référence, par exemple 1680": "La tua referenza, per esempio 1680",
 "Chercher par référence ou modèle": "Cerca per referenza o modello",
-"Voir tous les résultats": "Vedi tutti i risultati"
+"Voir tous les résultats": "Vedi tutti i risultati",
+"@{0} a reposté": "@{0} ha ripubblicato",
+"Repostée. Elle remonte en haut du fil, à votre nom.": "Ripubblicata. Torna in cima al feed, con il tuo nome.",
+"Créez un compte pour voir qui a réagi": "Crea un account per vedere chi ha reagito",
+"j’aime|j’aime": "mi piace|mi piace",
+"Ils aiment cette photo": "Piace a",
+"Ils l’ont repostée": "Ripubblicata da",
+"Vos j’aime et vos reposts portent votre nom : les membres qui voient la photo peuvent voir qui a réagi.": "I tuoi mi piace e le tue ripubblicazioni portano il tuo nome: i membri che vedono la foto possono vedere chi ha reagito.",
+"repost|reposts": "repost|repost"
 }

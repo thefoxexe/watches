@@ -7,6 +7,7 @@ import { db, get, photoUrl, slides, type Post, type Who } from '../lib/db';
 import type { Sort } from '../models';
 import { Picker, sendPics, usePics } from '../pics';
 import { Avatar, By, Wait } from '../ui';
+import { React } from '../as';
 
 /* Les comptes animés par 10-10 : publier ou mettre une story à leur nom, maintenant ou plus tard. Réservé à l'équipe, la base refuse tout autre compte. Page interne, en français. */
 type Mine = Who & { posts: number };
@@ -26,14 +27,14 @@ export function Desk() {
     if (old.length) box().remove(old.map((x) => x.photo)).then((r) => { if (!r.error) return get(db.from('moments').delete().in('id', old.map((x) => x.id))); }).catch(() => {}); // passées : effacées pour de bon
     const urls = new Map((secret.length ? (await box().createSignedUrls(secret, 3600)).data ?? [] : []).map((x) => [x.path, x.signedUrl]));
     return [mine, plans.map((p) => ({ ...p, url: p.story ? urls.get(p.photo) ?? '' : photoUrl(p.photo) })), now] as const; }, []);
-  const [who, setWho] = useState(''), [turn, setTurn] = useState(0), [story, setStory] = useState(false);
+  const [who, setWho] = useState(''), [turn, setTurn] = useState(0), [mode, setMode] = useState<'post' | 'story' | 'react'>('post');
   if (!q.data) return <Wait error={q.error} />;
   const [all, plans, live] = q.data, mine = [...all].sort((a, b) => a.name.localeCompare(b.name, 'fr')), one = mine.find((m) => m.id === who), done = () => { setTurn((n) => n + 1); q.load(); };
   return <div className="wrap page desk"><div className="head"><h1>Mes comptes</h1><A className="btn line" href="/statistiques">Statistiques</A></div>
-    <p className="mut">Choisissez un compte, puis publiez à son nom. Vous seul voyez cette page.</p>
+    <p className="mut">Choisissez un compte, puis publiez ou réagissez à son nom. Vous seul voyez cette page.</p>
     <div className="who" role="group" aria-label="Compte">{mine.map((m) => { const n = plans.filter((p) => p.author.id === m.id).length, s = live.filter((x) => x.author === m.id).length; return <button key={m.id} type="button" aria-pressed={who === m.id} onClick={() => setWho(m.id)}><Avatar who={m} size={44} /><span><b>{m.name}</b><small>{m.posts} photo{m.posts > 1 ? 's' : ''}{n ? `, ${n} prévue${n > 1 ? 's' : ''}` : ''}{s ? `, ${s} story en ligne` : ''}</small></span></button>; })}</div>
-    {one && <><div className="kind" role="group" aria-label="Que publier ?"><button type="button" aria-pressed={!story} onClick={() => setStory(false)}><b>Publication</b><small>Reste sur le profil</small></button><button type="button" aria-pressed={story} onClick={() => setStory(true)}><b>Story</b><small>Visible 24 heures</small></button></div>
-      {story ? <Tell key={`s${turn}`} who={one} done={done} /> : <Write key={turn} who={one} done={done} />}</>}
+    {one && <><div className="kind" role="group" aria-label="Que faire ?"><button type="button" aria-pressed={mode === 'post'} onClick={() => setMode('post')}><b>Publication</b><small>Reste sur le profil</small></button><button type="button" aria-pressed={mode === 'story'} onClick={() => setMode('story')}><b>Story</b><small>Visible 24 heures</small></button><button type="button" aria-pressed={mode === 'react'} onClick={() => setMode('react')}><b>Réagir</b><small>Aimer, commenter</small></button></div>
+      {mode === 'react' ? <React who={one} /> : mode === 'story' ? <Tell key={`s${turn}`} who={one} done={done} /> : <Write key={turn} who={one} done={done} />}</>}
     <h2>Publications prévues</h2>{plans.length ? <ul className="plans">{plans.map((p) => <Row key={p.id} p={p} load={q.load} />)}</ul> : <p className="mut">Rien de prévu.</p>}</div>;
 }
 function Write({ who, done }: { who: Mine; done: () => void }) {

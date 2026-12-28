@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode, Suspense, lazy } from 'react';
 import { A, go, useApp, useData, useHead } from '../lib/app';
 import { POST, THREAD, WHO, db, get, photoUrl, type Brand, type Post, type Reply, type Thread } from '../lib/db';
 import { ago, fr, heat, plural, shrink, slugify, tree, type Node } from '../lib/util';
@@ -82,10 +82,11 @@ export function Salon({ slug }: { slug: string }) {
     <div className="wrap end-page">{show === 'sujets' ? <Topics slug={slug} /> : <Feed even signed k={slug} empty={<><h2>{tr('Pas encore de photo {0}', b.name)}</h2><p>{tr('La vôtre peut être la première.')}</p><A className="btn" href="/publier">{tr('Publier')}</A></>} query={(before, n) => { let q = db.from('posts').select(POST).eq('brand', slug).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}</div>
   </>;
 }
+const Voice = lazy(() => import('../as').then((m) => ({ default: m.Voice })));
 function Write({ thread, parent, done, focus }: { thread: string; parent?: string; done: (id: string) => Promise<unknown>; focus?: boolean }) {
-  const { me, gate, attempt } = useApp(), [body, setBody] = useState(''), [busy, setBusy] = useState(false);
-  const send = async (e: FormEvent) => { e.preventDefault(); if (busy || !gate(tr('Créez un compte pour répondre')) || !body.trim()) return; setBusy(true); let id = ''; if (await attempt(async () => { id = (await get<{ id: string }>(db.from('replies').insert({ thread, body: body.trim(), ...(parent ? { parent } : {}) }).select('id').single())).id; })) { setBody(''); await done(id); } setBusy(false); };
-  return <form className="write" onSubmit={send}><textarea id={parent ? undefined : 'r-body'} autoFocus={focus} aria-label={tr('Votre réponse')} rows={parent ? 2 : 3} maxLength={5000} value={body} placeholder={tr('Votre réponse')} onChange={(e) => setBody(e.target.value)} onFocus={(e) => { if (!me) { e.target.blur(); gate(tr('Créez un compte pour répondre')); } }} /><button className="btn" disabled={busy}>{tr('Répondre')}</button></form>;
+  const { me, gate, attempt } = useApp(), [body, setBody] = useState(''), [as, setAs] = useState(''), [busy, setBusy] = useState(false);
+  const send = async (e: FormEvent) => { e.preventDefault(); if (busy || !gate(tr('Créez un compte pour répondre')) || !body.trim()) return; setBusy(true); let id = ''; if (await attempt(async () => { id = as ? await get<string>(db.rpc('reply_as', { who: as, what: thread, say: body.trim(), parent: parent ?? null })) : (await get<{ id: string }>(db.from('replies').insert({ thread, body: body.trim(), ...(parent ? { parent } : {}) }).select('id').single())).id; })) { setBody(''); await done(id); } setBusy(false); };
+  return <form className="write" onSubmit={send}>{me?.team && <Suspense fallback={null}><Voice value={as} pick={setAs} /></Suspense>}<textarea id={parent ? undefined : 'r-body'} autoFocus={focus} aria-label={tr('Votre réponse')} rows={parent ? 2 : 3} maxLength={5000} value={body} placeholder={tr('Votre réponse')} onChange={(e) => setBody(e.target.value)} onFocus={(e) => { if (!me) { e.target.blur(); gate(tr('Créez un compte pour répondre')); } }} /><button className="btn" disabled={busy}>{tr('Répondre')}</button></form>;
 }
 function Branch({ n, thread, load, born, deep = 0 }: { n: Node<Reply>; thread: string; load: (id?: string) => Promise<unknown>; born: string; deep?: number }) {
   const { me, gate, list } = useApp(), [open, setOpen] = useState(false), hidden = list('blocks').includes(n.author.id), row = useRef<HTMLLIElement>(null);

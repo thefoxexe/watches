@@ -39,8 +39,8 @@ export function Home() {
   const pick = (k: Tab) => { if (k === 'suivi' && !gate(tr('Créez un compte pour vous abonner à des membres'))) return; nav.back = false; kept = k; setTab(k); scrollTo(0, 0); };
   const [fresh, setFresh] = useState(0), again = useCallback(() => setFresh((n) => n + 1), []), pull = usePull(again);
   useEffect(() => { addEventListener('encore', again); return () => removeEventListener('encore', again); }, [again]);
-  const followed = async (before: string | null, n: number) => {
-    const rows = await get<{ post: string; reposter: string | null; at: string }[]>(db.rpc('my_feed', { before, n }));
+  const read = async (fn: 'all_feed' | 'my_feed', before: string | null, n: number) => {
+    const rows = await get<{ post: string; reposter: string | null; at: string }[]>(db.rpc(fn, { before, n }));
     if (!rows.length) return [];
     const by = [...new Set(rows.flatMap((r) => r.reposter ?? []))];
     const [posts, who] = await Promise.all([get<Post[]>(db.from('posts').select(POST).in('id', rows.map((r) => r.post))), by.length ? get<Who[]>(db.from('profiles').select(WHO).in('id', by)) : []]);
@@ -49,8 +49,8 @@ export function Home() {
   return <>
     <h1 className="skip">{tr('10-10, le réseau des passionnés d’horlogerie')}</h1>
     <Which value={shown} pick={pick} />
-    {pull.hint}<div className="insta" ref={pull.body}><div>{!me && <Welcome />}<Moments fresh={fresh} followed={shown === 'suivi'} />{me && !me.posts ? <Start people={() => pick('suivi')} /> : <Nudge home />}{shown === 'suivi' ? <Feed big fresh={fresh} key="s" k={`s${none}`} query={followed} empty={<Suggest />} />
-      : <Feed big fresh={fresh} key="t" k="t" empty={<First />} query={(before, n) => { let q = db.from('posts').select(POST).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} />}</div><Side /></div>
+    {pull.hint}<div className="insta" ref={pull.body}><div>{!me && <Welcome />}<Moments fresh={fresh} followed={shown === 'suivi'} />{me && !me.posts ? <Start people={() => pick('suivi')} /> : <Nudge home />}{shown === 'suivi' ? <Feed big fresh={fresh} key="s" k={`s${none}`} query={(b, n) => read('my_feed', b, n)} empty={<Suggest />} />
+      : <Feed big fresh={fresh} key="t" k="t" empty={<First />} query={(b, n) => read('all_feed', b, n)} />}</div><Side /></div>
   </>;
 }
 /** Une colonne plus haute que l'écran défile avec la page, dans les deux sens, puis s'arrête à son bout : tout se lit sans aller au bas du fil. */

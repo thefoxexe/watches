@@ -8,5 +8,7 @@ export const feedOf = (k: string) => feeds.get(k);
 export const keepFeed = (k: string, posts: Post[], state: Page['state']) => { feeds.set(k, { posts: posts.map((p) => ({ ...p })), state }); for (const p of posts) seen.set(p.id, { ...p }); };
 const each = (id: string, f: (p: Post) => void) => { for (const p of [seen.get(id), ...[...feeds.values()].flatMap((x) => x.posts.filter((y) => y.id === id))]) if (p) f(p); };
 export const nudge = (id: string, k: string, d: number) => { if (k === 'likes' || k === 'reposts' || k === 'comments') each(id, (p) => { p[k] = Math.max(0, p[k] + d); }); };
+/** Le fil a changé d'ordre : il sera relu à la prochaine ouverture. */
+export const stale = () => feeds.clear();
 export const clear = () => { seen.clear(); feeds.clear(); };
 export const forget = (id: string) => { seen.delete(id); for (const x of feeds.values()) x.posts = x.posts.filter((p) => p.id !== id); };

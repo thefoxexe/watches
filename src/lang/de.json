@@ -511,7 +511,6 @@
 "Commentaires, {0}": "Kommentare, {0}",
 "Reposter": "Reposten",
 "Créez un compte pour reposter cette photo": "Erstelle ein Konto, um dieses Foto zu reposten",
-"Reposté par @{0}": "Repostet von @{0}",
 "Voir les {0} commentaires": "Alle {0} Kommentare ansehen",
 "Voir le commentaire": "Kommentar ansehen",
 "Ajouter un commentaire": "Kommentar hinzufügen",
@@ -1053,5 +1052,13 @@
 "Trouvez ceux qui ont exactement la même montre que vous.": "Finde Leute, die genau dieselbe Uhr haben wie du.",
 "Votre référence, par exemple 1680": "Deine Referenz, zum Beispiel 1680",
 "Chercher par référence ou modèle": "Nach Referenz oder Modell suchen",
-"Voir tous les résultats": "Alle Ergebnisse ansehen"
+"Voir tous les résultats": "Alle Ergebnisse ansehen",
+"@{0} a reposté": "@{0} hat repostet",
+"Repostée. Elle remonte en haut du fil, à votre nom.": "Repostet. Es steht wieder oben im Feed, mit deinem Namen.",
+"Créez un compte pour voir qui a réagi": "Erstelle ein Konto, um zu sehen, wer reagiert hat",
+"j’aime|j’aime": "„Gefällt mir“|„Gefällt mir“",
+"Ils aiment cette photo": "Gefällt",
+"Ils l’ont repostée": "Repostet von",
+"Vos j’aime et vos reposts portent votre nom : les membres qui voient la photo peuvent voir qui a réagi.": "Deine „Gefällt mir“ und Reposts tragen deinen Namen: Mitglieder, die das Foto sehen, können auch sehen, wer reagiert hat.",
+"repost|reposts": "Repost|Reposts"
 }
