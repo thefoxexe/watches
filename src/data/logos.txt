@@ -8,7 +8,7 @@ bell-ross~3.64~worldvectorlogo bell-ross
 blancpain~4.40~worldvectorlogo blancpain
 boucheron~2.08~worldvectorlogo boucheron
 breguet~1.60~worldvectorlogo breguet
-breil~1.00~worldvectorlogo breil
+breil~1.37~worldvectorlogo breil
 breitling~2.57~worldvectorlogo breitling
 bulgari~10.00~worldvectorlogo bvlgari
 bulova~4.21~worldvectorlogo bulova
