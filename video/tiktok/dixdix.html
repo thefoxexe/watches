@@ -1,0 +1,42 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:A;src:url(a/archivo-latin-wght-normal.woff2);font-weight:100 900}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:A;color:#f6f4ef;position:relative}
+#bg{position:absolute;width:1080px;height:1920px;object-fit:cover}#dk{position:absolute;inset:0;background:#060606}
+#gr{position:absolute;inset:0;background:linear-gradient(#0000 48%,#000b 66%,#000d)}
+#cap{position:absolute;z-index:20;left:70px;right:70px;text-align:center;font-weight:800;line-height:1.05;letter-spacing:-.03em;text-shadow:0 0 40px #000,0 3px 16px #000;text-wrap:balance}#cap i{font-style:normal;color:#f0c57e}
+.k{position:absolute;left:100px;width:880px;background:#0d0d0eee;border:2px solid #ffffff1c;border-radius:44px;overflow:hidden;box-shadow:0 60px 120px #000c;visibility:hidden}
+.by{display:flex;align-items:center;gap:24px;padding:32px 40px}.av{width:80px;height:80px;border-radius:50%;background:#2a2a2e;display:grid;place-items:center;font-size:36px;font-weight:650;flex:none}.by b{font-size:36px;font-weight:680;display:block}.by small{font-size:28px;color:#9a999d}
+.ic{display:flex;align-items:center;gap:20px;padding:28px 40px;font-size:38px;font-weight:650}
+.t{padding:44px 48px}.t .c{font-size:30px;color:#f0c57e;font-weight:650}.t h2{font-size:66px;line-height:1.08;letter-spacing:-.03em;font-weight:760;margin:18px 0 26px}.t p{font-size:36px;color:#c9c7c3;line-height:1.35}.f{display:flex;gap:44px;margin-top:34px;font-size:33px;color:#9a999d;font-weight:560}
+.r{position:absolute;left:100px;width:880px;background:#151517f2;border:2px solid #ffffff18;border-radius:36px;padding:28px 36px;display:flex;gap:24px;align-items:flex-start;box-shadow:0 30px 70px #000a;visibility:hidden}.r b{font-size:30px;color:#a9a7a3;font-weight:620}.r p{font-size:42px;font-weight:560;line-height:1.22;margin-top:6px}
+#ex{position:absolute;left:0;right:0;top:1472px;text-align:center;font-size:25px;color:#fff8;font-weight:480}
+.e{position:absolute;left:0;right:0;text-align:center}
+.ph{position:absolute;inset:0;background-size:cover;visibility:hidden}
+#st{position:absolute;left:0;right:0;top:1180px;text-align:center;font-weight:820;font-size:250px;letter-spacing:-.055em;line-height:1;color:#f0c57e;text-shadow:0 0 60px #000,0 4px 24px #000c;font-variant-numeric:tabular-nums;opacity:0}
+#fl{position:absolute;inset:0;background:#fff3d6;opacity:0;z-index:30}
+</style><div id=w style="position:absolute;inset:0"><img id=bg></div>
+<div class=ph id=p1 style="background-image:url(a/poignet-datejust.jpg);background-position:50% 56%"></div><div class=ph id=p2 style="background-image:url(a/poignet-jaeger.jpg);background-position:50% 50%"></div><div class=ph id=p3 style="background-image:url(a/poignet-datejust-24.jpg);background-position:50% 45%"></div>
+<div id=dk></div><div id=gr></div>
+<div class=k id=k2 style="top:300px"><div class=t><div class=c>Horlogerie en général</div><h2>Une plongeuse avec un costume, vous osez ?</h2><p>Mariage dans deux semaines, et c’est la seule que j’ai.</p></div></div>
+<div class=r id=r1 style="top:800px"><span class=av>M</span><div><b>@marc</b><p>Oui, sans hésiter.</p></div></div><div class=r id=r2 style="top:975px"><span class=av>L</span><div><b>@lea</b><p>Jamais. Mets un bracelet cuir au moins.</p></div></div><div class=r id=r3 style="top:1195px"><span class=av>H</span><div><b>@hugo</b><p>C’est le costume qui doit suivre.</p></div></div>
+<div id=ex>Exemples d’affichage</div><div id=st>10:10</div>
+<div id=fin><div class=e id=l1 style="top:560px"><img src=a/10-10-or.png style="width:640px"></div><div class=e id=l4 style="top:1090px;font-size:66px;font-weight:740;letter-spacing:-.03em;line-height:1.1">Le réseau social<br>des passionnés de montres</div><div class=e id=l2 style="top:1080px;font-size:112px;font-weight:800;letter-spacing:-.04em">10-10.watch</div><div class=e id=l3 style="top:1230px;font-size:44px;color:#e6e2da;font-weight:560">L’inscription est gratuite.</div></div>
+<div id=cap></div><div id=fl></div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),E=x=>1-(1-cl(x))**4,IO=x=>{x=cl(x);return x*x*(3-2*x)},pad=n=>String(n).padStart(4,'0');
+window.load=async()=>{const l=['a/10-10-or.png','a/poignet-datejust.jpg','a/poignet-datejust-24.jpg','a/poignet-jaeger.jpg'];await Promise.all(l.map(u=>new Promise(r=>{const m=new Image();m.onload=m.onerror=()=>r();m.src=u})));await document.fonts.load('800 20px A');await document.fonts.ready};
+const N=['chronographe','verte','bordeaux','pilote','habillee-or','chrono-noir','saumon'],H=[2.1,4,6.4],G=13.22,F=19.24;
+const C=[[-.3,1.6,'Regarde <i>bien</i> cette montre.',1270,100],[1.68,2.1,'Il est…',1270,110],[3.12,4,'Et <i>celle-là ?</i>',1270,120],[5.07,5.82,'Et <i>elle ?</i>',1270,130],[5.82,6.4,'Encore…',1270,130],[7.35,8.6,'Ce n’est pas <i>un hasard.</i>',1270,108],[8.75,9.8,'Regarde…',1300,120],[9.85,10.95,'Elle <i>sourit.</i>',1300,150],[11.08,11.6,'Et nous,',1330,100],[11.62,13.2,'c’est de là que vient <i>notre nom.</i>',1310,92],[14.22,15.25,'Tu lances <i>un sujet.</i>',1330,96],[15.27,16.2,"Les gens <i>répondent.</i>",1356,84],[16.34,16.96,'Débutant',1240,130],[16.97,17.9,'ou <i>collectionneur,</i>',1240,112],[17.92,19.2,'tout le monde a <i>son mot à dire.</i>',1230,96]];
+const card=(i,a,b,t,rot=0,y0=900)=>{const e=$(i),u=(t-a)/.45,o=(t-b)/.2,on=t>=a&&t<b+.2;e.style.visibility=on?'visible':'hidden';if(!on)return;const k=E(u),q=o>0?cl(o)**2:0;e.style.transform=`perspective(1800px) translateY(${(1-k)*y0-q*700}px) rotateX(${(1-k)*-24}deg) rotate(${rot*(1-k)}deg) scale(${1+.012*(t-a)})`;e.style.opacity=o>0?1-cl(o):cl(u*3)};
+window.draw=t=>{const still=t>=7.35&&t<8.599,i=cl(Math.floor((t-7.35)/.1786+.01),0,6),ap=t>=14.22&&t<16.22;
+ $('bg').src=still?`c/${N[i]}.jpg`:ap?`../mk/f/${pad(240+Math.floor((t-14.22)*30))}.jpg`:`f/${pad(Math.min(396,Math.floor(t*30+.01)))}.jpg`;
+ let z=1,x=0,y=0,fl=0;for(const h of[...H,G,F]){const u=t-h;if(u>=0&&u<.45){const d=Math.exp(-u*9);z+=.055*d;x+=13*d*Math.sin(u*95);y+=17*d*Math.cos(u*80);fl=Math.max(fl,.42*Math.exp(-u*17))}}
+ if(still){const u=(t-7.35)-i*.1786;z+=.05*Math.exp(-u*16);fl=.10*Math.exp(-u*30)}for(const h of[14.22,16.22,16.97,17.72]){const u=t-h;if(u>=0&&u<.3)fl=Math.max(fl,.12*Math.exp(-u*18))}
+ $('w').style.transform=`translate(${x}px,${y}px) scale(${z})`;$('fl').style.opacity=fl;
+ const lg=t>=G&&t<14.22||t>=F;$('bg').style.transform=lg?`scale(${1.05+.03*(t-(t<14.3?G:F))})`:'none';$('bg').style.filter=lg?'blur(9px)':ap?'blur(4px)':'none';$('dk').style.opacity=lg?.66:ap?.42:0;$('gr').style.opacity=lg?0:t>=16.22?1:.8;
+ [['p1',16.22,16.97],['p2',16.97,17.72],['p3',17.72,F]].forEach(([p,a,b])=>{const e=$(p);e.style.visibility=t>=a&&t<b?'visible':'hidden';e.style.transform=`scale(${1.16-.10*E((t-a)/.5)+.02*(t-a)})`});
+ const c=C.find(c=>t>=c[0]&&t<c[1]),k=$('cap');if(c){k.innerHTML=c[2];k.style.top=c[3]+'px';k.style.fontSize=c[4]+'px';const p=E((t-c[0])/.2);k.style.opacity=p;k.style.transform=`translateY(${(1-p)*26}px)`}else k.style.opacity=0;
+ const h=H.findLast(h=>t>=h),e=[3.08,5.05,7.35][H.indexOf(h)];if(h&&t<e){const u=t-h;$('st').style.opacity=1;$('st').style.transform=`scale(${1+.5*Math.exp(-u*20)})`}else $('st').style.opacity=0;
+ card('k2',14.22,16.1,t,3);card('r1',15.28,16.1,t,-1,70);card('r2',15.46,16.1,t,1,70);card('r3',15.64,16.1,t,-1,70);$('ex').style.opacity=t>14.4&&t<16.2?1:0;
+ const g=(i,a,b)=>{const x=(t-a)/.4;$(i).style.opacity=t<b?cl(x*2.5):0;$(i).style.transform=`translateY(${(1-E(x))*46}px)`};const f=t>=F;g('l1',f?F:G,f?99:14.22);g('l4',G+.12,14.22);g('l2',F+.35,99);g('l3',F+.75,99)};
+</script>
