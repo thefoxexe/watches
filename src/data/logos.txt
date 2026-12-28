@@ -8,6 +8,7 @@ bell-ross~3.64~worldvectorlogo bell-ross
 blancpain~4.40~worldvectorlogo blancpain
 boucheron~2.08~worldvectorlogo boucheron
 breguet~1.60~worldvectorlogo breguet
+breil~1.00~worldvectorlogo breil
 breitling~2.57~worldvectorlogo breitling
 bulgari~10.00~worldvectorlogo bvlgari
 bulova~4.21~worldvectorlogo bulova
@@ -18,6 +19,8 @@ chanel~1.51~worldvectorlogo chanel-2
 chopard~2.44~worldvectorlogo chopard
 citizen~5.45~worldvectorlogo citizen-3
 concord~2.05~worldvectorlogo concord
+cvstos~4.07~worldvectorlogo cvstos
+daniel-wellington~2.45~worldvectorlogo daniel-wellington
 dior~2.53~worldvectorlogo dior
 doxa~4.25~worldvectorlogo doxa
 ebel~3.66~worldvectorlogo ebel
@@ -26,6 +29,8 @@ festina~1.62~worldvectorlogo festina
 fossil~1.77~worldvectorlogo fossil
 garmin~5.52~worldvectorlogo garmin-1
 girard-perregaux~4.71~worldvectorlogo girard-perregaux
+grand-seiko~2.41~grand-seiko.com
+grovana~4.57~worldvectorlogo grovana
 gucci~6.40~worldvectorlogo gucci
 hamilton~8.57~worldvectorlogo hamilton
 hermes~5.58~worldvectorlogo hermes
@@ -36,9 +41,11 @@ iwc~2.62~worldvectorlogo iwc-1
 jaeger-lecoultre~4.00~worldvectorlogo jaeger-le-coultre
 junghans~2.36~worldvectorlogo junghans
 lacoste~1.50~worldvectorlogo lacoste
+leica~5.78~worldvectorlogo leica
 longines~4.00~worldvectorlogo longines-1
 lorus~5.85~worldvectorlogo lorus
 louis-vuitton~0.83~worldvectorlogo louis-vuitton-1
+luch~1.95~worldvectorlogo luch
 luminox~0.92~worldvectorlogo luminox
 michael-kors~9.80~worldvectorlogo michael-kors
 montblanc~1.80~worldvectorlogo mont-blanc-1
@@ -51,13 +58,18 @@ oris~3.04~worldvectorlogo oris
 panerai~2.10~worldvectorlogo panerai-1
 parmigiani-fleurier~1.89~worldvectorlogo parmigiani-fleurier
 patek-philippe~2.06~worldvectorlogo patek-philippe
+polar~6.08~worldvectorlogo polar
+police~7.27~worldvectorlogo police
 pulsar~5.05~worldvectorlogo pulsar
 rado~1.62~worldvectorlogo rado
 raymond-weil~4.17~worldvectorlogo raymond-weil
+revue-thommen~1.70~worldvectorlogo revue-thommen
 richard-mille~12.63~worldvectorlogo richard-mille-1
 roamer~2.86~worldvectorlogo roamer
 rolex~1.91~worldvectorlogo rolex
+sector~3.72~worldvectorlogo sector
 seiko~5.33~worldvectorlogo seiko
+slava~4.07~worldvectorlogo slava
 swatch~5.52~worldvectorlogo swatch
 tag-heuer~2.15~worldvectorlogo tag-heuer
 tiffany~7.74~worldvectorlogo tiffany-co
@@ -68,4 +80,5 @@ tudor~1.80~worldvectorlogo tudor-1
 universal-geneve~2.34~worldvectorlogo universal-geneve
 vacheron-constantin~4.40~worldvectorlogo vacheron-constantin
 versace~5.00~worldvectorlogo versace
+wenger~1.13~worldvectorlogo wenger
 zodiac~1.50~worldvectorlogo zodiac
