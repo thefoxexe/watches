@@ -39,7 +39,7 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
       <h1>{T[0]}</h1>
       {mode === 'inscription' && <Places />}{mode === 'inscription' && <Handle value={handle} set={setHandle} />}
       {mode !== 'mot-de-passe' && <label>{tr('E-mail')}<input id="a-email" name="email" type="email" required autoComplete="email" /></label>}
-      {mode !== 'oubli' && <label>{tr('Mot de passe')}<input id="a-pass" name="password" type="password" required minLength={mode === 'connexion' ? 1 : 10} autoComplete={mode === 'connexion' ? 'current-password' : 'new-password'} />{mode !== 'connexion' && <small>{tr('10 caractères au moins')}</small>}</label>}
+      {mode !== 'oubli' && <label>{tr('Mot de passe')}<input id="a-pass" name="password" type="password" required minLength={mode === 'connexion' ? 1 : 8} autoComplete={mode === 'connexion' ? 'current-password' : 'new-password'} />{mode !== 'connexion' && <small>{tr('8 caractères au moins')}</small>}</label>}
       {mode === 'inscription' && <label className="check"><input type="checkbox" required /><span>{tr('J’ai 16 ans ou plus et j’accepte la')}{' '}<A href="/charte">{tr('charte')}</A>. <A href="/confidentialite">{tr('Voir la page Confidentialité')}</A></span></label>}
       {err && <p className="err" role="alert">{err}</p>}
       <button className="btn" disabled={busy}>{busy ? tr('Un instant…') : T[1]}</button>
