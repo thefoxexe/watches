@@ -49,7 +49,7 @@ function look(all: Model[], q: string, n: number): Model[] {
   const words = flat(q).split(' ').filter(Boolean), whole = keyOf(q); if (whole.length < 2) return [];
   const hits: [number, Model][] = [];
   for (const m of all) {
-    let s = m.key === whole ? 100 : m.key.startsWith(whole) ? 60 : whole.length > 3 && m.key.includes(whole) ? 45 : 0;
+    let s = m.key === whole ? 100 : m.key.startsWith(whole) ? 60 : whole.length > 3 && m.key.includes(whole) ? 45 : m.key.length > 5 && whole.length - m.key.length < 4 && whole.startsWith(m.key) ? 30 : 0; // « SRPE51K1 » mène à « SRPE51 »
     if (!s) for (const w of words) { const p = m.key.startsWith(w) && w.length > 2 ? 20 : m.hay.includes(` ${w}`) ? 10 : w.length > 3 && m.key.includes(w) ? 8 : w.length > 2 && m.hay.includes(w) ? 4 : 0; if (!p) { s = 0; break; } s += p; }
     if (!s && whole.length > 5 && m.hay.replace(/ /g, '').includes(whole)) s = 6; // « date just », « gmtmaster »
     if (s && !m.key && flat(m.name) === flat(q)) s += 30; // la ligne exacte avant ses références
