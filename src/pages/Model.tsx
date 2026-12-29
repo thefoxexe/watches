@@ -2,7 +2,7 @@ import { A, useApp, useData, useHead } from '../lib/app';
 import { POST, db, get, type Post } from '../lib/db';
 import { plural } from '../lib/util';
 import { catalog } from '../lib/catalog';
-import { find, idOf, made } from '../lib/watches';
+import { find, idOf, made, range } from '../lib/watches';
 import { family, hint, members, mm, same, useHunt } from '../models';
 import { Shot, pictureOf } from '../shots';
 import { At, By, Feed, Follow, Icon, Missing, Share, Wait } from '../ui';
@@ -12,7 +12,7 @@ import { tr } from '../lib/i18n';
 
 /** La page d'une référence : sa fiche, et les membres qui la portent. */
 export function ModelPage({ brand, id }: { brand: string; id: string }) {
-  const { me, brands, brandName, gate } = useApp(), q = useData(async () => { const all = await catalog(), named = id.startsWith('nom-'), m = named ? all.find((x) => x.brand === brand && idOf(x) === id) : find(all, brand, id); return { m, list: !named ? await same({ brand, model: '', ref: m?.ref ?? id }) : m ? await family(brand, m.name) : [] }; }, [brand, id, !!me]);
+  const { me, brands, brandName, gate } = useApp(), q = useData(async () => { const all = await catalog(), named = id.startsWith('nom-'), m = named ? (all.find((x) => x.brand === brand && idOf(x) === id) ?? range(all, brand).map((x) => ({ ...x.all[0], name: x.name, ref: '', key: '', mm: '', cal: '', years: '', nick: '' })).find((x) => idOf(x) === id)) : find(all, brand, id); return { m, list: !named ? await same({ brand, model: '', ref: m?.ref ?? id }) : m ? await family(brand, m.name) : [] }; }, [brand, id, !!me]);
   const m = q.data?.m, list = q.data?.list ?? [], who = members(list), sort = { brand, model: m?.name ?? list[0]?.model ?? '', ref: m ? m.ref : (list[0]?.ref ?? '') }, form = useWatchForm(q.load, undefined, sort);
   const full = `${brandName(brand)} ${sort.model}${sort.ref && !sort.model.includes(sort.ref) ? ` ${sort.ref}` : ''}`; useHead(sort.model ? tr('{0} : fiche, photos et propriétaires | 10-10', full) : undefined, tr('{0} : voyez les membres qui la possèdent et leurs photos.', full), !m && !!q.data);
   if (!q.data || !brands.length) return <Wait error={q.error} />; if (!brands.some((b) => b.slug === brand) || (!m && !list.length)) return <Missing what={tr('Cette référence')} />;
