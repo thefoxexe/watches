@@ -26,6 +26,8 @@ import { Analytics, type BeforeSendEvent } from '@vercel/analytics/react';
 import { startSource } from './lib/source';
 
 const Journal = lazy(() => import('./pages/Journal')), Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats }))), Shop = lazy(() => import('./pages/Shop').then((m) => ({ default: m.Shop }))), Desk = lazy(() => import('./pages/Desk').then((m) => ({ default: m.Desk })));
+// Le site a été mis à jour pendant que l'appli était ouverte : ses anciens morceaux n'existent plus, on la recharge une fois.
+addEventListener('vite:preloadError', () => { try { const k = 'recharge', t = Date.now(); if (t - +(sessionStorage.getItem(k) ?? 0) < 60000) return; sessionStorage.setItem(k, String(t)); location.reload(); } catch { /* sans stockage, on n'insiste pas */ } });
 const UUID = /^[0-9a-f-]{36}$/;
 const TITLES: Record<string, string> = { explorer: mark('Explorer les photos de montres'), publier: mark('Publier'), now: mark('What are you wearing?'), activite: mark('Activité'), compte: mark('Compte'), charte: mark('Charte'), confidentialite: mark('Confidentialité'), fondateurs: mark('Les 100 fondateurs'), desabonner: mark('Me désinscrire'), moderation: mark('À valider') }; // les autres pages se nomment elles-mêmes
 function Page() {

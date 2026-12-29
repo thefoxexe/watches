@@ -31,11 +31,27 @@ export function range(all: Model[], brand: string): Line[] {
 
 /** Tous les mots doivent coller : à la référence, à la marque, au modèle ou au surnom. La référence passe devant. */
 export function search(all: Model[], q: string, n = 8): Model[] {
+  const hits = look(all, q, n); if (hits.length || flat(q).length < 5) return hits;
+  const near = mend(all, q); return near === flat(q) ? hits : look(all, near, n);
+}
+/** Fautes de frappe : chaque mot inconnu est remplacé par le mot du catalogue le plus proche. */
+function mend(all: Model[], q: string) {
+  const known = new Set<string>(); for (const m of all) for (const w of m.hay.split(' ')) if (w.length > 3) known.add(w);
+  return flat(q).split(' ').map((w) => { if (w.length < 5 || /\d/.test(w)) return w; let best = w, d = w.length > 7 ? 3 : 2; for (const k of known) { if (k.startsWith(w)) return w; const x = gap(w, k, d); if (x < d) { d = x; best = k; } } return best; }).join(' ');
+}
+/** Nombre de lettres à changer, ajouter ou retirer pour passer d'un mot à l'autre. */
+function gap(a: string, b: string, max: number) {
+  if (Math.abs(a.length - b.length) >= max) return max; let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); row = next; }
+  return row[b.length];
+}
+function look(all: Model[], q: string, n: number): Model[] {
   const words = flat(q).split(' ').filter(Boolean), whole = keyOf(q); if (whole.length < 2) return [];
   const hits: [number, Model][] = [];
   for (const m of all) {
     let s = m.key === whole ? 100 : m.key.startsWith(whole) ? 60 : whole.length > 3 && m.key.includes(whole) ? 45 : 0;
-    if (!s) for (const w of words) { const p = m.key.startsWith(w) && w.length > 2 ? 20 : m.hay.includes(` ${w}`) ? 10 : w.length > 3 && m.key.includes(w) ? 8 : 0; if (!p) { s = 0; break; } s += p; }
+    if (!s) for (const w of words) { const p = m.key.startsWith(w) && w.length > 2 ? 20 : m.hay.includes(` ${w}`) ? 10 : w.length > 3 && m.key.includes(w) ? 8 : w.length > 2 && m.hay.includes(w) ? 4 : 0; if (!p) { s = 0; break; } s += p; }
+    if (!s && whole.length > 5 && m.hay.replace(/ /g, '').includes(whole)) s = 6; // « date just », « gmtmaster »
     if (s && !m.key && flat(m.name) === flat(q)) s += 30; // la ligne exacte avant ses références
     if (s) hits.push([s + (m.years.endsWith('-') ? 1 : 0) - (!m.key ? 2 : m.mm ? 0 : 1), m]);
   }

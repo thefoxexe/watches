@@ -4,11 +4,11 @@ import { useApp, useData } from './lib/app';
 import { catalog } from './lib/catalog';
 import { photoUrl, type Watch } from './lib/db';
 import { plural } from './lib/util';
-import { flat, idOf, keyOf, range, type Line, type Model } from './lib/watches';
+import { flat, idOf, keyOf, range, search, type Line, type Model } from './lib/watches';
 import { HORS, hint, specs, useHunt, type Sort } from './models';
 import { buzz, calm } from './motion';
-import { useFaces } from './shots';
-import { Logo } from './logo';
+import { showcaseOf } from './shots';
+import { hasLogo, Logo } from './logo';
 import { Icon } from './ui';
 import { tr } from './lib/i18n';
 
@@ -30,8 +30,8 @@ const Tile = ({ slug, name, onClick }: { slug: string; name: string; onClick: (e
 
 /** La montre, du doigt : la marque, le modèle, puis la référence. Chaque nom choisi s'envole et se pose sur la photo. */
 export function Choose({ photo, start = NONE, at = 'brand', mine = [], need, refs, done, close }: { photo?: string; start?: Sort; at?: Step; mine?: Watch[]; need?: boolean; refs?: boolean; done: (v: Sort, w?: Watch) => void; close: () => void }) {
-  const { brands, brandName, list } = useApp(), face = useFaces(), dlg = useRef<HTMLDialogElement>(null), wall = useRef<HTMLDivElement>(null), title = useRef<HTMLHeadingElement>(null), plate = useRef<HTMLParagraphElement>(null), fly = useRef<DOMRect>(null), over = useRef(false);
-  const [step, setStep] = useState<Step>(at), [dir, setDir] = useState(1), [v, setV] = useState<Sort>(at === 'brand' ? NONE : start), [q, setQ] = useState(''), [end, setEnd] = useState(false), all = useData(() => catalog(), []).data, hits = useHunt(step === 'brand' ? q : '', 6), text = q.trim(), f = flat(text);
+  const { brands, brandName, list } = useApp(), dlg = useRef<HTMLDialogElement>(null), wall = useRef<HTMLDivElement>(null), title = useRef<HTMLHeadingElement>(null), plate = useRef<HTMLParagraphElement>(null), fly = useRef<DOMRect>(null), over = useRef(false);
+  const [step, setStep] = useState<Step>(at), [dir, setDir] = useState(1), [v, setV] = useState<Sort>(at === 'brand' ? NONE : start), [q, setQ] = useState(''), [end, setEnd] = useState(false), book = useData(() => catalog(), []), all = book.data, hits = useHunt(step === 'brand' ? q : '', 6), text = q.trim(), f = flat(text);
   const lines = useMemo(() => (all && v.brand ? range(all, v.brand) : []), [all, v.brand]), line = lines.find((l) => flat(l.name) === flat(v.model));
   useEffect(() => { dlg.current?.showModal(); title.current?.focus(); const s = document.documentElement.style, was = s.overflow; s.overflow = 'hidden'; return () => { s.overflow = was; }; }, []);
   useEffect(() => { wall.current?.scrollTo(0, 0); if (!matchMedia('(pointer: coarse)').matches) return; title.current?.focus({ preventScroll: true }); }, [step]);
@@ -53,17 +53,19 @@ export function Choose({ photo, start = NONE, at = 'brand', mine = [], need, ref
     if (b && !rest) return brand(b.slug); finish({ brand: b?.slug ?? 'autres', model: rest.slice(0, 60), ref: '' });
   };
   const back = () => (step === at || step === 'brand' ? dlg.current?.close() : (setV(step === 'ref' ? { ...v, model: '', ref: '' } : NONE), to(step === 'ref' ? 'model' : 'brand', -1)));
-  const own = [...new Set([...mine.map((w) => w.brand), ...list('brand_follows')])].filter((b) => !HORS.includes(b)), tiles = [...new Set([...own, ...TOP])].map((s) => brands.find((b) => b.slug === s)).filter((b) => !!b).slice(0, 24);
-  const named = f ? brands.filter((b) => !HORS.includes(b.slug) && ` ${flat(b.name)}`.includes(` ${f}`)).slice(0, 8) : [], some = lines.filter((l) => !f || ` ${flat(`${l.name} ${l.nick}`)}`.includes(` ${f}`) || (keyOf(text).length > 2 && l.refs.some((r) => r.key.startsWith(keyOf(text))))), rows = (line?.refs ?? []).filter((m) => !f || m.key.includes(keyOf(text)));
-  const cover = photo ?? (v.brand ? face(v.brand)?.tall : undefined);
+  const own = [...new Set([...mine.map((w) => w.brand), ...list('brand_follows')])].filter((b) => !HORS.includes(b)), tiles = [...new Set([...TOP, ...own])].map((s) => brands.find((b) => b.slug === s)).filter((b) => !!b).slice(0, 32);
+  const named = f ? brands.filter((b) => !HORS.includes(b.slug) && ` ${flat(b.name)}`.includes(` ${f}`)).slice(0, 8) : [], some = lines.filter((l) => !f || ` ${flat(`${l.name} ${l.nick}`)}`.includes(` ${f}`) || keyOf(l.name).includes(keyOf(text) || ' ') || (keyOf(text).length > 2 && l.refs.some((r) => r.key.includes(keyOf(text))))).sort((a, b) => (f ? +flat(b.name).startsWith(f) - +flat(a.name).startsWith(f) : 0)), rows = (line?.refs ?? []).filter((m) => !f || m.key.includes(keyOf(text)));
+  const cover = photo ?? (v.brand ? showcaseOf(v.brand)?.tall : undefined), sign = !photo && !!v.brand && hasLogo(v.brand);
+  // Une référence, un surnom ou « date just » : on propose les montres elles-mêmes, pas seulement la ligne.
+  const near = useMemo(() => (all && step === 'model' && keyOf(text).length > 1 ? search(all.filter((m) => m.brand === v.brand), text, 14).filter((m) => m.key) : []), [all, step, text, v.brand]);
   const enter = (e: FormEvent) => { e.preventDefault(); e.stopPropagation(); // la page qui l'ouvre est aussi un formulaire
     if (!text) return; if (step === 'brand') { if (named[0] && flat(named[0].name).startsWith(f)) brand(named[0].slug); else if (hits[0]) whole(hits[0]); else keep(); } else if (step === 'model') { const l = some.find((x) => flat(x.name) === f) ?? (some.length === 1 ? some[0] : undefined); if (l) model(l); else keep(); } else if (rows.length === 1) whole(rows[0]); else keep(); };
   const ask = step === 'brand' ? tr('Quelle marque ?') : step === 'model' ? tr('Quel modèle ?') : tr('Laquelle exactement ?');
   const free = text.length > 1 && <li><button type="button" className="line-c" onClick={keep}><span>{tr('Garder « {0} »', text)}</span><small>{step === 'brand' ? tr('Elle n’est pas dans la liste') : tr('Écrit par vous')}</small></button></li>;
-  return createPortal(<dialog ref={dlg} className="choose" data-end={end} aria-labelledby="choose-t" onClose={(e) => e.target === e.currentTarget && !over.current && close()}>
+  return createPortal(<dialog ref={dlg} className="choose" data-end={end} data-bare={!cover && !v.brand} aria-labelledby="choose-t" onClose={(e) => e.target === e.currentTarget && !over.current && close()}>
     <div className="look" data-blank={!cover}><div className="frame-c">{cover && <img key={cover} src={cover} alt="" />}</div>
       <div className="between"><button type="button" className="round" onClick={back} aria-label={step === at || step === 'brand' ? tr('Fermer') : tr('Revenir en arrière')}><Icon n={step === at || step === 'brand' ? 'x' : 'left'} /></button>{step === 'brand' && !need && <button type="button" className="round wide" onClick={() => finish(NONE)}>{tr('Sans marque')}</button>}</div>
-      <p ref={plate} className="plate" role="status">{v.brand && <Name v={v} />}</p></div>
+      <p ref={plate} className="plate" role="status">{v.brand && (sign ? <><b className="crest"><Logo brand={v.brand} /><span className="unseen">{brandName(v.brand)}</span></b>{v.model && <span>{v.model}</span>}{v.ref && !keyOf(v.model).includes(keyOf(v.ref)) && <small>{v.ref}</small>}</> : <Name v={v} />)}</p></div>
     <div ref={wall} className="wall" key={step} style={{ '--d': dir } as React.CSSProperties}>
       <h2 id="choose-t" ref={title} tabIndex={-1}>{ask}</h2>
       <form className="seek" onSubmit={enter}><Icon n="find" /><input id="w-find" type="text" value={q} maxLength={60} onChange={(e) => setQ(e.target.value)} autoComplete="off" autoCapitalize="off" spellCheck={false} enterKeyHint="search" placeholder={step === 'brand' ? tr('Ou tapez : Speedmaster, Hulk, 5711…') : step === 'model' ? tr('Chercher ou écrire le modèle') : tr('Chercher ou écrire la référence')} aria-label={ask} />{q && <button type="button" onClick={() => setQ('')} aria-label={tr('Effacer')}><Icon n="x" /></button>}</form>
@@ -72,7 +74,8 @@ export function Choose({ photo, start = NONE, at = 'brand', mine = [], need, ref
           <ul className="tiles">{tiles.map((b) => <Tile key={b.slug} slug={b.slug} name={b.name} onClick={(e) => brand(b.slug, e)} />)}</ul>
           <h3>{tr('De A à Z')}</h3><Index names={brands.filter((b) => !HORS.includes(b.slug))} pick={brand} />
           <ul className="pills">{HORS.slice(1).map((s) => <li key={s}><button type="button" onClick={(e) => brand(s, e)}>{brandName(s)}</button></li>)}</ul></>)}
-      {step === 'model' && <><ul className="found names">{some.map((l) => <li key={l.name}><button type="button" className="line-c" onClick={(e) => model(l, e)}><span data-fly>{l.name}</span>{l.refs.length > 1 && <small>{plural(l.refs.length, 'référence')}</small>}</button></li>)}{!some.some((l) => flat(l.name) === f) && free}</ul>
+      {step === 'model' && <><ul className="found names">{some.map((l) => <li key={l.name}><button type="button" className="line-c" onClick={(e) => model(l, e)}><span data-fly>{l.name}</span>{l.refs.length > 1 && <small>{plural(l.refs.length, 'référence')}</small>}</button></li>)}{near.map((m) => <li key={m.key}><button type="button" className="line-c" onClick={(e) => whole(m, e)}><span data-fly>{m.name}</span><small>{[m.ref, hint(m)].filter(Boolean).join(', ')}</small></button></li>)}{!some.some((l) => flat(l.name) === f) && free}</ul>
+        {!all && (book.error ? <button type="button" className="btn line" onClick={book.load}>{tr('Réessayer')}</button> : <p className="mut">{tr('Chargement')}…</p>)}
         {all && !lines.length && !text && <p className="mut">{need ? tr('Écrivez son nom juste au-dessus.') : tr('Écrivez son nom juste au-dessus, ou gardez seulement la marque.')}</p>}</>}
       {step === 'ref' && <><p className="mut">{tr('La référence est sur la carte ou entre les cornes. Le numéro de série, lui, reste secret.')}</p><ul className="found">{rows.map((m) => <li key={m.key}><button type="button" className="line-c" onClick={(e) => whole(m, e)}><b data-fly>{m.ref}</b><small>{specs(m)}</small></button></li>)}{!rows.some((m) => m.key === keyOf(text)) && free}</ul></>}
     </div>

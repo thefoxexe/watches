@@ -33,3 +33,7 @@ it('les modèles d’une marque rangent leurs références', () => {
   expect(of('casio', 'G-Shock').refs.length).toBeGreaterThan(5); expect(of('casio', 'F-91W').refs.length).toBeGreaterThan(0);
   for (const b of new Set(all.map((m) => m.brand))) { const l = range(all, b); expect(l.reduce((n, x) => n + x.refs.length, 0)).toBe(all.filter((m) => m.brand === b && m.key).length); expect(new Set(l.map((x) => x.name)).size).toBe(l.length); }
 });
+it('la recherche pardonne les espaces et les fautes', () => {
+  const all = parse(montres, lignes, autres), top = (q: string) => search(all, q).map((m) => `${m.brand} ${m.name}`);
+  for (const [q, x] of [['date just', 'rolex Datejust'], ['datejust 126334', 'rolex Datejust'], ['126334', 'rolex Datejust'], ['rolex date', 'rolex'], ['submarinner', 'Submariner'], ['nautlus', 'patek-philippe Nautilus'], ['speed master', 'omega Speedmaster'], ['royaloak', 'audemars-piguet Royal Oak'], ['blackbay', 'tudor Black Bay']]) expect(top(q)[0], q).toContain(x);
+});
