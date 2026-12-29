@@ -24,6 +24,7 @@ import { mark, startLang, tr } from './lib/i18n';
 import { Unsubscribe, startApp, Offer } from './install';
 import { Analytics, type BeforeSendEvent } from '@vercel/analytics/react';
 import { startSource } from './lib/source';
+import { Pick } from './google';
 
 const Journal = lazy(() => import('./pages/Journal')), Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats }))), Shop = lazy(() => import('./pages/Shop').then((m) => ({ default: m.Shop }))), Desk = lazy(() => import('./pages/Desk').then((m) => ({ default: m.Desk })));
 // Le site a été mis à jour pendant que l'appli était ouverte : ses anciens morceaux n'existent plus, on la recharge une fois.
@@ -59,7 +60,7 @@ function Page() {
     case 'moderation': return member(me?.team ? <Moderation /> : <Missing />);
     case 'comptes': return member(me?.team ? <Suspense fallback={<Wait />}><Desk /></Suspense> : <Missing />);
     case 'statistiques': return member(me?.team ? <Suspense fallback={<Wait />}><Stats /></Suspense> : <Missing />);
-    case 'compte': return b === 'reglages' ? member(<Settings />) : b === 'notifications' ? member(<Notifications />) : b === 'mot-de-passe' ? member(<Account mode="mot-de-passe" />) : b === 'inscription' || b === 'oubli' ? <Account mode={b} /> : b ? <Missing /> : <Account mode="connexion" />;
+    case 'compte': return b === 'pseudo' ? <Pick /> : b === 'reglages' ? member(<Settings />) : b === 'notifications' ? member(<Notifications />) : b === 'mot-de-passe' ? member(<Account mode="mot-de-passe" />) : b === 'inscription' || b === 'oubli' ? <Account mode={b} /> : b ? <Missing /> : <Account mode="connexion" />;
     default: return <Missing />;
   }
 }

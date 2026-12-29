@@ -11,6 +11,14 @@ import { LANGS, tr, type Lang } from '../lib/i18n';
 
 /** Le champ qui empêche d'envoyer le formulaire. */
 const STUCK: Record<string, string> = { 'a-handle': 'bloque-pseudo', 'a-email': 'bloque-email', 'a-pass': 'bloque-mot' };
+/** Google refuse les navigateurs cachés dans les applis (TikTok, Instagram…) : on n'y montre pas un bouton qui échouerait. */
+export const inApp = (ua: string, alone = false) => /musical_ly|Bytedance|TikTok|Instagram|FBAN|FBAV|FB_IAB|Snapchat|Pinterest|Line\/|LinkedInApp|; wv\)/i.test(ua) || (/iPhone|iPad|iPod/.test(ua) && /AppleWebKit/.test(ua) && !/Safari\//.test(ua) && !alone);
+function Google() {
+  const { toast } = useApp(), [busy, setBusy] = useState(false); if (inApp(navigator.userAgent, (navigator as { standalone?: boolean }).standalone)) return null;
+  const open = async () => { setBusy(true); const r = await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/compte/pseudo' } }); if (r.error) { toast(explain(r.error)); setBusy(false); } };
+  return <div className="google"><button type="button" className="btn" disabled={busy} onClick={open}><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" /><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" /><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" /><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" /></svg>{tr('Continuer avec Google')}</button>
+    <p className="fine">{tr('En continuant avec Google, vous confirmez avoir 16 ans ou plus et accepter la')} <A href="/charte">{tr('charte')}</A>.</p><p className="or"><span>{tr('ou')}</span></p></div>;
+}
 const back = () => location.origin + '/compte/mot-de-passe';
 export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' | 'mot-de-passe' }) {
   const { toast, me, ready } = useApp(), tried = useRef(false), [err, setErr] = useState(''), [busy, setBusy] = useState(false), [sent, setSent] = useState(''), [handle, setHandle] = useState('');
@@ -37,7 +45,7 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
   return <div className="sign"><figure><img src="/photos/site/connexion.jpg" alt="" /></figure><div><img src="/marque/aiguilles.webp" width={104} height={42} alt="" />
     {sent ? <><h1>{tr('Regardez vos e-mails')}</h1><p className="lead">{sent}</p><p className="mut">{tr('Rien reçu ? Vérifiez les courriers indésirables.')}</p></> : <form className="fields" onSubmit={submit} key={mode} onInput={() => join && step('ecrit')} onInvalid={(e) => join && step(STUCK[(e.target as HTMLElement).id] ?? 'bloque-case')}>
       <h1>{T[0]}</h1>
-      {mode === 'inscription' && <Places />}{mode === 'inscription' && <Handle value={handle} set={setHandle} />}
+      {mode === 'inscription' && <Places />}{(mode === 'inscription' || mode === 'connexion') && <Google />}{mode === 'inscription' && <Handle value={handle} set={setHandle} />}
       {mode !== 'mot-de-passe' && <label>{tr('E-mail')}<input id="a-email" name="email" type="email" required autoComplete="email" /></label>}
       {mode !== 'oubli' && <label>{tr('Mot de passe')}<input id="a-pass" name="password" type="password" required minLength={mode === 'connexion' ? 1 : 8} autoComplete={mode === 'connexion' ? 'current-password' : 'new-password'} />{mode !== 'connexion' && <small>{tr('8 caractères au moins')}</small>}</label>}
       {mode === 'inscription' && <label className="check"><input type="checkbox" required /><span>{tr('J’ai 16 ans ou plus et j’accepte la')}{' '}<A href="/charte">{tr('charte')}</A>. <A href="/confidentialite">{tr('Voir la page Confidentialité')}</A></span></label>}
@@ -49,7 +57,7 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
 /** Les places de fondateur qui restent, comptées par la base. */
 function Places() { const n = useData(() => get<number>(db.rpc('places_left')), []).data; return n ? <p className="places">{tr('Les 100 premiers membres reçoivent un numéro de fondateur à vie.')} <b>{n > 1 ? tr('Il reste {0} places.', n) : tr('Il reste une place.')}</b> <A href="/fondateurs">{tr('Voir les avantages')}</A></p> : null; }
 /** Le pseudo, vérifié pendant qu'on l'écrit : libre ou déjà pris. */
-function Handle({ value, set, own }: { value: string; set: (h: string) => void; own?: string }) {
+export function Handle({ value, set, own }: { value: string; set: (h: string) => void; own?: string }) {
   const [free, setFree] = useState<{ h: string; ok: boolean }>(), good = HANDLE.test(value);
   useEffect(() => { if (!good || value === own) return; let on = true; const t = setTimeout(() => get<boolean>(db.rpc('handle_free', { h: value })).then((ok) => { if (on) setFree({ h: value, ok }); }, () => {}), 300); return () => { on = false; clearTimeout(t); }; }, [value, good, own]);
   const known = free?.h === value ? free.ok : undefined;

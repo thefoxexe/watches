@@ -92,6 +92,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const id = s?.user.id ?? null;
       if (ev === 'PASSWORD_RECOVERY') setTimeout(() => go('/compte/mot-de-passe'));
       if (id === uid.current && ev !== 'INITIAL_SESSION') return;
+      // Arrivé par Google sans avoir choisi son pseudo : une seule question, avant tout le reste.
+      if (s && !s.user.user_metadata?.handle && location.pathname !== '/compte/pseudo') setTimeout(() => go('/compte/pseudo', true));
       uid.current = id; clear(); if (id) setReady(false); setTimeout(() => loadUser(id)); // hors du verrou d'authentification
     });
     return () => data.subscription.unsubscribe();

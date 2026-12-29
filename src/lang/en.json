@@ -1106,5 +1106,12 @@
   "Visible dans votre collection.": "Visible in your collection.",
   "Cette montre est de nouveau visible.": "This watch is visible again.",
   "La montrer": "Show it",
-  "Privée": "Private"
+  "Privée": "Private",
+"Continuer avec Google": "Continue with Google",
+"En continuant avec Google, vous confirmez avoir 16 ans ou plus et accepter la": "By continuing with Google, you confirm you are 16 or older and accept the",
+"ou": "or",
+"Choisissez votre pseudo": "Choose your username",
+"Vous êtes connecté avec Google. Il ne manque que le nom sous lequel les autres vous verront.": "You’re signed in with Google. All that’s missing is the name others will see.",
+"Entrer sur 10-10": "Enter 10-10",
+"Si vous vous connectez avec Google, Google nous transmet votre e-mail, votre nom et l’adresse de votre photo. Nous n’affichons rien de cela : votre pseudo, c’est vous qui le choisissez. Nous n’avons accès ni à vos contacts, ni à vos mails, ni à votre mot de passe Google.": "If you sign in with Google, Google sends us your email, your name and the address of your photo. We display none of it: you choose your own username. We have no access to your contacts, your emails or your Google password."
 }
