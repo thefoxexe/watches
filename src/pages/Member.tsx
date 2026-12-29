@@ -1,6 +1,7 @@
 import { Film } from '../film';
 import { Suspense, lazy, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { A, useApp, useData, useHead } from '../lib/app';
+import { Invite } from '../join';
 import { POST, WHO, db, get, photoUrl, official, type Post, type Profile, type Watch, type Who } from '../lib/db';
 import { arrange } from '../lib/shelf';
 import { nav } from '../lib/nav';
@@ -41,6 +42,7 @@ export function Member({ handle }: { handle: string }) {
     : tab === 'saves' && mine ? <Feed even key="s" k="saves" empty={<p>{tr('Rien d’enregistré. Le marque-page sous une photo la range ici, à l’abri des regards.')}</p>} query={async (b) => (b ? [] : kept(await get(db.from('saves').select(`post:posts!post(${POST})`).order('created_at', { ascending: false }).limit(200))))} />
     : tab === 'reposts' ? <Feed even key="r" k={'r' + p.id} empty={<p>{tr('Aucun repost pour l’instant.')}</p>} query={async (b) => (b ? [] : kept(await get(db.from('reposts').select(`post:posts!post(${POST})`).eq('member', p.id).order('created_at', { ascending: false }).limit(200))))} />
     : <Feed even key={p.id} k={p.id} empty={mine ? <><Film n="viseur" /><h2>{tr('Partagez votre première photo')}</h2><A className="btn" href="/publier">{tr('Publier')}</A></> : <p>{tr('Aucune publication pour l’instant.')}</p>} query={(before, n) => { let x = db.from('posts').select(POST).eq('author', p.id).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} />}
+    {!mine && !blocked && <div className="wrap"><Invite title={tr('Suivez @{0} sur 10-10', p.handle)} text={tr('Voyez ses prochaines photos, commentez, et montrez vos propres montres. C’est gratuit.')} /></div>}
     {!mine && <p className="tools foot"><button type="button" className="text" onClick={() => gate(tr('Créez un compte pour masquer un membre')) && toggle('blocks', p.id)}>{blocked ? tr('Ne plus masquer') : tr('Masquer ce membre')}</button><Report kind="profiles" id={p.id} /></p>}
     {look && !!now.data?.length && <Viewer all={now.data} start={0} close={() => setLook(false)} changed={now.load} />}{form.dialog}{ppl && <People kind={ppl} p={p} mine={mine} close={() => { setPpl(null); }} changed={q.load} />}
   </div>;

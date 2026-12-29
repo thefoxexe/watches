@@ -2,6 +2,7 @@ import { useEffect, useState, type MouseEvent } from 'react';
 import { first, go, useHead } from '../lib/app';
 import { tr } from '../lib/i18n';
 import { Missing, Wait } from '../ui';
+import { Invite } from '../join';
 
 /** Glossaire, calibres, diamètres, pays, aide, plan du site : ces pages sont écrites d'avance en HTML (seo.ts), on les affiche telles quelles. */
 export function Guide() {
@@ -12,7 +13,8 @@ export function Guide() {
     return () => { on = false; };
   }, []); // eslint-disable-line
   useHead(p.title, p.text);
-  return p.bad ? <Missing what={tr('Cette page')} /> : p.html ? <div className="wrap page prose plain guide" onClick={click} dangerouslySetInnerHTML={{ __html: p.html }} /> : <Wait />;
+  const map = location.pathname.endsWith('/plan-du-site');
+  return p.bad ? <Missing what={tr('Cette page')} /> : p.html ? <><div className="wrap page prose plain guide" onClick={click} dangerouslySetInnerHTML={{ __html: p.html }} />{!map && <div className="wrap"><Invite /></div>}</> : <Wait />;
 }
 const click = (e: MouseEvent) => { const h = (e.target as HTMLElement).closest('a')?.getAttribute('href'); if (h?.[0] === '/' && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); go(h); } };
 /** Une fiche ou un salon a aussi un texte écrit d'avance (les parties « data-plus » de seo.ts). On le garde à l'écran : le lecteur et Google lisent la même page. */

@@ -1,6 +1,7 @@
 import { Suspense, lazy, useRef, useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { A, go, useApp, useData, useHead } from '../lib/app';
+import { Invite } from '../join';
 import { POST, WHO, db, get, house, slides, type Note, type Post } from '../lib/db';
 import { amended, forget, known, offer } from '../lib/keep';
 import { ago, plural } from '../lib/util';
@@ -41,6 +42,7 @@ export function PhotoPage({ id }: { id: string }) {
         <ul className="notes">{shown.filter((n) => root(n) === n).map((n) => { const under = shown.filter((x) => x !== n && root(x) === n); return <li key={n.id} data-born={n.id === born.current}>{note(n)}{(under.length > 0 || (to && root(to) === n)) && <ul className="under">{under.map((x) => <li key={x.id} data-born={x.id === born.current}>{note(x)}</li>)}{to && root(to) === n && <li key="form">{form}</li>}</ul>}</li>; })}</ul>
         {!to && form}
         {team && <Suspense fallback={null}><AsOne post={id} load={q.load} /></Suspense>}
+        <Invite />
         <p className="tools">{me?.id === p.author.id || (team && house(p.author.id)) ? null : team ? <Remove what={tr('Supprimer la photo')} run={remove} /> : <Report kind="posts" id={id} />}</p>
       </div>
     </div>

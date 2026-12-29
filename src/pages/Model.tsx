@@ -7,6 +7,7 @@ import { family, hint, members, mm, same, useHunt } from '../models';
 import { Shot, pictureOf } from '../shots';
 import { At, By, Feed, Follow, Icon, Missing, Share, Wait } from '../ui';
 import { Plus } from './Guide';
+import { Invite } from '../join';
 import { Dial, useWatchForm } from './Watch';
 import { tr } from '../lib/i18n';
 
@@ -20,7 +21,7 @@ export function ModelPage({ brand, id }: { brand: string; id: string }) {
   return <div className="wrap page model"><header data-pic={!!pic}><div><p><A href={`/salons/${brand}`}>{brandName(brand)}</A></p><h1>{sort.model}</h1>{sort.ref && <p className="ref">{sort.ref}</p>}
       {!!facts.length && <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
       <p className="row">{mine ? <span className="mut">{tr('Elle est dans votre collection.')}</span> : <button type="button" className="btn" onClick={() => gate(tr('Créez un compte pour ajouter cette montre à votre collection')) && form.open()}><Icon n="plus" />{tr('J’ai cette montre')}</button>}<Share path={`/modele/${brand}/${id}`}>{tr('Partager')}</Share></p></div>{pic && <Shot p={pic} note={tr('Photo d’illustration : ')} />}</header>
-    <Plus n={0} />
+    <Plus n={0} /><Invite title={tr('Vous avez cette montre ?')} text={tr('Ajoutez-la à votre collection, montrez-la au poignet et retrouvez ceux qui la portent. C’est gratuit.')} />
     <h2>{who.length ? plural(who.length, 'membre la possède', 'membres la possèdent') : tr('Qui la possède ?')}</h2>
     {who.length ? <ul className="owners">{who.map((x) => <li key={x.id}><By who={x} size={46} /><Follow slim kind="follows" id={x.id} /></li>)}</ul> : <p className="mut">{tr('Personne ne l’a encore ajoutée. À vous d’ouvrir la liste.')}</p>}
     {!!list.length && <><h2>{tr('Leurs montres')}</h2><ul className="box">{list.map((w) => <li key={w.id}><A href={`/montre/${w.id}`}><Dial w={w} /><b><At who={w.who} /></b><span>{w.model}</span><small>{w.year}</small></A></li>)}</ul>

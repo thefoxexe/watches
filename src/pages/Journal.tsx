@@ -1,6 +1,7 @@
 import { use, type MouseEvent } from 'react';
 import { A, go, useApp, useHead } from '../lib/app';
 import { ART } from '../journal/photos';
+import { Invite } from '../join';
 import { halves, sorted, type Article } from '../lib/journal';
 import { PICS, Shot } from '../shots';
 import { Icon, Missing, Share } from '../ui';
@@ -23,7 +24,7 @@ export default function Journal({ slug }: { slug: string }) {
   const [top, rest] = halves(a.html), join = <A className="btn" href="/compte/inscription">{tr('Rejoindre gratuitement')}</A>;
   return <article className="wrap page read"><A className="back" href="/journal"><Icon n="left" />{tr('Le Journal')}</A><h1>{a.title}</h1><p className="lede">{a.summary}</p><p className="mut">{tr('{0}, {1} min de lecture', day(a.date), a.minutes)}</p>
     <Shot p={PICS.find((p) => p.wide === a.image)!} /><div className="prose" onClick={click} dangerouslySetInnerHTML={{ __html: top }} />
-    {!me && <aside className="call"><b>{tr('Et vous, vous portez quoi ?')}</b><p>{tr('Montrez votre montre et trouvez ceux qui ont la même. C’est gratuit et ça prend une minute.')}</p>{join}</aside>}
+    <Invite />
     {rest && <div className="prose" onClick={click} dangerouslySetInnerHTML={{ __html: rest }} />}
     <p className="row">{me ? <A className="btn" href="/publier">{tr('Publier')}</A> : join}<Share path={`/journal/${a.slug}`}>{tr('Partager')}</Share></p>
     <h2>{tr('À lire ensuite')}</h2><List list={[...kin.slice(kin.indexOf(a) + 1), ...kin].filter((x) => x !== a).slice(0, 3)} /></article>;

@@ -5,6 +5,7 @@ import { offer } from '../lib/keep';
 import { A, go, useApp, useData, useHead, useMark } from '../lib/app';
 import { OFFICIAL, POST, THREAD, WHO, db, get, photoUrl, type Brand, type Post, type Reply, type Thread } from '../lib/db';
 import { FAMOUS, fame } from '../lib/shelf';
+import { Invite } from '../join';
 import { ago, fr, heat, plural, shrink, slugify, tree, type Node } from '../lib/util';
 import { Ink, calm } from '../motion';
 import { Houses, showcaseOf } from '../shots';
@@ -79,13 +80,13 @@ export function Salons() {
   </div>;
 }
 export function Salon({ slug }: { slug: string }) {
-  const { brands } = useApp(), [d, setD] = useState(0), b = brands.find((x) => x.slug === slug), pic = showcaseOf(slug);
+  const { me, brands } = useApp(), [d, setD] = useState(0), b = brands.find((x) => x.slug === slug), pic = showcaseOf(slug);
   useHead(b && tr('{0} : histoire, modèles et photos | 10-10', b.name), b && tr('{0} sur 10-10 : son histoire, ses modèles et les photos des membres.', b.name));
   if (!brands.length) return <Wait />; if (!b) return <Missing what={tr('Ce salon')} />;
   return <>
     <header className="wrap house" data-pic={!!pic} data-bare={!pic}>{pic && <><img src={pic.wide} alt={pic.label} width={1200} height={800} />{under(pic) && <A className="sig" href="/credits">{under(pic)}</A>}</>}<A className="back" href="/explorer"><Icon n="left" />{tr('Explorer')}</A><div className="between"><h1>{hasLogo(slug) ? <><span className="crest"><Logo brand={slug} /></span><span className={['luch', 'slava'].includes(slug) ? undefined : 'unseen'}>{b.name}</span></> : b.name}</h1><Follow kind="brand_follows" id={slug} onChange={(n) => setD((x) => x + n)} /></div><p><Count n={b.posts} one="photo" /><Count n={b.followers + d} one="abonné" /></p></header>
-    <div className="wrap told"><Plus key={slug} n={0} /></div>
-    <div className="wrap end-page"><h2 className="shown">{tr('Les photos des membres')}</h2><Feed even signed k={slug} empty={<><h2>{tr('Pas encore de photo {0}', b.name)}</h2><p>{tr('La vôtre peut être la première.')}</p><A className="btn" href="/publier">{tr('Publier')}</A></>} query={(before, n) => { let q = db.from('posts').select(POST).neq('author', OFFICIAL).eq('brand', slug).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} /><Plus key={slug} n={1} /></div>
+    <div className="wrap told"><Plus key={slug} n={0} /><Invite title={tr('Vous portez une {0} ?', b.name)} text={tr('Montrez-la, ajoutez-la à votre collection et échangez avec ceux qui ont la même. C’est gratuit.')} /></div>
+    <div className="wrap end-page"><h2 className="shown">{tr('Les photos des membres')}</h2><Feed even signed k={slug} empty={<><h2>{tr('Pas encore de photo {0}', b.name)}</h2><p>{tr('La vôtre peut être la première.')}</p>{me && <A className="btn" href="/publier">{tr('Publier')}</A>}</>} query={(before, n) => { let q = db.from('posts').select(POST).neq('author', OFFICIAL).eq('brand', slug).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} /><Plus key={slug} n={1} /></div>
   </>;
 }
 const Voice = lazy(() => import('../as').then((m) => ({ default: m.Voice })));
