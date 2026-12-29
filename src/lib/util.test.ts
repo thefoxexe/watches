@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HANDLE, ago, columns, heat, slugify, tree } from './util';
+import { HANDLE, ago, columns, heat, slugify, tree, inApp } from './util';
 
 const T = Date.parse('2026-12-23T12:00:00Z');
 describe('outils', () => {
@@ -11,4 +11,9 @@ describe('outils', () => {
     const p = Array.from({ length: 9 }, (_, i) => ({ w: 100, h: 80 + i * 10 })), a = columns(p.slice(0, 6), 3), b = columns(p, 3);
     expect(b.flat()).toHaveLength(9); a.forEach((col, i) => expect(b[i].slice(0, col.length)).toEqual(col));
   });
+});
+it('cache Google dans les navigateurs des applis, qui le refusent', () => {
+  const ios = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)';
+  expect(inApp(`${ios} Version/18.0 Mobile/15E148 Safari/604.1`)).toBe(false); expect(inApp(`${ios} Mobile/15E148`)).toBe(true); expect(inApp(`${ios} Mobile/15E148`, true)).toBe(false);
+  expect(inApp('Mozilla/5.0 (Linux; Android 15; Pixel 9 Build/A; wv) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36 BytedanceWebview')).toBe(true); expect(inApp('Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36')).toBe(false);
 });

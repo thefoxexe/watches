@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { A, go, useApp, useData } from '../lib/app';
 import { db, explain, get, type Profile } from '../lib/db';
-import { HANDLE } from '../lib/util';
+import { HANDLE, inApp } from '../lib/util';
 import { source, step } from '../lib/source';
 import { Alerts, Install, disable } from '../install';
 import { Avatar, Icon } from '../ui';
@@ -11,8 +11,6 @@ import { LANGS, tr, type Lang } from '../lib/i18n';
 
 /** Le champ qui empêche d'envoyer le formulaire. */
 const STUCK: Record<string, string> = { 'a-handle': 'bloque-pseudo', 'a-email': 'bloque-email', 'a-pass': 'bloque-mot' };
-/** Google refuse les navigateurs cachés dans les applis (TikTok, Instagram…) : on n'y montre pas un bouton qui échouerait. */
-export const inApp = (ua: string, alone = false) => /musical_ly|Bytedance|TikTok|Instagram|FBAN|FBAV|FB_IAB|Snapchat|Pinterest|Line\/|LinkedInApp|; wv\)/i.test(ua) || (/iPhone|iPad|iPod/.test(ua) && /AppleWebKit/.test(ua) && !/Safari\//.test(ua) && !alone);
 function Google() {
   const { toast } = useApp(), [busy, setBusy] = useState(false); if (inApp(navigator.userAgent, (navigator as { standalone?: boolean }).standalone)) return null;
   const open = async () => { setBusy(true); const r = await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/compte/pseudo' } }); if (r.error) { toast(explain(r.error)); setBusy(false); } };

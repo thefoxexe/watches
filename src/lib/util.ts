@@ -43,3 +43,5 @@ export async function shrink(file: Blob, max = 2048): Promise<{ blob: Blob; w: n
 
 /** Espace insécable devant la ponctuation double : jamais un « ? » seul à la ligne. */
 export const fr = (s: string) => s.replace(/ ([:;?!»])/g, '\u00a0$1');
+/** Google refuse les navigateurs cachés dans les applis (TikTok, Instagram…) : on n'y montre pas un bouton qui échouerait. */
+export const inApp = (ua: string, alone = false) => /musical_ly|Bytedance|TikTok|Instagram|FBAN|FBAV|FB_IAB|Snapchat|Pinterest|Line\/|LinkedInApp|; wv\)/i.test(ua) || (/iPhone|iPad|iPod/.test(ua) && /AppleWebKit/.test(ua) && !/Safari\//.test(ua) && !alone);
