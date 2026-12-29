@@ -6,6 +6,8 @@ export const configured = !!url;
 export const db = createClient(url || 'http://localhost:1', (import.meta.env.VITE_SUPABASE_KEY as string) || 'absente');
 
 export interface Who { id: string; handle: string; name: string; avatar: string | null }
+/** Le compte officiel @10-10 : badge vérifié, publications sans montre. Son identifiant est réservé dans la base. */
+export const official = (id?: string) => id === '00000000-0000-4000-8000-1000000000ff';
 /** Une photo d'un carrousel : son adresse et sa taille. */
 export interface Slide { p: string; w: number; h: number }
 /** L'ordre de la collection, choisi par son propriétaire. */

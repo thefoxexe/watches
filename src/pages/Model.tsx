@@ -5,7 +5,7 @@ import { catalog } from '../lib/catalog';
 import { find, idOf, made } from '../lib/watches';
 import { family, hint, members, mm, same, useHunt } from '../models';
 import { Shot, pictureOf } from '../shots';
-import { By, Feed, Follow, Icon, Missing, Share, Wait } from '../ui';
+import { At, By, Feed, Follow, Icon, Missing, Share, Wait } from '../ui';
 import { Plus } from './Guide';
 import { Dial, useWatchForm } from './Watch';
 import { tr } from '../lib/i18n';
@@ -23,7 +23,7 @@ export function ModelPage({ brand, id }: { brand: string; id: string }) {
     <Plus n={0} />
     <h2>{who.length ? plural(who.length, 'membre la possède', 'membres la possèdent') : tr('Qui la possède ?')}</h2>
     {who.length ? <ul className="owners">{who.map((x) => <li key={x.id}><By who={x} size={46} /><Follow slim kind="follows" id={x.id} /></li>)}</ul> : <p className="mut">{tr('Personne ne l’a encore ajoutée. À vous d’ouvrir la liste.')}</p>}
-    {!!list.length && <><h2>{tr('Leurs montres')}</h2><ul className="box">{list.map((w) => <li key={w.id}><A href={`/montre/${w.id}`}><Dial w={w} /><b>@{w.who.handle}</b><span>{w.model}</span><small>{w.year}</small></A></li>)}</ul>
+    {!!list.length && <><h2>{tr('Leurs montres')}</h2><ul className="box">{list.map((w) => <li key={w.id}><A href={`/montre/${w.id}`}><Dial w={w} /><b><At who={w.who} /></b><span>{w.model}</span><small>{w.year}</small></A></li>)}</ul>
       <h2>{tr('Publications')}</h2><Feed even k={brand + id} empty={<p>{tr('Pas encore de publication avec cette montre.')}</p>} query={(before, n) => { let x = db.from('posts').select(POST).in('watch', list.slice(0, 100).map((w) => w.id)).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} /></>}
     <Plus n={1} />{form.dialog}</div>;
 }

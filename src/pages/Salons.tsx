@@ -8,7 +8,7 @@ import { ago, fr, heat, plural, shrink, slugify, tree, type Node } from '../lib/
 import { Ink, calm } from '../motion';
 import { Houses, showcaseOf } from '../shots';
 import { under } from '../lib/photos';
-import { BrandSelect, By, Count, Feed, Follow, Ghost, Heard, Icon, Missing, Mosaic, Remove, Report, Share, Vote, Wait, useSay } from '../ui';
+import { At, BrandSelect, By, Count, Feed, Follow, Ghost, Heard, Icon, Missing, Mosaic, Remove, Report, Share, Vote, Wait, useSay } from '../ui';
 import { tr } from '../lib/i18n';
 /** Des rangées pleines : jamais une photo seule au milieu des sujets. */
 const even = <T,>(l: T[]) => l.slice(0, l.length - (l.length % 3));
@@ -16,7 +16,7 @@ const even = <T,>(l: T[]) => l.slice(0, l.length - (l.length % 3));
 /** Un sujet dans la liste : votes à gauche, contenu à droite. */
 export function Topic({ t, brand = true, pin }: { t: Thread; brand?: boolean; pin?: boolean }) {
   const { brandName } = useApp();
-  return <article className="topic" data-pic={!!t.photo}><div><p className="meta">{pin ? <b className="pin">{tr('Le sujet de la semaine')}</b> : brand && <A className="in" href={`/salons?marque=${t.brand}`}>{brandName(t.brand)}</A>}<A href={`/m/${t.author.handle}`}>@{t.author.handle}</A><span>{ago(t.created_at)}</span></p>
+  return <article className="topic" data-pic={!!t.photo}><div><p className="meta">{pin ? <b className="pin">{tr('Le sujet de la semaine')}</b> : brand && <A className="in" href={`/salons?marque=${t.brand}`}>{brandName(t.brand)}</A>}<A href={`/m/${t.author.handle}`}><At who={t.author} /></A><span>{ago(t.created_at)}</span></p>
       <h2><A href={`/sujet/${t.id}`}><Heard t={t} part="title" /></A></h2>
       {t.body && <p className="body cut"><Heard t={t} part="body" /></p>}
       <div className="acts"><Vote kind="thread_votes" id={t.id} n={t.votes} /><A className="act" href={`/sujet/${t.id}`}><Icon n="chat" />{t.replies ? plural(t.replies, 'réponse') : tr('Répondre')}</A></div></div>

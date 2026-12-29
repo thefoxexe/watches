@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { A, useApp, useData, type Ballot, useHead } from './lib/app';
-import { db, get, photoUrl, slides, type Post, type Thread, type Who } from './lib/db';
+import { db, get, photoUrl, slides, official, type Post, type Thread, type Who } from './lib/db';
 import { feedOf, keepFeed, stale, offer } from './lib/keep';
 import { nav } from './lib/nav';
 import { ago, columns, fr, plural, ratio } from './lib/util';
@@ -26,10 +26,12 @@ export function Avatar({ who, size = 40 }: { who: Pick<Who, 'handle' | 'avatar'>
   const [bad, setBad] = useState(false);
   return <span className="av" style={{ width: size, height: size, fontSize: size * 0.42 }} aria-hidden="true">{who.avatar && !bad ? <img src={photoUrl(who.avatar)} alt="" onError={() => setBad(true)} /> : who.handle.slice(0, 1).toUpperCase()}</span>;
 }
-export const By = ({ who, children, size }: { who: Who; children?: ReactNode; size?: number }) => <A className="by" href={`/m/${who.handle}`}><Avatar who={who} size={size} /><span><b>@{who.handle}</b>{children && <small>{children}</small>}</span></A>;
+/** Le pseudo, suivi du badge si c'est le compte officiel. */
+export const At = ({ who }: { who: Pick<Who, 'id' | 'handle'> }) => <>@{who.handle}{official(who.id) && <svg className="tick" viewBox="0 0 24 24" role="img" aria-label={tr('Compte officiel')}><title>{tr('Compte officiel')}</title><circle cx="12" cy="12" r="11" /><path d="M7 12.400l3.400 3.400L17.200 9" /></svg>}</>;
+export const By = ({ who, children, size }: { who: Who; children?: ReactNode; size?: number }) => <A className="by" href={`/m/${who.handle}`}><Avatar who={who} size={size} /><span><b><At who={who} /></b>{children && <small>{children}</small>}</span></A>;
 /** Une photo publiée sans marque se range dans « horlogerie » : on n'affiche alors aucun nom. */
 export const named = (p: Pick<Post, 'brand' | 'model'>) => p.brand !== 'horlogerie' || !!p.model;
-export const alt = (p: Post, brand: string) => `${named(p) ? `${brand} ${p.model}`.trim() : tr('Montre')}, ${tr('photo de @{0}', p.author.handle)}`;
+export const alt = (p: Post, brand: string) => (official(p.author.id) && !named(p) ? tr('Photo de @{0}', p.author.handle) : `${named(p) ? `${brand} ${p.model}`.trim() : tr('Montre')}, ${tr('photo de @{0}', p.author.handle)}`);
 
 /** Le compteur affiché suit la bascule sans attendre le serveur. */
 function useTally(kind: 'likes' | 'reposts', post: Post) { const on = useApp().has(kind, post.id), [start] = useState({ on, n: post[kind] }); return [on, Math.max(0, start.n + (on === start.on ? 0 : on ? 1 : -1))] as const; }
@@ -81,10 +83,10 @@ export function Full({ p, first }: { p: Post; first?: boolean }) {
   return (
     <article className="full">
       {p.by && <A className="via" href={`/m/${p.by.handle}`}><Icon n="repost" />{tr('@{0} a reposté', p.by.handle)}</A>}
-      <header><A className="by" href={`/m/${p.author.handle}`}><Avatar who={p.author} size={42} /><span><b>@{p.author.handle}</b><small>{ago(p.created_at)}</small></span></A><Follow slim kind="follows" id={p.author.id} /></header>
+      <header><A className="by" href={`/m/${p.author.handle}`}><Avatar who={p.author} size={42} /><span><b><At who={p.author} /></b><small>{ago(p.created_at)}</small></span></A><Follow slim kind="follows" id={p.author.id} /></header>
       <figure ref={box} onClick={onClick}><Slides hero={p.id} list={slides(p)} label={alt(p, brand)} shape={Math.min(1.25, ratio(p))} first={first} />{pop}</figure>
       <Acts p={{ ...p, comments: n }} />
-      <div className="cap">{named(p) && <h2><A href={`/salons/${p.brand}`}>{brand}</A> <A className="mod" href={`/photo/${p.id}`}>{p.model}</A></h2>}{p.caption && <Said kind="posts" id={p.id} field="caption" text={p.caption} by={p.author.id} before={<><A href={`/m/${p.author.handle}`}><b>@{p.author.handle}</b></A> </>} />}
+      <div className="cap">{named(p) && <h2><A href={`/salons/${p.brand}`}>{brand}</A> <A className="mod" href={`/photo/${p.id}`}>{p.model}</A></h2>}{p.caption && <Said kind="posts" id={p.id} field="caption" text={p.caption} by={p.author.id} before={<><A href={`/m/${p.author.handle}`}><b><At who={p.author} /></b></A> </>} />}
         {n > 0 && <A className="all" href={`/photo/${p.id}`}>{n > 1 ? tr('Voir les {0} commentaires', n) : tr('Voir le commentaire')}</A>}
         {said.map((t, i) => <p key={i} className="body born"><b>@{me?.handle}</b> {t}</p>)}
         {me && <form className="say" onSubmit={send}><Avatar who={me} size={28} /><input value={body} maxLength={1000} onChange={(e) => setBody(e.target.value)} placeholder={tr('Ajouter un commentaire')} aria-label={tr('Ajouter un commentaire')} />{body.trim() && <button disabled={busy}>{tr('Publier')}</button>}</form>}</div>
@@ -135,12 +137,12 @@ export function Remove({ what = tr('Supprimer'), yes = tr('Oui, supprimer'), don
 /** Des photos de membres en petit, chacune signée en bas à droite. */
 export function Mosaic({ list }: { list: Post[] }) {
   const { brandName } = useApp(); if (!list.length) return null;
-  return <ul className="mosaic" aria-label={tr('Photos des membres')}>{list.map((p) => <li key={p.id}><A href={`/photo/${p.id}`}><img {...soft} data-hero={p.id} src={photoUrl(p.photo)} alt={alt(p, brandName(p.brand))} loading="lazy" decoding="async" /><i className="sig">@{p.author.handle}</i></A></li>)}</ul>;
+  return <ul className="mosaic" aria-label={tr('Photos des membres')}>{list.map((p) => <li key={p.id}><A href={`/photo/${p.id}`}><img {...soft} data-hero={p.id} src={photoUrl(p.photo)} alt={alt(p, brandName(p.brand))} loading="lazy" decoding="async" /><i className="sig"><At who={p.author} /></i></A></li>)}</ul>;
 }
 /** Une publication en vignette, dans une mosaïque. */
 export function Card({ p }: { p: Post }) {
   const { brandName } = useApp(), brand = brandName(p.brand);
-  return <article className="card"><A href={`/photo/${p.id}`}><img {...soft} data-hero={p.id} src={photoUrl(p.photo)} alt={alt(p, brand)} style={{ aspectRatio: `1 / ${ratio(p)}` }} loading="lazy" decoding="async" />{p.more.length > 0 && <span className="many"><Icon n="stack" /></span>}<i className="sig">@{p.author.handle}</i><span className="over"><span>{named(p) && <b>{brand} {p.model}</b>}@{p.author.handle}</span><span><Icon n="heart" fill />{p.likes}<Icon n="chat" fill />{p.comments}</span></span></A></article>;
+  return <article className="card"><A href={`/photo/${p.id}`}><img {...soft} data-hero={p.id} src={photoUrl(p.photo)} alt={alt(p, brand)} style={{ aspectRatio: `1 / ${ratio(p)}` }} loading="lazy" decoding="async" />{p.more.length > 0 && <span className="many"><Icon n="stack" /></span>}<i className="sig"><At who={p.author} /></i><span className="over"><span>{named(p) && <b>{brand} {p.model}</b>}@{p.author.handle}</span><span><Icon n="heart" fill />{p.likes}<Icon n="chat" fill />{p.comments}</span></span></A></article>;
 }
 const PAGE = 24;
 /** Mosaïque qui se prolonge quand on descend. « query » rend une page de photos plus anciennes que la date donnée. */

@@ -1,12 +1,12 @@
 import { Film } from '../film';
 import { Suspense, lazy, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { A, useApp, useData, useHead } from '../lib/app';
-import { POST, WHO, db, get, photoUrl, type Post, type Profile, type Watch, type Who } from '../lib/db';
+import { POST, WHO, db, get, photoUrl, official, type Post, type Profile, type Watch, type Who } from '../lib/db';
 import { arrange } from '../lib/shelf';
 import { nav } from '../lib/nav';
 import { ago } from '../lib/util';
 import { Ink, Roll } from '../motion';
-import { Avatar, By, Feed, Follow, Icon, Missing, Remove, Report, Share, Wait } from '../ui';
+import { At, Avatar, By, Feed, Follow, Icon, Missing, Remove, Report, Share, Wait } from '../ui';
 import { Nudge } from '../install';
 import { SAY as WEAR, Viewer, useMoments } from './Moment';
 import { Logo } from '../logo';
@@ -19,7 +19,7 @@ export function Member({ handle }: { handle: string }) {
   const { me, brandName, has, toggle, gate, attempt, reloadMe } = useApp(), [tab, setTab] = useState<Tab>('photos'), [d, setD] = useState(0), [ppl, setPpl] = useState<'followers' | 'following' | null>(null);
   const q = useData(async () => { const p = await get<Profile | null>(db.from('profiles').select('*').eq('handle', handle).maybeSingle()); return { p, watches: p ? await get<Watch[]>(db.from('watches').select('*').eq('owner', p.id).order('created_at', { ascending: false }).limit(200)) : [] }; }, [handle, !!me]);
   const form = useWatchForm(q.load), now = useMoments(q.data?.p?.id, !q.data?.p), [look, setLook] = useState(false);
-  const shy = !!q.data?.p && (q.data.p.hidden || !q.data.p.findable || q.data.p.id.startsWith('00000000-0000-4000-8000-10000000') || !(q.data.p.posts || q.data.watches.length || q.data.p.bio)); // comme api/page.js
+  const shy = !!q.data?.p && (q.data.p.hidden || !q.data.p.findable || (q.data.p.id.startsWith('00000000-0000-4000-8000-10000000') && !official(q.data.p.id)) || !(q.data.p.posts || q.data.watches.length || q.data.p.bio)); // comme api/page.js
   useHead(q.data?.p ? `${q.data.p.name && q.data.p.name !== handle ? `${q.data.p.name} (@${handle})` : `@${handle}`} | 10-10` : undefined, undefined, shy);
   if (!q.data) return <Wait error={q.error} />;
   const { p } = q.data; if (!p) return <Missing what={tr('Ce membre')} />; const watches = arrange(q.data.watches, p.shelf, brandName);
@@ -28,7 +28,7 @@ export function Member({ handle }: { handle: string }) {
   const flip = () => attempt(async () => { await get(db.from('profiles').update({ closed: !p.closed }).eq('id', p.id)); await Promise.all([q.load(), reloadMe()]); }, p.closed ? (p.hidden ? tr('Vos abonnés voient votre collection.') : tr('Votre collection est publique.')) : tr('Votre collection est privée.'));
   const kept = (rows: { post: Post | null }[]) => rows.flatMap((x) => x.post ?? []); // une photo devenue privée ne revient pas
   return <div className="me">
-    <header className="card-me">{now.data?.length && !blocked && !locked ? <button type="button" className="live" onClick={() => setLook(true)} aria-label={`${WEAR} Voir la photo de @${p.handle}`}><Avatar who={p} size={150} /><span>24h</span></button> : <Avatar who={p} size={150} />}<div className="top"><h1>@{p.handle}{p.hidden && <span className="key" title={tr('Compte privé')}><Icon n="lock" /></span>}{mine && <A className="gear" href="/compte/reglages" aria-label={tr('Réglages')}><Icon n="gear" /></A>}</h1>
+    <header className="card-me">{now.data?.length && !blocked && !locked ? <button type="button" className="live" onClick={() => setLook(true)} aria-label={`${WEAR} Voir la photo de @${p.handle}`}><Avatar who={p} size={150} /><span>24h</span></button> : <Avatar who={p} size={150} />}<div className="top"><h1><At who={p} />{p.hidden && <span className="key" title={tr('Compte privé')}><Icon n="lock" /></span>}{mine && <A className="gear" href="/compte/reglages" aria-label={tr('Réglages')}><Icon n="gear" /></A>}</h1>
       <p className="do">{mine ? <><A className="btn line" href="/compte/reglages">{tr('Modifier le profil')}</A><Share path={`/m/${p.handle}`}>{tr('Partager')}</Share>{me?.team && <><A className="btn line" href="/moderation">{tr('À valider')}</A><A className="btn line" href="/statistiques">Statistiques</A><A className="btn line" href="/comptes">Mes comptes</A></>}</> : <><Follow kind="follows" id={p.id} onChange={(n) => setD((x) => x + n)} /><Share path={`/m/${p.handle}`}>{tr('Partager')}</Share></>}</p></div>
       <p className="nums"><span>{few(p.posts, 'publication')}</span>{count('followers', few(Math.max(0, p.followers + d), 'abonné'))}{count('following', few(p.following, 'abonnement'))}</p>
       <div className="bio">{(p.name !== p.handle || !!p.num) && <p className="name">{p.name !== p.handle && <span>{p.name}</span>}{p.num && <Number n={p.num} />}</p>}{!p.num && mine && <Seat />}{(p.city || p.since) && <p className="at">{[p.city, p.since && tr('passionné depuis {0}', p.since)].filter(Boolean).join(', ')}</p>}{p.bio && <p className="body">{p.bio}</p>}{p.dream && <p className="dream">{tr('Rêve de')} <b>{p.dream}</b></p>}</div></header>
@@ -75,7 +75,7 @@ export function Activity() {
   const { me, setUnseen, has } = useApp();
   const q = useData(async () => { const r = await get<Notif[]>(db.from('notifications').select(`id,kind,post,thread,brand,chat,order,seen,created_at,actor:profiles!actor(${WHO})`).order('created_at', { ascending: false }).limit(100)); if (r.some((n) => !n.seen)) await db.from('notifications').update({ seen: true }).eq('member', me!.id).eq('seen', false); setUnseen(0); navigator.clearAppBadge?.().catch(() => {}); return r.filter((n) => n.kind !== 'ask' && !has('blocks', n.actor.id)); }, []);
   if (!q.data) return <Wait error={q.error} />;
-  return <div className="wrap page narrow"><div className="head"><h1>{tr('Activité')}</h1><A className="gear" href="/compte/notifications" aria-label={tr('Régler les notifications')}><Icon n="gear" /></A></div><Nudge /><Asks />{q.data.length ? <ul className="people">{q.data.map((n) => <li key={n.id} data-new={!n.seen}><A className="by" href={n.kind === 'demande' ? '/moderation' : n.order ? `/marketplace/commandes/${n.order}` : n.chat ? `/marketplace/messages/${n.chat}` : n.brand ? `/salons/${n.brand}` : n.thread ? `/sujet/${n.thread}` : n.post ? `/photo/${n.post}` : `/m/${n.actor.handle}`}><Avatar who={n.actor} /><span><span>{n.kind !== 'salon' && !AFTER.has(n.kind) && <b>@{n.actor.handle} </b>}{tr(SAY[n.kind] ?? '')}{AFTER.has(n.kind) && <b> @{n.actor.handle}</b>}</span><small>{ago(n.created_at)}</small></span></A></li>)}</ul> : <div className="empty"><h3>{tr('Tout est calme')}</h3><p>{tr('Les j’aime, commentaires, réponses et abonnés arriveront ici.')}</p></div>}</div>;
+  return <div className="wrap page narrow"><div className="head"><h1>{tr('Activité')}</h1><A className="gear" href="/compte/notifications" aria-label={tr('Régler les notifications')}><Icon n="gear" /></A></div><Nudge /><Asks />{q.data.length ? <ul className="people">{q.data.map((n) => <li key={n.id} data-new={!n.seen}><A className="by" href={n.kind === 'demande' ? '/moderation' : n.order ? `/marketplace/commandes/${n.order}` : n.chat ? `/marketplace/messages/${n.chat}` : n.brand ? `/salons/${n.brand}` : n.thread ? `/sujet/${n.thread}` : n.post ? `/photo/${n.post}` : `/m/${n.actor.handle}`}><Avatar who={n.actor} /><span><span>{n.kind !== 'salon' && !AFTER.has(n.kind) && <b><At who={n.actor} /> </b>}{tr(SAY[n.kind] ?? '')}{AFTER.has(n.kind) && <b> @{n.actor.handle}</b>}</span><small>{ago(n.created_at)}</small></span></A></li>)}</ul> : <div className="empty"><h3>{tr('Tout est calme')}</h3><p>{tr('Les j’aime, commentaires, réponses et abonnés arriveront ici.')}</p></div>}</div>;
 }
 interface Req { id: string; name: string; why: string; created_at: string; member: Who }
 export function Moderation() {

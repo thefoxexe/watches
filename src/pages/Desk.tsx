@@ -3,7 +3,7 @@ import { Camera, Crop, native, takePhoto, type Shot } from '../camera';
 import { NONE, Choose, Shutter, Tag, type Step } from '../choose';
 import { Film } from '../film';
 import { A, useApp, useData } from '../lib/app';
-import { db, get, photoUrl, slides, type Post, type Who } from '../lib/db';
+import { db, get, photoUrl, slides, official, type Post, type Who } from '../lib/db';
 import type { Sort } from '../models';
 import { Picker, sendPics, usePics } from '../pics';
 import { Avatar, By, Wait } from '../ui';
@@ -29,16 +29,17 @@ export function Desk() {
     return [mine, plans.map((p) => ({ ...p, url: p.story ? urls.get(p.photo) ?? '' : photoUrl(p.photo) })), now] as const; }, []);
   const [who, setWho] = useState(''), [turn, setTurn] = useState(0), [mode, setMode] = useState<'post' | 'story' | 'react' | 'subs' | 'topic' | 'edit' | 'own'>('post'), [fresh, setFresh] = useState(false);
   if (!q.data) return <Wait error={q.error} />;
-  const [all, plans, live] = q.data, mine = [...all].sort((a, b) => a.name.localeCompare(b.name, 'fr')), one = mine.find((m) => m.id === who), done = () => { setTurn((n) => n + 1); q.load(); };
+  const [all, plans, live] = q.data, mine = [...all].sort((a, b) => +official(b.id) - +official(a.id) || a.name.localeCompare(b.name, 'fr')), one = mine.find((m) => m.id === who), done = () => { setTurn((n) => n + 1); q.load(); };
   return <div className="wrap page desk"><div className="head"><h1>Mes comptes</h1><A className="btn line" href="/statistiques">Statistiques</A></div>
     <Inbox /><div className="between"><h2>Agir avec un compte</h2><button type="button" className="btn line" onClick={() => setFresh(!fresh)}>Nouveau compte</button></div>{fresh && <NewAs close={() => setFresh(false)} made={async (id) => { await q.load(); setWho(id); setMode('edit'); setFresh(false); }} />}
     <p className="mut">Choisissez un compte, puis publiez, réagissez ou abonnez-vous à son nom. Vous seul voyez cette page.</p>
-    <div className="who" role="group" aria-label="Compte">{mine.map((m) => { const n = plans.filter((p) => p.author.id === m.id).length, s = live.filter((x) => x.author === m.id).length; return <button key={m.id} type="button" aria-pressed={who === m.id} onClick={() => setWho(m.id)}><Avatar who={m} size={44} /><span><b>{m.name}</b><small>{m.posts} photo{m.posts > 1 ? 's' : ''}{n ? `, ${n} prévue${n > 1 ? 's' : ''}` : ''}{s ? `, ${s} story en ligne` : ''}</small></span></button>; })}</div>
+    <div className="who" role="group" aria-label="Compte">{mine.map((m) => { const n = plans.filter((p) => p.author.id === m.id).length, s = live.filter((x) => x.author === m.id).length; return <button key={m.id} type="button" aria-pressed={who === m.id} onClick={() => setWho(m.id)}><Avatar who={m} size={44} /><span><b>{m.name}{official(m.id) && ' ✓'}</b><small>{m.posts} photo{m.posts > 1 ? 's' : ''}{n ? `, ${n} prévue${n > 1 ? 's' : ''}` : ''}{s ? `, ${s} story en ligne` : ''}</small></span></button>; })}</div>
     {one && <><div className="kind" role="group" aria-label="Que faire ?"><button type="button" aria-pressed={mode === 'post'} onClick={() => setMode('post')}><b>Publication</b><small>Reste sur le profil</small></button><button type="button" aria-pressed={mode === 'story'} onClick={() => setMode('story')}><b>Story</b><small>Visible 24 heures</small></button><button type="button" aria-pressed={mode === 'own'} onClick={() => setMode('own')}><b>Collection</b><small>Ses montres</small></button><button type="button" aria-pressed={mode === 'react'} onClick={() => setMode('react')}><b>Réagir</b><small>Aimer, commenter</small></button><button type="button" aria-pressed={mode === 'subs'} onClick={() => setMode('subs')}><b>S’abonner</b><small>Suivre des membres</small></button><button type="button" aria-pressed={mode === 'topic'} onClick={() => setMode('topic')}><b>Discussion</b><small>Ouvrir un sujet</small></button><button type="button" aria-pressed={mode === 'edit'} onClick={() => setMode('edit')}><b>Profil</b><small>Nom, pseudo, photo</small></button></div>
       {mode === 'own' ? <CollectionAs key={one.id} who={one} /> : mode === 'topic' ? <TopicAs key={one.id} who={one} /> : mode === 'edit' ? <ProfileAs key={one.id} who={one} load={q.load} /> : mode === 'subs' ? <Subs key={one.id} who={one} /> : mode === 'react' ? <React who={one} /> : mode === 'story' ? <Tell key={`s${turn}`} who={one} done={done} /> : <Write key={turn} who={one} done={done} />}</>}
     <h2>Publications prévues</h2>{plans.length ? <ul className="plans">{plans.map((p) => <Row key={p.id} p={p} load={q.load} />)}</ul> : <p className="mut">Rien de prévu.</p>}</div>;
 }
 function Write({ who, done }: { who: Mine; done: () => void }) {
+  const news = official(who.id); // le compte officiel annonce : une photo et un texte, pas de montre
   const { attempt, toast, brandName } = useApp(), s = usePics(), [v, setV] = useState<Sort>(NONE), [ask, setAsk] = useState<Step | ''>(''), [cap, setCap] = useState(''), [later, setLater] = useState(false), [at, setAt] = useState(() => local(new Date(Date.now() + 36e5))), [busy, setBusy] = useState(false), box = useRef<HTMLFormElement>(null);
   useEffect(() => { if (matchMedia('(max-width: 760px)').matches) box.current?.scrollIntoView({ block: 'center' }); }, [who.id]);
   const send = async (e: FormEvent) => {
@@ -48,10 +49,10 @@ function Write({ who, done }: { who: Mine; done: () => void }) {
     const ok = await attempt(() => sendPics(who.id, s.pics, (pics) => get(db.rpc('post_as', { who: who.id, pics, brand: v.brand || 'horlogerie', model: v.model, caption: cap, at: later ? day.toISOString() : null }))).then(() => true));
     setBusy(false); if (ok) { toast(later ? `Prévu pour ${when(day.toISOString())}.` : `Publié par ${who.name}.`); done(); }
   };
-  return <form ref={box} className="as-one" onSubmit={send}><Picker s={s} ready={() => { if (!v.brand) setAsk('brand'); }} over={<Tag v={v} onClick={() => setAsk('brand')} />} />
+  return <form ref={box} className="as-one" onSubmit={send}><Picker s={s} ready={() => { if (!v.brand && !news) setAsk('brand'); }} over={!news && <Tag v={v} onClick={() => setAsk('brand')} />} />
     {!!s.pics.length && <div className="fields"><p>Au nom de <b>{who.name}</b> <span className="mut">@{who.handle}</span></p>
-      <div className="two"><div>Marque<button type="button" className="pick" onClick={() => setAsk('brand')}>{v.brand ? brandName(v.brand) : 'Choisir'}</button></div><div>Modèle<button type="button" className="pick" disabled={!v.brand} onClick={() => setAsk('model')}>{v.model || 'Choisir'}</button></div></div>
-      <label>Légende, si vous voulez<textarea rows={3} maxLength={1000} value={cap} onChange={(e) => setCap(e.target.value)} /></label>
+      {!news && <div className="two"><div>Marque<button type="button" className="pick" onClick={() => setAsk('brand')}>{v.brand ? brandName(v.brand) : 'Choisir'}</button></div><div>Modèle<button type="button" className="pick" disabled={!v.brand} onClick={() => setAsk('model')}>{v.model || 'Choisir'}</button></div></div>}
+      <label>{news ? 'Votre texte' : 'Légende, si vous voulez'}<textarea rows={news ? 6 : 3} maxLength={1000} value={cap} onChange={(e) => setCap(e.target.value)} /></label>
       <label className="switch"><span><b>Prévoir pour plus tard</b><small>Elle paraîtra toute seule, à la minute choisie</small></span><input type="checkbox" role="switch" checked={later} onChange={(e) => setLater(e.target.checked)} /></label>
       {later && <label>Date et heure<input type="datetime-local" required min={local(new Date())} value={at} onChange={(e) => setAt(e.target.value)} /></label>}
       <button className="btn go" disabled={busy || s.busy}>{busy ? 'Envoi…' : later ? 'Prévoir' : 'Publier maintenant'}</button></div>}
@@ -74,9 +75,9 @@ function Tell({ who, done }: { who: Mine; done: () => void }) {
     setBusy(false); if (ok) { toast(later ? `Story prévue pour ${when(day.toISOString())}.` : `Story de ${who.name} en ligne pour 24 heures.`); done(); }
   };
   return <form className="as-one tell" onSubmit={send}>
-    {shot ? <figure><img src={shot.url} alt="Aperçu de la story" width={shot.w} height={shot.h} /><Tag v={v} empty="Quelle montre ?" onClick={() => setAsk('brand')} /></figure> : <div className="drop"><span className="aim"><Film n="viseur" /></span><div className="stack-b"><Shutter onClick={take}>Prendre une photo</Shutter><label className="btn line">Choisir dans la galerie{file}</label></div></div>}
+    {shot ? <figure><img src={shot.url} alt="Aperçu de la story" width={shot.w} height={shot.h} />{!official(who.id) && <Tag v={v} empty="Quelle montre ?" onClick={() => setAsk('brand')} />}</figure> : <div className="drop"><span className="aim"><Film n="viseur" /></span><div className="stack-b"><Shutter onClick={take}>Prendre une photo</Shutter><label className="btn line">Choisir dans la galerie{file}</label></div></div>}
     {shot && <div className="fields"><p>Story de <b>{who.name}</b> <span className="mut">@{who.handle}</span></p>
-      <div className="two"><div>Marque<button type="button" className="pick" onClick={() => setAsk('brand')}>{v.brand ? brandName(v.brand) : 'Facultatif'}</button></div><div>Modèle<button type="button" className="pick" disabled={!v.brand} onClick={() => setAsk('model')}>{v.model || 'Facultatif'}</button></div></div>
+      {!official(who.id) && <div className="two"><div>Marque<button type="button" className="pick" onClick={() => setAsk('brand')}>{v.brand ? brandName(v.brand) : 'Facultatif'}</button></div><div>Modèle<button type="button" className="pick" disabled={!v.brand} onClick={() => setAsk('model')}>{v.model || 'Facultatif'}</button></div></div>}
       <label>Un mot, si vous voulez<input maxLength={120} autoComplete="off" value={line} onChange={(e) => setLine(e.target.value)} /></label>
       <label className="switch"><span><b>Prévoir pour plus tard</b><small>Elle paraîtra toute seule, à la minute choisie, pour 24 heures</small></span><input type="checkbox" role="switch" checked={later} onChange={(e) => setLater(e.target.checked)} /></label>
       {later && <label>Date et heure<input type="datetime-local" required min={local(new Date())} value={at} onChange={(e) => setAt(e.target.value)} /></label>}

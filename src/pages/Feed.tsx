@@ -6,7 +6,7 @@ import { nav } from '../lib/nav';
 import { Ink, usePull } from '../motion';
 import { Logo, hasLogo } from '../logo';
 import { Houses } from '../shots';
-import { Avatar, Feed, Follow, Heard, Icon } from '../ui';
+import { At, Avatar, Feed, Follow, Heard, Icon } from '../ui';
 import { Nudge } from '../install';
 import { Tongue } from './Account';
 import { Models } from './Model';
@@ -70,8 +70,8 @@ function Side() {
   ]), []).data, people = (d?.[0] ?? []).filter((p) => p.id !== me?.id).slice(0, 5), salons = ['rolex', 'omega', 'seiko', 'cartier', 'vintage'].flatMap((s) => brands.filter((b) => b.slug === s));
   const col = useRef<HTMLElement>(null); useDrift(col);
   return <aside className="side" ref={col}>
-    {me ? <A className="by" href={`/m/${me.handle}`}><Avatar who={me} size={44} /><span><b>@{me.handle}</b><small>{tr('Voir mon profil')}</small></span></A> : null}
-    {!!people.length && <><h3>{tr('Membres à suivre')}</h3><ul>{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={38} /><b>@{p.handle}</b></A><Follow slim kind="follows" id={p.id} /></li>)}</ul></>}
+    {me ? <A className="by" href={`/m/${me.handle}`}><Avatar who={me} size={44} /><span><b><At who={me} /></b><small>{tr('Voir mon profil')}</small></span></A> : null}
+    {!!people.length && <><h3>{tr('Membres à suivre')}</h3><ul>{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={38} /><b><At who={p} /></b></A><Follow slim kind="follows" id={p.id} /></li>)}</ul></>}
     {!!d?.[1].length && <><h3>{tr('Ça discute')}</h3><ul>{d[1].map((t) => <li key={t.id}><A className="hot" href={`/sujet/${t.id}`}><Heard t={t} part="title" /><small>{t.replies ? plural(t.replies, 'réponse') : tr('Soyez le premier à répondre')}</small></A></li>)}</ul></>}
     <h3>{tr('Salons à suivre')}</h3><ul>{salons.map((b) => <li key={b.slug}><A className="by" href={`/salons/${b.slug}`}>{hasLogo(b.slug) ? <span className="av spot" style={{ width: 38, height: 38 }}><Logo brand={b.slug} /></span> : <span className="av" style={{ width: 38, height: 38 }}>{b.name[0]}</span>}<b>{b.name}</b></A><Follow slim kind="brand_follows" id={b.slug} /></li>)}</ul>
     <p className="legal"><A href="/comment-ca-marche">{tr('Comment ça marche')}</A><A href="/journal">{tr('Le Journal')}</A><A href="/fondateurs">{tr('Les 100 fondateurs')}</A><A href="/charte">{tr('Charte')}</A><A href="/confidentialite">{tr('Confidentialité')}</A><a href={`mailto:${MAIL}`}>{tr('Contact')}</a><A href="/credits">{tr('Photos et crédits')}</A><A href="/plan-du-site">{tr('Plan du site')}</A><span>{tr('10-10 est indépendant des marques.')}</span></p>
@@ -86,7 +86,7 @@ function First() {
 /** Fil des abonnements encore vide : des membres à suivre, tout de suite. */
 function Suggest() {
   const { me } = useApp(), r = useData(() => get<(Who & { posts: number })[]>(db.from('profiles').select(`${WHO},posts`).neq('id', me!.id).gt('posts', 0).order('followers', { ascending: false }).order('posts', { ascending: false }).limit(6)), []);
-  return <><h2>{tr('Abonnez-vous à quelqu’un')}</h2><p>{tr('Ici, vous ne verrez que les membres et les salons auxquels vous êtes abonné, avec leurs reposts.')}</p><ul className="people suggest">{r.data?.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={48} /><span><b>@{p.handle}</b><small>{plural(p.posts, 'photo')}</small></span></A><Follow kind="follows" id={p.id} /></li>)}</ul></>;
+  return <><h2>{tr('Abonnez-vous à quelqu’un')}</h2><p>{tr('Ici, vous ne verrez que les membres et les salons auxquels vous êtes abonné, avec leurs reposts.')}</p><ul className="people suggest">{r.data?.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={48} /><span><b><At who={p} /></b><small>{plural(p.posts, 'photo')}</small></span></A><Follow kind="follows" id={p.id} /></li>)}</ul></>;
 }
 const HUBS = [['/calibres', mark('Par calibre'), mark('Quel mouvement, dans quelle montre')], ['/tailles', mark('Par diamètre'), mark('De 28 à 46 mm, à votre poignet')], ['/pays', mark('Par pays'), mark('Suisse, Japon, Allemagne et les autres')], ['/glossaire', mark('Glossaire'), mark('Les mots de l’horlogerie, sans jargon')], ['/journal', mark('Le Journal'), mark('Guides et histoires de montres')]] as const;
 const TRY = ['126610LN', 'Speedmaster', 'SKX007', 'Tank', 'Batman'];
@@ -107,7 +107,7 @@ export function Search() {
     {s.length >= 2 && <>
       {!!hit.length && <section><h2>{tr('Marques')}</h2><ul className="marks">{hit.slice(0, 8).map((b) => <li key={b.slug}><A href={`/salons/${b.slug}`}>{hasLogo(b.slug) && <span className="spot"><Logo brand={b.slug} /></span>}<b>{b.name}</b><Icon n="right" /></A></li>)}</ul></section>}
       <Models q={s} />
-      {!!people.length && <section><h2>{tr('Membres')}</h2><ul className="people">{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} /><span><b>@{p.handle}</b>{p.city && <small>{p.city}</small>}</span></A></li>)}</ul></section>}
+      {!!people.length && <section><h2>{tr('Membres')}</h2><ul className="people">{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} /><span><b><At who={p} /></b>{p.city && <small>{p.city}</small>}</span></A></li>)}</ul></section>}
       {!!threads.length && <section><h2>{tr('Discussions')}</h2><ul className="lines">{threads.map((t) => <li key={t.id}><A href={`/sujet/${t.id}`}><b><Heard t={t} part="title" /></b><small>{plural(t.replies, 'réponse')}</small></A></li>)}</ul></section>}
       <section><h2>{tr('Photos')}</h2>
       <Feed k={s} empty={<p>{tr('Aucune photo pour « {0} ».', s)}</p>} query={(before, n) => { let x = db.from('posts').select(POST).or([`model.ilike."${like}"`, `caption.ilike."${like}"`, hit.length && `brand.in.(${hit.map((b) => b.slug)})`].filter(Boolean).join(',')).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} /></section>

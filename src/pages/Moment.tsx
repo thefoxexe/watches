@@ -7,7 +7,7 @@ import { A, go, useApp, useData } from '../lib/app';
 import { WHO, db, get, type Watch, type Who } from '../lib/db';
 import { ago, plural } from '../lib/util';
 import { calm, launch } from '../motion';
-import { Avatar, By, Icon, Remove, Report, Wait } from '../ui';
+import { At, Avatar, By, Icon, Remove, Report, Wait } from '../ui';
 import { tr, mark } from '../lib/i18n';
 
 /** « What are you wearing? » : prise sur le moment, jamais importée, visible 24 heures. */
@@ -80,7 +80,7 @@ export function Viewer({ all, start, from, close, changed }: { all: Moment[][]; 
     <div className="frame" key={x.author.id} data-dir={dir.current}><img key={x.id} style={{ animationPlayState: hold || !ready ? 'paused' : 'running' }} src={x.url} alt={tr('Montre de @{0}{1}', x.author.handle, x.brand ? `, ${brandName(x.brand)} ${x.model}` : '')} onLoad={() => setReady(true)} onError={() => setReady(true)} draggable={false} />
       <button type="button" className="tap" aria-label={tr('Précédente')} {...tap(-1)} /><button type="button" className="tap next" aria-label={tr('Suivante')} {...tap(1)} />
       <div className="over-v"><p className="bars" aria-hidden="true">{g.map((m, i) => <i key={m.id} data-past={i < pos[1]}>{i === pos[1] && <b key={x.id} style={{ animationPlayState: hold || !ready ? 'paused' : 'running' }} onAnimationEnd={() => step(1)} />}</i>)}</p>
-        <div className="between"><A className="by" href={`/m/${x.author.handle}`}><Avatar who={x.author} size={36} /><span><b>@{x.author.handle}</b><small>{ago(x.created_at)}</small></span></A><button type="button" className="shut-v" onClick={quit} aria-label={tr('Fermer')}><Icon n="x" /></button></div></div>
+        <div className="between"><A className="by" href={`/m/${x.author.handle}`}><Avatar who={x.author} size={36} /><span><b><At who={x.author} /></b><small>{ago(x.created_at)}</small></span></A><button type="button" className="shut-v" onClick={quit} aria-label={tr('Fermer')}><Icon n="x" /></button></div></div>
       <div className="under-v">{x.brand && <A href={`/salons/${x.brand}`}><b>{brandName(x.brand)}</b> {x.model}</A>}{x.line && <p>{x.line}</p>}
         <p className="tools" onClickCapture={() => setHold(true)}>{(own || (me?.team && ours(x.author.id))) && <Views key={x.id} id={x.id} back={() => setHold(false)} />}{(x.author.id === me?.id || me?.team) && <Remove run={async () => { const r = await box().remove([x.photo]); if (r.error) throw new Error(tr('La photo n’a pas pu être effacée.')); await get(db.from('moments').delete().eq('id', x.id)); await changed(); quit(); }} />}{x.author.id !== me?.id && <Report kind="moments" id={x.id} path={`/m/${x.author.handle}`} />}</p></div>
     </div></dialog>;
