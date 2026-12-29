@@ -1,6 +1,7 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent, type KeyboardEvent, type PointerEvent } from 'react';
 import { A, go, useApp, useData, useHead } from '../lib/app';
-import { POST, WHO, db, get, photoUrl, slides, type Post, type Watch, type Who } from '../lib/db';
+import { POST, WHO, db, get, photoUrl, slides, type Post, type Shelf, type Watch, type Who } from '../lib/db';
+import { Logo } from '../logo';
 import { NONE, Choose, Tag } from '../choose';
 import { ago, plural } from '../lib/util';
 import { catalog } from '../lib/catalog';
@@ -44,14 +45,39 @@ export function useWatchForm(done: () => Promise<unknown>, w?: Watch, start?: So
   const ref = useRef<HTMLDialogElement>(null), [n, setN] = useState(0);
   return { open: () => { setN((x) => x + 1); ref.current?.showModal(); }, dialog: <dialog ref={ref} className="compose" aria-labelledby="watch-t">{n > 0 && <WatchForm key={n} w={w} start={start} as={as} post={post} done={done} close={() => ref.current?.close()} />}</dialog> };
 }
-export const Dial = ({ w }: { w: Pick<Watch, 'photos' | 'brand' | 'model'> }) => { const { brandName } = useApp(); return w.photos[0] ? <Slides list={w.photos.slice(0, 1)} label={`${brandName(w.brand)} ${w.model}`} shape={1.25} /> : <span className="blank" aria-hidden="true">{brandName(w.brand)}</span>; };
+/** Sans photo, le logo de la marque. */
+export const Dial = ({ w }: { w: Pick<Watch, 'photos' | 'brand' | 'model'> }) => { const { brandName } = useApp(); return w.photos[0] ? <Slides list={w.photos.slice(0, 1)} label={`${brandName(w.brand)} ${w.model}`} shape={1.25} /> : <span className="blank"><Logo brand={w.brand} /></span>; };
+/** Le choix de l'ordre, au-dessus de sa propre collection. */
+export function Order({ list, how, load }: { list: Watch[]; how: Shelf | undefined; load: () => Promise<unknown> }) {
+  const { me, attempt } = useApp(), ref = useRef<HTMLDialogElement>(null), [n, setN] = useState(0), now = how ?? 'prestige';
+  const set = (shelf: Shelf) => attempt(async () => { await get(db.from('profiles').update({ shelf }).eq('id', me!.id)); await load(); });
+  const hand = () => { setN((x) => x + 1); ref.current?.showModal(); };
+  return <><div className="rangs" role="group" aria-label={tr('Ordre de la collection')}>{([['prestige', tr('Prestige')], ['mine', tr('À la main')], ['recent', tr('Récentes')], ['brand', tr('Par marque')], ['year', tr('Par année')]] as [Shelf, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={now === k} onClick={() => (k === 'mine' ? hand() : now !== k && set(k))}>{l}</button>)}</div>
+    <dialog ref={ref} className="compose" aria-labelledby="rang-t">{n > 0 && <ByHand key={n} list={list} done={load} close={() => ref.current?.close()} />}</dialog></>;
+}
+/** Ranger à la main : on tire la poignée, ou les flèches du clavier. */
+function ByHand({ list, done, close }: { list: Watch[]; done: () => Promise<unknown>; close: () => void }) {
+  const { brandName, attempt } = useApp(), [l, setL] = useState(list), [held, setHeld] = useState(''), [busy, setBusy] = useState(false), ul = useRef<HTMLUListElement>(null);
+  const move = (id: string, to: number) => setL((x) => { const from = x.findIndex((w) => w.id === id), t = Math.max(0, Math.min(x.length - 1, to)); if (from === t) return x; const y = [...x]; y.splice(t, 0, ...y.splice(from, 1)); return y; });
+  const drag = (e: PointerEvent<HTMLButtonElement>) => {
+    if (!held || !ul.current) return; const box = ul.current, r = box.getBoundingClientRect(), row = (box.firstElementChild as HTMLElement).offsetHeight;
+    if (e.clientY < r.top + 36) box.scrollTop -= 9; else if (e.clientY > r.bottom - 36) box.scrollTop += 9;
+    move(held, Math.floor((e.clientY - r.top + box.scrollTop) / row));
+  };
+  const key = (e: KeyboardEvent, w: Watch, i: number) => { const d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (d) { e.preventDefault(); move(w.id, i + d); } };
+  const save = async () => { if (busy) return; setBusy(true); if (await attempt(async () => { await get(db.rpc('order_watches', { list: l.map((w) => w.id) })); await done(); }, tr('Ordre enregistré.'))) close(); setBusy(false); };
+  return <div className="hand"><div className="between"><h2 id="rang-t">{tr('Ranger ma collection')}</h2><button type="button" className="round" onClick={close} aria-label={tr('Fermer')}><Icon n="x" /></button></div><p className="mut">{tr('Tirez une montre pour la déplacer.')}</p>
+    <ul ref={ul}>{l.map((w, i) => <li key={w.id} data-held={held === w.id}><span className="disc">{w.photos[0] ? <img src={photoUrl(w.photos[0].p)} alt="" /> : <Logo brand={w.brand} />}</span><p><b>{brandName(w.brand)}</b>{w.model}</p>
+      <button type="button" className="grip" aria-label={tr('Déplacer {0}', `${brandName(w.brand)} ${w.model}`)} onKeyDown={(e) => key(e, w, i)} onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setHeld(w.id); }} onPointerMove={drag} onPointerUp={() => setHeld('')} onPointerCancel={() => setHeld('')}><i /><i /><i /></button></li>)}</ul>
+    <button type="button" className="btn go" disabled={busy} onClick={save}>{busy ? tr('Un instant…') : tr('Enregistrer')}</button></div>;
+}
 
 export function WatchPage({ id }: { id: string }) {
   const { me, brandName } = useApp(), q = useData(() => get<(Watch & { created_at: string; who: Who }) | null>(db.from('watches').select(`*,who:profiles!owner(${WHO})`).eq('id', id).maybeSingle()), [id]), form = useWatchForm(q.load, q.data ?? undefined), m = useData(async () => (q.data ? find(await catalog(), q.data.brand, q.data.ref) : undefined), [q.data?.brand, q.data?.ref]).data;
   useHead(q.data ? `${brandName(q.data.brand)} ${q.data.model} de @${q.data.who.handle} | 10-10` : undefined, undefined, true);
   if (q.data === undefined) return <Wait error={q.error} />; const w = q.data; if (!w) return <Missing what={tr('Cette montre')} />;
   const mine = me?.id === w.who.id, brand = brandName(w.brand), facts = [[tr('Année'), w.year], [tr('Diamètre'), m?.mm && `${m.mm.replace('.', ',')} mm`], [tr('Calibre'), m?.cal], [tr('Production'), m && made(m.years)]].filter(([, v]) => v);
-  return <><div className="photo watch"><figure>{w.photos.length ? <Slides list={w.photos} label={`${brand} ${w.model}, montre de @${w.who.handle}`} first /> : <span className="blank" aria-hidden="true">{brand}</span>}</figure>
+  return <><div className="photo watch"><figure>{w.photos.length ? <Slides list={w.photos} label={`${brand} ${w.model}, montre de @${w.who.handle}`} first /> : <span className="blank"><Logo brand={w.brand} /></span>}</figure>
     <div className="info"><By who={w.who}>{tr('Dans sa collection, {0}', ago(w.created_at))}</By><h1><A href={`/salons/${w.brand}`}>{brand}</A> {w.model}</h1>
       {w.ref && (keyOf(w.ref) ? <A className="ref" href={modelPath(w.brand, w.ref)}>{w.ref}</A> : <p className="ref">{w.ref}</p>)}
       {!!facts.length && <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}{w.note && <p className="body">{w.note}</p>}<Census w={w} not={w.who.id} />

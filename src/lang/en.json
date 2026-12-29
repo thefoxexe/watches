@@ -1081,5 +1081,14 @@
 "Encore {0} numéros de fondateur": "{0} founder numbers left",
 "Et vous, vous portez quoi ?": "What are you wearing?",
 "Montrez votre montre et trouvez ceux qui ont la même. C’est gratuit et ça prend une minute.": "Show your watch and find people who own the same one. It’s free and takes a minute.",
-"Pour connaître les pages les plus lues, Vercel mesure l’audience du site sans cookie : page, provenance, pays et type d’appareil, jamais votre compte.": "To see which pages are read most, Vercel measures the site’s traffic without cookies: page, origin, country and type of device, never your account."
+"Pour connaître les pages les plus lues, Vercel mesure l’audience du site sans cookie : page, provenance, pays et type d’appareil, jamais votre compte.": "To see which pages are read most, Vercel measures the site’s traffic without cookies: page, origin, country and type of device, never your account.",
+"Ordre de la collection": "Collection order",
+"Prestige": "Prestige",
+"Par marque": "By brand",
+"Par année": "By year",
+"À la main": "Custom",
+"Ordre enregistré.": "Order saved.",
+"Ranger ma collection": "Arrange my collection",
+"Tirez une montre pour la déplacer.": "Drag a watch to move it.",
+"Déplacer {0}": "Move {0}"
 }
