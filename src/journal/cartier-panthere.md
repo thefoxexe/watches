@@ -1,6 +1,6 @@
 titre: Cartier Panthère : tailles, années et ce qu’il faut savoir avant d’acheter
 resume: Née en 1983, arrêtée en 2004, revenue en 2017. Comment choisir une Panthère, ancienne ou récente, en acier ou en acier et or.
-image: panthere-poignet
+image: cartier-nuit
 date: 2026-12-28
 
 On prend souvent la Panthère pour une petite Santos. Le boîtier est proche, avec ses vis sur la lunette. Mais tout est dans le bracelet : des maillons en briques, si souples que la montre se porte comme un bijou.
@@ -19,7 +19,7 @@ Les noms ont changé avec le temps, demandez donc toujours les dimensions. Aujou
 
 ## Acier, or, ou les deux
 
-Celle de la photo est en acier et or, la combinaison la plus typique des années 80. L’acier seul est plus discret et plus facile à associer. L’or entier est lourd et superbe, et bien plus cher.
+L’acier et or est la combinaison la plus typique des années 80. L’acier seul est plus discret et plus facile à associer. L’or entier est lourd et superbe, et bien plus cher.
 
 ![rue-de-la-paix|La rue de la Paix, à Paris, l’adresse historique de Cartier.]
 

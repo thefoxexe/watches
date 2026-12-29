@@ -1,6 +1,6 @@
 titre: Cartier Panthère: Größen, Jahre und was vor dem Kauf wichtig ist
 resume: 1983 geboren, 2004 eingestellt, 2017 zurück. So wählst du eine Panthère, alt oder neu, in Stahl oder in Stahl und Gold.
-image: panthere-poignet
+image: cartier-nuit
 date: 2026-12-28
 
 Oft hält man die Panthère für eine kleine Santos. Das Gehäuse ist ähnlich, mit Schrauben auf der Lünette. Entscheidend ist aber das Band: Glieder wie Ziegelsteine, so geschmeidig, dass sich die Uhr wie Schmuck trägt.
@@ -19,7 +19,7 @@ Die Bezeichnungen haben sich geändert, frag also immer nach den Maßen. Heute m
 
 ## Stahl, Gold oder beides
 
-Die Uhr auf dem Foto ist aus Stahl und Gold, die typischste Kombination der Achtziger. Reiner Stahl ist dezenter und leichter zu kombinieren. Vollgold ist schwer, prächtig und viel teurer.
+Stahl und Gold ist die typischste Kombination der Achtziger. Reiner Stahl ist dezenter und leichter zu kombinieren. Vollgold ist schwer, prächtig und viel teurer.
 
 ![rue-de-la-paix|Die Rue de la Paix in Paris, die historische Adresse von Cartier.]
 

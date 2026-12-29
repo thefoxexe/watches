@@ -1,6 +1,6 @@
 titre: Cartier Panthère: misure, anni e cosa sapere prima di comprarla
 resume: Nata nel 1983, fermata nel 2004, tornata nel 2017. Come scegliere una Panthère, vecchia o recente, in acciaio o acciaio e oro.
-image: panthere-poignet
+image: cartier-nuit
 date: 2026-12-28
 
 Spesso si scambia la Panthère per una piccola Santos. La cassa è simile, con le viti sulla lunetta. Ma il segreto è il bracciale: maglie a mattoncino, così morbide che l’orologio si porta come un gioiello.
@@ -19,7 +19,7 @@ I nomi sono cambiati nel tempo, quindi chiedi sempre le dimensioni. Oggi il mode
 
 ## Acciaio, oro o entrambi
 
-Quella della foto è in acciaio e oro, l’abbinamento più tipico degli anni 80. L’acciaio da solo è più discreto e facile da abbinare. L’oro pieno è pesante, splendido e molto più caro.
+L’acciaio e oro è l’abbinamento più tipico degli anni 80. L’acciaio da solo è più discreto e facile da abbinare. L’oro pieno è pesante, splendido e molto più caro.
 
 ![rue-de-la-paix|Rue de la Paix a Parigi, l’indirizzo storico di Cartier.]
 
