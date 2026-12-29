@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { A, go, useApp, useData } from '../lib/app';
-import { POST, THREAD, db, get, type Post, type Thread, type Who, WHO } from '../lib/db';
+import { OFFICIAL, POST, THREAD, db, get, type Post, type Thread, type Who, WHO } from '../lib/db';
+import { fame } from '../lib/shelf';
 import { plural } from '../lib/util';
 import { nav } from '../lib/nav';
 import { Ink, usePull } from '../motion';
@@ -93,7 +94,7 @@ const TRY = ['126610LN', 'Speedmaster', 'SKX007', 'Tank', 'Batman'];
 export function Search() {
   const { brands } = useApp(), [sort, setSort] = useState<'new' | 'top'>('new'), [q, setQ] = useState(new URLSearchParams(location.search).get('q') ?? ''), [term, setTerm] = useState(q), box = useRef<HTMLInputElement>(null);
   const s = term.trim().replace(/[%_,()\\"*:]/g, ' ').trim(), like = `%${s}%`, at = (b: { name: string }) => ` ${b.name.toLowerCase()}`.indexOf(` ${s.toLowerCase()}`),
-    hit = s ? brands.filter((b) => b.name.toLowerCase().includes(s.toLowerCase())).sort((a, b) => Number(at(b) === 0) - Number(at(a) === 0) || Number(at(b) > 0) - Number(at(a) > 0) || Number(hasLogo(b.slug)) - Number(hasLogo(a.slug))) : [];
+    hit = s ? brands.filter((b) => b.name.toLowerCase().includes(s.toLowerCase())).sort((a, b) => Number(at(b) === 0) - Number(at(a) === 0) || Number(at(b) > 0) - Number(at(a) > 0) || fame(a.slug) - fame(b.slug) || Number(hasLogo(b.slug)) - Number(hasLogo(a.slug))) : [];
   const put = (v: string) => { setTerm(v); history.replaceState(history.state, '', location.pathname + (v.trim() ? '?q=' + encodeURIComponent(v.trim()) : '')); };
   useEffect(() => { if (q === term) return; const t = setTimeout(() => put(q), 220); return () => clearTimeout(t); }, [q]); // eslint-disable-line
   useEffect(() => { const f = (e: KeyboardEvent) => { if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName)) { e.preventDefault(); box.current?.focus(); } }; addEventListener('keydown', f); return () => removeEventListener('keydown', f); }, []);
@@ -110,7 +111,7 @@ export function Search() {
       {!!people.length && <section><h2>{tr('Membres')}</h2><ul className="people">{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} /><span><b><At who={p} /></b>{p.city && <small>{p.city}</small>}</span></A></li>)}</ul></section>}
       {!!threads.length && <section><h2>{tr('Discussions')}</h2><ul className="lines">{threads.map((t) => <li key={t.id}><A href={`/sujet/${t.id}`}><b><Heard t={t} part="title" /></b><small>{plural(t.replies, 'réponse')}</small></A></li>)}</ul></section>}
       <section><h2>{tr('Photos')}</h2>
-      <Feed k={s} empty={<p>{tr('Aucune photo pour « {0} ».', s)}</p>} query={(before, n) => { let x = db.from('posts').select(POST).or([`model.ilike."${like}"`, `caption.ilike."${like}"`, hit.length && `brand.in.(${hit.map((b) => b.slug)})`].filter(Boolean).join(',')).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} /></section>
+      <Feed k={s} empty={<p>{tr('Aucune photo pour « {0} ».', s)}</p>} query={(before, n) => { let x = db.from('posts').select(POST).neq('author', OFFICIAL).or([`model.ilike."${like}"`, `caption.ilike."${like}"`, hit.length && `brand.in.(${hit.map((b) => b.slug)})`].filter(Boolean).join(',')).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} /></section>
     </>}
     {s.length < 2 && <>
       <p className="tries">{tr('Par exemple')} {TRY.map((t) => <button key={t} type="button" onClick={() => { setQ(t); put(t); }}>{t}</button>)}</p>
@@ -118,7 +119,7 @@ export function Search() {
       <Houses />
       <h2>{tr('Le catalogue')}</h2><ul className="hubs">{HUBS.map(([h, t, d]) => <li key={h}><A href={h}><b>{tr(t)}</b><small>{tr(d)}</small></A></li>)}</ul>
       <div className="head"><h2>{tr('Photos des membres')}</h2><div className="tabs" role="group" aria-label={tr('Trier')}>{([['new', tr('Récentes')], ['top', tr('Les plus aimées')]] as [typeof sort, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => { nav.back = false; setSort(k); }}>{l}</button>)}<Ink /></div></div>
-      <Feed key={sort} k={sort} empty={<p>{tr('Aucune photo pour l’instant.')}</p>} query={async (before, n) => { let x = db.from('posts').select(POST); if (sort === 'top') { if (before) return []; return get<Post[]>(x.order('likes', { ascending: false }).order('created_at', { ascending: false }).limit(80)); } if (before) x = x.lt('created_at', before); return get<Post[]>(x.order('created_at', { ascending: false }).limit(n)); }} />
+      <Feed key={sort} k={sort} empty={<p>{tr('Aucune photo pour l’instant.')}</p>} query={async (before, n) => { let x = db.from('posts').select(POST).neq('author', OFFICIAL); if (sort === 'top') { if (before) return []; return get<Post[]>(x.order('likes', { ascending: false }).order('created_at', { ascending: false }).limit(80)); } if (before) x = x.lt('created_at', before); return get<Post[]>(x.order('created_at', { ascending: false }).limit(n)); }} />
     </>}
   </div>;
 }

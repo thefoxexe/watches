@@ -17,3 +17,6 @@ export function arrange<W extends Pick<Watch, 'brand' | 'model' | 'year' | 'rank
   if (how === 'mine') return s.sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0)); // pas encore rangée : en tête
   return s.sort((a, b) => rank(a.brand) - rank(b.brand) || price(b) - price(a) || brand(a, b));
 }
+/** Les grandes marques, de la plus connue à la moins connue : elles passent devant dans la recherche, l'exploration et le choix d'une marque. */
+export const FAMOUS = 'rolex patek-philippe audemars-piguet omega cartier vacheron-constantin tudor jaeger-lecoultre breitling iwc panerai tag-heuer hublot a-lange-sohne zenith grand-seiko breguet blancpain richard-mille longines seiko tissot casio citizen hamilton nomos-glashutte oris timex swatch orient'.split(' ');
+export const fame = (b: string) => { const i = FAMOUS.indexOf(b); return i < 0 ? FAMOUS.length : i; };

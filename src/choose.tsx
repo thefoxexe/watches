@@ -7,6 +7,7 @@ import { plural } from './lib/util';
 import { flat, idOf, keyOf, range, search, type Line, type Model } from './lib/watches';
 import { HORS, hint, specs, useHunt, type Sort } from './models';
 import { buzz, calm } from './motion';
+import { FAMOUS as TOP, fame } from './lib/shelf';
 import { showcaseOf } from './shots';
 import { hasLogo, Logo } from './logo';
 import { Icon } from './ui';
@@ -14,7 +15,6 @@ import { tr } from './lib/i18n';
 
 export const NONE: Sort = { brand: '', model: '', ref: '' };
 export type Step = 'brand' | 'model' | 'ref';
-const TOP = 'rolex omega seiko tudor cartier tissot patek-philippe breitling audemars-piguet casio longines hamilton citizen tag-heuer nomos-glashutte iwc zenith grand-seiko panerai timex jaeger-lecoultre oris swatch hublot'.split(' ');
 
 /** Le nom posé sur la photo : marque, modèle, référence si elle ajoute quelque chose. */
 export function Name({ v }: { v: Sort }) {
@@ -54,7 +54,7 @@ export function Choose({ photo, start = NONE, at = 'brand', mine = [], need, ref
   };
   const back = () => (step === at || step === 'brand' ? dlg.current?.close() : (setV(step === 'ref' ? { ...v, model: '', ref: '' } : NONE), to(step === 'ref' ? 'model' : 'brand', -1)));
   const own = [...new Set([...mine.map((w) => w.brand), ...list('brand_follows')])].filter((b) => !HORS.includes(b)), tiles = [...new Set([...TOP, ...own])].map((s) => brands.find((b) => b.slug === s)).filter((b) => !!b).slice(0, 32);
-  const named = f ? brands.filter((b) => !HORS.includes(b.slug) && ` ${flat(b.name)}`.includes(` ${f}`)).slice(0, 8) : [], some = lines.filter((l) => !f || ` ${flat(`${l.name} ${l.nick}`)}`.includes(` ${f}`) || keyOf(l.name).includes(keyOf(text) || ' ') || (keyOf(text).length > 2 && l.refs.some((r) => r.key.includes(keyOf(text))))).sort((a, b) => (f ? +flat(b.name).startsWith(f) - +flat(a.name).startsWith(f) : 0)), rows = (line?.refs ?? []).filter((m) => !f || m.key.includes(keyOf(text)));
+  const named = f ? brands.filter((b) => !HORS.includes(b.slug) && ` ${flat(b.name)}`.includes(` ${f}`)).sort((x, y) => +flat(y.name).startsWith(f) - +flat(x.name).startsWith(f) || fame(x.slug) - fame(y.slug)).slice(0, 8) : [], some = lines.filter((l) => !f || ` ${flat(`${l.name} ${l.nick}`)}`.includes(` ${f}`) || keyOf(l.name).includes(keyOf(text) || ' ') || (keyOf(text).length > 2 && l.refs.some((r) => r.key.includes(keyOf(text))))).sort((a, b) => (f ? +flat(b.name).startsWith(f) - +flat(a.name).startsWith(f) : 0)), rows = (line?.refs ?? []).filter((m) => !f || m.key.includes(keyOf(text)));
   const cover = photo ?? (v.brand ? showcaseOf(v.brand)?.tall : undefined), sign = !photo && !!v.brand && hasLogo(v.brand);
   // Une référence, un surnom ou « date just » : on propose les montres elles-mêmes, pas seulement la ligne.
   const near = useMemo(() => (all && step === 'model' && keyOf(text).length > 1 ? search(all.filter((m) => m.brand === v.brand), text, 14).filter((m) => m.key) : []), [all, step, text, v.brand]);

@@ -3,7 +3,8 @@ import { Plus } from './Guide';
 import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode, Suspense, lazy } from 'react';
 import { offer } from '../lib/keep';
 import { A, go, useApp, useData, useHead, useMark } from '../lib/app';
-import { POST, THREAD, WHO, db, get, photoUrl, type Brand, type Post, type Reply, type Thread } from '../lib/db';
+import { OFFICIAL, POST, THREAD, WHO, db, get, photoUrl, type Brand, type Post, type Reply, type Thread } from '../lib/db';
+import { FAMOUS, fame } from '../lib/shelf';
 import { ago, fr, heat, plural, shrink, slugify, tree, type Node } from '../lib/util';
 import { Ink, calm } from '../motion';
 import { Houses, showcaseOf } from '../shots';
@@ -27,7 +28,7 @@ function Topics({ slug, title }: { slug?: string; title?: ReactNode }) {
   const { gate, attempt, list } = useApp(), [sort, setSort] = useState<'hot' | 'new'>('hot'), dlg = useRef<HTMLDialogElement>(null), [busy, setBusy] = useState(false), [pic, setPic] = useState<{ blob: Blob; w: number; h: number; url: string } | null>(null), { me } = useApp();
   const t = useData(() => { let q = db.from('threads').select(THREAD).order('last_at', { ascending: false }).limit(150); if (slug) q = q.eq('brand', slug); return get<Thread[]>(q); }, [slug]);
   // Les photos des membres se glissent entre les sujets : six après trois sujets, et ainsi de suite.
-  const shots = (useData(() => { let q = db.from('posts').select(POST).order('created_at', { ascending: false }).limit(36); if (slug) q = q.eq('brand', slug); return get<Post[]>(q); }, [slug]).data ?? []).filter((p) => !list('blocks').includes(p.author.id));
+  const shots = (useData(() => { let q = db.from('posts').select(POST).neq('author', OFFICIAL).order('created_at', { ascending: false }).limit(36); if (slug) q = q.eq('brand', slug); return get<Post[]>(q); }, [slug]).data ?? []).filter((p) => !list('blocks').includes(p.author.id));
   useEffect(() => () => { if (pic) URL.revokeObjectURL(pic.url); }, [pic]);
   const open = () => gate(tr('Créez un compte pour ouvrir un sujet')) && dlg.current?.showModal(), blocked = list('blocks');
   const pick = (f?: File) => f && attempt(async () => { const s = await shrink(f); setPic({ ...s, url: URL.createObjectURL(s.blob) }); });
@@ -58,8 +59,8 @@ export function Salons() {
   const asked = useMark();
   const { brands: every, gate, attempt } = useApp(), brands = every.filter((b) => b.salon), [q, setQ] = useState(''), [all, setAll] = useState(false), dlg = useRef<HTMLDialogElement>(null), [name, setName] = useState('');
   const mark = brands.some((b) => b.slug === asked) ? asked : '', named = brands.find((b) => b.slug === mark)?.name;
-  const live = (b: Brand) => b.posts + b.threads * 2 + b.followers, s = q.trim().toLowerCase(), found = brands.filter((b) => b.name.toLowerCase().includes(s)).sort((a, b) => live(b) - live(a) || (all || s ? a.name.localeCompare(b.name, 'fr') : 0)), exists = brands.find((b) => slugify(b.name) === slugify(name));
-  const TOP = ['rolex', 'omega', 'seiko', 'patek-philippe', 'audemars-piguet', 'cartier', 'tudor', 'casio', 'horlogerie', 'vintage', 'autres'], first = [...found.filter(live), ...TOP.flatMap((x) => found.filter((b) => b.slug === x && !live(b)))].slice(0, 12);
+  const live = (b: Brand) => b.posts + b.threads * 2 + b.followers, s = q.trim().toLowerCase(), found = brands.filter((b) => b.name.toLowerCase().includes(s)).sort((a, b) => (s ? fame(a.slug) - fame(b.slug) : 0) || live(b) - live(a) || fame(a.slug) - fame(b.slug) || (all || s ? a.name.localeCompare(b.name, 'fr') : 0)), exists = brands.find((b) => slugify(b.name) === slugify(name));
+  const TOP = [...FAMOUS.slice(0, 9), 'horlogerie', 'vintage', 'autres'], first = [...found.filter(live), ...TOP.flatMap((x) => found.filter((b) => b.slug === x && !live(b)))].slice(0, 12);
   const propose = () => { if (gate(tr('Créez un compte pour proposer un salon'))) { setName(found.length ? '' : q.trim()); dlg.current?.showModal(); } };
   const send = async (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); if (exists) return; const f = e.currentTarget, why = String(new FormData(f).get('why')).trim(); if (await attempt(() => get(db.from('salon_requests').insert({ name: name.trim(), why })), tr('Proposition envoyée. Vous serez prévenu si le salon ouvre.'))) { f.reset(); dlg.current?.close(); } };
   useHead(tr('Discussions sur les montres, marque par marque | 10-10'), tr('Questions, avis et débats entre passionnés de montres, rangés par marque : Rolex, Citizen, Seiko, Omega, Casio, Tissot et des centaines d’autres.'));
@@ -84,7 +85,7 @@ export function Salon({ slug }: { slug: string }) {
   return <>
     <header className="wrap house" data-pic={!!pic} data-bare={!pic}>{pic && <><img src={pic.wide} alt={pic.label} width={1200} height={800} />{under(pic) && <A className="sig" href="/credits">{under(pic)}</A>}</>}<A className="back" href="/explorer"><Icon n="left" />{tr('Explorer')}</A><div className="between"><h1>{hasLogo(slug) ? <><span className="crest"><Logo brand={slug} /></span><span className={['luch', 'slava'].includes(slug) ? undefined : 'unseen'}>{b.name}</span></> : b.name}</h1><Follow kind="brand_follows" id={slug} onChange={(n) => setD((x) => x + n)} /></div><p><Count n={b.posts} one="photo" /><Count n={b.followers + d} one="abonné" /></p></header>
     <div className="wrap told"><Plus key={slug} n={0} /></div>
-    <div className="wrap end-page"><h2 className="shown">{tr('Les photos des membres')}</h2><Feed even signed k={slug} empty={<><h2>{tr('Pas encore de photo {0}', b.name)}</h2><p>{tr('La vôtre peut être la première.')}</p><A className="btn" href="/publier">{tr('Publier')}</A></>} query={(before, n) => { let q = db.from('posts').select(POST).eq('brand', slug).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} /><Plus key={slug} n={1} /></div>
+    <div className="wrap end-page"><h2 className="shown">{tr('Les photos des membres')}</h2><Feed even signed k={slug} empty={<><h2>{tr('Pas encore de photo {0}', b.name)}</h2><p>{tr('La vôtre peut être la première.')}</p><A className="btn" href="/publier">{tr('Publier')}</A></>} query={(before, n) => { let q = db.from('posts').select(POST).neq('author', OFFICIAL).eq('brand', slug).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} /><Plus key={slug} n={1} /></div>
   </>;
 }
 const Voice = lazy(() => import('../as').then((m) => ({ default: m.Voice })));

@@ -1,6 +1,7 @@
 import raw from './data/photos.txt?raw';
 import { A, useApp, useData, useHead } from './lib/app';
-import { WHO, db, get, photoUrl, type Post, type Who } from './lib/db';
+import { OFFICIAL, WHO, db, get, photoUrl, type Post, type Who } from './lib/db';
+import { FAMOUS, fame } from './lib/shelf';
 import { cover, showcase, credit, under, pics, pictured, type Pic } from './lib/photos';
 import { Logo, hasLogo } from './logo';
 import { lang, tr } from './lib/i18n';
@@ -22,7 +23,7 @@ type Best = Pick<Post, 'id' | 'photo' | 'brand' | 'model'> & { author: Who };
 let best: Promise<Best[]> | undefined;
 /** La photo d'une marque : celle du site, sinon la plus aimée parmi celles des membres, avec son auteur. */
 export function useFaces() {
-  const { list } = useApp(), blocked = list('blocks'), rows = useData(() => (best ??= get<Best[]>(db.from('posts').select(`id,photo,brand,model,author:profiles!author(${WHO})`).not('brand', 'in', '(horlogerie,autres)').order('likes', { ascending: false }).order('created_at', { ascending: false }).limit(400)).catch(() => { best = undefined; return []; })), []).data ?? [];
+  const { list } = useApp(), blocked = list('blocks'), rows = useData(() => (best ??= get<Best[]>(db.from('posts').select(`id,photo,brand,model,author:profiles!author(${WHO})`).neq('author', OFFICIAL).not('brand', 'in', '(horlogerie,autres)').order('likes', { ascending: false }).order('created_at', { ascending: false }).limit(400)).catch(() => { best = undefined; return []; })), []).data ?? [];
   return (brand: string): Face | undefined => {
     const p = coverOf(brand); if (p) return { tall: p.tall, wide: p.wide, label: p.label, credit: under(p) };
     const x = rows.find((r) => r.brand === brand && !blocked.includes(r.author.id)), u = x && photoUrl(x.photo); return x && { tall: u!, wide: u!, label: `${x.model || tr('Montre')}, ${tr('photo de @{0}', x.author.handle)}`, by: x.author.handle, href: `/photo/${x.id}`, credit: `@${x.author.handle}` };
@@ -30,7 +31,7 @@ export function useFaces() {
 }
 /** Les marques, à faire défiler : celles qui ont leur logo, puis celles que les membres ont montrées. */
 export function Houses({ mark }: { mark?: string }) {
-  const { brands } = useApp(), talk = mark !== undefined, first = [...new Set(PICS.map((p) => p.brand).filter(Boolean))].sort((a, b) => +hasLogo(b) - +hasLogo(a)), all = [...first, ...brands.filter((b) => b.salon && b.posts > 0 && !first.includes(b.slug)).sort((a, b) => b.posts - a.posts).map((b) => b.slug)];
+  const { brands } = useApp(), talk = mark !== undefined, first = [...new Set([...FAMOUS.filter(hasLogo), ...PICS.map((p) => p.brand).filter(Boolean)])].sort((a, b) => fame(a) - fame(b) || +hasLogo(b) - +hasLogo(a)), all = [...first, ...brands.filter((b) => b.salon && b.posts > 0 && !first.includes(b.slug)).sort((a, b) => b.posts - a.posts).map((b) => b.slug)];
   if (talk) { const n = (s: string) => (s === mark ? 1e6 : brands.find((b) => b.slug === s)?.threads ?? 0); for (const b of brands) if (b.salon && (b.threads || b.slug === mark) && !all.includes(b.slug)) all.push(b.slug); all.sort((a, b) => n(b) - n(a)); }
   return <ul className="houses" data-talk={talk} aria-label={talk ? tr('Filtrer par marque') : tr('Marques')}>{all.flatMap((s) => { const b = brands.find((x) => x.slug === s); return b ? [<li key={s}><A href={talk ? (s === mark ? '/salons' : `/salons?marque=${s}`) : `/salons/${s}`} aria-current={s === mark || undefined}><i className="spot"><Logo brand={s} /></i><b>{b.name}</b></A></li>] : []; })}</ul>;
 }

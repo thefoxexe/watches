@@ -9,7 +9,7 @@ export interface Who { id: string; handle: string; name: string; avatar: string 
 /** Le compte officiel @10-10 : badge vérifié, publications sans montre. Son identifiant est réservé dans la base. */
 /** Un compte animé par 10-10. */
 export const house = (id: string) => id.startsWith('00000000-0000-4000-8000-10000000');
-export const official = (id?: string) => id === '00000000-0000-4000-8000-1000000000ff';
+export const OFFICIAL = '00000000-0000-4000-8000-1000000000ff', official = (id?: string) => id === OFFICIAL; // ses annonces restent dans le fil et sur son profil, jamais dans les murs de photos
 /** Une photo d'un carrousel : son adresse et sa taille. */
 export interface Slide { p: string; w: number; h: number }
 /** L'ordre de la collection, choisi par son propriétaire. */
