@@ -1091,5 +1091,20 @@
 "Ranger ma collection": "Ordina la mia collezione",
 "Tirez une montre pour la déplacer.": "Trascina un orologio per spostarlo.",
 "Déplacer {0}": "Sposta {0}",
-"Compte officiel": "Account ufficiale"
+"Compte officiel": "Account ufficiale",
+  "Modifier la publication": "Modifica il post",
+  "Votre texte": "Il tuo testo",
+  "Marque": "Marca",
+  "Modèle": "Modello",
+  "Choisir": "Scegli",
+  "Plus d’options": "Altre opzioni",
+  "C’est modifié.": "Modificato.",
+  "Supprimer cette publication ? Ses commentaires partiront avec.": "Eliminare questo post? Spariranno anche i commenti.",
+  "Garder pour moi": "Tieni per me",
+  "Personne d’autre ne voit cette montre dans votre collection": "Nessun altro vede questo orologio nella tua collezione",
+  "Vous seul voyez cette montre.": "Solo tu vedi questo orologio.",
+  "Visible dans votre collection.": "Visibile nella tua collezione.",
+  "Cette montre est de nouveau visible.": "Questo orologio è di nuovo visibile.",
+  "La montrer": "Mostralo",
+  "Privée": "Privato"
 }

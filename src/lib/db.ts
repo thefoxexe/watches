@@ -7,6 +7,8 @@ export const db = createClient(url || 'http://localhost:1', (import.meta.env.VIT
 
 export interface Who { id: string; handle: string; name: string; avatar: string | null }
 /** Le compte officiel @10-10 : badge vérifié, publications sans montre. Son identifiant est réservé dans la base. */
+/** Un compte animé par 10-10. */
+export const house = (id: string) => id.startsWith('00000000-0000-4000-8000-10000000');
 export const official = (id?: string) => id === '00000000-0000-4000-8000-1000000000ff';
 /** Une photo d'un carrousel : son adresse et sa taille. */
 export interface Slide { p: string; w: number; h: number }
@@ -18,7 +20,7 @@ export interface Post { id: string; photo: string; w: number; h: number; more: S
 export interface Note { id: string; body: string; created_at: string; author: Who; parent?: string | null; likes?: number }
 export interface Reply extends Note { parent: string | null; votes: number }
 export interface Thread { id: string; brand: string; title: string; body: string; photo: string | null; w: number | null; h: number | null; votes: number; replies: number; last_at: string; created_at: string; week?: string | null; author: Who }
-export interface Watch { id: string; brand: string; model: string; year: number | null; ref: string; note: string; photos: Slide[]; rank?: number }
+export interface Watch { id: string; brand: string; model: string; year: number | null; ref: string; note: string; photos: Slide[]; rank?: number; secret?: boolean }
 
 export const WHO = 'id,handle,name,avatar';
 export const POST = `id,photo,w,h,more,own:watches!watch(id),brand,model,caption,credit,likes,comments,reposts,created_at,author:profiles!author(${WHO})`;

@@ -1,11 +1,11 @@
 import { Suspense, lazy, useRef, useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { A, go, useApp, useData, useHead } from '../lib/app';
-import { POST, WHO, db, get, slides, type Note, type Post } from '../lib/db';
-import { forget, known, offer } from '../lib/keep';
+import { POST, WHO, db, get, house, slides, type Note, type Post } from '../lib/db';
+import { amended, forget, known, offer } from '../lib/keep';
 import { ago, plural } from '../lib/util';
 import { Loupe, usePinch } from '../motion';
-import { Acts, By, Follow, NoteHeart, Icon, Missing, Remove, Report, Wait, alt, named, useDouble, Said } from '../ui';
+import { Acts, By, Dots, Follow, NoteHeart, Icon, Missing, Remove, Report, Wait, alt, named, useDouble, Said } from '../ui';
 import { Slides } from '../pics';
 import { tr } from '../lib/i18n';
 
@@ -13,9 +13,9 @@ const Voice = lazy(() => import('../as').then((m) => ({ default: m.Voice })));
 const AsOne = lazy(() => import('../as').then((m) => ({ default: m.AsOne })));
 
 export function PhotoPage({ id }: { id: string }) {
-  const { me, brandName, gate, attempt, list } = useApp(), [body, setBody] = useState(''), [sending, setSending] = useState(false), [voice, setVoice] = useState(''), { pop, onClick } = useDouble(id), box = usePinch<HTMLElement>(), [loupe, setLoupe] = useState(false), born = useRef(''), [to, setTo] = useState<Note | null>(null);
+  const { me, brandName, gate, attempt, list } = useApp(), [body, setBody] = useState(''), [sending, setSending] = useState(false), [voice, setVoice] = useState(''), { pop, onClick } = useDouble(id), box = usePinch<HTMLElement>(), [loupe, setLoupe] = useState(false), born = useRef(''), [to, setTo] = useState<Note | null>(null), [fix, setFix] = useState<{ id: string } & Partial<Post>>();
   const q = useData(() => Promise.all([get<Post | null>(db.from('posts').select(POST).eq('id', id).maybeSingle()), get<Note[]>(db.from('comments').select(`id,body,parent,likes,created_at,author:profiles!author(${WHO})`).eq('post', id).order('created_at').limit(300))]), [id]);
-  const post = q.data ? q.data[0] : known(id); useHead(post ? `${alt(post, brandName(post.brand))} | 10-10` : undefined, post?.caption || undefined);
+  const raw = q.data ? q.data[0] : known(id), post = raw && { ...raw, ...(q.data ? undefined : amended(id)), ...(fix?.id === id ? fix : undefined) }; useHead(post ? `${alt(post, brandName(post.brand))} | 10-10` : undefined, post?.caption || undefined);
   if (!post) return q.data ? <Missing what={tr('Cette photo')} /> : <Wait error={q.error} />;
   const p = post, notes = q.data?.[1] ?? [];
   const team = me?.team, blocked = list('blocks');
@@ -30,7 +30,7 @@ export function PhotoPage({ id }: { id: string }) {
     <div className="photo">
       <figure ref={box} onClick={onClick} data-loupe={loupe}><Slides hero={id} list={slides(p)} label={alt(p, brandName(p.brand))} first />{pop}{loupe && <Loupe box={box} />}<button type="button" className="lens" aria-pressed={loupe} onClick={() => setLoupe(!loupe)}><Icon n="find" />{tr('Loupe')}</button></figure>
       <div className="info">
-        <div className="between"><By who={p.author}>{ago(p.created_at)}</By><Follow kind="follows" id={p.author.id} /></div>
+        <div className="between"><By who={p.author}>{ago(p.created_at)}</By><span className="row-d"><Follow kind="follows" id={p.author.id} /><Dots p={p} saved={(x) => setFix({ id, ...x })} gone={() => go(`/m/${p.author.handle}`)} /></span></div>
         {named(p) ? <h1><A href={`/salons/${p.brand}`}>{brandName(p.brand)}</A> {p.model}</h1> : <h1 className="skip">{tr('Photo de @{0}', p.author.handle)}</h1>}
         {p.own && <A className="text inline" href={`/montre/${p.own.id}`}><Icon n="watch" />{tr('Voir la montre dans la collection de @{0}', p.author.handle)}</A>}
         {p.caption && <Said kind="posts" id={p.id} field="caption" text={p.caption} by={p.author.id} />}
@@ -41,7 +41,7 @@ export function PhotoPage({ id }: { id: string }) {
         <ul className="notes">{shown.filter((n) => root(n) === n).map((n) => { const under = shown.filter((x) => x !== n && root(x) === n); return <li key={n.id} data-born={n.id === born.current}>{note(n)}{(under.length > 0 || (to && root(to) === n)) && <ul className="under">{under.map((x) => <li key={x.id} data-born={x.id === born.current}>{note(x)}</li>)}{to && root(to) === n && <li key="form">{form}</li>}</ul>}</li>; })}</ul>
         {!to && form}
         {team && <Suspense fallback={null}><AsOne post={id} load={q.load} /></Suspense>}
-        <p className="tools">{me?.id === p.author.id || team ? <Remove what={tr('Supprimer la photo')} run={remove} /> : <Report kind="posts" id={id} />}</p>
+        <p className="tools">{me?.id === p.author.id || (team && house(p.author.id)) ? null : team ? <Remove what={tr('Supprimer la photo')} run={remove} /> : <Report kind="posts" id={id} />}</p>
       </div>
     </div>
   );

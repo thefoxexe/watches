@@ -1091,5 +1091,20 @@
 "Ranger ma collection": "Arrange my collection",
 "Tirez une montre pour la déplacer.": "Drag a watch to move it.",
 "Déplacer {0}": "Move {0}",
-"Compte officiel": "Official account"
+"Compte officiel": "Official account",
+  "Modifier la publication": "Edit post",
+  "Votre texte": "Your text",
+  "Marque": "Brand",
+  "Modèle": "Model",
+  "Choisir": "Choose",
+  "Plus d’options": "More options",
+  "C’est modifié.": "Updated.",
+  "Supprimer cette publication ? Ses commentaires partiront avec.": "Delete this post? Its comments will go too.",
+  "Garder pour moi": "Keep it to myself",
+  "Personne d’autre ne voit cette montre dans votre collection": "Nobody else sees this watch in your collection",
+  "Vous seul voyez cette montre.": "Only you can see this watch.",
+  "Visible dans votre collection.": "Visible in your collection.",
+  "Cette montre est de nouveau visible.": "This watch is visible again.",
+  "La montrer": "Show it",
+  "Privée": "Private"
 }

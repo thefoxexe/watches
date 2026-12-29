@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { A, useApp, useData, type Ballot, useHead } from './lib/app';
-import { db, get, photoUrl, slides, official, type Post, type Thread, type Who } from './lib/db';
-import { feedOf, keepFeed, stale, offer } from './lib/keep';
+import { db, get, photoUrl, slides, official, type Post, type Thread, type Who, house } from './lib/db';
+import { amended, feedOf, keepFeed, stale, offer } from './lib/keep';
 import { nav } from './lib/nav';
 import { ago, columns, fr, plural, ratio } from './lib/util';
 import { Heart, Roll, buzz, soft, useHit, usePinch } from './motion';
@@ -12,6 +12,7 @@ import { tr } from './lib/i18n';
 const PATHS = {
   eye: 'M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12ZM12 9.200a2.800 2.800 0 1 0 0 5.600a2.800 2.800 0 0 0 0-5.600Z',
   heart: 'M12 20.500S3.500 15.500 3.500 9.300A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8.500 2.600c0 6.200-8.500 11.200-8.500 11.200Z',
+  dots: 'M5 12h.01M12 12h.01M19 12h.01',
   chat: 'M20.500 11.800c0 4.200-3.800 7.500-8.500 7.500-1.300 0-2.500-.2-3.600-.7L3.500 20l1.500-4a7 7 0 0 1-1.500-4.200c0-4.200 3.800-7.500 8.500-7.500s8.500 3.300 8.500 7.500Z',
   camera: 'M4 7.500h3.500L9.300 5h5.400l1.800 2.500H20v11.500H4zM12 16.200a3.400 3.400 0 1 0 0-6.800 3.400 3.400 0 0 0 0 6.800Z', flip: 'M4.500 10.500A8 8 0 0 1 19 8.500M19.500 4.500v4.200h-4.200M19.500 13.500A8 8 0 0 1 5 15.500M4.500 19.500v-4.200h4.200', bolt: 'M13 3.500 5.500 13.500H11l-1 7 7.500-10H12z', spin: 'M7.500 9.500h9v10h-9zM4.500 9A7.500 7.500 0 0 1 12 3.500M9.800 1.500 12 3.500 9.800 5.500', crop: 'M7 3v14h14M3 7h14v14',
   save: 'M6 3.500h12v17l-6-4.500-6 4.500z', plus: 'M12 4v16M4 12h16', x: 'M5 5l14 14M19 5L5 19', home: 'M4 10.500 12 4l8 6.500V20h-5.500v-6h-5v6H4z',
@@ -76,14 +77,23 @@ export function useDouble(id: string) {
   };
   return { onClick, pop: pops.map((p) => <span key={p.k} className="pop" aria-hidden="true" style={{ left: p.x, top: p.y, '--r': `${p.r}deg` } as CSSProperties} onAnimationEnd={(e) => e.target === e.currentTarget && setPops((l) => l.filter((x) => x.k !== p.k))}><Heart /></span>) };
 }
+const Edit = lazy(() => import('./edit'));
+/** Les trois points : sur ses propres publications, et sur celles des comptes animés pour l'équipe. */
+export function Dots({ p, saved, gone }: { p: Post; saved: (x: Partial<Post>) => void; gone: () => void }) {
+  const { me } = useApp(), [on, setOn] = useState(false);
+  if (!me || !(me.id === p.author.id || (me.team && house(p.author.id)))) return null;
+  return <><button type="button" className="opts" aria-label={tr('Plus d’options')} aria-haspopup="dialog" onClick={() => setOn(true)}><Icon n="dots" /></button>{on && <Suspense fallback={null}><Edit p={p} close={() => setOn(false)} saved={saved} gone={gone} /></Suspense>}</>;
+}
 /** Une publication dans le fil : qui, la photo entière, les boutons, la légende, et de quoi commenter sans changer de page. */
-export function Full({ p, first }: { p: Post; first?: boolean }) {
-  const { me, brandName, attempt } = useApp(), { pop, onClick } = useDouble(p.id), brand = brandName(p.brand), [said, setSaid] = useState<string[]>([]), [body, setBody] = useState(''), [busy, setBusy] = useState(false), n = p.comments + said.length, box = usePinch<HTMLElement>();
+export function Full({ p: was, first }: { p: Post; first?: boolean }) {
+  const [fix, setFix] = useState<Partial<Post> | undefined>(() => amended(was.id)), [out, setOut] = useState(false), p = { ...was, ...fix };
+  const { me, brandName, attempt } = useApp(), { pop, onClick } = useDouble(p.id), brand = brandName(p.brand), [said, setSaid] = useState<string[]>([]), [body, setBody] = useState(''), [busy, setBusy] = useState(false), n = p.comments + said.length, box = usePinch<HTMLElement>(); 
   const send = async (e: FormEvent) => { e.preventDefault(); const t = body.trim(); if (!t || busy) return; setBusy(true); if (await attempt(() => get(db.from('comments').insert({ post: p.id, body: t })))) { setSaid([...said, t]); setBody(''); offer('mot'); } setBusy(false); };
+  if (out) return null;
   return (
     <article className="full">
       {p.by && <A className="via" href={`/m/${p.by.handle}`}><Icon n="repost" />{tr('@{0} a reposté', p.by.handle)}</A>}
-      <header><A className="by" href={`/m/${p.author.handle}`}><Avatar who={p.author} size={42} /><span><b><At who={p.author} /></b><small>{ago(p.created_at)}</small></span></A><Follow slim kind="follows" id={p.author.id} /></header>
+      <header><A className="by" href={`/m/${p.author.handle}`}><Avatar who={p.author} size={42} /><span><b><At who={p.author} /></b><small>{ago(p.created_at)}</small></span></A><span className="row-d"><Follow slim kind="follows" id={p.author.id} /><Dots p={p} saved={setFix} gone={() => setOut(true)} /></span></header>
       <figure ref={box} onClick={onClick}><Slides hero={p.id} list={slides(p)} label={alt(p, brand)} shape={Math.min(1.25, ratio(p))} first={first} />{pop}</figure>
       <Acts p={{ ...p, comments: n }} />
       <div className="cap">{named(p) && <h2><A href={`/salons/${p.brand}`}>{brand}</A> <A className="mod" href={`/photo/${p.id}`}>{p.model}</A></h2>}{p.caption && <Said kind="posts" id={p.id} field="caption" text={p.caption} by={p.author.id} before={<><A href={`/m/${p.author.handle}`}><b><At who={p.author} /></b></A> </>} />}

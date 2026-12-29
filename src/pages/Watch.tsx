@@ -20,9 +20,9 @@ export function WatchForm({ w, start, as, post, done, close }: { w?: Watch; star
   const save = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault(); if (busy || s.busy || !on) return; const f = new FormData(e.currentTarget), x = (k: string) => String(f.get(k) ?? '').trim(); setBusy(true); const sort = { ...v, ref: v.ref.trim() };
     const show = !w && !as && s.pics.length > 0, work = () => attempt(async () => sendPics(as?.id ?? me!.id, post ? await Promise.all(s.pics.map(copy)) : s.pics, async (photos) => {
-      const row = { ...sort, year: Number(x('year')) || null, note: x('note'), photos };
+      const row = { ...sort, year: Number(x('year')) || null, note: x('note'), photos }, secret = f.get('secret') === 'on';
       if (as) { const id = await get<string>(db.rpc('watch_as', { who: as.id, what: w?.id ?? null, ...row })); if (post) await get(db.rpc('link_as', { who: as.id, what: post.id, watch: id })).catch(() => {}); }
-      else await get(w ? db.from('watches').update(row).eq('id', w.id) : db.from('watches').insert(row));
+      else await get(w ? db.from('watches').update({ ...row, secret }).eq('id', w.id) : db.from('watches').insert({ ...row, secret }));
       const gone = (w?.photos ?? []).filter((o) => !photos.some((y) => y.p === o.p)).map((o) => o.p); if (gone.length) await db.storage.from('photos').remove(gone);
     }), w ? tr('Montre modifiée.') : show ? undefined : as ? `Ajoutée à la collection de ${as.name}.` : tr('Ajoutée à votre collection.'));
     const ok = show ? await launch({ img: s.pics[0].p, ticks: 60, wait: tr('Un instant…'), ok: tr('Dans votre collection.'), sub: sort.model }, work) : await work();
@@ -37,6 +37,7 @@ export function WatchForm({ w, start, as, post, done, close }: { w?: Watch; star
     <Picker s={s} id="w-file" slim={on} over={tag} ready={() => { if (!on) setAsk(true); }}><button type="button" className="btn line" onClick={() => setAsk(true)}>{tr('Sans photo pour l’instant')}</button></Picker>
     {on && <>{!now && tag}<div className="two"><label>{tr('Référence')}<input id="w-ref" maxLength={40} value={v.ref} onChange={(e) => setV({ ...v, ref: e.target.value })} autoComplete="off" spellCheck={false} placeholder={tr('Facultatif')} /></label><label>{tr('Année')}<input name="year" type="number" min={1700} max={2100} inputMode="numeric" defaultValue={w?.year ?? ''} placeholder={tr('Facultatif')} /></label></div>
       <label>{tr('Son histoire')}<textarea name="note" rows={2} maxLength={200} defaultValue={w?.note} placeholder={tr('Reçue de mon grand-père')} /></label>
+      {!as && <label className="switch"><span><b>{tr('Garder pour moi')}</b><small>{tr('Personne d’autre ne voit cette montre dans votre collection')}</small></span><input name="secret" type="checkbox" role="switch" defaultChecked={w?.secret} /></label>}
       <button className="btn go" disabled={busy || s.busy}>{busy ? tr('Un instant…') : w ? tr('Enregistrer') : as ? 'Ajouter à la collection' : tr('Ajouter à ma collection')}</button></>}
     {ask && <Choose photo={now && (now.blob ? now.p : photoUrl(now.p))} need refs done={(x) => { setV(x); setAsk(false); }} close={() => setAsk(false)} />}</form>;
 }
@@ -73,7 +74,7 @@ function ByHand({ list, done, close }: { list: Watch[]; done: () => Promise<unkn
 }
 
 export function WatchPage({ id }: { id: string }) {
-  const { me, brandName } = useApp(), q = useData(() => get<(Watch & { created_at: string; who: Who }) | null>(db.from('watches').select(`*,who:profiles!owner(${WHO})`).eq('id', id).maybeSingle()), [id]), form = useWatchForm(q.load, q.data ?? undefined), m = useData(async () => (q.data ? find(await catalog(), q.data.brand, q.data.ref) : undefined), [q.data?.brand, q.data?.ref]).data;
+  const { me, brandName, attempt } = useApp(), q = useData(() => get<(Watch & { created_at: string; who: Who }) | null>(db.from('watches').select(`*,who:profiles!owner(${WHO})`).eq('id', id).maybeSingle()), [id]), form = useWatchForm(q.load, q.data ?? undefined), m = useData(async () => (q.data ? find(await catalog(), q.data.brand, q.data.ref) : undefined), [q.data?.brand, q.data?.ref]).data;
   useHead(q.data ? `${brandName(q.data.brand)} ${q.data.model} de @${q.data.who.handle} | 10-10` : undefined, undefined, true);
   if (q.data === undefined) return <Wait error={q.error} />; const w = q.data; if (!w) return <Missing what={tr('Cette montre')} />;
   const mine = me?.id === w.who.id, brand = brandName(w.brand), facts = [[tr('Année'), w.year], [tr('Diamètre'), m?.mm && `${m.mm.replace('.', ',')} mm`], [tr('Calibre'), m?.cal], [tr('Production'), m && made(m.years)]].filter(([, v]) => v);
@@ -82,6 +83,7 @@ export function WatchPage({ id }: { id: string }) {
       {w.ref && (keyOf(w.ref) ? <A className="ref" href={modelPath(w.brand, w.ref)}>{w.ref}</A> : <p className="ref">{w.ref}</p>)}
       {!!facts.length && <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}{w.note && <p className="body">{w.note}</p>}<Census w={w} not={w.who.id} />
       {mine && <p className="row"><A className="btn" href={`/publier?montre=${id}`}><Icon n="plus" />{tr('Publier une photo')}</A><button type="button" className="btn line" onClick={form.open}>{tr('Modifier')}</button></p>}
-      <p className="tools"><Share path={`/montre/${id}`}>{tr('Partager')}</Share>{mine ? <Remove what={tr('Retirer de ma collection')} run={async () => { await get(db.from('watches').delete().eq('id', id)); if (w.photos.length) await db.storage.from('photos').remove(w.photos.map((x) => x.p)); go(`/m/${w.who.handle}`); }} /> : <Report kind="watches" id={id} />}</p></div></div>
+      {mine && <p className="only solo"><Icon n={w.secret ? 'lock' : 'user'} />{w.secret ? tr('Vous seul voyez cette montre.') : tr('Visible dans votre collection.')} <button type="button" onClick={() => attempt(async () => { await get(db.from('watches').update({ secret: !w.secret }).eq('id', id)); await q.load(); }, w.secret ? tr('Cette montre est de nouveau visible.') : tr('Vous seul voyez cette montre.'))}>{w.secret ? tr('La montrer') : tr('La rendre privée')}</button></p>}
+      <p className="tools">{!w.secret && <Share path={`/montre/${id}`}>{tr('Partager')}</Share>}{mine ? <Remove what={tr('Retirer de ma collection')} run={async () => { await get(db.from('watches').delete().eq('id', id)); if (w.photos.length) await db.storage.from('photos').remove(w.photos.map((x) => x.p)); go(`/m/${w.who.handle}`); }} /> : <Report kind="watches" id={id} />}</p></div></div>
     <div className="wrap end-page"><h2>{tr('Ses photos')}</h2><Feed even k={id} empty={<p>{mine ? tr('Vos publications où l’on voit cette montre se rangeront ici.') : tr('Pas encore de publication avec cette montre.')}</p>} query={(before, n) => { let x = db.from('posts').select(POST).eq('watch', id).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} /></div>{form.dialog}</>;
 }
