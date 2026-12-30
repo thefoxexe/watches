@@ -6,7 +6,8 @@
 
 **Description** :
 
-    Rejoins 10-10, c'est gratuit : https://www.10-10.watch
+    Gagne une Casio à cadran vert : https://www.10-10.watch/concours?pub=youtube
+    Rejoins 10-10, c’est gratuit : https://www.10-10.watch/?pub=youtube
 
     10-10 est un réseau social fait uniquement pour les passionnés de montres. Tu montres ta montre du jour, tu ranges ta collection, tu poses tes questions, et tu suis tes marques parmi plus de 500.
 
