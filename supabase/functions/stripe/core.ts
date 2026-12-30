@@ -17,6 +17,8 @@ export function make(env: Env) {
   const call = async (path: string, body?: Any, once?: string): Promise<Any> => {
     if (!/^(sk|rk)_live_/.test(env.key)) throw new Refus('marche_cle');
     const r = await fetch(`${env.api}/v1/${path}`, { method: body ? 'POST' : 'GET', headers: { authorization: `Bearer ${env.key}`, 'stripe-version': '2024-06-20', ...(body && { 'content-type': 'application/x-www-form-urlencoded' }), ...(once && { 'idempotency-key': once }) }, body: body && form(body).toString() });
+    // Stripe rejoue un ancien refus pendant un jour pour le même numéro anti-doublon : rien n'a été créé, on redemande donc avec un numéro neuf, le même pendant une minute.
+    if (once && r.status >= 400 && r.status < 500 && r.headers.get('idempotent-replayed') === 'true' && !once.includes('~')) return call(path, body, `${once}~${Math.floor(Date.now() / 60000)}`);
     const d = await r.json().catch(() => ({})); if (!r.ok) throw new Refus(String(d.error?.message ?? `Stripe ${r.status}`), String(d.error?.code ?? ''), `${body ? 'POST' : 'GET'} /v1/${path.split('?')[0]}`, String(d.error?.request_log_url ?? '')); return d;
   };
   const who = async (r: Request) => { const a = r.headers.get('authorization') ?? ''; if (!a) return null; const u = await fetch(`${env.base}/auth/v1/user`, { headers: { apikey: env.service, authorization: a } }); return u.ok ? ((await u.json()) as { id: string; email?: string }) : null; };
