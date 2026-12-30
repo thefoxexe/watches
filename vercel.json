@@ -27,6 +27,14 @@
       "destination": "/api/page?kind=annonce&id=:id"
     },
     {
+      "source": "/marketplace/recherche/:id",
+      "destination": "/api/page?kind=recherche&id=:id"
+    },
+    {
+      "source": "/marketplace/recherches",
+      "destination": "/api/page?kind=recherches"
+    },
+    {
       "source": "/marketplace/marque/:id",
       "destination": "/api/page?kind=marque&id=:id"
     },

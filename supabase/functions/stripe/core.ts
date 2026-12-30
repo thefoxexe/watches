@@ -14,9 +14,9 @@ export function form(o: Any, at = '', to = new URLSearchParams()) { for (const [
 
 export function make(env: Env) {
   const rpc = async (fn: string, body: Any = {}) => { const r = await fetch(`${env.base}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: env.service, authorization: `Bearer ${env.service}`, 'content-type': 'application/json' }, body: JSON.stringify(body) }), t = await r.text(); if (!r.ok) throw new Error(`${fn} ${r.status} ${t.slice(0, 200)}`); return t ? JSON.parse(t) : null; };
-  const call = async (path: string, body?: Any, once?: string): Promise<Any> => {
+  const call = async (path: string, body?: Any, once?: string, as?: string): Promise<Any> => {
     if (!/^(sk|rk)_live_/.test(env.key)) throw new Refus('marche_cle');
-    const r = await fetch(`${env.api}/v1/${path}`, { method: body ? 'POST' : 'GET', headers: { authorization: `Bearer ${env.key}`, 'stripe-version': '2024-06-20', ...(body && { 'content-type': 'application/x-www-form-urlencoded' }), ...(once && { 'idempotency-key': once }) }, body: body && form(body).toString() });
+    const r = await fetch(`${env.api}/v1/${path}`, { method: body ? 'POST' : 'GET', headers: { authorization: `Bearer ${env.key}`, 'stripe-version': '2024-06-20', ...(as && { 'stripe-account': as }), ...(body && { 'content-type': 'application/x-www-form-urlencoded' }), ...(once && { 'idempotency-key': once }) }, body: body && form(body).toString() });
     // Stripe rejoue un ancien refus pendant un jour pour le même numéro anti-doublon : rien n'a été créé, on redemande donc avec un numéro neuf, le même pendant une minute.
     if (once && r.status >= 400 && r.status < 500 && r.headers.get('idempotent-replayed') === 'true' && !once.includes('~')) return call(path, body, `${once}~${Math.floor(Date.now() / 60000)}`);
     const d = await r.json().catch(() => ({})); if (!r.ok) throw new Refus(String(d.error?.message ?? `Stripe ${r.status}`), String(d.error?.code ?? ''), `${body ? 'POST' : 'GET'} /v1/${path.split('?')[0]}`, String(d.error?.request_log_url ?? '')); return d;
@@ -67,9 +67,17 @@ export function make(env: Env) {
     const t = await call('transfers', { amount: n, currency: b.currency, destination: j.account, source_transaction: c.id, metadata: { order: j.order }, description: `10-10 : ${j.title}` }, `virer-${j.order}`);
     await rpc('stripe_net', { o: j.order, n, cur: b.currency }); return t.id;
   };
+  /** Où en est un retrait : le jour où l'argent devient disponible, puis le virement que Stripe envoie de lui-même à la banque. */
+  const follow = async (m: Any) => {
+    const t = await call(`transfers/${m.ref}?expand[]=destination_payment.balance_transaction`), py = t.destination_payment, ready = py?.balance_transaction?.available_on as number | undefined, date = (s?: number) => (s ? new Date(s * 1000).toISOString().slice(0, 10) : null); if (!ready) return;
+    let po: Any | undefined;
+    if (ready * 1000 <= Date.now()) try { for (const x of (await call(`payouts?limit=30&created[gte]=${t.created}`, undefined, undefined, m.account)).data) if (x.status !== 'canceled' && (await call(`balance_transactions?payout=${x.id}&limit=100`, undefined, undefined, m.account)).data.some((b: Any) => b.source === py.id)) { po = x; break; } } catch (e) { console.error('retrait', m.id, (e as Error).message); }
+    await rpc('stripe_move_save', { p: m.id, due: date(ready), sent: date(po?.created), eta_: date(po?.arrival_date), paid: po?.status === 'paid', bad: po?.status === 'failed' });
+  };
   const run = async () => {
     for (const p of await rpc('stripe_pending')) await confirm(p.id, p.session).catch((e) => console.error('paiement', p.id, e.message));
     for (const j of await rpc('stripe_jobs')) { let ref = null, error = null; try { ref = await job(j); } catch (e) { error = (e as Error).message || 'erreur'; } await rpc('stripe_job_done', { j: j.id, ref_: ref, error_: error }); }
+    for (const m of await rpc('stripe_moves')) if (m.ref) await follow(m).catch((e) => console.error('retrait', m.id, e.message));
   };
   /** Un avis de Stripe. On n'en croit que le numéro : le contenu est relu chez Stripe avec notre clé. */
   const hook = async (id: string) => {

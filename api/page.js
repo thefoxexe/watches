@@ -11,6 +11,7 @@ export const listed = (x) => !x.hidden && x.findable !== false && (official(x.id
 const named = (x) => (x.name && x.name !== x.handle ? `${x.name} (@${x.handle})` : `@${x.handle}`);
 const full = (b, m) => (m && m.toLowerCase().startsWith(`${b.toLowerCase()} `) ? m : [b, m].filter(Boolean).join(' '));
 const p = (s) => (s ? `<p>${esc(s)}</p>` : '');
+const WANT = 'id,model,ref,budget,currency,body,status,brand,marque:brands!brand(name),member:profiles!member(handle)', sought = (x) => { const t = full(x.marque.name, x.model); return x.ref && !t.includes(x.ref) ? `${t} ${x.ref}` : t; };
 export async function describe(kind, id) {
   if (kind === 'photo' && UUID.test(id)) {
     const [x] = await ask(`posts?id=eq.${id}&select=photo,more,model,caption,created_at,brand,marque:brands!brand(name),author:profiles!author(id,handle,name,hidden,findable),comments:comments!post(body,author:profiles!author(handle))&comments.limit=20`); if (!x) return null;
@@ -43,6 +44,18 @@ export async function describe(kind, id) {
     return { title: `${t}${x.ref && !t.includes(x.ref) ? ` ${x.ref}` : ''} ${x.state === 'neuve' ? 'à vendre' : 'd’occasion'}, ${sum} | 10-10`, text: cut(`${t}, ${[state, x.year, x.place].filter(Boolean).join(', ')}. ${x.body || 'À vendre entre passionnés sur 10-10.'}`), image: photo(x.photos[0].p), url: `/marketplace/annonce/${id}`, noindex: !on,
       html: `<p><a href="/marketplace">Marketplace</a> <a href="/marketplace/marque/${esc(x.brand)}">${esc(x.marque.name)} d’occasion</a></p><h1>${esc(t)}</h1><p><b>${esc(sum)}</b></p><p>${esc([state, x.year, x.ref, x.place].filter(Boolean).join(', '))}</p>${x.photos.map((s, i) => `<img src="${esc(photo(s.p))}" alt="${esc(`${t} à vendre, photo ${i + 1}`)}"${i ? ' loading="lazy"' : ''}>`).join('')}${p(x.body)}<p>Vendue par <a href="/m/${esc(x.seller.handle)}">@${esc(x.seller.handle)}</a></p><p><a href="/salons/${esc(x.brand)}">${esc(x.marque.name)}</a></p>`,
       ld: { '@type': 'Product', name: t, ...(x.ref && { mpn: x.ref }), brand: { '@type': 'Brand', name: x.marque.name }, image: x.photos.map((s) => photo(s.p)), description: x.body || t, offers: { '@type': 'Offer', price: x.price, priceCurrency: x.currency, availability: `https://schema.org/${on ? 'InStock' : 'SoldOut'}`, itemCondition: `https://schema.org/${x.state === 'neuve' ? 'NewCondition' : 'UsedCondition'}`, url: `${SITE}/marketplace/annonce/${id}`, seller: { '@type': 'Person', name: `@${x.seller.handle}` } } } };
+  }
+  if (kind === 'recherche' && UUID.test(id)) { // un membre cherche une montre précise
+    const [x] = await ask(`wants?id=eq.${id}&select=${WANT}`); if (!x) return null;
+    const t = sought(x), sum = `${x.budget.toLocaleString('fr-CH')} ${x.currency}`, on = x.status === 'active';
+    return { title: `Recherche ${t}, jusqu’à ${sum} | 10-10`, text: cut(`Un passionné cherche une ${t}, budget ${sum}. ${x.body || 'Vous l’avez ? Écrivez-lui sur 10-10.'}`), image: photo(), url: `/marketplace/recherche/${id}`, noindex: !on,
+      html: `<p><a href="/marketplace">Marketplace</a> <a href="/marketplace/recherches">Montres recherchées</a></p><h1>Recherche ${esc(t)}</h1><p><b>Budget : ${esc(sum)}</b></p>${p(x.body)}<p>Recherchée par <a href="/m/${esc(x.member.handle)}">@${esc(x.member.handle)}</a></p><p><a href="/marketplace/marque/${esc(x.brand)}">${esc(x.marque.name)} d’occasion</a> <a href="/salons/${esc(x.brand)}">${esc(x.marque.name)}</a></p>`,
+      ld: { '@type': 'Demand', name: `Recherche ${t}`, url: `${SITE}/marketplace/recherche/${id}`, itemOffered: { '@type': 'Product', name: t, ...(x.ref && { mpn: x.ref }), brand: { '@type': 'Brand', name: x.marque.name } }, priceSpecification: { '@type': 'PriceSpecification', maxPrice: x.budget, priceCurrency: x.currency } } };
+  }
+  if (kind === 'recherches') {
+    const list = await ask(`wants?status=eq.active&select=${WANT}&order=created_at.desc&limit=100`), n = list.length;
+    return { title: 'Montres recherchées par des passionnés | 10-10', text: cut(`Les montres que les membres de 10-10 cherchent, avec leur budget.${n ? ` En ce moment : ${list.slice(0, 4).map(sought).join(', ')}.` : ' Vous en avez une ? Écrivez-leur.'}`), image: photo(), type: 'website', url: '/marketplace/recherches', noindex: !n,
+      html: `<p><a href="/marketplace">Marketplace</a></p><h1>Montres recherchées par des passionnés</h1><ul>${list.map((x) => `<li><a href="/marketplace/recherche/${x.id}">${esc(sought(x))}</a>, jusqu’à ${esc(`${x.budget.toLocaleString('fr-CH')} ${x.currency}`)}</li>`).join('')}</ul>` };
   }
   if (kind === 'marque' && /^[a-z0-9-]{1,60}$/.test(id)) { // les montres d'une marque en vente : dans les moteurs dès qu'il y en a une
     const [[b], list] = await Promise.all([ask(`brands?slug=eq.${id}&select=name`), ask(`listings?brand=eq.${id}&status=eq.active&select=id,model,ref,year,price,currency,place,photos&order=created_at.desc&limit=60`)]); if (!b) return null;
