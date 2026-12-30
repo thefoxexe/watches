@@ -311,7 +311,6 @@
 "CHF {0}": "CHF {0}",
 "Très bon état": "Very good condition",
 "Stay tuned": "Stay tuned",
-"Bientôt disponible": "Coming soon",
 "Acheter et vendre des montres entre passionnés, avec le profil et la collection du vendeur sous les yeux.": "Buy and sell watches between enthusiasts, with the seller’s profile and collection right in front of you.",
 "En voir plus": "See more",
 "Payé quand la montre est là.": "Paid once the watch is there.",
@@ -1386,5 +1385,8 @@
 "Le premier 10-10 a lieu le 1er janvier.": "The first 10-10 is on 1 January.",
 "Regardez les montres dans les vitrines et les publicités : presque toutes marquent 10 h 10. Les aiguilles sourient et encadrent le nom de la marque.": "Look at the watches in shop windows and ads: almost all of them show 10:10. The hands smile and frame the brand’s name.",
 "C’est l’heure des montres. C’est devenu la nôtre.": "It’s the hour of watches. It became ours.",
-"Demain, tout recommence.": "Tomorrow, it all starts again."
+"Demain, tout recommence.": "Tomorrow, it all starts again.",
+"minutes": "minutes",
+"secondes": "seconds",
+"La marketplace ouvre bientôt.": "The marketplace opens soon."
 }

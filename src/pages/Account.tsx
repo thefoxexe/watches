@@ -41,7 +41,7 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
   useEffect(() => { if (me && !tried.current && (mode === 'connexion' || mode === 'inscription')) go(landing(me.handle), true); }, [me, mode]); // déjà connecté : rien à faire ici
   const join = mode === 'inscription'; useEffect(() => { if (join && ready && !me) step('ouvert'); }, [join, ready, me]);
   const T = { connexion: [tr('Bon retour'), tr('Se connecter')], inscription: [tr('Rejoindre 10-10'), tr('Créer mon compte')], oubli: [tr('Mot de passe oublié'), tr('Recevoir un lien')], 'mot-de-passe': [tr('Nouveau mot de passe'), tr('Enregistrer')] }[mode];
-  return <div className="sign"><figure><img src="/photos/site/connexion.jpg" alt="" /></figure><div><img src="/marque/aiguilles.webp" width={104} height={42} alt="" />
+  return <div className="sign"><Hero /><div><img src="/marque/aiguilles.webp" width={104} height={42} alt="" />
     {sent ? <><h1>{tr('Regardez vos e-mails')}</h1><p className="lead">{sent}</p><p className="mut">{tr('Rien reçu ? Vérifiez les courriers indésirables.')}</p></> : <form className="fields" onSubmit={submit} key={mode} onInput={() => join && step('ecrit')} onInvalid={(e) => join && step(STUCK[(e.target as HTMLElement).id] ?? 'bloque-case')}>
       <h1>{T[0]}</h1>
       {mode === 'inscription' && <Places />}{(mode === 'inscription' || mode === 'connexion') && <Google />}{mode === 'inscription' && <Handle value={handle} set={setHandle} />}
@@ -52,6 +52,11 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
       <button className="btn" disabled={busy}>{busy ? tr('Un instant…') : T[1]}</button>
       {mode === 'connexion' ? <p><A href="/compte/inscription">{tr('Créer un compte')}</A><br /><A href="/compte/oubli">{tr('Mot de passe oublié')}</A></p> : <p><A href="/compte">{tr('J’ai déjà un compte')}</A></p>}
     </form>}<Tongue /></div></div>;
+}
+/** Sur grand écran, la montre s'arrête sur 10 h 10 ; l'image finale, plus fine, prend alors la place du film. */
+export function Hero() {
+  const [wide] = useState(() => matchMedia('(min-width: 1000px)').matches), [end, setEnd] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  return <figure>{wide && <><img src="/film/compte.webp" alt="" />{!end && <video src="/film/compte.mp4" autoPlay muted playsInline aria-hidden="true" tabIndex={-1} onEnded={() => setEnd(true)} onError={() => setEnd(true)} />}</>}</figure>;
 }
 /** Les places de fondateur qui restent, comptées par la base. */
 function Places() { const n = useData(() => get<number>(db.rpc('places_left')), []).data; return n ? <p className="places">{tr('Les 100 premiers membres reçoivent un numéro de fondateur à vie.')} <b>{n > 1 ? tr('Il reste {0} places.', n) : tr('Il reste une place.')}</b> <A href="/fondateurs">{tr('Voir les avantages')}</A></p> : null; }

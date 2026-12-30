@@ -1,8 +1,8 @@
 import { playing } from './lib/game';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { A, go, useApp, useData } from './lib/app';
+import { A, go, useApp, useData, useHead } from './lib/app';
 import { WHO, db, get, photoUrl, stripe, type Slide, type Watch, type Who } from './lib/db';
-import { lang, mark, tr } from './lib/i18n';
+import { lang, locale, mark, tr } from './lib/i18n';
 import { CURS, PAID_IN, curStore, home, land, lands, local, money } from './lib/money';
 import { Case } from './deal';
 import { Logo } from './logo';
@@ -30,12 +30,23 @@ export function OnSale({ seller, brand, not, title }: { seller?: string; brand?:
 export function Front({ cards, how, flip }: { cards: boolean; how: boolean; flip: () => void }) {
   return <section className="front-m"><Case open /><div><h2>{tr('Vendez votre montre à quelqu’un qui la portera.')}</h2><p>{cards ? tr('Mettre en ligne est gratuit. L’acheteur paie par carte et l’argent attend qu’il ait reçu la montre.') : tr('Mettre en ligne est gratuit. Les passionnés vous écrivent et vous font leurs offres ici.')}</p><p className="row"><A className="btn go" href="/marketplace/vendre">{tr('Vendre ma montre')}</A><button type="button" className="btn line" aria-expanded={how} onClick={flip}>{tr('Comment ça marche')}</button></p></div></section>;
 }
-/** Avant l'ouverture : « bientôt » pour tous, et l'entrée pour qui a reçu le lien. */
-export function Soon({ guest }: { guest: boolean }) {
-  const { me, gate, attempt } = useApp(), q = useData(async () => (me ? !!(await get(db.from('market_interest').select('member').maybeSingle())) : false), [me?.id]);
+const WALL = [['verte', 'pilote', 'saumon'], ['romaine', 'bordeaux', 'plongee-bleue'], ['chronographe', 'macro-bleue', 'plongee']];
+/** Le temps qui reste avant l'ouverture. À zéro, la page se recharge jusqu'à ce que la porte s'ouvre. */
+function Until({ at, open }: { at: number; open: () => unknown }) {
+  const [now, setNow] = useState(Date.now), left = Math.max(0, at - now), s = Math.floor(left / 1000), go_ = useRef(open); go_.current = open;
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
+  useEffect(() => { if (left) return; const t = setInterval(() => go_.current(), 4000); return () => clearInterval(t); }, [!left]);
+  const n = (v: number) => String(v).padStart(2, '0');
+  return <ol className="until-m" role="timer" aria-live="off">{[[Math.floor(s / 86400), tr('jours')], [Math.floor(s / 3600) % 24, tr('heures')], [Math.floor(s / 60) % 60, tr('minutes')], [s % 60, tr('secondes')]].map(([v, l]) => <li key={l}><b>{n(v as number)}</b><span>{l}</span></li>)}</ol>;
+}
+/** Avant l'ouverture : la date et le compte à rebours pour tous, et l'entrée pour qui a reçu le lien. */
+export function Soon({ guest, opens, load }: { guest: boolean; opens?: string | null; load: () => unknown }) {
+  const { me, gate, attempt } = useApp(), q = useData(async () => (me ? !!(await get(db.from('market_interest').select('member').maybeSingle())) : false), [me?.id]), at = opens ? new Date(opens) : null;
+  useHead(tr('Marketplace de montres entre passionnés | 10-10'), tr('Acheter et vendre des montres entre passionnés, avec le profil et la collection du vendeur sous les yeux.'));
   const flip = () => gate(tr('Créez un compte pour être prévenu')) && attempt(async () => { if (q.data) await get(db.from('market_interest').delete().eq('member', me!.id)); else await get(db.from('market_interest').insert({ member: me!.id })); await q.load(); }, q.data ? tr('Vous ne serez pas prévenu.') : tr('C’est noté.'));
-  return <section className="front-m"><Case open /><div>{guest ? <><p className="when-m">{tr('Vous êtes invité')}</p><h2>{tr('Vendez votre montre à quelqu’un qui la portera.')}</h2><p>{tr('La marketplace de 10-10 ouvre d’abord à quelques passionnés. Créez votre compte, et votre montre est en ligne dans la minute. C’est gratuit.')}</p><p className="row"><A className="btn go" href="/compte/inscription">{tr('Vendre ma montre')}</A><A className="btn line" href="/compte/connexion">{tr('J’ai déjà un compte')}</A></p></>
-    : <><p className="when-m">{tr('Bientôt disponible')}</p><h2>{tr('Vendez votre montre à quelqu’un qui la portera.')}</h2><p>{tr('Acheter et vendre des montres entre passionnés, avec le profil et la collection du vendeur sous les yeux.')}</p><p className="row"><button type="button" className="btn go" aria-pressed={!!q.data} onClick={flip}><Icon n="bell" />{q.data ? tr('Vous serez prévenu') : tr('Me prévenir à l’ouverture')}</button></p></>}</div></section>;
+  return <section className="soon-m"><div className="mur-m" aria-hidden="true">{WALL.map((c, i) => <div key={i}>{[...c, ...c, ...c, ...c].map((m, k) => <img key={k} src={`/film/montres/${m}.webp`} width={600} height={800} alt="" />)}</div>)}</div>
+    <div>{guest ? <><h1>{tr('Vous êtes invité')}</h1><p>{tr('La marketplace de 10-10 ouvre d’abord à quelques passionnés. Créez votre compte, et votre montre est en ligne dans la minute. C’est gratuit.')}</p><p className="row"><A className="btn go" href="/compte/inscription">{tr('Vendre ma montre')}</A><A className="btn line" href="/compte/connexion">{tr('J’ai déjà un compte')}</A></p></>
+      : <><h1>{tr('La marketplace ouvre bientôt.')}</h1><p>{tr('Acheter et vendre des montres entre passionnés, avec le profil et la collection du vendeur sous les yeux.')}</p>{at && <><p className="gold">{at.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' })}, {at.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' })}</p><Until at={+at} open={load} /></>}<p className="row"><button type="button" className="btn go" aria-pressed={!!q.data} onClick={flip}><Icon n="bell" />{q.data ? tr('Vous serez prévenu') : tr('Me prévenir à l’ouverture')}</button></p></>}</div></section>;
 }
 /** La clé du lien d'invitation, gardée le temps de créer son compte. */
 export const doorKey = () => { try { const v = new URLSearchParams(location.search).get('cle'); if (v) localStorage.setItem('marche-cle', v); return v ?? localStorage.getItem('marche-cle') ?? ''; } catch { return ''; } };
