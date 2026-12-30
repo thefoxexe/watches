@@ -14,7 +14,7 @@ import { Models } from './Model';
 import { Moments } from './Moment';
 import { MAIL } from './Privacy';
 import { mark, tr } from '../lib/i18n';
-import { Start, Welcome } from '../welcome';
+import { Start, Welcome, Win } from '../welcome';
 
 type Tab = 'tout' | 'suivi';
 let kept: Tab = 'tout'; // on retrouve son filtre en revenant d'un profil
@@ -51,7 +51,7 @@ export function Home() {
   return <>
     <h1 className="skip">{tr('10-10, le réseau des passionnés d’horlogerie')}</h1>
     <Which value={shown} pick={pick} />
-    {pull.hint}<div className="insta" ref={pull.body}><div>{!me && <Welcome />}<Moments fresh={fresh} followed={shown === 'suivi'} />{me && !me.posts ? <Start people={() => pick('suivi')} /> : me && <Nudge home />}{shown === 'suivi' ? <Feed big fresh={fresh} key="s" k={`s${none}`} query={(b, n) => read('my_feed', b, n)} empty={<Suggest />} />
+    {pull.hint}<div className="insta" ref={pull.body}><div>{!me && <Welcome />}<Win /><Moments fresh={fresh} followed={shown === 'suivi'} />{me && !me.posts ? <Start people={() => pick('suivi')} /> : me && <Nudge home />}{shown === 'suivi' ? <Feed big fresh={fresh} key="s" k={`s${none}`} query={(b, n) => read('my_feed', b, n)} empty={<Suggest />} />
       : <Feed big fresh={fresh} key="t" k="t" empty={<First />} query={(b, n) => read('all_feed', b, n)} />}</div><Side /></div>
   </>;
 }

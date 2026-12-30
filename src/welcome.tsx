@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { A, useApp, useData } from './lib/app';
 import { db, get } from './lib/db';
+import { useGame } from './lib/game';
 import { tr } from './lib/i18n';
 import { Icon } from './ui';
 
@@ -23,4 +24,10 @@ export function Start({ people }: { people: () => void }) {
   const shut = () => { setGone(true); try { localStorage.setItem(KEY, '1'); } catch { /* navigation privée */ } };
   return <section className="start"><header><h2>{tr('Pour commencer')}</h2><button type="button" className="shut-x" onClick={shut} aria-label={tr('Fermer')}><Icon n="x" /></button></header>
     <ol>{steps.map((s) => <li key={s.t} data-ok={s.ok}>{s.run && !s.ok ? <button type="button" onClick={s.run}><i /><span>{s.t}</span><Icon n="right" /></button> : <A href={s.href ?? '/'}><i>{s.ok && <Icon n="check" />}</i><span>{s.t}</span>{!s.ok && <Icon n="right" />}</A>}</li>)}</ol></section>;
+}
+
+/** En haut du fil, pendant le concours seulement, jusqu'à ce que la personne participe. */
+export function Win() {
+  const g = useGame().data; if (g?.state !== 'ouvert' || g.mine) return null;
+  return <A className="win" href="/concours"><img src="/concours/casio-cuir.webp" width={830} height={630} alt="" /><span><b>{tr('Gagnez cette montre')}</b><small>{tr('Postez une photo de la vôtre. C’est gratuit.')}</small></span><Icon n="right" /></A>;
 }

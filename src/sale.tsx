@@ -1,3 +1,4 @@
+import { playing } from './lib/game';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { A, go, useApp, useData } from './lib/app';
 import { WHO, db, get, photoUrl, stripe, type Slide, type Watch, type Who } from './lib/db';
@@ -39,7 +40,7 @@ export function Soon({ guest }: { guest: boolean }) {
 /** La clé du lien d'invitation, gardée le temps de créer son compte. */
 export const doorKey = () => { try { const v = new URLSearchParams(location.search).get('cle'); if (v) localStorage.setItem('marche-cle', v); return v ?? localStorage.getItem('marche-cle') ?? ''; } catch { return ''; } };
 /** Où l'on arrive après l'inscription : sur son profil, ou sur sa première annonce si on est venu vendre. */
-export const landing = (h: string) => (doorKey() ? '/marketplace/vendre' : `/m/${h}`);
+export const landing = (h: string) => (playing() ? '/concours' : doorKey() ? '/marketplace/vendre' : `/m/${h}`);
 /** La même invitation, en une ligne, quand il y a déjà des montres à regarder. */
 export const Strip = () => <aside className="strip-m"><p><b>{tr('Vous vendez une montre ?')}</b>{tr('L’annonce est gratuite et en ligne en une minute.')}</p><A className="btn" href="/marketplace/vendre">{tr('Vendre ma montre')}</A></aside>;
 /** Ses propres montres, à un geste de la vente. */

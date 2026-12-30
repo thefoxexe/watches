@@ -26,8 +26,9 @@ import { Analytics, type BeforeSendEvent } from '@vercel/analytics/react';
 import { startSource } from './lib/source';
 import { Pick } from './google';
 import { Stick } from './join';
+import { keepFriend, useFriend } from './lib/game';
 
-const Journal = lazy(() => import('./pages/Journal')), Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats }))), Shop = lazy(() => import('./pages/Shop').then((m) => ({ default: m.Shop }))), Desk = lazy(() => import('./pages/Desk').then((m) => ({ default: m.Desk })));
+const GamePage = lazy(() => import('./pages/Game')), Journal = lazy(() => import('./pages/Journal')), Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats }))), Shop = lazy(() => import('./pages/Shop').then((m) => ({ default: m.Shop }))), Desk = lazy(() => import('./pages/Desk').then((m) => ({ default: m.Desk })));
 // Le site a été mis à jour pendant que l'appli était ouverte : ses anciens morceaux n'existent plus, on la recharge une fois.
 addEventListener('vite:preloadError', () => { try { const k = 'recharge', t = Date.now(); if (t - +(sessionStorage.getItem(k) ?? 0) < 60000) return; sessionStorage.setItem(k, String(t)); location.reload(); } catch { /* sans stockage, on n'insiste pas */ } });
 const UUID = /^[0-9a-f-]{36}$/;
@@ -53,6 +54,7 @@ function Page() {
     case 'confidentialite': return <Privacy />;
     case 'desabonner': return <Unsubscribe />;
     case 'fondateurs': return <Founders />;
+    case 'concours': return <Suspense fallback={<Wait />}><GamePage /></Suspense>;
     case 'credits': return <Credits />;
     case 'plan-du-site': case 'calibres': case 'tailles': case 'pays': case 'glossaire': case 'collection-de-montres': case 'comment-ca-marche': return c ? <Missing /> : <Guide key={a + b} />;
     case 'publier': return member(<Publish />);
@@ -69,6 +71,7 @@ const held = () => { try { return Object.keys(localStorage).some((k) => /^sb-.*-
 /** Deux fois par jour, il est 10 h 10. */
 const tenTen = () => { const d = new Date(); return d.getHours() % 12 === 10 && d.getMinutes() === 10; };
 function Shell() {
+  useFriend();
   const [ten, setTen] = useState(tenTen); useEffect(() => { const t = setInterval(() => setTen(tenTen()), 5000); return () => clearInterval(t); }, []);
   const path = usePath(), { me, ready, gate, unseen } = useApp(), brand = path.startsWith('/salons/'), cur = (p: string) => (p === '/' ? path === '/' : brand ? p === '/explorer' : path.startsWith(p)) ? ('page' as const) : undefined;
   const publish = () => (!ready || gate(tr('Créez un compte pour publier vos photos'))) && go('/publier');
@@ -96,7 +99,7 @@ class Guard extends Component<{ children: ReactNode }, { bad: boolean }> {
 }
 /** Changer de langue redessine tout. */
 const Root = () => <Shell key={useApp().lang} />;
-startNav(); startApp(); startSource(!held());
+startNav(); startApp(); startSource(!held()); keepFriend();
 /** Mesure d'audience de Vercel : jamais les pages privées, et une adresse sans ses paramètres (sauf ceux des publicités). */
 const count = (e: BeforeSendEvent) => { const u = new URL(e.url); if (/^(\/(en|de|it))?\/(compte|comptes|activite|statistiques|moderation|publier|desabonner|now|marketplace\/.)/.test(u.pathname)) return null; for (const k of [...u.searchParams.keys()]) if (!/^(pub|utm_\w+)$/.test(k)) u.searchParams.delete(k); return { ...e, url: u.href }; };
 startLang().then(settle).then(() => createRoot(document.getElementById('root')!).render(<StrictMode><Guard><AppProvider><Root /></AppProvider></Guard><Analytics beforeSend={count} /></StrictMode>));

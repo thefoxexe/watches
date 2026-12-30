@@ -1,3 +1,4 @@
+import { playing } from './lib/game';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Account, Handle, Tongue } from './pages/Account';
 import { A, go, useApp } from './lib/app';
@@ -19,7 +20,7 @@ export function Pick() {
       if (!HANDLE.test(handle)) throw new Error(tr('Pseudo : 3 à 20 caractères, lettres sans accent, chiffres et tirets.'));
       if (handle !== me.handle) { const { error } = await db.from('profiles').update({ handle, name: handle }).eq('id', me.id); if (error) { step('pseudo-pris'); throw new Error(error.code === '23505' ? tr('Ce pseudo est déjà pris.') : explain(error)); } }
       const r = await db.auth.updateUser({ data: { handle, source: source() } }); if (r.error) throw new Error(explain(r.error));
-      await get(db.from('profiles').select('id').eq('id', me.id).single()); await reloadMe(); toast(tr('Bienvenue sur 10-10.')); go(`/m/${handle}`, true);
+      await get(db.from('profiles').select('id').eq('id', me.id).single()); await reloadMe(); toast(tr('Bienvenue sur 10-10.')); go(playing() ? '/concours' : `/m/${handle}`, true);
     } catch (x) { setErr((x as Error).message); }
     setBusy(false);
   };

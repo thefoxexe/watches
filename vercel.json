@@ -27,7 +27,11 @@
       "destination": "/app"
     },
     {
-      "source": "/:a(publier|now|activite|moderation|comptes|statistiques|desabonner|compte)",
+      "source": "/:a(publier|now|activite|moderation|comptes|statistiques|desabonner|compte|concours)",
+      "destination": "/app"
+    },
+    {
+      "source": "/:l(en|de|it)/concours",
       "destination": "/app"
     },
     {
