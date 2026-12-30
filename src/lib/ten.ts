@@ -2,6 +2,8 @@
 /** Le premier 10-10 (la base a la même date, dans private.beat). */
 const START = (import.meta.env.VITE_DIX as string | undefined) ?? '2027-01-01';
 export const soon = (now = Date.now()) => ten(now).day < START;
+/** Jours restants avant le premier 10-10 (0 : c'est aujourd'hui). */
+export const days = (d = new Date()) => { const [y, m, j] = START.split('-').map(Number); return Math.max(0, Math.round((new Date(y, m - 1, j).getTime() - new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()) / 864e5)); };
 const LONG = 5 * 6e4;
 const at = (d: Date, days = 0) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + days, 10, 10).getTime();
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

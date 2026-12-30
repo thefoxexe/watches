@@ -31,6 +31,8 @@ export function Front({ cards, how, flip }: { cards: boolean; how: boolean; flip
   return <section className="front-m"><Case open /><div><h2>{tr('Vendez votre montre à quelqu’un qui la portera.')}</h2><p>{cards ? tr('Mettre en ligne est gratuit. L’acheteur paie par carte et l’argent attend qu’il ait reçu la montre.') : tr('Mettre en ligne est gratuit. Les passionnés vous écrivent et vous font leurs offres ici.')}</p><p className="row"><A className="btn go" href="/marketplace/vendre">{tr('Vendre ma montre')}</A><button type="button" className="btn line" aria-expanded={how} onClick={flip}>{tr('Comment ça marche')}</button></p></div></section>;
 }
 const WALL = [['verte', 'pilote', 'saumon'], ['romaine', 'bordeaux', 'plongee-bleue'], ['chronographe', 'macro-bleue', 'plongee']];
+/** Le mur de montres qui défile, toutes à 10 h 10. */
+export const Wall = () => <div className="mur-m" aria-hidden="true">{WALL.map((c, i) => <div key={i}>{[...c, ...c, ...c, ...c].map((m, k) => <img key={k} src={`/film/montres/${m}.webp`} width={600} height={800} alt="" />)}</div>)}</div>;
 /** Le temps qui reste avant l'ouverture. À zéro, la page se recharge jusqu'à ce que la porte s'ouvre. */
 function Until({ at, open }: { at: number; open: () => unknown }) {
   const [now, setNow] = useState(Date.now), left = Math.max(0, at - now), s = Math.floor(left / 1000), go_ = useRef(open); go_.current = open;
@@ -44,7 +46,7 @@ export function Soon({ guest, opens, load }: { guest: boolean; opens?: string | 
   const { me, gate, attempt } = useApp(), q = useData(async () => (me ? !!(await get(db.from('market_interest').select('member').maybeSingle())) : false), [me?.id]), at = opens ? new Date(opens) : null;
   useHead(tr('Marketplace de montres entre passionnés | 10-10'), tr('Acheter et vendre des montres entre passionnés, avec le profil et la collection du vendeur sous les yeux.'));
   const flip = () => gate(tr('Créez un compte pour être prévenu')) && attempt(async () => { if (q.data) await get(db.from('market_interest').delete().eq('member', me!.id)); else await get(db.from('market_interest').insert({ member: me!.id })); await q.load(); }, q.data ? tr('Vous ne serez pas prévenu.') : tr('C’est noté.'));
-  return <section className="soon-m"><div className="mur-m" aria-hidden="true">{WALL.map((c, i) => <div key={i}>{[...c, ...c, ...c, ...c].map((m, k) => <img key={k} src={`/film/montres/${m}.webp`} width={600} height={800} alt="" />)}</div>)}</div>
+  return <section className="soon-m"><Wall />
     <div>{guest ? <><h1>{tr('Vous êtes invité')}</h1><p>{tr('La marketplace de 10-10 ouvre d’abord à quelques passionnés. Créez votre compte, et votre montre est en ligne dans la minute. C’est gratuit.')}</p><p className="row"><A className="btn go" href="/compte/inscription">{tr('Vendre ma montre')}</A><A className="btn line" href="/compte/connexion">{tr('J’ai déjà un compte')}</A></p></>
       : <><h1>{tr('La marketplace ouvre bientôt.')}</h1><p>{tr('Acheter et vendre des montres entre passionnés, avec le profil et la collection du vendeur sous les yeux.')}</p>{at && <><p className="gold">{at.toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' })}, {at.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' })}</p><Until at={+at} open={load} /></>}<p className="row"><button type="button" className="btn go" aria-pressed={!!q.data} onClick={flip}><Icon n="bell" />{q.data ? tr('Vous serez prévenu') : tr('Me prévenir à l’ouverture')}</button></p></>}</div></section>;
 }

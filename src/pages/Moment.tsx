@@ -5,7 +5,7 @@ import { Film } from '../film';
 import { NONE, Choose, Shutter, Tag } from '../choose';
 import { A, go, useApp, useData } from '../lib/app';
 import { WHO, db, get, type Watch, type Who } from '../lib/db';
-import { done, lit, saved, soon, ten } from '../lib/ten';
+import { days, done, lit, saved, soon, ten } from '../lib/ten';
 import { Dial, Stamp, Timer, Week, behind, shareTen } from '../ritual';
 import { ago, plural } from '../lib/util';
 import { calm, launch } from '../motion';
@@ -50,13 +50,13 @@ const whole = (t: string) => t.replace(/10-10/g, '10\u2060-\u206010');
 function Rdv({ shoot, mine }: { shoot: () => void; mine?: Moment[] }) {
   const { me, attempt } = useApp(), [busy, setBusy] = useState(false), t = ten(), wait = soon(), ok = !!me && !wait && done(me), n = me ? lit(me) : 0, on = t.left > 0 && !wait && !ok, x = mine?.filter((m) => m.late !== null).at(-1); useNow(on || t.next < 6e4);
   const share = async () => { if (!x || busy) return; setBusy(true); await attempt(() => shareTen(x, n, me!.handle)); setBusy(false); };
-  const [title, text] = wait ? [tr('Le 10-10 commence le 1er janvier'), tr('Chaque jour à 10 h 10, cinq minutes pour montrer la montre que vous portez.')]
-    : on ? [tr('C’est l’heure du 10-10'), n > 1 ? tr('Vos {0} flammes sont en jeu.', n) : tr('Montrez la montre que vous portez.')]
+  const [title, text] = on ? [tr('C’est l’heure du 10-10'), n > 1 ? tr('Vos {0} flammes sont en jeu.', n) : tr('Montrez la montre que vous portez.')]
     : ok ? [tr('Votre 10-10 est fait'), tr('Le prochain dans {0}.', until(t.next))]
     : me ? [tr('Votre 10-10 vous attend'), saved(me) ? tr('Votre joker de la semaine a sauvé vos flammes hier.') : n ? tr('Vos flammes s’éteignent dans {0}.', until(t.next)) : `${behind(t.late)}${tr(', ça compte encore.')}`]
     : [tr('Chaque jour, à 10 h 10'), tr('Tout le monde montre sa montre. Le prochain dans {0}.', until(t.next))];
-  return <div className="ten" data-on={on}><Dial left={on ? t.left : undefined} size={on ? 148 : 84} /><div>{on && <Timer left={t.left} />}<b>{whole(title)}</b><p>{whole(text)}</p>{!wait && me && !on && <p className="row7"><Week n={n} />{n > 0 && <Flames n={n} />}</p>}<A className="how" href="/le-10-10">{tr('Comment ça marche')}</A></div>
-    {!wait && (ok ? x && <button type="button" className="btn line" disabled={busy} onClick={share}>{tr('Partager mon 10-10')}</button> : <button type="button" className={on ? 'btn go' : 'btn'} onClick={shoot}>{tr('Faire mon 10-10')}</button>)}</div>;
+  if (wait) return <A className="ten" data-wait="true" href="/le-10-10"><span className="day">{days() ? tr('J-{0}', days()) : '10:10'}</span><div><b>{SAY}</b><p>{days() ? tr('Premier 10-10 le 1er janvier, à 10 h 10') : tr('Le premier 10-10, c’est ce matin.')}</p></div><Icon n="right" /></A>;
+  return <div className="ten" data-on={on}><Dial left={on ? t.left : undefined} size={on ? 148 : 84} /><div>{on && <Timer left={t.left} />}<b>{whole(title)}</b><p>{whole(text)}</p>{me && !on && <p className="row7"><Week n={n} />{n > 0 && <Flames n={n} />}</p>}<A className="how" href="/le-10-10">{tr('Comment ça marche')}</A></div>
+    {ok ? x && <button type="button" className="btn line" aria-label={tr('Partager mon 10-10')} disabled={busy} onClick={share}><Icon n="out" /><span>{tr('Partager mon 10-10')}</span></button> : <button type="button" className={on ? 'btn go' : 'btn'} aria-label={tr('Faire mon 10-10')} onClick={shoot}><Icon n="camera" /><span>{tr('Faire mon 10-10')}</span></button>}</div>;
 }
 
 let fresh: File | null = null; // la photo prise depuis le fil, en route vers la page de publication
@@ -72,7 +72,7 @@ export function Moments({ fresh: turn = 0, followed }: { fresh?: number; followe
     <ul>
       <li className="self">{mine ? <button type="button" onClick={(e) => open(e, mine)} aria-label={tr('Voir la vôtre')}><span className="halo" data-new={ring(mine)}><img src={mine.at(-1)!.url} alt="" /></span>{tr('Vous')}</button> : <button type="button" onClick={shoot} aria-label={tr('Prendre la vôtre')}><span className="halo empty-halo">{me ? <Avatar who={me} size={66} /> : <Icon n="camera" />}</span>{tr('Vous')}</button>}<button type="button" className="plus" onClick={shoot} aria-label={SAY}><Icon n="plus" /></button></li>
       {others.map((g) => <li key={g[0].author.id}><button type="button" onClick={(e) => open(e, g)}><span className="halo" data-new={ring(g)} data-veil={veil}><img src={g.at(-1)!.url} alt="" /></span><span className="nm">@{g[0].author.handle}</span><Flames n={lit(g[0].author)} /></button></li>)}
-      {q.data && others.length < 3 && <li className="ask-now"><button type="button" onClick={shoot}><b>{SAY}</b><span>{whole(tr('Votre montre, en direct, jusqu’au prochain 10-10.'))}</span></button></li>}
+      {q.data && !soon() && others.length < 3 && <li className="ask-now"><button type="button" onClick={shoot}><b>{SAY}</b><span>{whole(tr('Votre montre, en direct, jusqu’au prochain 10-10.'))}</span></button></li>}
     </ul>
     {at >= 0 && all[at] && <Viewer all={all} start={at} from={from} close={() => { setAt(-1); again((n) => n + 1); }} changed={q.load} />}
   </section>;

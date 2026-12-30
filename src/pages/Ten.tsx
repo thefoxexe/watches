@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { go, useApp, useHead } from '../lib/app';
 import { db, get } from '../lib/db';
 import { locale, mark, tr } from '../lib/i18n';
-import { clock, soon } from '../lib/ten';
+import { days, clock, soon } from '../lib/ten';
 import { Dial, Week } from '../ritual';
 import { Icon } from '../ui';
 
@@ -25,7 +25,7 @@ function Phone({ at }: { at: number }) {
   const [left, setLeft] = useState(3e5);
   useEffect(() => { if (at !== 1) return; setLeft(3e5); const t = setInterval(() => setLeft((n) => n - 1000), 700); return () => clearInterval(t); }, [at]);
   return <div className="phone-t" data-at={at} aria-hidden="true"><div>
-    <section className="lock-t"><img src="/film/dix.webp" alt="" /><p>{new Date(2027, 0, 1).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 janvier/, ' 1er janvier')}</p><b>10:10</b><div><img src="/marque/appli-180.png" alt="" width={40} height={40} /><span><b>⌚ {tr('Il est 10 h 10')}<small>{tr('maintenant')}</small></b>{tr('Vous avez jusqu’à 10 h 15 pour montrer votre montre.')}</span></div></section>
+    <section className="lock-t"><img src="/film/fond-ecran.webp" alt="" /><p>{new Date(2027, 0, 1).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 janvier/, ' 1er janvier')}</p><b>10:10</b><div><img src="/marque/appli-180.png" alt="" width={40} height={40} /><span><b>⌚ {tr('Il est 10 h 10')}<small>{tr('maintenant')}</small></b>{tr('Vous avez jusqu’à 10 h 15 pour montrer votre montre.')}</span></div></section>
     <section className="cam-t"><img src="/photos/site/poignet-seiko-5.jpg" alt="" /><p><Dial left={left} size={38} />{clock(left)}</p><i /></section>
     <section className="grid-t">{WRISTS.map((w, i) => <figure key={w} style={{ transitionDelay: `${.9 + i * .07}s` }}><img src={`/photos/site/poignet-${w}.jpg`} alt="" loading="lazy" style={{ transitionDelay: `${.9 + i * .07}s` }} /><Icon n="lock" /></figure>)}</section>
     <section className="flame-t"><img src="/photos/site/poignet-seiko-5.jpg" alt="" /><img className="mark-t" src="/marque/10-10-or.png" alt="" /><b>10:12</b><span>{tr('À l’heure')}</span><Week n={7} /><em>{tr('{0} jours de suite', 7)}</em></section>
@@ -39,8 +39,10 @@ export function TenPage() {
   const send = () => attempt(async () => { if (await get<boolean>(db.rpc('push_ten'))) toast(tr('Envoyée. Elle arrive dans quelques secondes.')); else go('/compte/notifications'); });
   const act = <p className="row"><button type="button" className="btn" onClick={() => go(me ? wait ? '/compte/notifications' : '/now' : '/compte/inscription')}>{me ? wait ? tr('Activer l’alerte de 10 h 10') : tr('Faire mon 10-10') : tr('Rejoindre gratuitement')}</button>{me && <button type="button" className="btn line" onClick={send}>{tr('Voir l’alerte sur mon téléphone')}</button>}</p>;
   return <div className="page-t">
-    <header><Shot n="dix" w={720} h={1280} /><div><h1>{tr('Il est 10 h 10.').replace('10 h 10', '10\u00a0h\u00a010')}</h1><p>{tr('Chaque jour, cinq minutes pour montrer la montre que vous portez.')}</p>{wait && <p className="gold">{tr('Le premier 10-10 a lieu le 1er janvier.')}</p>}{act}</div></header>
-    <section className="show-t" ref={show}><Phone at={at} /><ol>{STEPS.map(([h, p], i) => <li key={h}><button type="button" aria-current={at === i ? 'step' : undefined} onClick={() => { setAt(i); setHold(true); }}><b>{tr(h)}</b><span>{tr(p)}</span></button></li>)}</ol><p className="dots-t">{STEPS.map(([h], i) => <button key={h} type="button" aria-label={tr(h)} aria-current={at === i ? 'step' : undefined} onClick={() => { setAt(i); setHold(true); }} />)}</p></section>
+    <header ref={show}><div><h1>{tr('Il est 10 h 10.').replace('10 h 10', '10\u00a0h\u00a010')}</h1><p>{tr('Chaque jour, cinq minutes pour montrer la montre que vous portez.')}</p>
+      <ol>{STEPS.map(([h, p], i) => <li key={h}><button type="button" aria-current={at === i ? 'step' : undefined} onClick={() => { setAt(i); setHold(true); }}><b>{tr(h)}</b><span>{tr(p)}</span></button></li>)}</ol>
+      {wait && <p className="soon-t"><b>{days() ? tr('J-{0}', days()) : '10:10'}</b>{tr('What are you wearing?')}</p>}{act}</div>
+      <div><Phone at={at} /><p className="dots-t">{STEPS.map(([h], i) => <button key={h} type="button" aria-label={tr(h)} aria-current={at === i ? 'step' : undefined} onClick={() => { setAt(i); setHold(true); }} />)}</p></div></header>
     <section className="wall-t"><div><h2>{tr('Pourquoi 10 h 10 ?')}</h2><p>{tr('Regardez les montres dans les vitrines et les publicités : presque toutes marquent 10 h 10. Les aiguilles sourient et encadrent le nom de la marque.')}</p><p>{tr('C’est l’heure des montres. C’est devenu la nôtre.')}</p></div><Shot n="mur" w={1080} h={1428} /></section>
     <section className="end-t"><Dial size={96} /><h2>{tr('Demain, tout recommence.')}</h2><p>{tr('Au 10 h 10 suivant, toutes les photos disparaissent et on recommence.')}</p>{act}</section>
   </div>;

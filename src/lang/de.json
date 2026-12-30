@@ -1351,7 +1351,6 @@
 "{0} jours de suite au 10-10": "{0} Tage in Folge beim 10-10",
 "Le 10-10 commence le 1er janvier à 10 h 10.": "Das 10-10 startet am 1. Januar um 10:10 Uhr.",
 "Cinq minutes, chaque jour, pour montrer sa montre.": "Fünf Minuten, jeden Tag, um deine Uhr zu zeigen.",
-"Le 10-10 commence le 1er janvier": "Das 10-10 startet am 1. Januar",
 "Chaque jour à 10 h 10, cinq minutes pour montrer la montre que vous portez.": "Jeden Tag um 10:10 fünf Minuten, um die Uhr zu zeigen, die du trägst.",
 "C’est l’heure du 10-10": "Es ist Zeit fürs 10-10",
 "Vos {0} flammes sont en jeu.": "Deine {0} Flammen stehen auf dem Spiel.",
@@ -1382,12 +1381,14 @@
 "Vous avez jusqu’à 10 h 15 pour montrer votre montre.": "Du hast bis 10:15 Uhr Zeit, deine Uhr zu zeigen.",
 "Voir l’alerte sur mon téléphone": "Hinweis auf meinem Handy ansehen",
 "Chaque jour, cinq minutes pour montrer la montre que vous portez.": "Jeden Tag fünf Minuten, um die Uhr zu zeigen, die du trägst.",
-"Le premier 10-10 a lieu le 1er janvier.": "Das erste 10-10 findet am 1. Januar statt.",
 "Regardez les montres dans les vitrines et les publicités : presque toutes marquent 10 h 10. Les aiguilles sourient et encadrent le nom de la marque.": "Schau dir die Uhren in Schaufenstern und Anzeigen an: Fast alle zeigen 10:10. Die Zeiger lächeln und rahmen den Namen der Marke ein.",
 "C’est l’heure des montres. C’est devenu la nôtre.": "Es ist die Zeit der Uhren. Sie wurde zu unserer.",
 "Demain, tout recommence.": "Morgen beginnt alles von vorn.",
 "minutes": "Minuten",
 "secondes": "Sekunden",
 "La marketplace ouvre bientôt.": "Der Marktplatz öffnet bald.",
-"Continuer avec un e-mail": "Mit E-Mail fortfahren"
+"Continuer avec un e-mail": "Mit E-Mail fortfahren",
+"J-{0}": "T-{0}",
+"Premier 10-10 le 1er janvier, à 10 h 10": "Das erste 10-10 am 1. Januar, um 10:10 Uhr",
+"Le premier 10-10, c’est ce matin.": "Das erste 10-10 ist heute Morgen."
 }

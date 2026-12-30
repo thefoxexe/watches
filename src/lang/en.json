@@ -1351,7 +1351,6 @@
 "{0} jours de suite au 10-10": "{0} days in a row on the 10-10",
 "Le 10-10 commence le 1er janvier à 10 h 10.": "The 10-10 starts on 1 January at 10:10.",
 "Cinq minutes, chaque jour, pour montrer sa montre.": "Five minutes, every day, to show your watch.",
-"Le 10-10 commence le 1er janvier": "The 10-10 starts on 1 January",
 "Chaque jour à 10 h 10, cinq minutes pour montrer la montre que vous portez.": "Every day at 10:10, five minutes to show the watch you’re wearing.",
 "C’est l’heure du 10-10": "It’s 10-10 time",
 "Vos {0} flammes sont en jeu.": "Your {0} flames are at stake.",
@@ -1382,12 +1381,14 @@
 "Vous avez jusqu’à 10 h 15 pour montrer votre montre.": "You have until 10:15 to show your watch.",
 "Voir l’alerte sur mon téléphone": "See the alert on my phone",
 "Chaque jour, cinq minutes pour montrer la montre que vous portez.": "Every day, five minutes to show the watch you’re wearing.",
-"Le premier 10-10 a lieu le 1er janvier.": "The first 10-10 is on 1 January.",
 "Regardez les montres dans les vitrines et les publicités : presque toutes marquent 10 h 10. Les aiguilles sourient et encadrent le nom de la marque.": "Look at the watches in shop windows and ads: almost all of them show 10:10. The hands smile and frame the brand’s name.",
 "C’est l’heure des montres. C’est devenu la nôtre.": "It’s the hour of watches. It became ours.",
 "Demain, tout recommence.": "Tomorrow, it all starts again.",
 "minutes": "minutes",
 "secondes": "seconds",
 "La marketplace ouvre bientôt.": "The marketplace opens soon.",
-"Continuer avec un e-mail": "Continue with email"
+"Continuer avec un e-mail": "Continue with email",
+"J-{0}": "D-{0}",
+"Premier 10-10 le 1er janvier, à 10 h 10": "First 10-10 on 1 January, at 10:10",
+"Le premier 10-10, c’est ce matin.": "The first 10-10 is this morning."
 }

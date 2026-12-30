@@ -55,8 +55,8 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
       {mode === 'connexion' ? <p><A href="/compte/inscription">{tr('Créer un compte')}</A><br /><A href="/compte/oubli">{tr('Mot de passe oublié')}</A></p> : <p><A href="/compte">{tr('J’ai déjà un compte')}</A></p>}
     </form>}<Tongue /></div></div>;
 }
-/** La photo de la porte d'entrée : une montre qu'on tend. */
-export const Hero = () => <figure><picture><source media="(max-width: 999px)" srcSet="/photos/site/dans-la-main-m.jpg" /><img src="/photos/site/dans-la-main.jpg" alt="" /></picture></figure>;
+/** La porte d'entrée : une vraie photo de studio, servie jusqu'en 4K sur grand écran. */
+export const Hero = () => <figure><picture><source media="(max-width: 999px)" srcSet="/photos/site/studio-m.webp" /><img src="/photos/site/studio-2000.webp" srcSet="/photos/site/studio-2000.webp 2000w, /photos/site/studio.webp 3840w" sizes="100vw" alt="" fetchPriority="high" /></picture></figure>;
 /** Les places de fondateur qui restent, comptées par la base. */
 function Places() { const n = useData(() => get<number>(db.rpc('places_left')), []).data; return n ? <p className="places"><A href="/fondateurs">{n > 1 ? tr('Encore {0} numéros de fondateur', n) : tr('Il reste une place.')}</A></p> : null; }
 /** Le pseudo, vérifié pendant qu'on l'écrit : libre ou déjà pris. */
