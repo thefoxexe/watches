@@ -48,7 +48,7 @@ export function make(env: Env) {
   const open = async (id: string, land: string) => {
     const m = await rpc('stripe_account', { who: id }); if (!m) throw new Refus('marche_ferme'); if (m.account && (m.sent || !land || m.country === land)) return { account: m.account as string, sent: m.sent as boolean };
     if (!PAYS.has(land)) throw new Refus('marche_pays');
-    const a = await call('accounts', { country: land, business_type: 'individual', controller: { stripe_dashboard: { type: 'express' }, fees: { payer: 'application' }, losses: { payments: 'application' }, requirement_collection: 'stripe' }, capabilities: { transfers: { requested: true } }, business_profile: { url: `${env.site}/m/${m.handle}`, product_description: 'Vente de montres personnelles entre passionnés sur 10-10' }, metadata: { member: id } }, `compte-${id}-${land}`);
+    const a = await call('accounts', { country: land, business_type: 'individual', controller: { stripe_dashboard: { type: 'express' }, fees: { payer: 'application' }, losses: { payments: 'application' }, requirement_collection: 'stripe' }, capabilities: { transfers: { requested: true }, card_payments: { requested: true } }, business_profile: { mcc: '5931', url: `${env.site}/m/${m.handle}`, product_description: 'Vente de montres personnelles entre passionnés sur 10-10' }, metadata: { member: id } }, `compte2-${id}-${land}`);
     await rpc('stripe_account_save', { who: id, acct: a.id, land, sent_: false, ready_: false, bank_: '' }); return { account: a.id as string, sent: false };
   };
   const seller = async (id: string, land: string) => {
