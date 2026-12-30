@@ -10,6 +10,7 @@ import { foreign, guess } from './lib/tongue';
 import { tr } from './lib/i18n';
 
 const PATHS = {
+  flame: 'M12 21.500c-4 0-6.800-2.700-6.800-6.400 0-3.100 1.900-4.900 3.300-6.800.4 1.300 1 2.100 1.900 2.600C10.200 7.500 11.400 4.700 14 2.500c.1 3 1.300 4.500 2.700 6.300 1.200 1.600 2.100 3.400 2.100 6.200 0 3.900-2.800 6.500-6.800 6.500Z',
   eye: 'M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12ZM12 9.200a2.800 2.800 0 1 0 0 5.600a2.800 2.800 0 0 0 0-5.600Z',
   heart: 'M12 20.500S3.500 15.500 3.500 9.300A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8.500 2.600c0 6.200-8.500 11.200-8.500 11.200Z',
   dots: 'M5 12h.01M12 12h.01M19 12h.01',
@@ -27,6 +28,8 @@ export function Avatar({ who, size = 40 }: { who: Pick<Who, 'handle' | 'avatar'>
   const [bad, setBad] = useState(false);
   return <span className="av" style={{ width: size, height: size, fontSize: size * 0.42 }} aria-hidden="true">{who.avatar && !bad ? <img src={photoUrl(who.avatar)} alt="" onError={() => setBad(true)} /> : who.handle.slice(0, 1).toUpperCase()}</span>;
 }
+/** Les jours de suite au 10-10. */
+export const Flames = ({ n }: { n: number }) => n > 0 ? <span className="flames" role="img" aria-label={n > 1 ? tr('{0} jours de suite au 10-10', n) : tr('Première flamme au 10-10')} title={n > 1 ? tr('{0} jours de suite au 10-10', n) : tr('Première flamme au 10-10')}><Icon n="flame" fill />{n}</span> : null;
 /** Le pseudo, suivi du badge si c'est le compte officiel. */
 export const At = ({ who }: { who: Pick<Who, 'id' | 'handle'> }) => <>@{who.handle}{official(who.id) && <svg className="tick" viewBox="0 0 24 24" role="img" aria-label={tr('Compte officiel')}><title>{tr('Compte officiel')}</title><circle cx="12" cy="12" r="11" /><path d="M7 12.400l3.400 3.400L17.200 9" /></svg>}</>;
 export const By = ({ who, children, size }: { who: Who; children?: ReactNode; size?: number }) => <A className="by" href={`/m/${who.handle}`}><Avatar who={who} size={size} /><span><b><At who={who} /></b>{children && <small>{children}</small>}</span></A>;

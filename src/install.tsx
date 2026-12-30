@@ -65,7 +65,7 @@ export function Install() {
   return <div className="app-in"><img src="/marque/favicon-192.png" alt="" width={56} height={56} /><p><b>{tr('Installer 10-10')}</b><small>{tr('Une icône sur votre écran d’accueil, en plein écran.')}</small></p><button type="button" className="btn" onClick={() => (ask ? prompt() : setOpen(true))}>{ask ? tr('Installer') : tr('Comment faire')}</button>{open && <Sheet close={() => setOpen(false)} />}</div>;
 }
 interface Prefs { comments: boolean; replies: boolean; follows: boolean; likes: boolean; friends: boolean; market: boolean; daily: boolean; quiet: boolean; mail: boolean; mail_comments: boolean; mail_follows: boolean; mail_likes: boolean; mail_friends: boolean; mail_market: boolean; mail_weekly: boolean }
-const BASE: Prefs = { comments: true, replies: true, follows: true, likes: true, friends: true, market: true, daily: false, quiet: true, mail: true, mail_comments: true, mail_follows: true, mail_likes: true, mail_friends: true, mail_market: true, mail_weekly: true };
+const BASE: Prefs = { comments: true, replies: true, follows: true, likes: true, friends: true, market: true, daily: true, quiet: true, mail: true, mail_comments: true, mail_follows: true, mail_likes: true, mail_friends: true, mail_market: true, mail_weekly: true };
 /** Chaque type, avec son réglage par mail et sur le téléphone. */
 const KINDS: [string, string, keyof Prefs | null, keyof Prefs | null][] = [
   [mark('Commentaires et réponses'), mark('Sous vos photos et dans vos discussions'), 'mail_comments', 'comments'],
@@ -73,7 +73,7 @@ const KINDS: [string, string, keyof Prefs | null, keyof Prefs | null][] = [
   [mark('J’aime et reposts'), mark('Regroupés, jamais un par un'), 'mail_likes', 'likes'],
   [mark('Photos de vos abonnements'), mark('Une alerte par personne et par jour, au plus'), 'mail_friends', 'friends'],
   [mark('Marketplace'), mark('Son ouverture, puis les messages et les offres'), 'mail_market', 'market'],
-  [mark('What are you wearing?'), mark('Un rappel à 10 h 10, si vous n’avez rien montré'), null, 'daily'],
+  [mark('Le 10-10'), mark('Chaque jour à 10 h 10 : cinq minutes pour montrer votre montre'), null, 'daily'],
   [mark('Le résumé du dimanche'), mark('Les plus belles photos de la semaine'), 'mail_weekly', null],
 ];
 export function Alerts() {
@@ -100,7 +100,7 @@ export function Nudge({ home }: { home?: boolean }) {
   const shut = () => { try { localStorage.setItem(key, '1'); } catch { /* navigation privée */ } setGone(true); };
   if (gone) return null;
   if (add ? !phone() || !(ask || ios()) : !me || on !== false || !(can() || ios()) || ('Notification' in window && Notification.permission === 'denied')) return sheet || null;
-  return <div className="app-in nudge"><img src="/marque/favicon-192.png" alt="" width={48} height={48} />{add ? <p><b>{tr('10-10 sur votre écran d’accueil')}</b><small>{tr('Une icône sur votre écran d’accueil, en plein écran.')}</small></p> : <p><b>{tr('Soyez prévenu tout de suite')}</b><small>{tr('Commentaires, réponses et nouveaux abonnés, sur cet appareil.')}</small></p>}
+  return <div className="app-in nudge"><img src="/marque/favicon-192.png" alt="" width={48} height={48} />{add ? <p><b>{tr('10-10 sur votre écran d’accueil')}</b><small>{tr('Une icône sur votre écran d’accueil, en plein écran.')}</small></p> : <p><b>{tr('Soyez là à 10 h 10')}</b><small>{tr('L’alerte du 10-10, les commentaires et les réponses, sur cet appareil.')}</small></p>}
     {add ? <button type="button" className="btn" onClick={() => (ask ? prompt() : setOpen(true))}>{ask ? tr('Installer') : tr('Comment faire')}</button> : <button type="button" className="btn" disabled={busy} onClick={start}>{tr('Activer')}</button>}<button type="button" className="shut-x" onClick={shut} aria-label={tr('Fermer')}><Icon n="x" /></button>{open && <Sheet close={() => setOpen(false)} />}{sheet}</div>;
 }
 /** Juste après un commentaire ou une photo : proposer d'être prévenu. Deux fois au plus, à deux semaines d'écart. */
@@ -115,7 +115,7 @@ function Offered({ what, close }: { what: string; close: () => void }) {
   useEffect(() => { if (on === undefined) return; if (!ok) close(); else try { localStorage.setItem('alerte-apres', JSON.stringify([...offers(), Date.now()])); } catch { /* navigation privée */ } }, [on === undefined]); // eslint-disable-line
   useEffect(() => { if (on) close(); }, [on]); // eslint-disable-line
   if (gone) return sheet || null; if (!ok) return null;
-  return <><section className="offer" aria-labelledby="offer-t"><Icon n="bell" /><div><h2 id="offer-t">{what === 'photo' ? tr('On vous prévient si quelqu’un commente ?') : tr('On vous prévient si quelqu’un répond ?')}</h2><p>{tr('Une alerte sur cet appareil, et le silence la nuit.')}</p></div>
+  return <><section className="offer" aria-labelledby="offer-t"><Icon n="bell" /><div><h2 id="offer-t">{what === 'dix' ? tr('On vous prévient demain à 10 h 10 ?') : what === 'photo' ? tr('On vous prévient si quelqu’un commente ?') : tr('On vous prévient si quelqu’un répond ?')}</h2><p>{tr('Une alerte sur cet appareil, et le silence la nuit.')}</p></div>
     <div className="row"><button type="button" className="btn" disabled={busy} onClick={() => { start(); if (!can() || (phone() && !installed() && (ask || ios()))) setGone(true); }}>{tr('Me prévenir')}</button><button type="button" className="text" onClick={close}>{tr('Plus tard')}</button></div></section>{sheet}</>;
 }
 /** Le lien au bas des mails : couper sans se connecter. Un bouton, car certaines messageries ouvrent les liens toutes seules. */

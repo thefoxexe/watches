@@ -16,7 +16,7 @@ export interface Slide { p: string; w: number; h: number; /** Vidéo ; `p` est a
 export const files = (l: Slide[]) => l.flatMap((x) => (x.v ? [x.p, x.v] : [x.p]));
 /** L'ordre de la collection, choisi par son propriétaire. */
 export type Shelf = 'prestige' | 'recent' | 'brand' | 'year' | 'mine';
-export interface Profile extends Who { bio: string; city: string; closed: boolean; shelf?: Shelf; hidden: boolean; findable: boolean; num: number | null; lang: string | null; dream: string; since: number | null; followers: number; following: number; posts: number; created_at: string }
+export interface Profile extends Who { bio: string; city: string; closed: boolean; shelf?: Shelf; hidden: boolean; findable: boolean; num: number | null; flames?: number; flame_day?: string | null; flame_best?: number; joker_day?: string | null; lang: string | null; dream: string; since: number | null; followers: number; following: number; posts: number; created_at: string }
 export interface Brand { slug: string; name: string; salon: boolean; followers: number; posts: number; threads: number }
 export interface Post { id: string; photo: string; w: number; h: number; more: Slide[]; own: { id: string } | null; brand: string; model: string; caption: string; credit: string | null; likes: number; comments: number; reposts: number; created_at: string; author: Who; by?: Who; at?: string }
 export interface Note { id: string; body: string; created_at: string; author: Who; parent?: string | null; likes?: number }
