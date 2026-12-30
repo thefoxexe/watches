@@ -26,7 +26,7 @@ export function Slides({ hero, thumbs, list, label, shape, first, src = photoUrl
     {n > 1 && <><span className="nth" aria-hidden="true">{i + 1}/{n}</span>
       {i > 0 && <button type="button" className="step" data-to="prev" aria-label={tr('Photo précédente')} onClick={(e) => to(e, i - 1)}><Icon n="left" /></button>}
       {i < n - 1 && <button type="button" className="step" data-to="next" aria-label={tr('Photo suivante')} onClick={(e) => to(e, i + 1)}><Icon n="right" /></button>}
-      {!thumbs && <span className="dots" aria-hidden="true">{list.map((x, k) => <i key={x.p} data-on={k === i} />)}</span>}</>}
+      <span className="dots" aria-hidden="true">{list.map((x, k) => <i key={x.p} data-on={k === i} />)}</span></>}
     {thumbs && n > 1 && <ul className="thumbs">{list.map((x, k) => <li key={x.p}><button type="button" aria-label={tr('Photo {0}', k + 1)} aria-pressed={k === i} onClick={(e) => to(e, k)} data-film={!!x.v}><img src={src(x.p)} alt="" loading="lazy" /></button></li>)}</ul>}
     {children}
   </div>;

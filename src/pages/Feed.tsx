@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { A, go, useApp, useData } from '../lib/app';
 import { OFFICIAL, POST, THREAD, db, get, type Post, type Thread, type Who, WHO } from '../lib/db';
-import { fame } from '../lib/shelf';
+import { FAMOUS, fame } from '../lib/shelf';
 import { plural, near, slugify } from '../lib/util';
 import { nav } from '../lib/nav';
 import { Ink, usePull } from '../motion';
 import { Logo, hasLogo } from '../logo';
-import { Houses } from '../shots';
 import { At, Avatar, Feed, Follow, Heard, Icon } from '../ui';
 import { Nudge } from '../install';
 import { Tongue } from './Account';
@@ -90,9 +89,8 @@ function Suggest() {
   return <><h2>{tr('Abonnez-vous à quelqu’un')}</h2><p>{tr('Ici, vous ne verrez que les membres et les salons auxquels vous êtes abonné.')}</p><ul className="people suggest">{r.data?.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={48} /><span><b><At who={p} /></b><small>{plural(p.posts, 'photo')}</small></span></A><Follow kind="follows" id={p.id} /></li>)}</ul></>;
 }
 const HUBS = [['/calibres', mark('Par calibre'), mark('Quel mouvement, dans quelle montre')], ['/tailles', mark('Par diamètre'), mark('De 28 à 46 mm, à votre poignet')], ['/pays', mark('Par pays'), mark('Suisse, Japon, Allemagne et les autres')], ['/glossaire', mark('Glossaire'), mark('Les mots de l’horlogerie, sans jargon')], ['/journal', mark('Le Journal'), mark('Guides et histoires de montres')]] as const;
-const TRY = ['126610LN', 'Speedmaster', 'SKX007', 'Tank', 'Batman'];
 export function Search() {
-  const { brands } = useApp(), [sort, setSort] = useState<'new' | 'top'>('new'), [q, setQ] = useState(new URLSearchParams(location.search).get('q') ?? ''), [term, setTerm] = useState(q), box = useRef<HTMLInputElement>(null);
+  const { brands } = useApp(), [az, setAz] = useState(false), [sort, setSort] = useState<'new' | 'top'>('new'), [q, setQ] = useState(new URLSearchParams(location.search).get('q') ?? ''), [term, setTerm] = useState(q), box = useRef<HTMLInputElement>(null);
   const s = term.trim().replace(/[%_,()\\"*:]/g, ' ').trim(), like = `%${s}%`, at = (b: { name: string }) => ` ${b.name.toLowerCase()}`.indexOf(` ${s.toLowerCase()}`),
     exact = s ? brands.filter((b) => b.name.toLowerCase().includes(s.toLowerCase()) || b.slug.includes(slugify(s) || ' ')) : [], hit = (exact.length || !s ? exact : brands.filter((b) => near(s, b.name))).sort((a, b) => Number(at(b) === 0) - Number(at(a) === 0) || Number(at(b) > 0) - Number(at(a) > 0) || fame(a.slug) - fame(b.slug) || Number(hasLogo(b.slug)) - Number(hasLogo(a.slug)));
   const put = (v: string) => { setTerm(v); history.replaceState(history.state, '', location.pathname + (v.trim() ? '?q=' + encodeURIComponent(v.trim()) : '')); };
@@ -103,7 +101,7 @@ export function Search() {
     get<Thread[]>(db.from('threads').select(THREAD).ilike('title', like).order('last_at', { ascending: false }).limit(12)),
   ])), [s]);
   const [people, threads] = r.data ?? [[], []];
-  return <div className="wrap page search"><h1 className="skip">{tr('Explorer les photos de montres')}</h1>
+  return <div className="wrap page search"><h1 aria-label={tr('Explorer les photos de montres')}>{tr('Explorer')}</h1>
     <form className="seek-top" role="search" onSubmit={(e) => { e.preventDefault(); put(q); box.current?.blur(); }}><Icon n="find" /><input ref={box} id="q" type="search" enterKeyHint="search" autoComplete="off" autoCapitalize="off" spellCheck={false} value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('Marque, modèle ou référence')} aria-label={tr('Rechercher')} />{q ? <button type="button" onClick={() => { setQ(''); box.current?.focus(); }} aria-label={tr('Effacer')}><Icon n="x" /></button> : <kbd aria-hidden="true">/</kbd>}</form>
     {s.length >= 2 && <>
       {!!hit.length && <section><h2>{tr('Marques')}</h2><ul className="marks">{hit.slice(0, 8).map((b) => <li key={b.slug}><A href={`/salons/${b.slug}`}>{hasLogo(b.slug) && <span className="spot"><Logo brand={b.slug} /></span>}<b>{b.name}{b.followers > 0 && <small>{plural(b.followers, 'abonné')}</small>}</b><Icon n="right" /></A></li>)}</ul></section>}
@@ -114,9 +112,9 @@ export function Search() {
       <Feed k={s} empty={<p>{tr('Aucune photo pour « {0} ».', s)}</p>} query={(before, n) => { let x = db.from('posts').select(POST).neq('author', OFFICIAL).or([`model.ilike."${like}"`, `caption.ilike."${like}"`, hit.length && `brand.in.(${hit.map((b) => b.slug)})`].filter(Boolean).join(',')).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} /></section>
     </>}
     {s.length < 2 && <>
-      <p className="tries">{tr('Par exemple')} {TRY.map((t) => <button key={t} type="button" onClick={() => { setQ(t); put(t); }}>{t}</button>)}</p>
-      <div className="head"><h2>{tr('Marques')}</h2><A className="more-l" href="/salons">{tr('Toutes les marques')}</A></div>
-      <Houses />
+      <ul className="grid-l" aria-label={tr('Marques')}>{FAMOUS.slice(0, 12).map((k) => <li key={k}><A href={`/salons/${k}`} aria-label={brands.find((b) => b.slug === k)?.name ?? k}><Logo brand={k} /></A></li>)}</ul>
+      <button type="button" className="all-l" aria-expanded={az} onClick={() => setAz(!az)}><b>{tr('Toutes les marques')}</b><span>{tr('A à Z')}</span></button>
+      {az && <ul className="az-l">{brands.filter((b) => b.salon && !['horlogerie', 'vintage', 'autres'].includes(b.slug)).sort((a, b) => a.name.localeCompare(b.name, 'fr')).map((b) => <li key={b.slug}><A href={`/salons/${b.slug}`}>{b.name}</A></li>)}</ul>}
       <h2>{tr('Le catalogue')}</h2><ul className="hubs">{HUBS.map(([h, t, d]) => <li key={h}><A href={h}><b>{tr(t)}</b><small>{tr(d)}</small></A></li>)}</ul>
       <div className="head"><h2>{tr('Photos des membres')}</h2><div className="tabs" role="group" aria-label={tr('Trier')}>{([['new', tr('Récentes')], ['top', tr('Les plus aimées')]] as [typeof sort, string][]).map(([k, l]) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => { nav.back = false; setSort(k); }}>{l}</button>)}<Ink /></div></div>
       <Feed key={sort} k={sort} empty={<p>{tr('Aucune photo pour l’instant.')}</p>} query={async (before, n) => { let x = db.from('posts').select(POST).neq('author', OFFICIAL); if (sort === 'top') { if (before) return []; return get<Post[]>(x.order('likes', { ascending: false }).order('created_at', { ascending: false }).limit(80)); } if (before) x = x.lt('created_at', before); return get<Post[]>(x.order('created_at', { ascending: false }).limit(n)); }} />
