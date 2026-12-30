@@ -1318,5 +1318,8 @@
 "Pour participer : publier avant la fin du concours une photo de montre que vous avez prise vous-même. Les membres qui ont déjà publié la leur participent d’office. Un seul compte par personne.": "So nimmst du teil: Veröffentliche vor Ende des Gewinnspiels ein selbst aufgenommenes Foto einer Uhr. Mitglieder, die ihre schon veröffentlicht haben, nehmen automatisch teil. Nur ein Konto pro Person.",
 "Une chance par participant, plus trois par ami inscrit avec votre lien et qui publie aussi sa montre (dix amis au maximum), plus une si vous taguez un ami sous la vidéo du concours en indiquant votre pseudo 10-10.": "Eine Chance pro Teilnehmer, dazu drei für jeden Freund, der sich über deinen Link anmeldet und ebenfalls seine Uhr postet (höchstens zehn Freunde), dazu eine, wenn du unter dem Video zum Gewinnspiel einen Freund markierst und deinen 10-10-Namen angibst.",
 "{0} comptes ont déjà posté leur montre": "{0} Konten haben ihre Uhr schon gepostet",
-"Ils participent": "Sie machen mit"
+"Ils participent": "Sie machen mit",
+  "Du {0} au {1}.": "Vom {0} bis {1}.",
+  "À gagner : une montre Casio MTP-1302PD-3AVEF neuve, d’une valeur d’environ {0} CHF. Un seul gagnant.": "Preis: eine neue Uhr Casio MTP-1302PD-3AVEF im Wert von etwa {0} CHF. Nur ein Gewinner.",
+  "Participer ne garantit pas de gagner.": "Die Teilnahme garantiert keinen Gewinn."
 }

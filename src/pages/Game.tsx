@@ -63,8 +63,10 @@ export default function GamePage() {
       <section className="prize-g"><figure><img src="/concours/casio-poignet.webp" width={820} height={780} alt={tr('La Casio verte au poignet')} loading="lazy" /></figure><figure><img src="/concours/casio-cuir.webp" width={830} height={630} alt={tr('Le cadran vert de la Casio, de près')} loading="lazy" /></figure>
         <div><h2>{tr('La montre')}</h2><p>Casio MTP-1302PD-3AVEF</p><dl className="facts"><div><dt>{tr('Diamètre')}</dt><dd>38,5 mm</dd></div><div><dt>{tr('Bracelet')}</dt><dd>{tr('Acier')}</dd></div><div><dt>{tr('Mouvement')}</dt><dd>{tr('Quartz')}</dd></div><div><dt>{tr('Étanchéité')}</dt><dd>50 m</dd></div></dl></div></section>
       {g.faces.length > 0 && <section className="who-g"><h2>{tr('Ils participent')}</h2><ul>{g.faces.map((f) => <li key={f.id}><A href={`/photo/${f.id}`} aria-label={tr('Photo de @{0}', f.handle)}><img src={photoUrl(f.photo)} alt="" loading="lazy" /><small>@{f.handle}</small></A></li>)}</ul></section>}
-      <details className="rules-g prose"><summary>{tr('Règlement')}</summary><ul>
+      <details className="rules-g prose" id="reglement" open={location.hash === '#reglement'} ref={(e) => { if (e && location.hash === '#reglement') e.scrollIntoView(); }}><summary>{tr('Règlement')}</summary><ul>
         <li>{tr('Concours gratuit, sans obligation d’achat, organisé par 10-10 (contact@10-10.watch).')}</li>
+        {g.starts && g.ends && <li>{tr('Du {0} au {1}.', day(g.starts), day(g.ends))}</li>}
+        <li>{tr('À gagner : une montre Casio MTP-1302PD-3AVEF neuve, d’une valeur d’environ {0} CHF. Un seul gagnant.', 50)} {tr('Participer ne garantit pas de gagner.')}</li>
         <li>{tr('Ouvert aux personnes de 18 ans ou plus qui habitent en Suisse, en France ou en Belgique.')}</li>
         <li>{tr('Pour participer : publier avant la fin du concours une photo de montre que vous avez prise vous-même. Les membres qui ont déjà publié la leur participent d’office. Un seul compte par personne.')}</li>
         <li>{tr('Une chance par participant, plus trois par ami inscrit avec votre lien et qui publie aussi sa montre (dix amis au maximum), plus une si vous taguez un ami sous la vidéo du concours en indiquant votre pseudo 10-10.')}</li>

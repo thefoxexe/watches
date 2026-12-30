@@ -1318,5 +1318,8 @@
 "Pour participer : publier avant la fin du concours une photo de montre que vous avez prise vous-même. Les membres qui ont déjà publié la leur participent d’office. Un seul compte par personne.": "To enter: post a photo of a watch that you took yourself before the giveaway ends. Members who have already posted theirs are entered automatically. One account per person.",
 "Une chance par participant, plus trois par ami inscrit avec votre lien et qui publie aussi sa montre (dix amis au maximum), plus une si vous taguez un ami sous la vidéo du concours en indiquant votre pseudo 10-10.": "One entry per participant, plus three for each friend who signs up with your link and also posts their watch (ten friends at most), plus one if you tag a friend under the giveaway video and include your 10-10 username.",
 "{0} comptes ont déjà posté leur montre": "{0} accounts have already posted their watch",
-"Ils participent": "They’re taking part"
+"Ils participent": "They’re taking part",
+  "Du {0} au {1}.": "From {0} to {1}.",
+  "À gagner : une montre Casio MTP-1302PD-3AVEF neuve, d’une valeur d’environ {0} CHF. Un seul gagnant.": "Prize: one new Casio MTP-1302PD-3AVEF watch, worth about CHF {0}. One winner only.",
+  "Participer ne garantit pas de gagner.": "Entering does not guarantee a prize."
 }
