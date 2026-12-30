@@ -1438,5 +1438,7 @@
 "En compte privé, les autres vous envoient une demande d’abonnement. Vos publications, vos photos du jour, votre collection et la liste de vos abonnés ne sont visibles que par les abonnés que vous acceptez. Ceux que vous aviez déjà le restent, et vous pouvez les retirer depuis votre profil.": "Con un account privato, gli altri ti inviano una richiesta. Solo i follower che accetti vedono i tuoi post, le foto del giorno, la collezione e l’elenco dei follower. Quelli che avevi già restano, e puoi rimuoverli dal tuo profilo.",
 "discussion|discussions": "discussione|discussioni",
 "Vous vendez": "Stai vendendo",
-"Frais de service : 5 % jusqu’à {0}, 3 % jusqu’à {1}, 1,5 % au-dessus.": "Commissione di servizio: 5% fino a {0}, 3% fino a {1}, 1,5% oltre."
+"Les frais de la marketplace": "Le commissioni del marketplace",
+"Publier une annonce est gratuit. L’acheteur paie des frais de service en plus du prix de la montre, dans la monnaie de l’annonce : 5 % sur la part du prix jusqu’à 2’000, 3 % sur la part entre 2’000 et 10’000, et 1,5 % sur la part au-dessus de 10’000. Leur montant exact est affiché avant le paiement. Exemple : pour une montre à 20’000, les frais sont de 490.": "Pubblicare un annuncio è gratuito. L’acquirente paga una commissione di servizio oltre al prezzo dell’orologio, nella valuta dell’annuncio: 5% sulla parte del prezzo fino a 2’000, 3% sulla parte tra 2’000 e 10’000 e 1,5% sulla parte oltre 10’000. L’importo esatto è indicato prima del pagamento. Esempio: per un orologio da 20’000, la commissione è di 490.",
+"Le vendeur reçoit le prix de la montre, moins les frais de paiement par carte.": "Il venditore riceve il prezzo dell’orologio, meno le commissioni di pagamento con carta."
 }

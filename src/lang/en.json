@@ -1438,5 +1438,7 @@
 "En compte privé, les autres vous envoient une demande d’abonnement. Vos publications, vos photos du jour, votre collection et la liste de vos abonnés ne sont visibles que par les abonnés que vous acceptez. Ceux que vous aviez déjà le restent, et vous pouvez les retirer depuis votre profil.": "With a private account, others send you a follow request. Only the followers you accept can see your posts, daily photos, collection and follower list. The followers you already had stay, and you can remove them from your profile.",
 "discussion|discussions": "discussion|discussions",
 "Vous vendez": "You’re selling",
-"Frais de service : 5 % jusqu’à {0}, 3 % jusqu’à {1}, 1,5 % au-dessus.": "Service fee: 5% up to {0}, 3% up to {1}, 1.5% above that."
+"Les frais de la marketplace": "Marketplace fees",
+"Publier une annonce est gratuit. L’acheteur paie des frais de service en plus du prix de la montre, dans la monnaie de l’annonce : 5 % sur la part du prix jusqu’à 2’000, 3 % sur la part entre 2’000 et 10’000, et 1,5 % sur la part au-dessus de 10’000. Leur montant exact est affiché avant le paiement. Exemple : pour une montre à 20’000, les frais sont de 490.": "Listing a watch is free. The buyer pays a service fee on top of the price of the watch, in the currency of the listing: 5% on the part of the price up to 2,000, 3% on the part between 2,000 and 10,000, and 1.5% on the part above 10,000. The exact amount is shown before payment. Example: for a watch at 20,000, the fee is 490.",
+"Le vendeur reçoit le prix de la montre, moins les frais de paiement par carte.": "The seller receives the price of the watch, less card payment fees."
 }

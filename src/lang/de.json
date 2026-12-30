@@ -1438,5 +1438,7 @@
 "En compte privé, les autres vous envoient une demande d’abonnement. Vos publications, vos photos du jour, votre collection et la liste de vos abonnés ne sont visibles que par les abonnés que vous acceptez. Ceux que vous aviez déjà le restent, et vous pouvez les retirer depuis votre profil.": "Bei einem privaten Konto schicken dir andere eine Anfrage. Nur Follower, die du annimmst, sehen deine Beiträge, Tagesfotos, deine Sammlung und deine Followerliste. Bisherige Follower bleiben, und du kannst sie in deinem Profil entfernen.",
 "discussion|discussions": "Diskussion|Diskussionen",
 "Vous vendez": "Du verkaufst",
-"Frais de service : 5 % jusqu’à {0}, 3 % jusqu’à {1}, 1,5 % au-dessus.": "Servicegebühr: 5 % bis {0}, 3 % bis {1}, 1,5 % darüber."
+"Les frais de la marketplace": "Gebühren auf dem Marktplatz",
+"Publier une annonce est gratuit. L’acheteur paie des frais de service en plus du prix de la montre, dans la monnaie de l’annonce : 5 % sur la part du prix jusqu’à 2’000, 3 % sur la part entre 2’000 et 10’000, et 1,5 % sur la part au-dessus de 10’000. Leur montant exact est affiché avant le paiement. Exemple : pour une montre à 20’000, les frais sont de 490.": "Eine Anzeige einzustellen ist gratis. Der Käufer zahlt zusätzlich zum Preis der Uhr eine Servicegebühr in der Währung der Anzeige: 5 % auf den Teil des Preises bis 2’000, 3 % auf den Teil zwischen 2’000 und 10’000 und 1,5 % auf den Teil über 10’000. Der genaue Betrag wird vor der Zahlung angezeigt. Beispiel: Bei einer Uhr für 20’000 beträgt die Gebühr 490.",
+"Le vendeur reçoit le prix de la montre, moins les frais de paiement par carte.": "Der Verkäufer erhält den Preis der Uhr abzüglich der Kartengebühren."
 }
