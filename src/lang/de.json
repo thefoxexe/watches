@@ -1502,11 +1502,8 @@
 "Par carte": "Per Karte",
 "Par virement": "Per Überweisung",
 "Vous recevez environ {0}": "Du erhältst rund {0}",
-"Vous recevez presque {0}": "Du erhältst fast {0}",
 "Environ 3 % déduits": "Rund 3 % Abzug",
-"Presque sans frais": "Fast ohne Gebühren",
 "La carte coûte environ 3 %, un peu plus si elle est étrangère. Ces frais sont déduits de ce que vous recevez.": "Eine Karte kostet rund 3 %, eine ausländische etwas mehr. Diese Gebühr wird von deinem Betrag abgezogen.",
-"Le virement ne coûte presque rien, mais l’argent met un à trois jours à arriver.": "Eine Überweisung kostet fast nichts, aber das Geld braucht ein bis drei Tage.",
 "Le virement marche seulement pour un prix en euros.": "Die Überweisung geht nur bei einem Preis in Euro.",
 "Virement en attente": "Überweisung ausstehend",
 "Virement déjà envoyé ? Ne renoncez pas, attendez qu’il arrive.": "Schon überwiesen? Nicht abbrechen, warte bis das Geld da ist.",
@@ -1518,5 +1515,7 @@
 "Envoyez le montant exact à l’IBAN indiqué. Dès qu’il arrive, le vendeur est prévenu.": "Überweise den genauen Betrag an die angegebene IBAN. Sobald er da ist, wird der Verkäufer benachrichtigt.",
 "Vous payez sur la page sécurisée de Stripe. 10-10 ne voit jamais votre numéro de carte.": "Du zahlst auf der sicheren Seite von Stripe. 10-10 sieht deine Kartennummer nie.",
 "Les frais de paiement sont déduits au moment du retrait. Sans demande de votre part, l’argent part tout seul après deux semaines.": "Die Zahlungsgebühren werden bei der Auszahlung abgezogen. Ohne Antrag geht das Geld nach zwei Wochen von selbst raus.",
-"{0} après les frais de paiement": "{0} nach Zahlungsgebühren"
+"{0} après les frais de paiement": "{0} nach Zahlungsgebühren",
+"Quelques euros déduits au plus": "Höchstens ein paar Euro Abzug",
+"Un virement coûte quelques euros au plus, mais l’argent met un à trois jours à arriver.": "Eine Überweisung kostet höchstens ein paar Euro, aber das Geld braucht ein bis drei Tage."
 }

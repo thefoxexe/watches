@@ -1502,11 +1502,8 @@
 "Par carte": "Con carta",
 "Par virement": "Con bonifico",
 "Vous recevez environ {0}": "Ricevi circa {0}",
-"Vous recevez presque {0}": "Ricevi quasi {0}",
 "Environ 3 % déduits": "Circa 3% detratto",
-"Presque sans frais": "Quasi senza commissioni",
 "La carte coûte environ 3 %, un peu plus si elle est étrangère. Ces frais sont déduits de ce que vous recevez.": "La carta costa circa il 3%, un po’ di più se è estera. Questa commissione è detratta da quanto ricevi.",
-"Le virement ne coûte presque rien, mais l’argent met un à trois jours à arriver.": "Il bonifico non costa quasi nulla, ma il denaro impiega da uno a tre giorni.",
 "Le virement marche seulement pour un prix en euros.": "Il bonifico funziona solo per un prezzo in euro.",
 "Virement en attente": "Bonifico in attesa",
 "Virement déjà envoyé ? Ne renoncez pas, attendez qu’il arrive.": "Bonifico già inviato? Non rinunciare, aspetta che arrivi.",
@@ -1518,5 +1515,7 @@
 "Envoyez le montant exact à l’IBAN indiqué. Dès qu’il arrive, le vendeur est prévenu.": "Invia l’importo esatto all’IBAN indicato. Appena arriva, il venditore viene avvisato.",
 "Vous payez sur la page sécurisée de Stripe. 10-10 ne voit jamais votre numéro de carte.": "Paghi sulla pagina sicura di Stripe. 10-10 non vede mai il tuo numero di carta.",
 "Les frais de paiement sont déduits au moment du retrait. Sans demande de votre part, l’argent part tout seul après deux semaines.": "Le commissioni di pagamento sono detratte al prelievo. Se non lo chiedi, il denaro parte da solo dopo due settimane.",
-"{0} après les frais de paiement": "{0} dopo le commissioni di pagamento"
+"{0} après les frais de paiement": "{0} dopo le commissioni di pagamento",
+"Quelques euros déduits au plus": "Al massimo qualche euro detratto",
+"Un virement coûte quelques euros au plus, mais l’argent met un à trois jours à arriver.": "Un bonifico costa al massimo qualche euro, ma il denaro impiega da uno a tre giorni."
 }

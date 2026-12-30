@@ -1502,11 +1502,8 @@
 "Par carte": "By card",
 "Par virement": "By bank transfer",
 "Vous recevez environ {0}": "You receive about {0}",
-"Vous recevez presque {0}": "You receive almost {0}",
 "Environ 3 % déduits": "About 3% deducted",
-"Presque sans frais": "Almost no fees",
 "La carte coûte environ 3 %, un peu plus si elle est étrangère. Ces frais sont déduits de ce que vous recevez.": "A card costs about 3%, a little more if it is foreign. This fee is deducted from what you receive.",
-"Le virement ne coûte presque rien, mais l’argent met un à trois jours à arriver.": "A transfer costs almost nothing, but the money takes one to three days to arrive.",
 "Le virement marche seulement pour un prix en euros.": "Bank transfer only works for a price in euros.",
 "Virement en attente": "Waiting for the transfer",
 "Virement déjà envoyé ? Ne renoncez pas, attendez qu’il arrive.": "Already sent the transfer? Don’t cancel, wait for it to arrive.",
@@ -1518,5 +1515,7 @@
 "Envoyez le montant exact à l’IBAN indiqué. Dès qu’il arrive, le vendeur est prévenu.": "Send the exact amount to the IBAN shown. As soon as it arrives, the seller is notified.",
 "Vous payez sur la page sécurisée de Stripe. 10-10 ne voit jamais votre numéro de carte.": "You pay on Stripe’s secure page. 10-10 never sees your card number.",
 "Les frais de paiement sont déduits au moment du retrait. Sans demande de votre part, l’argent part tout seul après deux semaines.": "Payment fees are deducted when you withdraw. If you don’t ask, the money is sent on its own after two weeks.",
-"{0} après les frais de paiement": "{0} after payment fees"
+"{0} après les frais de paiement": "{0} after payment fees",
+"Quelques euros déduits au plus": "A few euros deducted at most",
+"Un virement coûte quelques euros au plus, mais l’argent met un à trois jours à arriver.": "A transfer costs a few euros at most, but the money takes one to three days to arrive."
 }
