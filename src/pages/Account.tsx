@@ -12,15 +12,16 @@ import { LANGS, tr, type Lang } from '../lib/i18n';
 
 /** Le champ qui empêche d'envoyer le formulaire. */
 const STUCK: Record<string, string> = { 'a-handle': 'bloque-pseudo', 'a-email': 'bloque-email', 'a-pass': 'bloque-mot' };
-function Google() {
-  const { toast } = useApp(), [busy, setBusy] = useState(false); if (inApp(navigator.userAgent, (navigator as { standalone?: boolean }).standalone)) return null;
+const google = () => !inApp(navigator.userAgent, (navigator as { standalone?: boolean }).standalone);
+function Google({ more }: { more?: () => void }) {
+  const { toast } = useApp(), [busy, setBusy] = useState(false); if (!google()) return null;
   const open = async () => { setBusy(true); const r = await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/compte/pseudo' } }); if (r.error) { toast(explain(r.error)); setBusy(false); } };
   return <div className="google"><button type="button" className="btn" disabled={busy} onClick={open}><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" /><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" /><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" /><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" /></svg>{tr('Continuer avec Google')}</button>
-    <p className="fine">{tr('En continuant avec Google, vous confirmez avoir 16 ans ou plus et accepter la')} <A href="/charte">{tr('charte')}</A>.</p><p className="or"><span>{tr('ou')}</span></p></div>;
+    {more && <button type="button" className="btn line" onClick={more}>{tr('Continuer avec un e-mail')}</button>}<p className="fine">{tr('En continuant avec Google, vous confirmez avoir 16 ans ou plus et accepter la')} <A href="/charte">{tr('charte')}</A>.</p>{!more && <p className="or"><span>{tr('ou')}</span></p>}</div>;
 }
 const back = () => location.origin + '/compte/mot-de-passe';
 export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' | 'mot-de-passe' }) {
-  const { toast, me, ready } = useApp(), tried = useRef(false), [err, setErr] = useState(''), [busy, setBusy] = useState(false), [sent, setSent] = useState(''), [handle, setHandle] = useState('');
+  const { toast, me, ready } = useApp(), tried = useRef(false), [err, setErr] = useState(''), [busy, setBusy] = useState(false), [sent, setSent] = useState(''), [handle, setHandle] = useState(''), [mail, setMail] = useState(() => !google());
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault(); if (busy) return; setErr(''); setBusy(true);
     tried.current = true;
@@ -40,26 +41,24 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
   };
   useEffect(() => { if (me && !tried.current && (mode === 'connexion' || mode === 'inscription')) go(landing(me.handle), true); }, [me, mode]); // déjà connecté : rien à faire ici
   const join = mode === 'inscription'; useEffect(() => { if (join && ready && !me) step('ouvert'); }, [join, ready, me]);
-  const T = { connexion: [tr('Bon retour'), tr('Se connecter')], inscription: [tr('Rejoindre 10-10'), tr('Créer mon compte')], oubli: [tr('Mot de passe oublié'), tr('Recevoir un lien')], 'mot-de-passe': [tr('Nouveau mot de passe'), tr('Enregistrer')] }[mode];
-  return <div className="sign"><Hero /><div><img src="/marque/aiguilles.webp" width={104} height={42} alt="" />
+  const T = { connexion: [tr('Bon retour'), tr('Se connecter')], inscription: [tr('Vous portez quoi ?'), tr('Créer mon compte')], oubli: [tr('Mot de passe oublié'), tr('Recevoir un lien')], 'mot-de-passe': [tr('Nouveau mot de passe'), tr('Enregistrer')] }[mode];
+  return <div className="sign"><Hero /><div>
     {sent ? <><h1>{tr('Regardez vos e-mails')}</h1><p className="lead">{sent}</p><p className="mut">{tr('Rien reçu ? Vérifiez les courriers indésirables.')}</p></> : <form className="fields" onSubmit={submit} key={mode} onInput={() => join && step('ecrit')} onInvalid={(e) => join && step(STUCK[(e.target as HTMLElement).id] ?? 'bloque-case')}>
       <h1>{T[0]}</h1>
-      {mode === 'inscription' && <Places />}{(mode === 'inscription' || mode === 'connexion') && <Google />}{mode === 'inscription' && <Handle value={handle} set={setHandle} />}
+      {join && <p className="say">{tr('Montrez votre montre et trouvez ceux qui ont la même. C’est gratuit et ça prend une minute.')}</p>}{join && !mail && <Google more={() => { setMail(true); setTimeout(() => document.getElementById('a-handle')?.focus()); }} />}{mode === 'connexion' && <Google />}{join && !mail ? <Places /> : <>
+      {join && <Handle value={handle} set={setHandle} />}
       {mode !== 'mot-de-passe' && <label>{tr('E-mail')}<input id="a-email" name="email" type="email" required autoComplete="email" /></label>}
       {mode !== 'oubli' && <label>{tr('Mot de passe')}<input id="a-pass" name="password" type="password" required minLength={mode === 'connexion' ? 1 : 8} autoComplete={mode === 'connexion' ? 'current-password' : 'new-password'} />{mode !== 'connexion' && <small>{tr('8 caractères au moins')}</small>}</label>}
-      {mode === 'inscription' && <label className="check"><input type="checkbox" required /><span>{tr('J’ai 16 ans ou plus et j’accepte la')}{' '}<A href="/charte">{tr('charte')}</A>. <A href="/confidentialite">{tr('Voir la page Confidentialité')}</A></span></label>}
+      {join && <label className="check"><input type="checkbox" required /><span>{tr('J’ai 16 ans ou plus et j’accepte la')}{' '}<A href="/charte">{tr('charte')}</A>. <A href="/confidentialite">{tr('Voir la page Confidentialité')}</A></span></label>}
       {err && <p className="err" role="alert">{err}</p>}
-      <button className="btn" disabled={busy}>{busy ? tr('Un instant…') : T[1]}</button>
+      <button className="btn" disabled={busy}>{busy ? tr('Un instant…') : T[1]}</button></>}
       {mode === 'connexion' ? <p><A href="/compte/inscription">{tr('Créer un compte')}</A><br /><A href="/compte/oubli">{tr('Mot de passe oublié')}</A></p> : <p><A href="/compte">{tr('J’ai déjà un compte')}</A></p>}
     </form>}<Tongue /></div></div>;
 }
-/** Sur grand écran, la montre s'arrête sur 10 h 10 ; l'image finale, plus fine, prend alors la place du film. */
-export function Hero() {
-  const [wide] = useState(() => matchMedia('(min-width: 1000px)').matches), [end, setEnd] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
-  return <figure>{wide && <><img src="/film/compte.webp" alt="" />{!end && <video src="/film/compte.mp4" autoPlay muted playsInline aria-hidden="true" tabIndex={-1} onEnded={() => setEnd(true)} onError={() => setEnd(true)} />}</>}</figure>;
-}
+/** La photo de la porte d'entrée : une montre qu'on tend. */
+export const Hero = () => <figure><picture><source media="(max-width: 999px)" srcSet="/photos/site/dans-la-main-m.jpg" /><img src="/photos/site/dans-la-main.jpg" alt="" /></picture></figure>;
 /** Les places de fondateur qui restent, comptées par la base. */
-function Places() { const n = useData(() => get<number>(db.rpc('places_left')), []).data; return n ? <p className="places">{tr('Les 100 premiers membres reçoivent un numéro de fondateur à vie.')} <b>{n > 1 ? tr('Il reste {0} places.', n) : tr('Il reste une place.')}</b> <A href="/fondateurs">{tr('Voir les avantages')}</A></p> : null; }
+function Places() { const n = useData(() => get<number>(db.rpc('places_left')), []).data; return n ? <p className="places"><A href="/fondateurs">{n > 1 ? tr('Encore {0} numéros de fondateur', n) : tr('Il reste une place.')}</A></p> : null; }
 /** Le pseudo, vérifié pendant qu'on l'écrit : libre ou déjà pris. */
 export function Handle({ value, set, own }: { value: string; set: (h: string) => void; own?: string }) {
   const [free, setFree] = useState<{ h: string; ok: boolean }>(), good = HANDLE.test(value);
