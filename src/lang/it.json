@@ -1209,5 +1209,20 @@
 "Prix du vendeur : {0}": "Prezzo del venditore: {0}",
 "Référence {0}": "Referenza {0}",
 "Détails": "Dettagli",
-"Fil d’Ariane": "Percorso"
+"Fil d’Ariane": "Percorso",
+"Indiquez un prix entre 1 et 500 000.": "Indica un prezzo tra 1 e 500 000.",
+"Votre annonce est en ligne": "Il tuo annuncio è online",
+"Créez votre compte vendeur pour être payé par carte : le bouton « Acheter » apparaîtra sur votre annonce.": "Crea il tuo account venditore per essere pagato con carta: il pulsante «Acquista» apparirà nel tuo annuncio.",
+"Créer mon compte vendeur": "Crea il mio account venditore",
+"Créez votre compte vendeur": "Crea il tuo account venditore",
+"Terminez votre compte vendeur": "Completa il tuo account venditore",
+"Votre compte vendeur est prêt.": "Il tuo account venditore è pronto.",
+"Votre identité": "La tua identità",
+"Nom, adresse et date de naissance.": "Nome, indirizzo e data di nascita.",
+"Votre banque": "La tua banca",
+"L’IBAN où arrive l’argent de vos ventes.": "L’IBAN su cui arrivano i soldi delle vendite.",
+"Votre première annonce": "Il tuo primo annuncio",
+"Des photos, un prix, et c’est en ligne.": "Foto, un prezzo, ed è online.",
+"Préparer d’abord mon annonce": "Preparare prima il mio annuncio",
+"Continuer": "Continua"
 }

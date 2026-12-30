@@ -1209,5 +1209,20 @@
 "Prix du vendeur : {0}": "Preis des Verkäufers: {0}",
 "Référence {0}": "Referenz {0}",
 "Détails": "Details",
-"Fil d’Ariane": "Navigationspfad"
+"Fil d’Ariane": "Navigationspfad",
+"Indiquez un prix entre 1 et 500 000.": "Gib einen Preis zwischen 1 und 500 000 ein.",
+"Votre annonce est en ligne": "Dein Inserat ist online",
+"Créez votre compte vendeur pour être payé par carte : le bouton « Acheter » apparaîtra sur votre annonce.": "Erstelle dein Verkäuferkonto, um per Karte bezahlt zu werden: Der Knopf „Kaufen“ erscheint dann in deinem Inserat.",
+"Créer mon compte vendeur": "Mein Verkäuferkonto erstellen",
+"Créez votre compte vendeur": "Erstelle dein Verkäuferkonto",
+"Terminez votre compte vendeur": "Schliesse dein Verkäuferkonto ab",
+"Votre compte vendeur est prêt.": "Dein Verkäuferkonto ist bereit.",
+"Votre identité": "Deine Identität",
+"Nom, adresse et date de naissance.": "Name, Adresse und Geburtsdatum.",
+"Votre banque": "Deine Bank",
+"L’IBAN où arrive l’argent de vos ventes.": "Die IBAN, auf die das Geld deiner Verkäufe geht.",
+"Votre première annonce": "Dein erstes Inserat",
+"Des photos, un prix, et c’est en ligne.": "Fotos, ein Preis, und es ist online.",
+"Préparer d’abord mon annonce": "Zuerst mein Inserat vorbereiten",
+"Continuer": "Weiter"
 }

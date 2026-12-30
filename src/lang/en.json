@@ -1209,5 +1209,20 @@
 "Prix du vendeur : {0}": "Seller’s price: {0}",
 "Référence {0}": "Reference {0}",
 "Détails": "Details",
-"Fil d’Ariane": "Breadcrumb"
+"Fil d’Ariane": "Breadcrumb",
+"Indiquez un prix entre 1 et 500 000.": "Enter a price between 1 and 500,000.",
+"Votre annonce est en ligne": "Your listing is live",
+"Créez votre compte vendeur pour être payé par carte : le bouton « Acheter » apparaîtra sur votre annonce.": "Create your seller account to be paid by card: the “Buy” button will appear on your listing.",
+"Créer mon compte vendeur": "Create my seller account",
+"Créez votre compte vendeur": "Create your seller account",
+"Terminez votre compte vendeur": "Finish your seller account",
+"Votre compte vendeur est prêt.": "Your seller account is ready.",
+"Votre identité": "Your identity",
+"Nom, adresse et date de naissance.": "Name, address and date of birth.",
+"Votre banque": "Your bank",
+"L’IBAN où arrive l’argent de vos ventes.": "The IBAN where your sales money goes.",
+"Votre première annonce": "Your first listing",
+"Des photos, un prix, et c’est en ligne.": "Photos, a price, and it is live.",
+"Préparer d’abord mon annonce": "Prepare my listing first",
+"Continuer": "Continue"
 }
