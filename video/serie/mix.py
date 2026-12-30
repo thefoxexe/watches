@@ -57,7 +57,7 @@ else:
 pk=np.abs(X).max(1); h=int(.09*R); d=np.convolve(np.clip(pk/.9,0,1),np.ones(h)/h,'same'); o=M*.62*(1-.35*d)[:,None]+X*.40
 if v=='5': # la voix, devant ; la musique s'efface dessous
     import hashlib,re; V=np.zeros(N); C=[l.split('~')[1].strip() for l in open(sys.argv[3],encoding='utf8') if '~' in l]; G=np.zeros(N)
-    for c,at in zip(C,(.35,3.75,6.58,10.2,11.6,15.45)):
+    for c,at in zip(C,(.35,3.75,6.58,10.2,12.0,15.45)):
         raw=subprocess.run(['ffmpeg','-v','error','-i','vx/'+hashlib.md5(c.encode()).hexdigest()[:12]+'.wav','-af','silenceremove=start_periods=1:start_threshold=-45dB,highpass=f=75,acompressor=threshold=-20dB:ratio=3:attack=5:release=90,equalizer=f=3200:t=q:w=1:g=2.5','-ac','1','-ar',str(R),'-f','f32le','-'],capture_output=True,check=True).stdout; x=np.frombuffer(raw,'<f4').astype(float); x=x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.17; i=int(at*R); x=x[:N-i]; V[i:i+len(x)]+=x; G[i:i+len(x)]=1; print(round(at+len(x)/R,2),c)
     h=int(.12*R); G=np.convolve(G,np.ones(h)/h,'same'); o=o*(1-.62*G)[:,None]+V[:,None]*1.35
 o=np.tanh(o*1.15)/1.15; k=int(.25*R); o[-k:]*=np.linspace(1,0,k)[:,None]
