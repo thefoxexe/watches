@@ -8,8 +8,8 @@ import { Case } from './deal';
 import { Logo } from './logo';
 import { Icon, Wait } from './ui';
 
-export interface Ad { id: string; seller: Who; brand: string; model: string; ref: string; year: number | null; state: string; box: boolean; papers: boolean; abroad: boolean; pickup: boolean; ships: boolean; price: number; body: string; place: string; photos: Slide[]; status: string; created_at: string; currency: string; country: string; live_at?: string | null }
-export const AD = `id,live_at,brand,model,ref,year,state,box,papers,abroad,pickup,ships,price,body,place,photos,status,created_at,currency,country,seller:profiles!seller(${WHO})`;
+export interface Ad { id: string; seller: Who; brand: string; model: string; ref: string; year: number | null; state: string; box: boolean; papers: boolean; abroad: boolean; pickup: boolean; ships: boolean; card: boolean; wire: boolean; price: number; body: string; place: string; photos: Slide[]; status: string; created_at: string; currency: string; country: string; live_at?: string | null }
+export const AD = `id,live_at,brand,model,ref,year,state,box,papers,abroad,pickup,ships,card,wire,price,body,place,photos,status,created_at,currency,country,seller:profiles!seller(${WHO})`;
 export const STATES: Record<string, string> = { neuve: mark('Neuve'), excellent: mark('Excellent état'), 'tres-bon': mark('Très bon état'), bon: mark('Bon état'), 'a-reviser': mark('À réviser') };
 /** Ce qui vient avec la montre, comme on le dit entre passionnés. */
 export const withIt = (x: { box: boolean; papers: boolean }) => x.box && x.papers ? tr('Full set') : x.box ? tr('Avec la boîte') : x.papers ? tr('Avec les papiers') : tr('Montre seule');
@@ -76,12 +76,12 @@ export function FromBox({ mine }: { mine: Watch[] }) {
 export const Direct = () => <ol className="three">{[[tr('Le vendeur publie'), tr('Photos, état, prix. C’est gratuit.')], [tr('Vous en parlez'), tr('Questions, photos et offres dans le chat.')], [tr('Vous vous voyez'), tr('Vérifiez la montre avant de payer.')]].map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ol>;
 
 /** Le vrai paiement : la page sécurisée de Stripe, puis retour ici. */
-export function Pay({ id, total, cur, load }: { id: string; total: number; cur: string; load: () => Promise<unknown> }) {
+export function Pay({ id, total, cur, load, wiring }: { id: string; total: number; cur: string; load: () => Promise<unknown>; wiring: boolean }) {
   const { attempt } = useApp(), [back] = useState(() => new URLSearchParams(location.search).has('paye')), [st, setSt] = useState<'' | 'wait' | 'check'>(back ? 'check' : ''), once = useRef(false);
   const pay = () => { setSt('wait'); attempt(async () => { const r = await stripe<{ url?: string; paid?: boolean }>('pay', { order: id, lang: lang() }); if (r.url) location.assign(r.url); else { await load(); setSt(''); } }).then((ok) => ok || setSt('')); };
   useEffect(() => { if (!back || once.current) return; once.current = true; attempt(async () => { await stripe('pay', { order: id, lang: lang() }); await load(); }).then(() => setSt('')); }, []);
   useEffect(() => { const f = (e: PageTransitionEvent) => { if (e.persisted) setSt(''); }; addEventListener('pageshow', f); return () => removeEventListener('pageshow', f); }, []); // retour en arrière depuis Stripe
-  return <div className="pay-m"><button type="button" className="btn go" disabled={!!st} onClick={pay}>{st === 'check' ? tr('Nous vérifions votre paiement…') : st ? tr('Un instant…') : tr('Payer {0}', money(total, cur))}</button><p className="mut"><Icon n="lock" /> {tr('Vous payez par carte sur la page sécurisée de Stripe. 10-10 ne voit jamais votre numéro de carte.')}</p></div>;
+  return <div className="pay-m"><button type="button" className="btn go" disabled={!!st} onClick={pay}>{st === 'check' ? tr('Nous vérifions votre paiement…') : st ? tr('Un instant…') : wiring ? tr('Voir les coordonnées du virement') : tr('Payer {0}', money(total, cur))}</button><p className="mut"><Icon n="lock" /> {wiring ? tr('Envoyez le montant exact à l’IBAN indiqué. Dès qu’il arrive, le vendeur est prévenu.') : tr('Vous payez sur la page sécurisée de Stripe. 10-10 ne voit jamais votre numéro de carte.')}</p></div>;
 }
 
 export interface Payee { sent: boolean; ready: boolean; bank: string; country: string }

@@ -720,3 +720,5 @@ input:not([type=checkbox], [type=file], [type=range]), select, textarea { border
 .all-l { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 64px; font-size: 16px; text-align: left; } .all-l b { font-weight: 500; } .all-l span { color: var(--mut); } .az-l { list-style: none; margin: 0 0 20px; padding: 0; columns: 5 170px; column-gap: 28px; } .az-l a { display: block; padding: 9px 0; font-size: 15px; color: #d6d5d2; break-inside: avoid; } .az-l a:hover { color: #fff; }
 @media (max-width: 700px) { .search > h1:first-child { margin: 4px 0 6px; } .grid-l { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 26px calc(var(--pad) * -1) 0; border-left: 0; } .grid-l li:nth-child(3n) { border-right: 0; } .grid-l a { aspect-ratio: 1.12; } }
 .ad #m-bid { scroll-margin-block: 80px 200px; }
+
+.net-m { margin: 0; display: grid; } .net-m div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 12px 0; border-top: 1px solid var(--line); } .net-m div:last-child { border-bottom: 1px solid var(--line); } .net-m dt { color: var(--mut); } .net-m dd { margin: 0; font-weight: 600; }

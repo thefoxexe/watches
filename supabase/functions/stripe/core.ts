@@ -5,10 +5,13 @@ const HEAD = { 'access-control-allow-origin': '*', 'access-control-allow-headers
 const out = (code: number, body: unknown) => new Response(JSON.stringify(body), { status: code, headers: { ...HEAD, 'content-type': 'application/json' } });
 /** Les pays où Stripe peut virer depuis une plateforme suisse. */
 export const PAYS = new Set(['AT', 'AU', 'BE', 'BG', 'CA', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GB', 'GR', 'HR', 'HU', 'IE', 'IT', 'LI', 'LT', 'LU', 'LV', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SE', 'SG', 'SI', 'SK', 'US']);
+const AVIS = ['checkout.session.completed', 'checkout.session.async_payment_succeeded', 'charge.dispute.created', 'charge.dispute.closed'];
 class Refus extends Error { code: string; at: string; log: string; constructor(m: string, code = '', at = '', log = '') { super(m); this.code = code; this.at = at; this.log = log; } }
 
 /** La part du vendeur dans la monnaie encaissée : le prix, moins les frais de carte. */
 export const part = (gross: number, fee: number, price: number, total: number) => Math.round((gross * price) / total) - fee;
+/** Le virement européen, avec un IBAN du pays le plus proche de l'acheteur. */
+const virement = (lang: string) => ({ funding_type: 'bank_transfer', bank_transfer: { type: 'eu_bank_transfer', eu_bank_transfer: { country: lang === 'de' ? 'DE' : lang === 'en' ? 'IE' : 'FR' } } });
 /** { a: { b: 1 } } devient a[b]=1, comme Stripe l'attend. */
 export function form(o: Any, at = '', to = new URLSearchParams()) { for (const [k, v] of Object.entries(o)) { const n = at ? `${at}[${k}]` : k; if (v === undefined || v === null) continue; if (typeof v === 'object') form(v, n, to); else to.append(n, String(v)); } return to; }
 
@@ -29,16 +32,21 @@ export function make(env: Env) {
     if (s.client_reference_id !== order || s.livemode !== true) return 'autre';
     if (s.payment_status === 'paid') { const pi = s.payment_intent, c = pi.latest_charge, b = c?.balance_transaction; await rpc('stripe_paid', { o: order, pi: pi.id, ch: c?.id ?? null, sum_: pi.amount_received, cur: pi.currency, n: null, n_cur: null }); if (b?.amount && s.metadata?.price) { const n = part(b.amount, b.fee, +s.metadata.price, s.amount_total); if (n > 0) await rpc('stripe_net', { o: order, n, cur: b.currency }); } return 'paye'; }
     if (s.status === 'expired') { await rpc('stripe_session', { o: order, s: null, until_: null }); return 'expire'; }
-    return s.status === 'open' ? s.url : 'attente';
+    if (s.status === 'open') return s.url;
+    // La page est validée sans argent : l'acheteur a reçu l'IBAN, on garde la montre le temps du virement.
+    const how = s.payment_intent?.next_action?.display_bank_transfer_instructions?.hosted_instructions_url; if (how) { await rpc('stripe_wire', { o: order }); return how; }
+    return 'attente';
   };
   const pay = async (me: { id: string; email?: string }, order: string, lang: string) => {
     let x = await rpc('stripe_order', { o: order, who: me.id }); if (!x) throw new Refus('marche_etat');
-    if (x.session) { const r = await confirm(order, x.session); if (r === 'paye') return { paid: true }; if (r.startsWith('https://')) return { url: r }; x = await rpc('stripe_order', { o: order, who: me.id }); }
-    if (!x.open) throw new Refus('marche_etat'); if (!x.card) throw new Refus('marche_carte');
+    if (x.session) { const r = await confirm(order, x.session); if (r === 'paye') return { paid: true }; if (r.startsWith('https://')) return { url: r }; if (r === 'attente') return { wait: true }; x = await rpc('stripe_order', { o: order, who: me.id }); }
+    if (!x.open) throw new Refus('marche_etat'); if (!x.card && !x.wire) throw new Refus('marche_carte');
     const end = Math.floor(Date.now() / 1000) + 31 * 60, line = (name: string, sum: number) => ({ quantity: 1, price_data: { currency: x.currency.toLowerCase(), unit_amount: sum, product_data: { name } } }), page = `${env.site}/marketplace/commandes/${order}`;
-    const s = await call('checkout/sessions', { mode: 'payment', payment_method_types: ['card'], locale: ['fr', 'en', 'de', 'it'].includes(lang) ? lang : 'auto', client_reference_id: order, metadata: { order, price: x.price }, customer_email: me.email, expires_at: end, adaptive_pricing: { enabled: false },
+    // Un client Stripe par commande : l'IBAN n'appartient qu'à elle, un virement en retard ne peut pas en payer une autre.
+    const client = x.wire ? (await call('customers', { email: me.email, metadata: { order } }, `client-${order}`)).id : '';
+    const s = await call('checkout/sessions', { mode: 'payment', payment_method_types: [...(x.wire ? ['customer_balance'] : []), ...(x.card ? ['card'] : [])], locale: ['fr', 'en', 'de', 'it'].includes(lang) ? lang : 'auto', client_reference_id: order, metadata: { order, price: x.price }, ...(client ? { customer: client } : { customer_email: me.email }), expires_at: end, adaptive_pricing: { enabled: false },
       line_items: [line(x.title, x.price), line(({ en: 'Service fee', de: 'Servicegebühr', it: 'Commissione di servizio' } as Any)[lang] ?? 'Frais de service', x.fee)],
-      payment_method_options: { card: { request_three_d_secure: 'any' } }, // la banque vérifie l'acheteur : la fraude n'est plus pour nous
+      payment_method_options: { ...(x.card && { card: { request_three_d_secure: 'any' } }), ...(x.wire && { customer_balance: virement(lang) }) }, // la banque vérifie l'acheteur : la fraude n'est plus pour nous
       payment_intent_data: { transfer_group: order, metadata: { order }, description: `10-10 : ${x.title}` }, success_url: `${page}?paye`, cancel_url: page });
     if (!(await rpc('stripe_session', { o: order, s: s.id, until_: new Date(end * 1000).toISOString() }))) { await call(`checkout/sessions/${s.id}/expire`, {}).catch(() => {}); throw new Refus('marche_etat'); }
     return { url: s.url };
@@ -82,15 +90,25 @@ export function make(env: Env) {
   /** Un avis de Stripe. On n'en croit que le numéro : le contenu est relu chez Stripe avec notre clé. */
   const hook = async (id: string) => {
     let e: Any; try { e = await call(`events/${id}`); } catch (x) { if (x instanceof Refus && /No such/i.test(x.message)) return; throw x; } const o = e.data?.object ?? {};
-    if (e.type === 'checkout.session.completed' && o.client_reference_id && o.metadata?.order) await confirm(o.client_reference_id, o.id);
+    if (/^checkout\.session\.(completed|async_payment_succeeded)$/.test(e.type) && o.client_reference_id && o.metadata?.order) await confirm(o.client_reference_id, o.id);
     else if ((e.type === 'charge.dispute.created' || e.type === 'charge.dispute.closed') && o.payment_intent) { const d = await call(`disputes/${o.id}`); await rpc('stripe_contest', { pi: d.payment_intent, on_: !['won', 'warning_closed'].includes(d.status) }); }
   };
   /** Le bouton « Activer la carte » de la gestion : vérifie la clé et Connect, demande les avis de Stripe, puis ouvre. */
   const setup = async (me: string, on: boolean, land: string) => {
-    if (!(await rpc('stripe_account', { who: me }))?.team) throw new Refus('interdit'); if (!on) { await rpc('stripe_cards', { on_: false }); return { cards: false }; }
+    if (!(await rpc('stripe_account', { who: me }))?.team) throw new Refus('interdit'); if (!on) { await rpc('stripe_wires', { on_: false }); await rpc('stripe_cards', { on_: false }); return { cards: false }; }
     await open(me, land); const url = `${env.base}/functions/v1/stripe`;
-    if (!(await call('webhook_endpoints?limit=100')).data.some((w: Any) => w.url === url && w.status === 'enabled')) await call('webhook_endpoints', { url, enabled_events: ['checkout.session.completed', 'charge.dispute.created', 'charge.dispute.closed'], description: 'Marketplace 10-10', api_version: '2024-06-20' });
+    if (!(await call('webhook_endpoints?limit=100')).data.some((w: Any) => w.url === url && w.status === 'enabled')) await call('webhook_endpoints', { url, enabled_events: AVIS, description: 'Marketplace 10-10', api_version: '2024-06-20' });
     await call('transfers?limit=1'); await call('refunds?limit=1'); await call('checkout/sessions?limit=1'); await rpc('stripe_cards', { on_: true }); return { cards: true };
+  };
+
+  /** Le bouton « Activer le virement » : une vraie page de paiement est demandée à Stripe, puis fermée aussitôt. S'il la refuse, son message s'affiche et rien ne s'ouvre. */
+  const wires = async (me: string, on: boolean) => {
+    if (!(await rpc('stripe_account', { who: me }))?.team) throw new Refus('interdit'); if (!on) { await rpc('stripe_wires', { on_: false }); return { wires: false }; }
+    const c = await call('customers', { description: 'Essai du virement 10-10' }, `essai-virement-${me}`);
+    const s = await call('checkout/sessions', { mode: 'payment', payment_method_types: ['customer_balance'], customer: c.id, line_items: [{ quantity: 1, price_data: { currency: 'eur', unit_amount: 10000, product_data: { name: 'Essai du virement' } } }], payment_method_options: { customer_balance: virement('fr') }, success_url: env.site, cancel_url: env.site });
+    await call(`checkout/sessions/${s.id}/expire`, {});
+    const w = (await call('webhook_endpoints?limit=100')).data.find((x: Any) => x.url === `${env.base}/functions/v1/stripe` && x.status === 'enabled'); if (!w) throw new Refus('Activez d’abord la carte'); await call(`webhook_endpoints/${w.id}`, { enabled_events: AVIS });
+    await rpc('stripe_wires', { on_: true }); return { wires: true };
   };
 
   return async (r: Request) => {
@@ -104,7 +122,8 @@ export function make(env: Env) {
       if (b.act === 'check') { const a = await rpc('stripe_account', { who: me.id }); return out(200, a?.account ? await refresh(me.id, a.account) : { sent: false, ready: false }); }
       if (b.act === 'sell') return out(200, await seller(me.id, String(b.land ?? '')));
       if (b.act === 'setup') return out(200, await setup(me.id, b.on !== false, String(b.land ?? 'CH')));
+      if (b.act === 'wires') return out(200, await wires(me.id, b.on !== false));
       return out(400, { error: 'act' });
-    } catch (e) { const m = (e as Error).message; console.error(b.act ?? b.type, m, e instanceof Refus ? `${e.at} ${e.code}` : ''); const known = e instanceof Refus && /^(marche_\w+|interdit)$/.test(m); return out(known ? 400 : 502, { error: known ? m : 'marche_panne', ...(b.act === 'setup' && { detail: m, ...(e instanceof Refus && { at: e.at, log: e.log }) }) }); }
+    } catch (e) { const m = (e as Error).message; console.error(b.act ?? b.type, m, e instanceof Refus ? `${e.at} ${e.code}` : ''); const known = e instanceof Refus && /^(marche_\w+|interdit)$/.test(m); return out(known ? 400 : 502, { error: known ? m : 'marche_panne', ...(/^(setup|wires)$/.test(b.act) && { detail: m, ...(e instanceof Refus && { at: e.at, log: e.log }) }) }); }
   };
 }
