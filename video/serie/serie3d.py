@@ -1,9 +1,10 @@
-"""La série de trois : python serie3d.py <sortie> <largeur> <spp> <plan> <all|images> <reste/modulo>
+"""WIDE=1 : en 16/9, la montre s'ouvre à l'horizontale. LENT=0.75 ralentit.
+La série de trois : python serie3d.py <sortie> <largeur> <spp> <plan> <all|images> <reste/modulo>
 plans : ouvre (la montre s'ouvre, le mouvement bat), m1 à m4 (en garder une), grave (le numéro). 24 images par seconde, clés posées à 30."""
 import os,sys,math,time,json,random; H=os.path.dirname(os.path.abspath(__file__)); out,W,spp,plan,sel,part=sys.argv[1:7]; W,spp=int(W),int(spp); k,mod=map(int,part.split('/')); os.makedirs(out,exist_ok=True)
 sys.path.insert(0,H+'/../studio'); FPS=24; K=30
 cl=lambda x:max(0,min(1,x)); io=lambda x:(lambda y:y*y*(3-2*y))(cl(x)); eo=lambda x:1-(1-cl(x))**4; ss=lambda x:(lambda y:y**3*(y*(6*y-15)+10))(cl(x)); mix=lambda a,b,x:tuple(p+(q-p)*x for p,q in zip(a,b))
-DUR={'ouvre':9.0,'grave':7.5}.get(plan,4.6)
+WIDE=os.environ.get('WIDE'); LENT=float(os.environ.get('LENT','1')); DUR={'ouvre':9.0,'grave':7.5}.get(plan,4.6)
 MV=None
 if plan=='ouvre': # le mouvement qui bat, repris de tiktok/mecanique.py, avant tout le reste (il vide la scène)
     f=H+'/../tiktok/mecanique.py'; src=open(f).read().split('# --- lumière, caméra')[0]; av=sys.argv; sys.argv=[f,'/tmp','100','1','0','0/1']; MV={'__file__':f,'__name__':'mv'}; exec(compile(src,f,'exec'),MV); sys.argv=av
@@ -13,11 +14,11 @@ if MV:
     s.cycles.max_bounces=8; s.cycles.transparent_max_bounces=8
 s.render.threads_mode='FIXED'; s.render.threads=int(os.environ.get('TH','4')); s.render.use_persistent_data=True; s.render.use_motion_blur=True; s.render.motion_blur_shutter=.5
 F=range(-1,int(DUR*K)+3); key=lambda o,p,f:o.keyframe_insert(p,frame=f)
-def aim(o,pos,to,f,foc=None):
-    o.location=pos; o.rotation_euler=(Vector(to)-Vector(pos)).to_track_quat('-Z','Y').to_euler(); key(o,'location',f); key(o,'rotation_euler',f); o.data.dof.focus_distance=(Vector(foc or to)-Vector(pos)).length; o.data.dof.keyframe_insert('focus_distance',frame=f)
+def aim(o,pos,to,f,foc=None,roll=0):
+    o.location=pos; o.rotation_euler=((Vector(to)-Vector(pos)).to_track_quat('-Z','Y')@Euler((0,0,radians(roll))).to_quaternion()).to_euler('XYZ',o.rotation_euler); key(o,'location',f); key(o,'rotation_euler',f); o.data.dof.focus_distance=(Vector(foc or to)-Vector(pos)).length; o.data.dof.keyframe_insert('focus_distance',frame=f)
 def orb(to,az,el,d): a,e=radians(az),radians(el); return (to[0]+d*cos(e)*sin(a),to[1]-d*cos(e)*cos(a),to[2]+d*sin(e))
 def cam(lens,fs):
-    o=camera((0,-9,19),(0,0,0),lens,f=fs); o.data.sensor_fit='HORIZONTAL'; o.data.sensor_width=28.8; return o
+    o=camera((0,-9,19),(0,0,0),lens*(.56 if WIDE else 1),f=fs); o.data.sensor_fit='HORIZONTAL'; o.data.sensor_width=28.8; return o
 def look(o,f): o.rotation_euler=(-o.location).to_track_quat('-Z','Y').to_euler(); key(o,'location',f); key(o,'rotation_euler',f)
 if plan=='ouvre':
     old=set(bpy.data.objects); mv=bpy.data.objects.new('mouvement',None); bpy.context.collection.objects.link(mv)
@@ -61,7 +62,7 @@ if plan=='ouvre':
             d=.02*list(OFF).index(n); g.location=(0,0,BASE.get(n,0)+OFF[n]*q(t,d)); key(g,'location',f)
         for l in links: # le bracelet se défait maille par maille
             h=home[l]; g=1 if h.y>0 else -1; w=0 if l.name.startswith('bout') else min(2.9,abs(h.y)-2+max(0,-h.z)); u=ss((t-OP+.10-(2.9-w)*.05)/.55)*(1-eo((t-CL-.42-w*.10)/.40)); l.location=(h.x*(1+2.2*u),h.y+g*13*u,h.z+(1.5+h.x)*u-G['boite'].location.z*0); key(l,'location',f); l.scale=(0,0,0) if u>.985 else (1,1,1); key(l,'scale',f)
-        az,el,ds,tz=path_(t); to=(0,-.25*(1-q(t)),tz); aim(o,orb(to,az,el,ds),to,f)
+        az,el,ds,tz=path_(t); to=(0,-.25*(1-q(t)),tz); aim(o,orb(to,az,el,ds),to,f,roll=90*q(t) if WIDE else 0)
         c['_s'].rotation_euler=(0,0,-radians((35+math.floor(t*8)/8)*6)); key(c['_s'],'rotation_euler',f)
         strip.location=(-9+18*cl((t%4.5)/4.5),2.5,7); look(strip,f)
         for l,e in zip(under,(520,420,300,330)): l.data.energy=e*io((t-1.6)/1.2)*(1-io((t-6.7)/.6)); l.data.keyframe_insert('energy',frame=f)
@@ -131,8 +132,8 @@ for a in bpy.data.actions: # clés droites : tout est déjà calculé image par 
         for st_ in l.strips:
             for b in st_.channelbags:
                 for fc in b.fcurves: fc.keyframe_points.foreach_set('interpolation',[1]*len(fc.keyframe_points))
-L=range(int(DUR*FPS)) if sel=='all' else range(*map(int,sel.split('-'))) if '-' in sel else list(map(int,sel.split(',')))
+L=range(int(DUR*FPS/LENT)) if sel=='all' else range(*map(int,sel.split('-'))) if '-' in sel else list(map(int,sel.split(',')))
 for i in L:
     p=f'{out}/{i:04d}.jpg'
     if not isinstance(L,list) and (i%mod!=k or os.path.exists(p)): continue
-    t=time.time(); x=i*K/FPS; s.frame_set(int(x),subframe=x%1); render(p,W,round(W*16/9),spp); print('IMG',i,round(time.time()-t,1),flush=True)
+    t=time.time(); x=i*K/FPS*LENT; s.frame_set(int(x),subframe=x%1); render(p,W,round(W*9/16 if WIDE else W*16/9),spp); print('IMG',i,round(time.time()-t,1),flush=True)

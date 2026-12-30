@@ -7,7 +7,7 @@ MUR=['chronographe','verte','bordeaux','pilote','romaine','plongee-bleue','saumo
 D,ts={'ouvre':(3.1,1.5),'fin':(3.0,0)}.get(plan,(2.1,1.0)); c=dict(OR if seul else S[plan][0]); c['time']=(10,10,35); c.pop('date',None)
 s=reset(); s.render.threads_mode='FIXED'; s.render.threads=int(os.environ.get('TH','2')); s.render.use_persistent_data=True; s.render.use_motion_blur=True; s.render.motion_blur_shutter=.6
 r=build(c); studio((.006,.006,.007) if seul else tuple(x*.6 for x in S[plan][3]),floor=-2.9,rough=.55,key=.55 if seul else .8,world=.008)
-o=camera((0,-5.4,11.4),(0,-.45,.1),62,f=8,focus=(0,0,.2)); o.data.sensor_fit='HORIZONTAL'; o.data.sensor_width=28.8; strip=area((0,2.5,7),(0,0,0),.9,9,800)
+WIDE=os.environ.get('WIDE'); o=camera((0,-5.4,11.4),(0,-.45,.1),62*(.62 if WIDE else 1),f=8,focus=(0,0,.2)); o.data.sensor_fit='HORIZONTAL'; o.data.sensor_width=28.8; strip=area((0,2.5,7),(0,0,0),.9,9,800)
 def cam(t):
     if plan=='ouvre': # au ras des aiguilles, puis un bond en arrière à l'arrêt
         a=mix((-3.4,-5.4,4.4),(-2.2,-5.8,6.0),io(t/1.5)),mix((.2,.2,.1),(.1,.1,.1),io(t/1.5)); z=eo((t-ts)/.45)*.93+.07*max(0,(t-ts)/1.6)
@@ -26,4 +26,4 @@ for f in range(-1,round(D*FPS)+2):
 for f in(range(round(D*FPS)) if sel=='all' else map(int,sel.split(','))):
     p=f'{out}/{f:04d}.jpg'
     if f%mod!=k or(os.path.exists(p) and sel=='all'): continue
-    t=time.time(); s.frame_set(f); render(p,W,round(W*16/9),spp); print('IMG',f,round(time.time()-t,1),flush=True)
+    t=time.time(); s.frame_set(f); render(p,W,round(W*9/16 if WIDE else W*16/9),spp); print('IMG',f,round(time.time()-t,1),flush=True)
