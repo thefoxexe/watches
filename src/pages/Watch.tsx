@@ -3,7 +3,7 @@ import { A, go, useApp, useData, useHead } from '../lib/app';
 import { POST, WHO, db, get, photoUrl, slides, type Post, type Shelf, type Watch, type Who } from '../lib/db';
 import { Logo } from '../logo';
 import { NONE, Choose, Tag } from '../choose';
-import { ago, plural } from '../lib/util';
+import { bare, ago, plural } from '../lib/util';
 import { catalog } from '../lib/catalog';
 import { find, keyOf, made } from '../lib/watches';
 import { Census, members, modelPath, same, type Sort } from '../models';
@@ -75,11 +75,11 @@ function ByHand({ list, done, close }: { list: Watch[]; done: () => Promise<unkn
 
 export function WatchPage({ id }: { id: string }) {
   const { me, brandName, attempt } = useApp(), q = useData(() => get<(Watch & { created_at: string; who: Who }) | null>(db.from('watches').select(`*,who:profiles!owner(${WHO})`).eq('id', id).maybeSingle()), [id]), form = useWatchForm(q.load, q.data ?? undefined), m = useData(async () => (q.data ? find(await catalog(), q.data.brand, q.data.ref) : undefined), [q.data?.brand, q.data?.ref]).data;
-  useHead(q.data ? `${brandName(q.data.brand)} ${q.data.model} de @${q.data.who.handle} | 10-10` : undefined, undefined, true);
+  useHead(q.data ? `${brandName(q.data.brand)} ${bare(brandName(q.data.brand), q.data.model)} de @${q.data.who.handle} | 10-10` : undefined, undefined, true);
   if (q.data === undefined) return <Wait error={q.error} />; const w = q.data; if (!w) return <Missing what={tr('Cette montre')} />;
   const mine = me?.id === w.who.id, brand = brandName(w.brand), facts = [[tr('Année'), w.year], [tr('Diamètre'), m?.mm && `${m.mm.replace('.', ',')} mm`], [tr('Calibre'), m?.cal], [tr('Production'), m && made(m.years)]].filter(([, v]) => v);
   return <><div className="photo watch"><figure>{w.photos.length ? <Slides list={w.photos} label={`${brand} ${w.model}, montre de @${w.who.handle}`} first /> : <span className="blank"><Logo brand={w.brand} /></span>}</figure>
-    <div className="info"><By who={w.who}>{tr('Dans sa collection, {0}', ago(w.created_at))}</By><h1><A href={`/salons/${w.brand}`}>{brand}</A> {w.model}</h1>
+    <div className="info"><By who={w.who}>{tr('Dans sa collection, {0}', ago(w.created_at))}</By><h1><A href={`/salons/${w.brand}`}>{brand}</A> {bare(brand, w.model)}</h1>
       {w.ref && (keyOf(w.ref) ? <A className="ref" href={modelPath(w.brand, w.ref)}>{w.ref}</A> : <p className="ref">{w.ref}</p>)}
       {!!facts.length && <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}{w.note && <p className="body">{w.note}</p>}<Census w={w} not={w.who.id} />
       {mine && <p className="row"><A className="btn" href={`/publier?montre=${id}`}><Icon n="plus" />{tr('Publier une photo')}</A><A className="btn line" href={`/marketplace/vendre?montre=${id}`}>{tr('Vendre')}</A><button type="button" className="btn line" onClick={form.open}>{tr('Modifier')}</button></p>}

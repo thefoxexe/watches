@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObje
 import { A, go, useApp, useData } from '../lib/app';
 import { OFFICIAL, POST, THREAD, db, get, type Post, type Thread, type Who, WHO } from '../lib/db';
 import { fame } from '../lib/shelf';
-import { plural } from '../lib/util';
+import { plural, near, slugify } from '../lib/util';
 import { nav } from '../lib/nav';
 import { Ink, usePull } from '../motion';
 import { Logo, hasLogo } from '../logo';
@@ -42,11 +42,10 @@ export function Home() {
   const [fresh, setFresh] = useState(0), again = useCallback(() => setFresh((n) => n + 1), []), pull = usePull(again);
   useEffect(() => { addEventListener('encore', again); return () => removeEventListener('encore', again); }, [again]);
   const read = async (fn: 'all_feed' | 'my_feed', before: string | null, n: number) => {
-    const rows = await get<{ post: string; reposter: string | null; at: string }[]>(db.rpc(fn, { before, n }));
+    const rows = await get<{ post: string; at: string }[]>(db.rpc(fn, { before, n }));
     if (!rows.length) return [];
-    const by = [...new Set(rows.flatMap((r) => r.reposter ?? []))];
-    const [posts, who] = await Promise.all([get<Post[]>(db.from('posts').select(POST).in('id', rows.map((r) => r.post))), by.length ? get<Who[]>(db.from('profiles').select(WHO).in('id', by)) : []]);
-    return rows.flatMap((r) => { const p = posts.find((x) => x.id === r.post); return p ? [{ ...p, at: r.at, by: who.find((w) => w.id === r.reposter) }] : []; });
+    const posts = await get<Post[]>(db.from('posts').select(POST).in('id', rows.map((r) => r.post)));
+    return rows.flatMap((r) => { const p = posts.find((x) => x.id === r.post); return p ? [{ ...p, at: r.at }] : []; });
   };
   return <>
     <h1 className="skip">{tr('10-10, le réseau des passionnés d’horlogerie')}</h1>
@@ -88,14 +87,14 @@ function First() {
 /** Fil des abonnements encore vide : des membres à suivre, tout de suite. */
 function Suggest() {
   const { me } = useApp(), r = useData(() => get<(Who & { posts: number })[]>(db.from('profiles').select(`${WHO},posts`).neq('id', me!.id).gt('posts', 0).order('followers', { ascending: false }).order('posts', { ascending: false }).limit(6)), []);
-  return <><h2>{tr('Abonnez-vous à quelqu’un')}</h2><p>{tr('Ici, vous ne verrez que les membres et les salons auxquels vous êtes abonné, avec leurs reposts.')}</p><ul className="people suggest">{r.data?.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={48} /><span><b><At who={p} /></b><small>{plural(p.posts, 'photo')}</small></span></A><Follow kind="follows" id={p.id} /></li>)}</ul></>;
+  return <><h2>{tr('Abonnez-vous à quelqu’un')}</h2><p>{tr('Ici, vous ne verrez que les membres et les salons auxquels vous êtes abonné.')}</p><ul className="people suggest">{r.data?.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={48} /><span><b><At who={p} /></b><small>{plural(p.posts, 'photo')}</small></span></A><Follow kind="follows" id={p.id} /></li>)}</ul></>;
 }
 const HUBS = [['/calibres', mark('Par calibre'), mark('Quel mouvement, dans quelle montre')], ['/tailles', mark('Par diamètre'), mark('De 28 à 46 mm, à votre poignet')], ['/pays', mark('Par pays'), mark('Suisse, Japon, Allemagne et les autres')], ['/glossaire', mark('Glossaire'), mark('Les mots de l’horlogerie, sans jargon')], ['/journal', mark('Le Journal'), mark('Guides et histoires de montres')]] as const;
 const TRY = ['126610LN', 'Speedmaster', 'SKX007', 'Tank', 'Batman'];
 export function Search() {
   const { brands } = useApp(), [sort, setSort] = useState<'new' | 'top'>('new'), [q, setQ] = useState(new URLSearchParams(location.search).get('q') ?? ''), [term, setTerm] = useState(q), box = useRef<HTMLInputElement>(null);
   const s = term.trim().replace(/[%_,()\\"*:]/g, ' ').trim(), like = `%${s}%`, at = (b: { name: string }) => ` ${b.name.toLowerCase()}`.indexOf(` ${s.toLowerCase()}`),
-    hit = s ? brands.filter((b) => b.name.toLowerCase().includes(s.toLowerCase())).sort((a, b) => Number(at(b) === 0) - Number(at(a) === 0) || Number(at(b) > 0) - Number(at(a) > 0) || fame(a.slug) - fame(b.slug) || Number(hasLogo(b.slug)) - Number(hasLogo(a.slug))) : [];
+    exact = s ? brands.filter((b) => b.name.toLowerCase().includes(s.toLowerCase()) || b.slug.includes(slugify(s) || ' ')) : [], hit = (exact.length || !s ? exact : brands.filter((b) => near(s, b.name))).sort((a, b) => Number(at(b) === 0) - Number(at(a) === 0) || Number(at(b) > 0) - Number(at(a) > 0) || fame(a.slug) - fame(b.slug) || Number(hasLogo(b.slug)) - Number(hasLogo(a.slug)));
   const put = (v: string) => { setTerm(v); history.replaceState(history.state, '', location.pathname + (v.trim() ? '?q=' + encodeURIComponent(v.trim()) : '')); };
   useEffect(() => { if (q === term) return; const t = setTimeout(() => put(q), 220); return () => clearTimeout(t); }, [q]); // eslint-disable-line
   useEffect(() => { const f = (e: KeyboardEvent) => { if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName)) { e.preventDefault(); box.current?.focus(); } }; addEventListener('keydown', f); return () => removeEventListener('keydown', f); }, []);

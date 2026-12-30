@@ -4,7 +4,7 @@ import { A, go, useApp, useData, useHead } from '../lib/app';
 import { Invite } from '../join';
 import { POST, WHO, db, get, house, slides, type Note, type Post } from '../lib/db';
 import { amended, forget, known, offer } from '../lib/keep';
-import { ago, plural } from '../lib/util';
+import { bare, ago, plural } from '../lib/util';
 import { Loupe, usePinch } from '../motion';
 import { Acts, By, Dots, Follow, NoteHeart, Icon, Missing, Remove, Report, Wait, alt, named, useDouble, Said } from '../ui';
 import { Slides } from '../pics';
@@ -32,7 +32,7 @@ export function PhotoPage({ id }: { id: string }) {
       <figure ref={box} onClick={onClick} data-loupe={loupe}><Slides hero={id} list={slides(p)} label={alt(p, brandName(p.brand))} first />{pop}{loupe && <Loupe box={box} />}<button type="button" className="lens" aria-pressed={loupe} onClick={() => setLoupe(!loupe)}><Icon n="find" />{tr('Loupe')}</button></figure>
       <div className="info">
         <div className="between"><By who={p.author}>{ago(p.created_at)}</By><span className="row-d"><Follow kind="follows" id={p.author.id} /><Dots p={p} saved={(x) => setFix({ id, ...x })} gone={() => go(`/m/${p.author.handle}`)} /></span></div>
-        {named(p) ? <h1><A href={`/salons/${p.brand}`}>{brandName(p.brand)}</A> {p.model}</h1> : <h1 className="skip">{tr('Photo de @{0}', p.author.handle)}</h1>}
+        {named(p) ? <h1><A href={`/salons/${p.brand}`}>{brandName(p.brand)}</A> {bare(brandName(p.brand), p.model)}</h1> : <h1 className="skip">{tr('Photo de @{0}', p.author.handle)}</h1>}
         {p.own && <A className="text inline" href={`/montre/${p.own.id}`}><Icon n="watch" />{tr('Voir la montre dans la collection de @{0}', p.author.handle)}</A>}
         {p.caption && <Said kind="posts" id={p.id} field="caption" text={p.caption} by={p.author.id} />}
         {p.credit && !/Unsplash$/.test(p.credit) && <p className="mut">{tr('Photo : {0}', p.credit)}</p>}

@@ -61,7 +61,7 @@ function Page() {
     case 'le-10-10': return <TenPage />;
     case 'concours': return <Suspense fallback={<Wait />}><GamePage /></Suspense>;
     case 'credits': return <Credits />;
-    case 'plan-du-site': case 'calibres': case 'tailles': case 'pays': case 'glossaire': case 'collection-de-montres': case 'comment-ca-marche': return c ? <Missing /> : <Guide key={a + b} />;
+    case 'plan-du-site': case 'calibres': case 'tailles': case 'pays': case 'glossaire': case 'collection-de-montres': case 'reseau-social-montres': case 'wrist-check': case 'acheter-vendre-montre': case 'comment-ca-marche': return c ? <Missing /> : <Guide key={a + b} />;
     case 'publier': return member(<Publish />);
     case 'now': return soon() ? <TenPage /> : member(<MomentPage />);
     case 'activite': return member(<Activity />);

@@ -1,9 +1,9 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { A, useApp, useData, type Ballot, useHead } from './lib/app';
 import { db, get, photoUrl, slides, official, type Post, type Thread, type Who, house } from './lib/db';
-import { amended, feedOf, keepFeed, stale, offer } from './lib/keep';
+import { amended, feedOf, keepFeed, offer } from './lib/keep';
 import { nav } from './lib/nav';
-import { ago, columns, fr, plural, ratio } from './lib/util';
+import { bare, ago, columns, fr, plural, ratio } from './lib/util';
 import { Heart, Roll, buzz, soft, useHit, usePinch } from './motion';
 import { Slides } from './pics';
 import { foreign, guess } from './lib/tongue';
@@ -35,23 +35,22 @@ export const At = ({ who }: { who: Pick<Who, 'id' | 'handle'> }) => <>@{who.hand
 export const By = ({ who, children, size }: { who: Who; children?: ReactNode; size?: number }) => <A className="by" href={`/m/${who.handle}`}><Avatar who={who} size={size} /><span><b><At who={who} /></b>{children && <small>{children}</small>}</span></A>;
 /** Une photo publiée sans marque se range dans « horlogerie » : on n'affiche alors aucun nom. */
 export const named = (p: Pick<Post, 'brand' | 'model'>) => p.brand !== 'horlogerie' || !!p.model;
-export const alt = (p: Post, brand: string) => (official(p.author.id) && !named(p) ? tr('Photo de @{0}', p.author.handle) : `${named(p) ? `${brand} ${p.model}`.trim() : tr('Montre')}, ${tr('photo de @{0}', p.author.handle)}`);
+export const alt = (p: Post, brand: string) => (official(p.author.id) && !named(p) ? tr('Photo de @{0}', p.author.handle) : `${named(p) ? `${brand} ${bare(brand, p.model)}`.trim() : tr('Montre')}, ${tr('photo de @{0}', p.author.handle)}`);
 
 /** Le compteur affiché suit la bascule sans attendre le serveur. */
-function useTally(kind: 'likes' | 'reposts', post: Post) { const on = useApp().has(kind, post.id), [start] = useState({ on, n: post[kind] }); return [on, Math.max(0, start.n + (on === start.on ? 0 : on ? 1 : -1))] as const; }
-/** Aimer ou reposter : l'icône agit, le chiffre montre qui. Une photo repostée remonte en haut du fil. */
-function Tally({ kind, post, label, why, icon }: { kind: 'likes' | 'reposts'; post: Post; label: string; why: string; icon: 'heart' | 'repost' }) {
-  const { toggle, gate, toast } = useApp(), [on, n] = useTally(kind, post), hit = useHit(on), [open, setOpen] = useState(false);
-  const go = async () => { if (gate(why) && await toggle(kind, post.id) > 0 && kind === 'reposts') { stale(); toast(tr('Repostée. Elle remonte en haut du fil, à votre nom.')); } };
-  return <span className="tally"><button type="button" className="act" data-k={kind} data-hit={hit > 0 && on} aria-pressed={on} aria-label={label} onClick={go}><span className="ico" key={hit}><Icon n={icon} fill={on && kind === 'likes'} /></span></button>
-    {n > 0 && <button type="button" className="act tot" aria-label={kind === 'likes' ? tr('Voir qui aime, {0}', n) : tr('Voir qui a reposté, {0}', n)} onClick={() => gate(tr('Créez un compte pour voir qui a réagi')) && setOpen(true)}><Roll n={n} /></button>}{open && <Reactors kind={kind} post={post.id} close={() => setOpen(false)} />}</span>;
+function useTally(kind: 'likes', post: Post) { const on = useApp().has(kind, post.id), [start] = useState({ on, n: post[kind] }); return [on, Math.max(0, start.n + (on === start.on ? 0 : on ? 1 : -1))] as const; }
+/** Aimer : l'icône agit, le chiffre montre qui. */
+function Tally({ kind, post, label, why, icon }: { kind: 'likes'; post: Post; label: string; why: string; icon: 'heart' }) {
+  const { toggle, gate } = useApp(), [on, n] = useTally(kind, post), hit = useHit(on), [open, setOpen] = useState(false);
+  const go = () => gate(why) && toggle(kind, post.id);
+  return <span className="tally"><button type="button" className="act" data-k={kind} data-hit={hit > 0 && on} aria-pressed={on} aria-label={label} onClick={go}><span className="ico" key={hit}><Icon n={icon} fill={on} /></span></button>
+    {n > 0 && <button type="button" className="act tot" aria-label={tr('Voir qui aime, {0}', n)} onClick={() => gate(tr('Créez un compte pour voir qui a réagi')) && setOpen(true)}><Roll n={n} /></button>}{open && <Reactors kind={kind} post={post.id} close={() => setOpen(false)} />}</span>;
 }
 export function Acts({ p, onComment }: { p: Post; onComment?: () => void }) {
   const { ready, me } = useApp();
-  return <div className="acts" key={`${ready}${me?.id}${p.likes}${p.reposts}`}>
+  return <div className="acts" key={`${ready}${me?.id}${p.likes}`}>
     <Tally kind="likes" post={p} label={tr('J’aime')} why={tr('Créez un compte pour aimer cette photo')} icon="heart" />
     {onComment ? <button type="button" className="act" onClick={onComment} aria-label={tr('Commenter, {0}', p.comments)}><Icon n="chat" />{p.comments > 0 && <Roll n={p.comments} />}</button> : <A className="act" href={`/photo/${p.id}`} aria-label={tr('Commentaires, {0}', p.comments)}><Icon n="chat" />{p.comments > 0 && <Roll n={p.comments} />}</A>}
-    <Tally kind="reposts" post={p} label={tr('Reposter')} why={tr('Créez un compte pour reposter cette photo')} icon="repost" />
     <Share path={`/photo/${p.id}`} />
     <Save id={p.id} />
   </div>;
@@ -64,11 +63,11 @@ function HeartOf({ id, likes }: { id: string; likes: number }) {
   const { has, toggle, gate } = useApp(), on = has('comment_likes', id), [was] = useState(on), hit = useHit(on), n = Math.max(0, likes + (on === was ? 0 : on ? 1 : -1));
   return <button type="button" className="act heart" data-k="likes" data-hit={hit > 0 && on} aria-pressed={on} aria-label={tr('Aimer ce commentaire, {0}', n)} onClick={() => gate(tr('Créez un compte pour aimer ce commentaire')) && toggle('comment_likes', id)}><span className="ico" key={hit}><Icon n="heart" fill={on} /></span>{n > 0 && <Roll n={n} />}</button>;
 }
-/** Qui a aimé ou reposté, dans une fenêtre. */
-function Reactors({ kind, post, close }: { kind: 'likes' | 'reposts'; post: string; close: () => void }) {
+/** Qui a aimé, dans une fenêtre. */
+function Reactors({ kind, post, close }: { kind: 'likes'; post: string; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null), { me } = useApp(), q = useData(() => get<Who[]>(db.rpc('reactions', { kind, what: post })), []);
   useEffect(() => { ref.current?.showModal(); }, []);
-  return <dialog ref={ref} className="folk" onClose={close} aria-labelledby="reac-t"><div className="between"><h2 id="reac-t">{kind === 'likes' ? tr('Ils aiment cette photo') : tr('Ils l’ont repostée')}</h2><button type="button" onClick={() => ref.current?.close()} aria-label={tr('Fermer')}><Icon n="x" /></button></div>
+  return <dialog ref={ref} className="folk" onClose={close} aria-labelledby="reac-t"><div className="between"><h2 id="reac-t">{tr('Ils aiment cette photo')}</h2><button type="button" onClick={() => ref.current?.close()} aria-label={tr('Fermer')}><Icon n="x" /></button></div>
     {!q.data ? <Wait error={q.error} /> : q.data.length ? <ul>{q.data.map((x) => <li key={x.id}><By who={x} size={44} />{x.id !== me?.id && <Follow slim kind="follows" id={x.id} />}</li>)}</ul> : <p className="mut">{tr('Personne pour l’instant.')}</p>}</dialog>;
 }
 /** Double appui : aimer, là où le doigt s'est posé. Chaque appui de plus fait partir un cœur de plus, sans jamais retirer le premier. */
@@ -95,11 +94,10 @@ export function Full({ p: was, first }: { p: Post; first?: boolean }) {
   if (out) return null;
   return (
     <article className="full">
-      {p.by && <A className="via" href={`/m/${p.by.handle}`}><Icon n="repost" />{tr('@{0} a reposté', p.by.handle)}</A>}
       <header><A className="by" href={`/m/${p.author.handle}`}><Avatar who={p.author} size={42} /><span><b><At who={p.author} /></b><small>{ago(p.created_at)}</small></span></A><span className="row-d"><Follow slim kind="follows" id={p.author.id} /><Dots p={p} saved={setFix} gone={() => setOut(true)} /></span></header>
       <figure ref={box} onClick={onClick}><Slides hero={p.id} list={slides(p)} label={alt(p, brand)} shape={Math.min(1.25, ratio(p))} first={first} />{pop}</figure>
       <Acts p={{ ...p, comments: n }} />
-      <div className="cap">{named(p) && <h2><A href={`/salons/${p.brand}`}>{brand}</A> <A className="mod" href={`/photo/${p.id}`}>{p.model}</A></h2>}{p.caption && <Said kind="posts" id={p.id} field="caption" text={p.caption} by={p.author.id} before={<><A href={`/m/${p.author.handle}`}><b><At who={p.author} /></b></A> </>} />}
+      <div className="cap">{named(p) && <h2><A href={`/salons/${p.brand}`}>{brand}</A> <A className="mod" href={`/photo/${p.id}`}>{bare(brand, p.model)}</A></h2>}{p.caption && <Said kind="posts" id={p.id} field="caption" text={p.caption} by={p.author.id} before={<><A href={`/m/${p.author.handle}`}><b><At who={p.author} /></b></A> </>} />}
         {n > 0 && <A className="all" href={`/photo/${p.id}`}>{n > 1 ? tr('Voir les {0} commentaires', n) : tr('Voir le commentaire')}</A>}
         {said.map((t, i) => <p key={i} className="body born"><b>@{me?.handle}</b> {t}</p>)}
         {me && <form className="say" onSubmit={send}><Avatar who={me} size={28} /><input value={body} maxLength={1000} onChange={(e) => setBody(e.target.value)} placeholder={tr('Ajouter un commentaire')} aria-label={tr('Ajouter un commentaire')} />{body.trim() && <button disabled={busy}>{tr('Publier')}</button>}</form>}</div>

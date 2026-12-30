@@ -671,3 +671,14 @@ input:not([type=checkbox], [type=file], [type=range]), select, textarea { border
 .sign > figure { display: block; margin: 0; } .sign > figure img { display: block; width: 100%; height: auto; margin: 0; }
 @media (min-width: 1000px) { .sign { grid-template-columns: minmax(0, 560px) minmax(0, 380px); justify-content: center; align-items: center; gap: clamp(48px, 7vw, 110px); } .sign > figure img { max-height: calc(100vh - 100px); object-fit: cover; border-radius: 6px; } }
 @media (max-width: 999px) { .sign { display: block; padding: 0 0 36px; } .sign > figure { width: 100%; max-width: 620px; margin: 0 auto; } .sign > figure img { aspect-ratio: 4 / 3; max-height: 36svh; object-fit: cover; object-position: 50% 52%; } .sign > div { width: min(420px, 100% - 2 * var(--pad)); margin: 24px auto 0; } }
+/* La boutique sur le profil, l'annonce programmée, la recherche par vendeur. */
+.stand { padding: 24px var(--pad) 60px; } .me .stand { padding-inline: 0; } .stand-m { margin-top: 48px; max-width: 620px; } .stand-m .switch { gap: 20px; } .stand-m > .text { display: inline-block; margin-top: 10px; }
+.when-x { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; color: var(--mut, #9a9a9a); } .when-x .i { width: 17px; height: 17px; } .when-m { display: grid; gap: 6px; } .when-m .text { justify-self: start; min-height: 40px; }
+.by-m { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; } .by-m a { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: 30px; background: #18181a; } .by-m .i { width: 14px; height: 14px; opacity: .6; }
+@media (max-width: 700px) { .me .stand { padding-inline: var(--pad); } }
+/* L'invitation à rejoindre : deux filets, pas d'encadré. */
+.call { border: 0; border-block: 1px solid var(--line); border-radius: 0; padding: 26px 0 28px; }
+.house > p { display: flex; flex-wrap: wrap; gap: 4px 18px; } .house p > a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 4px; }
+/* Les pages de référencement : une vraie photo au poignet, à côté du texte sur ordinateur. */
+.worn { margin: 8px 0 18px; } .worn img { display: block; width: 100%; max-width: 420px; height: auto; border-radius: 4px; }
+@media (min-width: 1100px) { .worn { float: right; width: 320px; margin: 0 0 28px 48px; } }

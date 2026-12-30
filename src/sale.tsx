@@ -6,24 +6,35 @@ import { lang, locale, mark, tr } from './lib/i18n';
 import { CURS, PAID_IN, curStore, home, land, lands, local, money } from './lib/money';
 import { Case } from './deal';
 import { Logo } from './logo';
-import { Icon } from './ui';
+import { Icon, Wait } from './ui';
 
-export interface Ad { id: string; seller: Who; brand: string; model: string; ref: string; year: number | null; state: string; box: boolean; papers: boolean; abroad: boolean; pickup: boolean; ships: boolean; price: number; body: string; place: string; photos: Slide[]; status: string; created_at: string; currency: string; country: string }
-export const AD = `id,brand,model,ref,year,state,box,papers,abroad,pickup,ships,price,body,place,photos,status,created_at,currency,country,seller:profiles!seller(${WHO})`;
+export interface Ad { id: string; seller: Who; brand: string; model: string; ref: string; year: number | null; state: string; box: boolean; papers: boolean; abroad: boolean; pickup: boolean; ships: boolean; price: number; body: string; place: string; photos: Slide[]; status: string; created_at: string; currency: string; country: string; live_at?: string | null }
+export const AD = `id,live_at,brand,model,ref,year,state,box,papers,abroad,pickup,ships,price,body,place,photos,status,created_at,currency,country,seller:profiles!seller(${WHO})`;
 export const STATES: Record<string, string> = { neuve: mark('Neuve'), excellent: mark('Excellent état'), 'tres-bon': mark('Très bon état'), bon: mark('Bon état'), 'a-reviser': mark('À réviser') };
 /** Ce qui vient avec la montre, comme on le dit entre passionnés. */
 export const withIt = (x: { box: boolean; papers: boolean }) => x.box && x.papers ? tr('Full set') : x.box ? tr('Avec la boîte') : x.papers ? tr('Avec les papiers') : tr('Montre seule');
 /** Comment elle change de main. */
 export const handed = (x: Ad) => [x.pickup && tr('Main propre'), x.ships && (x.abroad ? tr('Envoi dans tous les pays') : tr('Envoi : {0}', land(x.country)))].filter(Boolean).join(', ');
+/** Une annonce prête, qui attend son jour et son heure. */
+export const later = (x: { live_at?: string | null }) => !!x.live_at && Date.parse(x.live_at) > Date.now();
+export const when = (d: string) => new Date(d).toLocaleString(locale(), { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+export const field = (d: Date) => new Date(+d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 export const useCur = () => useSyncExternalStore(curStore.sub, curStore.get).split(' ')[0];
 export const CurPick = () => { const cur = useCur(); return <select id="m-money" className="cur-m" value={cur} onChange={(e) => curStore.set(e.target.value)} aria-label={tr('Monnaie')}>{CURS.map((k) => <option key={k}>{k}</option>)}</select>; };
 /** Une montre à vendre, dans une grille : la photo, le nom, l'essentiel, le prix. */
-export const Tile = ({ x, kept, keep }: { x: Ad; kept?: boolean; keep?: () => void }) => { const { brandName } = useApp(), cur = useCur(); return <li><A href={`/marketplace/annonce/${x.id}`}><span className="pic"><img src={photoUrl(x.photos[0].p)} alt="" loading="lazy" decoding="async" />{x.status !== 'active' && <em>{x.status === 'vendue' ? tr('Vendue') : x.status === 'reservee' ? tr('Réservée') : tr('Retirée')}</em>}</span><span className="cap-m"><b>{brandName(x.brand)}</b><span>{x.model}{x.ref && !x.model.includes(x.ref) ? ` ${x.ref}` : ''}</span><strong>{local(x.price * 100, x.currency, cur)}</strong><small>{[tr(STATES[x.state]), x.year, withIt(x)].filter(Boolean).join(', ')}</small><small>{[x.place, land(x.country)].filter(Boolean).join(', ')}</small></span></A>{keep && <button type="button" className="keep-m" aria-pressed={kept} aria-label={kept ? tr('Gardée') : tr('Garder')} onClick={keep}><Icon n="save" fill={kept} /></button>}</li>; };
+export const Tile = ({ x, kept, keep }: { x: Ad; kept?: boolean; keep?: () => void }) => { const { brandName } = useApp(), cur = useCur(); return <li><A href={`/marketplace/annonce/${x.id}`}><span className="pic"><img src={photoUrl(x.photos[0].p)} alt="" loading="lazy" decoding="async" />{later(x) ? <em>{tr('Programmée')}</em> : x.status !== 'active' && <em>{x.status === 'vendue' ? tr('Vendue') : x.status === 'reservee' ? tr('Réservée') : tr('Retirée')}</em>}</span><span className="cap-m"><b>{brandName(x.brand)}</b><span>{x.model}{x.ref && !x.model.includes(x.ref) ? ` ${x.ref}` : ''}</span><strong>{local(x.price * 100, x.currency, cur)}</strong><small>{[tr(STATES[x.state]), x.year, withIt(x)].filter(Boolean).join(', ')}</small><small>{later(x) ? when(x.live_at!) : [x.place, land(x.country)].filter(Boolean).join(', ')}</small></span></A>{keep && <button type="button" className="keep-m" aria-pressed={kept} aria-label={kept ? tr('Gardée') : tr('Garder')} onClick={keep}><Icon n="save" fill={kept} /></button>}</li>; };
 
 /** Les montres à vendre d'un membre ou d'une marque. Rien à vendre : rien à l'écran. */
 export function OnSale({ seller, brand, not, title }: { seller?: string; brand?: string; not?: string; title: string }) {
   const { has } = useApp(), q = useData(() => { let x = db.from('listings').select(AD).eq('status', 'active').order('created_at', { ascending: false }).limit(12); if (seller) x = x.eq('seller', seller); if (brand) x = x.eq('brand', brand); if (not) x = x.neq('id', not); return get<Ad[]>(x); }, [seller, brand, not]), list = (q.data ?? []).filter((x) => !has('blocks', x.seller.id));
   return list.length ? <section className="wrap onsale"><div className="between"><h2>{title}</h2><A className="text" href="/marketplace">{tr('Marketplace')}</A></div><ul className="rail-m">{list.map((x) => <Tile key={x.id} x={x} />)}</ul></section> : null;
+}
+
+/** La boutique d'un membre, sur son profil : ce qu'il vend en ce moment. Lui seul voit ce qui attend son heure. */
+export function Window({ who, mine }: { who: Who; mine: boolean }) {
+  const q = useData(() => get<Ad[]>(db.from('listings').select(AD).eq('seller', who.id).in('status', ['active', 'reservee']).order('created_at', { ascending: false }).limit(200)), [who.id]);
+  if (!q.data) return <Wait error={q.error} />;
+  return <section className="stand">{mine && <p className="only"><Icon n="bag" />{tr('Votre boutique est visible sur votre profil.')} <A href="/marketplace/vendre">{tr('Vendre une montre')}</A></p>}{q.data.length ? <ul className="ads-m">{q.data.map((x) => <Tile key={x.id} x={x} />)}</ul> : <div className="empty shut"><h2>{tr('Rien à vendre pour l’instant')}</h2>{!mine && <p>{tr('Abonnez-vous à @{0} pour voir ses prochaines montres.', who.handle)}</p>}</div>}</section>;
 }
 
 /** L'entrée de la marketplace : ce qu'on y fait, et le bouton pour vendre. */

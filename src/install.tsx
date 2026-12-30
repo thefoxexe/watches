@@ -70,7 +70,7 @@ const BASE: Prefs = { comments: true, replies: true, follows: true, likes: true,
 const KINDS: [string, string, keyof Prefs | null, keyof Prefs | null][] = [
   [mark('Commentaires et réponses'), mark('Sous vos photos et dans vos discussions'), 'mail_comments', 'comments'],
   [mark('Abonnés'), mark('Nouveaux abonnés et demandes'), 'mail_follows', 'follows'],
-  [mark('J’aime et reposts'), mark('Regroupés, jamais un par un'), 'mail_likes', 'likes'],
+  [mark('J’aime'), mark('Regroupés, jamais un par un'), 'mail_likes', 'likes'],
   [mark('Photos de vos abonnements'), mark('Une alerte par personne et par jour, au plus'), 'mail_friends', 'friends'],
   [mark('Marketplace'), mark('Son ouverture, puis les messages et les offres'), 'mail_market', 'market'],
   [mark('Le 10-10'), mark('Chaque jour à 10 h 10 : cinq minutes pour montrer votre montre'), null, 'daily'],

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HANDLE, ago, columns, heat, slugify, tree, inApp } from './util';
+import { HANDLE, ago, columns, heat, slugify, tree, inApp, near } from './util';
 
 const T = Date.parse('2026-12-23T12:00:00Z');
 describe('outils', () => {
@@ -16,4 +16,8 @@ it('cache Google dans les navigateurs des applis, qui le refusent', () => {
   const ios = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)';
   expect(inApp(`${ios} Version/18.0 Mobile/15E148 Safari/604.1`)).toBe(false); expect(inApp(`${ios} Mobile/15E148`)).toBe(true); expect(inApp(`${ios} Mobile/15E148`, true)).toBe(false);
   expect(inApp('Mozilla/5.0 (Linux; Android 15; Pixel 9 Build/A; wv) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36 BytedanceWebview')).toBe(true); expect(inApp('Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36')).toBe(false);
+});
+it('une faute de frappe est pardonnée, un autre mot ne l’est pas', () => {
+  for (const [a, b] of [['rolx', 'Rolex'], ['omgea', 'Omega'], ['tisot', 'Tissot'], ['cartir', 'Cartier'], ['breitlng', 'Breitling'], ['Zénit', 'Zenith']]) expect(near(a, b)).toBe(true);
+  for (const [a, b] of [['skx', 'Seiko'], ['timex', 'Tissot'], ['oris', 'Orient'], ['iwc', 'IWA'], ['montre', 'Montblanc']]) expect(near(a, b)).toBe(false);
 });

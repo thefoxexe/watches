@@ -45,3 +45,12 @@ export async function shrink(file: Blob, max = 2048): Promise<{ blob: Blob; w: n
 export const fr = (s: string) => s.replace(/ ([:;?!»])/g, '\u00a0$1');
 /** Google refuse les navigateurs cachés dans les applis (TikTok, Instagram…) : on n'y montre pas un bouton qui échouerait. */
 export const inApp = (ua: string, alone = false) => /musical_ly|Bytedance|TikTok|Instagram|FBAN|FBAV|FB_IAB|Snapchat|Pinterest|Line\/|LinkedInApp|; wv\)/i.test(ua) || (/iPhone|iPad|iPod/.test(ua) && /AppleWebKit/.test(ua) && !/Safari\//.test(ua) && !alone);
+/** Une faute de frappe pardonnée : « rolx », « omgea », « tisot ». Les lettres en trop, en moins, changées ou inversées. */
+export function near(a: string, b: string): boolean {
+  const x = slugify(a), y = slugify(b), max = x.length < 4 ? 0 : x.length < 8 ? 1 : 2; if (!max || x[0] !== y[0] || Math.abs(x.length - y.length) > max) return x === y;
+  const d = Array.from({ length: x.length + 1 }, (_, i) => [i, ...Array<number>(y.length).fill(0)]); for (let j = 1; j <= y.length; j++) d[0][j] = j;
+  for (let i = 1; i <= x.length; i++) for (let j = 1; j <= y.length; j++) { d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + Number(x[i - 1] !== y[j - 1])); if (i > 1 && j > 1 && x[i - 1] === y[j - 2] && x[i - 2] === y[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); }
+  return d[x.length][y.length] <= max;
+}
+/** Le modèle sans la marque qu'il répète : « Seiko » puis « Seiko 5 » se lit « Seiko 5 ». */
+export const bare = (brand: string, model: string) => (model.toLowerCase().startsWith(`${brand.toLowerCase()} `) ? model.slice(brand.length + 1) : model);

@@ -2,8 +2,16 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/calibres/1120", "destination": "/calibres", "permanent": true },
-    { "source": "/:l(en|de|it)/calibres/1120", "destination": "/:l/calibres", "permanent": true }
+    {
+      "source": "/calibres/1120",
+      "destination": "/calibres",
+      "permanent": true
+    },
+    {
+      "source": "/:l(en|de|it)/calibres/1120",
+      "destination": "/:l/calibres",
+      "permanent": true
+    }
   ],
   "rewrites": [
     {
@@ -17,6 +25,10 @@
     {
       "source": "/marketplace/annonce/:id",
       "destination": "/api/page?kind=annonce&id=:id"
+    },
+    {
+      "source": "/marketplace/marque/:id",
+      "destination": "/api/page?kind=marque&id=:id"
     },
     {
       "source": "/membres.xml",
