@@ -1,11 +1,11 @@
 """Son de la série : python mix.py <vidéo> <musique.wav>. La musique (120 à la minute) tombe sur les coupes, tout le reste est fabriqué ici."""
 import numpy as np,wave,sys,subprocess
-v,mus=sys.argv[1],sys.argv[2]; R=48000; TAU=2*np.pi; rng=np.random.default_rng(int(v)); D={'1':14.25,'2':14.5,'3':13.75}[v]; N=int(D*R)
+v,mus=sys.argv[1],sys.argv[2]; R=48000; TAU=2*np.pi; rng=np.random.default_rng(int(v)); D={'1':14.25,'2':14.5,'3':13.75,'4':15}[v]; N=int(D*R)
 def L(f): w=wave.open(f); return np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2).astype(float)/32768
 def ton(k): # même vitesse, autre hauteur
     if not k: return L(mus)
     subprocess.run(['ffmpeg','-v','error','-y','-i',mus,'-af',f'asetrate={R*2**(k/12)},aresample={R},atempo={2**(-k/12)}','ton%s.wav'%v],check=True); return L('ton%s.wav'%v)
-m=ton({'1':0,'2':3,'3':-3}[v]); X=np.zeros((N,2)); M=np.zeros((N,2)); T=lambda d:np.arange(int(d*R))/R
+m=ton({'1':0,'2':3,'3':-3,'4':0}[v]); X=np.zeros((N,2)); M=np.zeros((N,2)); T=lambda d:np.arange(int(d*R))/R
 def put(o,x,at,g=1,fi=.004,fo=.03):
     x=x.copy(); a,b=int(fi*R),int(fo*R); x[:a]*=np.linspace(0,1,a)[:,None]; x[-b:]*=np.linspace(1,0,b)[:,None]; i=int(at*R); n=min(len(x),N-i); o[i:i+n]+=x[:n]*g
 sl=lambda a,b:m[int(a*R):int(b*R)]
@@ -34,6 +34,14 @@ elif v=='2':
     for i in range(4): fx(tic(2600+300*i),6+i*.07,.8,(-.5,.5)[i%2]); fx(met(1046*2**(i*3/12),.4),6+i*.07,.06)
     for k in range(9): fx(tic(3300 if k%4 else 2300),6.75+k*.25,.75,(-.5,.5)[k%2])
     wh(.4,8.8,.7); fx(boom(.4,50,9),9,.5); wh(.7,9.95,.22); monte(10.8,11.5,.45); slam(11.5,.8)
+elif v=='4':
+    put(M,sl(0,1.5),0,.9); put(M,sl(8,15.5),1.5); put(M,sl(12,15),9.0); put(M,sl(17,20),12,1.15,.004,.3); slam(0,.55)
+    for a in (.5,1): fx(clack(),a,.5); fx(tic(2600),a,.9); wh(.2,a-.12,.5)
+    monte(.7,1.5,.6); slam(1.5,1)
+    for a in (3,4.5): wh(.36,a-.22,.75); slam(a,.65); fx(met(1046,.7),a,.10)
+    wh(.4,6.3,.7); fx(boom(.4,50,9),6.5,.5); fx(tic(2300),7.62,1.1); fx(met(1318,.8),7.64,.10); monte(8.2,9,.6); slam(9,.9)
+    for i,a in enumerate([.75]+[1.25+.125*j for j in range(5)]): fx(met(784*2**(i*2/12),.6),9+a,.12,(-.4,.4)[i%2]); fx(clack(),9+a,.22); fx(tic(2600+200*i),9+a,.7)
+    monte(11.2,12,.6); slam(12,.9)
 else:
     n=int(4.0*R); t=np.arange(n)/R; gr=rng.normal(0,1,n); gr=gr-np.convolve(gr,np.ones(5)/5,'same'); am=.55+.9*np.convolve(rng.random(n),np.ones(400)/400,'same'); buz=np.sign(np.sin(TAU*118*t))*.10+np.sin(TAU*59*t)*.22 # l'arc du laser
     fx((gr*.30*am+buz)*np.minimum(1,t/.03),0,.42)
