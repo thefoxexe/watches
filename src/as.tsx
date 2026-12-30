@@ -25,10 +25,17 @@ function Do({ who, post, liked, again, done }: { who: Who; post: string; liked: 
   return <form className="do" onSubmit={send}><button type="button" className="act" data-k="likes" aria-pressed={liked} disabled={busy} aria-label={`J’aime de @${who.handle}`} onClick={like}><span className="ico"><Icon n="heart" fill={liked} /></span></button><button type="button" className="act" data-k="reposts" aria-pressed={again} disabled={busy} aria-label={`Repost de @${who.handle}`} onClick={repost}><span className="ico"><Icon n="repost" /></span></button>
     <input value={body} maxLength={1000} autoComplete="off" onChange={(e) => setBody(e.target.value)} placeholder="Commenter" aria-label={`Commenter avec @${who.handle}`} /><button className="btn" disabled={busy || !body.trim()}>Envoyer</button></form>;
 }
-/** Au-dessus d'une réponse : au nom de qui. */
-export function Voice({ value, pick }: { value: string; pick: (id: string) => void }) {
+export const local = (d: Date) => new Date(+d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+/** Une réponse ou un commentaire qui partira tout seul, à la minute choisie. */
+export const later = (x: { who: string; thread?: string | null; post?: string | null; parent?: string | null; say: string; at: string }) => { const day = new Date(x.at); if (!(+day > Date.now())) throw new Error('Choisissez une date à venir.'); return get<string>(db.rpc('say_later', { who: x.who, thread: x.thread ?? null, post: x.post ?? null, parent: x.parent ?? null, say: x.say.trim(), at: day.toISOString() })); };
+/** « Plus tard », et quand. Vide : tout de suite. */
+export function When({ at, set }: { at: string; set: (v: string) => void }) {
+  return <div className="voice-at"><label><input type="checkbox" checked={!!at} onChange={(e) => set(e.target.checked ? local(new Date(Date.now() + 36e5)) : '')} />Prévoir pour plus tard</label>{at && <input type="datetime-local" aria-label="Date et heure de la réponse" required min={local(new Date())} value={at} onChange={(e) => e.target.value && set(e.target.value)} />}</div>;
+}
+/** Au-dessus d'une réponse : au nom de qui, et quand. */
+export function Voice({ value, pick, at, setAt }: { value: string; pick: (id: string) => void; at: string; setAt: (v: string) => void }) {
   const q = useData(ours, []); if (!q.data?.length) return null;
-  return <label className="voice">Répondre au nom de<select value={value} onChange={(e) => pick(e.target.value)}><option value="">Moi</option>{q.data.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>;
+  return <><label className="voice">Répondre au nom de<select value={value} onChange={(e) => pick(e.target.value)}><option value="">Moi</option>{q.data.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>{value && <When at={at} set={setAt} />}</>;
 }
 /** Sur la page d'une photo : choisir le compte, puis réagir. */
 export function AsOne({ post, load }: { post: string; load: () => unknown }) {
@@ -37,6 +44,15 @@ export function AsOne({ post, load }: { post: string; load: () => unknown }) {
   const [all, likes, again] = q.data, who = all.find((x) => x.id === id), has = (x: string) => likes.some((l) => l.member === x);
   return <section className="as-who"><h2>Réagir avec un de mes comptes</h2><div role="group" aria-label="Compte">{all.map((x) => <button key={x.id} type="button" aria-pressed={x.id === id} onClick={() => setId(x.id === id ? '' : x.id)}><Avatar who={x} size={28} />{x.name}{has(x.id) && <Icon n="heart" fill />}</button>)}</div>
     {who && <Do key={who.id} who={who} post={post} liked={has(who.id)} again={again.some((l) => l.member === who.id)} done={() => Promise.all([q.load(), load()])} />}</section>;
+}
+/** Sur un sujet : choisir le compte, puis voter pour ou contre le sujet et chaque réponse. */
+export function VoteAs({ items, load }: { items: { id: string; by: string; text: string }[]; load: () => unknown }) {
+  const { attempt } = useApp(), ids = items.map((x) => x.id), q = useData(() => Promise.all([ours(), get<{ target: string; member: string; value: number }[]>(db.rpc('votes_as', { ids }))]), [ids.join()]), [id, setId] = useState(''), [busy, setBusy] = useState(false);
+  if (!q.data?.[0].length) return null;
+  const [all, votes] = q.data, who = all.find((x) => x.id === id), of = (t: string, m: string) => votes.find((v) => v.target === t && v.member === m)?.value ?? 0;
+  const cast = async (t: string, v: number) => { if (busy) return; setBusy(true); if (await attempt(() => get(db.rpc('vote_as', { who: id, what: t, v: of(t, id) === v ? 0 : v })))) await Promise.all([q.load(), load()]); setBusy(false); };
+  return <section className="as-who as-vote"><h2>Voter avec un de mes comptes</h2><div role="group" aria-label="Compte qui vote">{all.map((x) => { const v = of(items[0].id, x.id); return <button key={x.id} type="button" aria-pressed={x.id === id} onClick={() => setId(x.id === id ? '' : x.id)}><Avatar who={x} size={28} />{x.name}{v !== 0 && <Icon n={v > 0 ? 'up' : 'down'} />}</button>; })}</div>
+    {who && <ul>{items.map((x) => { const v = of(x.id, id); return <li key={x.id}><span className="vote" data-v={v} role="group" aria-label={`Vote de ${who.name}`}><button type="button" disabled={busy} aria-label="Pour" aria-pressed={v === 1} onClick={() => cast(x.id, 1)}><Icon n="up" /></button><button type="button" disabled={busy} aria-label="Contre" aria-pressed={v === -1} onClick={() => cast(x.id, -1)}><Icon n="down" /></button></span><p><b>{x.by}</b>{x.text}</p></li>; })}</ul>}</section>;
 }
 type Link = { member: string; target: string; asked: boolean };
 const links = () => get<Link[]>(db.rpc('follows_as'));
@@ -77,15 +93,15 @@ export function Inbox() {
     {list.length ? <ul>{list.map((r) => { const a = who.get(r.actor), m = who.get(r.me); return a && m ? <Answer key={r.id + r.me} r={r} from={a} as={m} liked={likes.some((l) => l.comment === r.id && l.member === r.me)} load={q.load} /> : null; })}</ul> : <p className="mut">Personne n’attend de réponse. Les nouveaux commentaires reçus par vos comptes arrivent ici.</p>}</section>;
 }
 function Answer({ r, from, as, liked, load }: { r: Word; from: Who; as: Who; liked: boolean; load: () => unknown }) {
-  const { attempt, toast } = useApp(), [body, setBody] = useState(''), [busy, setBusy] = useState(false), [on, setOn] = useState(liked), talk = r.kind === 'reply';
+  const { attempt, toast } = useApp(), [body, setBody] = useState(''), [busy, setBusy] = useState(false), [on, setOn] = useState(liked), [at, setAt] = useState(''), talk = r.kind === 'reply';
   const send = async (e: FormEvent) => {
     e.preventDefault(); const say = body.trim(); if (!say || busy) return; setBusy(true);
-    if (await attempt(async () => { await get(talk ? db.rpc('reply_as', { who: as.id, what: r.thread, say, parent: r.id }) : db.rpc('comment_as', { who: as.id, what: r.post, say, parent: r.id })); if (r.post) nudge(r.post, 'comments', 1); })) { setBody(''); toast(`Réponse de @${as.handle} publiée.`); await load(); }
+    if (await attempt(async () => { if (at) { await later({ who: as.id, thread: r.thread, post: r.post, parent: r.id, say, at }); return; } await get(talk ? db.rpc('reply_as', { who: as.id, what: r.thread, say, parent: r.id }) : db.rpc('comment_as', { who: as.id, what: r.post, say, parent: r.id })); if (r.post) nudge(r.post, 'comments', 1); })) { setBody(''); toast(at ? 'Réponse prévue.' : `Réponse de @${as.handle} publiée.`); await load(); }
     setBusy(false);
   };
   // Un cœur seul suffit à ranger la ligne ; si une réponse est commencée, elle attend « Envoyer ».
   return <li><div className="between" data-talk={talk}><By who={from}>{ago(r.created_at)}</By><A className="where" href={talk ? `/sujet/${r.thread}` : `/photo/${r.post}`}>{r.photo && <img src={photoUrl(r.photo)} alt="" width={44} height={44} loading="lazy" />}<span>{talk ? r.about : 'Voir la photo'}</span></A></div><p className="said">{r.body}</p>
-    {r.done && <p className="mut">{liked ? `Aimé par ${as.name}.` : `${as.name} a répondu.`}</p>}<form className="do" onSubmit={send}><Avatar who={as} size={34} /><button type="button" className="act" data-k="likes" disabled={busy} aria-pressed={on} aria-label={`Aimer ce commentaire avec ${as.name}`} onClick={async () => { setBusy(true); if (await attempt(() => get(db.rpc('like_comment_as', { who: as.id, what: r.id, yes: !on })), on ? undefined : `Aimé avec ${as.name}.`)) { setOn(!on); if (!body.trim()) await load(); } setBusy(false); }}><Icon n="heart" fill={on} /></button><input value={body} maxLength={950} autoComplete="off" onChange={(e) => setBody(e.target.value)} placeholder={`Répondre avec ${as.name}`} aria-label={`Répondre à @${from.handle} avec ${as.name}`} /><button className="btn" disabled={busy || !body.trim()}>Envoyer</button></form></li>;
+    {r.done && <p className="mut">{liked ? `Aimé par ${as.name}.` : `${as.name} a répondu ou va répondre.`}</p>}<form className="do" onSubmit={send}><Avatar who={as} size={34} /><button type="button" className="act" data-k="likes" disabled={busy} aria-pressed={on} aria-label={`Aimer ce commentaire avec ${as.name}`} onClick={async () => { setBusy(true); if (await attempt(() => get(db.rpc('like_comment_as', { who: as.id, what: r.id, yes: !on })), on ? undefined : `Aimé avec ${as.name}.`)) { setOn(!on); if (!body.trim()) await load(); } setBusy(false); }}><Icon n="heart" fill={on} /></button><input value={body} maxLength={950} autoComplete="off" onChange={(e) => setBody(e.target.value)} placeholder={`Répondre avec ${as.name}`} aria-label={`Répondre à @${from.handle} avec ${as.name}`} /><button className="btn" disabled={busy || !body.trim()}>{at ? 'Prévoir' : 'Envoyer'}</button>{!!body.trim() && <When at={at} set={setAt} />}</form></li>;
 }
 /** Ouvrir un sujet dans les discussions au nom d'un compte. */
 export function TopicAs({ who }: { who: Who }) {
