@@ -499,12 +499,10 @@
 "Choisir dans la galerie": "Choose from gallery",
 "Une photo, ou un carrousel jusqu’à {0}": "One photo, or a carousel of up to {0}",
 "Aperçu de vos photos": "Preview of your photos",
-"Mettre la photo {0} en premier": "Put photo {0} first",
 "Première photo": "First photo",
 "Retirer la photo {0}": "Remove photo {0}",
 "Ajouter des photos": "Add photos",
 "Prendre une photo": "Take a photo",
-"Touchez une vignette pour la mettre en premier.": "Tap a thumbnail to put it first.",
 "Une photo n’a pas pu être envoyée. Réessayez.": "A photo could not be sent. Please try again.",
 "Marques en photos": "Brands in photos",
 "Photos et crédits | 10-10": "Photos and credits | 10-10",
@@ -1517,5 +1515,7 @@
 "Les frais de paiement sont déduits au moment du retrait. Sans demande de votre part, l’argent part tout seul après deux semaines.": "Payment fees are deducted when you withdraw. If you don’t ask, the money is sent on its own after two weeks.",
 "{0} après les frais de paiement": "{0} after payment fees",
 "Quelques euros déduits au plus": "A few euros deducted at most",
-"Un virement coûte quelques euros au plus, mais l’argent met un à trois jours à arriver.": "A transfer costs a few euros at most, but the money takes one to three days to arrive."
+"Un virement coûte quelques euros au plus, mais l’argent met un à trois jours à arriver.": "A transfer costs a few euros at most, but the money takes one to three days to arrive.",
+"Glissez les vignettes pour changer l’ordre.": "Drag the thumbnails to change the order.",
+"Photo {0}. Les flèches la déplacent.": "Photo {0}. Use the arrow keys to move it."
 }

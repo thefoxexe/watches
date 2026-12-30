@@ -499,12 +499,10 @@
 "Choisir dans la galerie": "Scegli dalla galleria",
 "Une photo, ou un carrousel jusqu’à {0}": "Una foto, o un carosello fino a {0}",
 "Aperçu de vos photos": "Anteprima delle tue foto",
-"Mettre la photo {0} en premier": "Metti la foto {0} per prima",
 "Première photo": "Prima foto",
 "Retirer la photo {0}": "Rimuovi la foto {0}",
 "Ajouter des photos": "Aggiungi foto",
 "Prendre une photo": "Scatta una foto",
-"Touchez une vignette pour la mettre en premier.": "Tocca una miniatura per metterla per prima.",
 "Une photo n’a pas pu être envoyée. Réessayez.": "Non è stato possibile inviare una foto. Riprova.",
 "Marques en photos": "Marche in foto",
 "Photos et crédits | 10-10": "Foto e crediti | 10-10",
@@ -1517,5 +1515,7 @@
 "Les frais de paiement sont déduits au moment du retrait. Sans demande de votre part, l’argent part tout seul après deux semaines.": "Le commissioni di pagamento sono detratte al prelievo. Se non lo chiedi, il denaro parte da solo dopo due settimane.",
 "{0} après les frais de paiement": "{0} dopo le commissioni di pagamento",
 "Quelques euros déduits au plus": "Al massimo qualche euro detratto",
-"Un virement coûte quelques euros au plus, mais l’argent met un à trois jours à arriver.": "Un bonifico costa al massimo qualche euro, ma il denaro impiega da uno a tre giorni."
+"Un virement coûte quelques euros au plus, mais l’argent met un à trois jours à arriver.": "Un bonifico costa al massimo qualche euro, ma il denaro impiega da uno a tre giorni.",
+"Glissez les vignettes pour changer l’ordre.": "Trascina le miniature per cambiare l’ordine.",
+"Photo {0}. Les flèches la déplacent.": "Foto {0}. Le frecce la spostano."
 }

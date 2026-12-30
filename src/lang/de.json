@@ -499,12 +499,10 @@
 "Choisir dans la galerie": "Aus der Galerie wählen",
 "Une photo, ou un carrousel jusqu’à {0}": "Ein Foto oder ein Karussell mit bis zu {0}",
 "Aperçu de vos photos": "Vorschau deiner Fotos",
-"Mettre la photo {0} en premier": "Foto {0} an die erste Stelle setzen",
 "Première photo": "Erstes Foto",
 "Retirer la photo {0}": "Foto {0} entfernen",
 "Ajouter des photos": "Fotos hinzufügen",
 "Prendre une photo": "Foto aufnehmen",
-"Touchez une vignette pour la mettre en premier.": "Tippe auf ein Vorschaubild, um es an die erste Stelle zu setzen.",
 "Une photo n’a pas pu être envoyée. Réessayez.": "Ein Foto konnte nicht gesendet werden. Versuche es erneut.",
 "Marques en photos": "Marken in Fotos",
 "Photos et crédits | 10-10": "Fotos und Bildnachweise | 10-10",
@@ -1517,5 +1515,7 @@
 "Les frais de paiement sont déduits au moment du retrait. Sans demande de votre part, l’argent part tout seul après deux semaines.": "Die Zahlungsgebühren werden bei der Auszahlung abgezogen. Ohne Antrag geht das Geld nach zwei Wochen von selbst raus.",
 "{0} après les frais de paiement": "{0} nach Zahlungsgebühren",
 "Quelques euros déduits au plus": "Höchstens ein paar Euro Abzug",
-"Un virement coûte quelques euros au plus, mais l’argent met un à trois jours à arriver.": "Eine Überweisung kostet höchstens ein paar Euro, aber das Geld braucht ein bis drei Tage."
+"Un virement coûte quelques euros au plus, mais l’argent met un à trois jours à arriver.": "Eine Überweisung kostet höchstens ein paar Euro, aber das Geld braucht ein bis drei Tage.",
+"Glissez les vignettes pour changer l’ordre.": "Zieh die Vorschaubilder, um die Reihenfolge zu ändern.",
+"Photo {0}. Les flèches la déplacent.": "Foto {0}. Mit den Pfeiltasten verschieben."
 }
