@@ -6,7 +6,7 @@ import { NONE, Choose, Shutter, Tag } from '../choose';
 import { A, go, useApp, useData } from '../lib/app';
 import { WHO, db, get, type Watch, type Who } from '../lib/db';
 import { days, done, lit, saved, soon, ten } from '../lib/ten';
-import { Dial, Stamp, Timer, Week, behind, shareTen } from '../ritual';
+import { Dial, Timer, Week, behind, punctual, shareTen } from '../ritual';
 import { ago, plural } from '../lib/util';
 import { calm, launch } from '../motion';
 import { At, Avatar, By, Flames, Icon, Remove, Report, Wait } from '../ui';
@@ -101,9 +101,9 @@ export function Viewer({ all, start, from, close, changed }: { all: Moment[][]; 
     <div className="frame" key={x.author.id} data-dir={dir.current} data-veil={veil}><img key={x.id} style={{ animationPlayState: hold || !ready ? 'paused' : 'running' }} src={x.url} alt={tr('Montre de @{0}{1}', x.author.handle, x.brand ? `, ${brandName(x.brand)} ${x.model}` : '')} onLoad={() => setReady(true)} onError={() => setReady(true)} draggable={false} />
       <button type="button" className="tap" aria-label={tr('Précédente')} {...tap(-1)} /><button type="button" className="tap next" aria-label={tr('Suivante')} {...tap(1)} />
       <div className="over-v"><p className="bars" aria-hidden="true">{g.map((m, i) => <i key={m.id} data-past={i < pos[1]}>{i === pos[1] && <b key={x.id} style={{ animationPlayState: hold || !ready ? 'paused' : 'running' }} onAnimationEnd={() => step(1)} />}</i>)}</p>
-        <div className="between"><A className="by" href={`/m/${x.author.handle}`}><Avatar who={x.author} size={36} /><span><b><At who={x.author} /> <Flames n={lit(x.author)} /></b><small>{ago(x.created_at)}</small></span></A><button type="button" className="shut-v" onClick={quit} aria-label={tr('Fermer')}><Icon n="x" /></button></div></div>
+        <div className="between"><A className="by" href={`/m/${x.author.handle}`}><Avatar who={x.author} size={36} /><span><b><At who={x.author} /> <Flames n={lit(x.author)} /></b><small>{ago(x.created_at)}{x.late !== null && <em data-ok={!x.late}>{punctual(x.late)}</em>}</small></span></A><button type="button" className="shut-v" onClick={quit} aria-label={tr('Fermer')}><Icon n="x" /></button></div></div>
       {veil && <div className="veil"><Icon n="lock" /><b>{tr('Montrez votre montre pour voir celle de @{0}', x.author.handle)}</b><button type="button" className="btn go" onClick={() => { dlg.current?.close(); if (gate(tr('Créez un compte pour montrer ce que vous portez'))) go('/now'); }}>{tr('Faire mon 10-10')}</button></div>}
-      <div className="under-v">{x.late !== null && <Stamp at={x.created_at} late={x.late} />}{!veil && x.brand && <A href={`/salons/${x.brand}`}><b>{brandName(x.brand)}</b> {x.model}</A>}{!veil && x.line && <p>{x.line}</p>}
+      <div className="under-v">{!veil && x.brand && <A href={`/salons/${x.brand}`}><b>{brandName(x.brand)}</b> {x.model}</A>}{!veil && x.line && <p>{x.line}</p>}
         <p className="tools" onClickCapture={() => setHold(true)}>{me && !own && !veil && <Love key={x.id} id={x.id} back={() => setHold(false)} />}{(own || (me?.team && ours(x.author.id))) && <Views key={x.id} id={x.id} back={() => setHold(false)} />}{own && x.late !== null && <button type="button" className="text" onClick={() => { shareTen(x, lit(x.author), x.author.handle).catch(() => {}).finally(() => setHold(false)); }}>{tr('Partager')}</button>}{(x.author.id === me?.id || me?.team) && <Remove run={async () => { const r = await box().remove([x.photo]); if (r.error) throw new Error(tr('La photo n’a pas pu être effacée.')); await get(db.from('moments').delete().eq('id', x.id)); await changed(); quit(); }} />}{x.author.id !== me?.id && <Report kind="moments" id={x.id} path={`/m/${x.author.handle}`} />}</p></div>
     </div></dialog>;
 }

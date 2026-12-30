@@ -28,7 +28,7 @@ function Phone({ at }: { at: number }) {
     <section className="lock-t"><p>{new Date(2027, 0, 1).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 janvier/, ' 1er janvier')}</p><b>10:10</b><div><img src="/marque/appli-180.png" alt="" width={38} height={38} /><span><b>{tr('Il est 10 h 10')}<small>{tr('maintenant')}</small></b>{tr('Vous avez jusqu’à 10 h 15 pour montrer votre montre.')}</span></div><i className="torch"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 3h8v2.500H8zM8 7h8l-1.800 3.600V20a1 1 0 0 1-1 1h-2.400a1 1 0 0 1-1-1v-9.400z" /></svg></i><i className="snap"><Icon n="camera" /></i></section>
     <section className="cam-t"><img src="/photos/site/poignet-seiko-5.jpg" alt="" /><p><Dial left={left} size={38} />{clock(left)}</p><i /></section>
     <section className="grid-t">{WRISTS.map((w, i) => <figure key={w} style={{ transitionDelay: `${.9 + i * .07}s` }}><img src={`/photos/site/poignet-${w}.jpg`} alt="" loading="lazy" style={{ transitionDelay: `${.9 + i * .07}s` }} /><Icon n="lock" /></figure>)}</section>
-    <section className="flame-t"><img src="/photos/site/poignet-seiko-5.jpg" alt="" /><img className="mark-t" src="/marque/10-10-or.png" alt="" /><b>10:12</b><span>{tr('À l’heure')}</span><Week n={7} /><em>{tr('{0} jours de suite', 7)}</em></section>
+    <section className="flame-t"><img src="/photos/site/poignet-seiko-5.jpg" alt="" /><img className="mark-t" src="/marque/10-10-or.png" alt="" /><b>{tr('À l’heure')}</b><Week n={7} /><em>{tr('{0} jours de suite', 7)}</em></section>
   </div></div>;
 }
 export function TenPage() {
