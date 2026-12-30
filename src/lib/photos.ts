@@ -6,7 +6,7 @@ export const pics = (text: string): Pic[] => text.split('\n').filter((l) => l &&
 });
 /** Unsplash et Pexels n'exigent pas de crédit sous la photo : la page des crédits suffit. Les licences Creative Commons, si. */
 export const under = (p: Pic) => (p.from.includes('wikimedia') ? credit(p) : '');
-export const credit = (p: Pic) => p.by === '10-10' ? 'Photo 10-10' : `Photo${p.by ? ` ${p.by},` : ''} ${p.from.includes('wikimedia') ? `Wikimedia Commons, ${p.licence}${NIGHT.test(p.name) ? ', retouche 10-10' : ''}` : p.licence === 'Pexels' ? 'Pexels' : 'Unsplash'}`;
+export const credit = (p: Pic) => p.by === '10-10' ? 'Photo 10-10' : `Photo${p.by ? ` ${p.by},` : ''} ${p.from.includes('wikimedia') ? `Wikimedia Commons, ${p.licence}${/-(nuit|noir)$/.test(p.name) ? ', retouche 10-10' : ''}` : p.licence === 'Pexels' ? 'Pexels' : 'Unsplash'}`;
 export const cover = (all: Pic[], brand: string) => all.find((p) => p.brand === brand);
 /** Les photos dignes d'une vitrine : elles seules ouvrent la page d'une marque. Les autres marques y montrent leur logo. */
 const NIGHT = /-nuit$/; // tirages noir et blanc assombris par 10-10, faits pour les en-têtes

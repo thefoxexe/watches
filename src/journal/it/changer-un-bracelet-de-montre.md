@@ -1,6 +1,6 @@
 titre: Cambiare il cinturino: misura, attrezzo ed errori da evitare
 resume: Misurare la distanza tra le anse, scegliere il materiale, smontare senza graffiare: dieci minuti per un orologio che sembra nuovo.
-image: militaire
+image: bracelet-cuir
 date: 2026-12-23
 
 Un cinturino cambia un orologio più di ogni altra cosa, per poche decine di franchi. Bastano la misura giusta e un po’ di delicatezza.

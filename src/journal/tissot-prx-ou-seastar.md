@@ -1,6 +1,6 @@
 titre: Tissot PRX ou Seastar : laquelle prendre pour une première montre suisse ?
 resume: L’une vient de 1978 et se porte partout, l’autre descend à 300 mètres. Tailles, mouvements et défauts des deux Tissot les plus demandées.
-image: tissot-seastar
+image: tissot-prx
 date: 2026-12-28
 
 Pour une première montre suisse, deux Tissot reviennent dans toutes les discussions. Elles partagent souvent le même mouvement, mais elles ne s’adressent pas aux mêmes personnes.

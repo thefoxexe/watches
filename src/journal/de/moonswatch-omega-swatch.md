@@ -1,6 +1,6 @@
 titre: MoonSwatch: Was taugt die Uhr von Omega x Swatch wirklich?
 resume: Am 26. März 2022 kam die MoonSwatch mit elf Modellen und füllte die Straßen. Material, Werk, Unterschiede zur echten Speedmaster und Kauftipps.
-image: moonswatch
+image: moonswatch-nuit
 date: 2026-12-28
 
 Am 26. März 2022 bildeten sich vor Swatch-Läden in aller Welt Schlangen. Manche mussten am selben Tag schließen. Der Grund: eine Speedmaster aus Bioceramic, von Omega und Swatch, zum Swatch-Preis.

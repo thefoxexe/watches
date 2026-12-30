@@ -1,6 +1,6 @@
 titre: Audemars Piguet e il Royal Oak: l’orologio disegnato in una notte
 resume: Dalla Vallée de Joux al Royal Oak del 1972, come una piccola casa di Le Brassus ha inventato l’orologio sportivo di lusso.
-image: royal-oak
+image: royal-oak-nuit
 date: 2026-12-25
 
 Nel 1972 Audemars Piguet presenta un orologio in acciaio al prezzo di uno d’oro. Lo dicono troppo grande e troppo caro. Eppure cambierà la casa, e poi tutta l’orologeria.

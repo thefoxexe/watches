@@ -1,6 +1,6 @@
 titre: Cartier: Tank, Santos, Panthère, the shaped watches
 resume: Rectangle, square, oval: the story of the great Cartier watches, and how to choose between them.
-image: coffret
+image: cartier-noir
 date: 2026-12-23
 
 Most brands draw round watches and try to set them apart. Cartier did the opposite: a shape first, and the watch inside it. More than a century later, you can recognise them from twenty metres away.

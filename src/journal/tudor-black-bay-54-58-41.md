@@ -1,6 +1,6 @@
 titre: Tudor Black Bay 54, 58 ou 41 : laquelle est faite pour vous ?
 resume: 37, 39 ou 41 mm : trois Tudor qui se ressemblent en photo et pas du tout au poignet. Tailles, mouvements, origines et comment choisir.
-image: tudor-pelagos
+image: tudor-pelagos-nuit
 date: 2026-12-28
 
 En photo, on les confond. Au poignet, ce sont trois montres différentes. La Black Bay est la plongeuse la plus connue de Tudor, et le choix se joue presque entièrement sur la taille.

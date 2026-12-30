@@ -1,6 +1,6 @@
 titre: Ma montre avance ou retarde : causes et solutions
 resume: Aimants, position de nuit, choc, huiles sèches : comment trouver pourquoi une montre mécanique dérive, et quand aller chez l’horloger.
-image: gousset
+image: frederique-constant
 date: 2026-12-23
 
 Une montre mécanique dérive toujours un peu. La question est de savoir si son écart est normal, et surtout s’il est stable. Une montre qui prend quatre secondes chaque jour va bien. Une montre qui en prend quatre un jour et quarante le lendemain a un problème.

@@ -1,6 +1,6 @@
 titre: Askania Elly Beinhorn: a Berlin watch with an aviator’s signature
 resume: A name from cockpit instruments, a pilot who flew alone to Africa and a signature on a dial. A German brand to discover.
-image: askania
+image: askania-nuit
 date: 2026-12-28
 
 Everyone knows Glashütte. Almost nobody mentions Berlin. Yet one brand still makes watches there, under a name much older than its shop windows.

@@ -1,6 +1,6 @@
 titre: MoonSwatch : que vaut vraiment la montre Omega x Swatch ?
 resume: Lancée le 26 mars 2022 avec onze modèles, la MoonSwatch a rempli les rues. Matière, mouvement, différences avec la vraie Speedmaster et conseils d’achat.
-image: moonswatch
+image: moonswatch-nuit
 date: 2026-12-28
 
 Le 26 mars 2022, des files se sont formées devant les boutiques Swatch du monde entier. Certains magasins ont dû fermer dans la journée. La raison : une Speedmaster en Biocéramique, signée Omega et Swatch, à un prix de Swatch.

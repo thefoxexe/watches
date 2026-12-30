@@ -1,6 +1,6 @@
 titre: Casio F-91W: why the cheapest watch around is also an icon
 resume: Released in 1989 and still on sale, the F-91W weighs 21 grams. What it does well, what it doesn’t, and how to spot a fake.
-image: casio-f91w
+image: casio-f91w-noir
 date: 2026-12-28
 
 The Casio F-91W came out in June 1989 and has barely changed since. It is often the first watch people buy with their own money, and you will see it on students as well as on collectors who own ten far more expensive pieces.

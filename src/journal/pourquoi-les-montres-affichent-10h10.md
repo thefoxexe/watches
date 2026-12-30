@@ -1,6 +1,6 @@
 titre: Pourquoi les montres affichent toujours 10 h 10
 resume: Symétrie, logo dégagé, impression de sourire : d’où vient l’heure des publicités, et les légendes qu’il faut oublier.
-image: nomos
+image: tissot-prx
 date: 2026-12-23
 maj: 2026-12-25
 

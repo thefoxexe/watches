@@ -1,6 +1,6 @@
 titre: The history of IWC: an American on the banks of the Rhine
 resume: Florentine Ariosto Jones, Carl Jung, two Portuguese merchants and a bomb that did not go off: the story of IWC Schaffhausen.
-image: iwc
+image: iwc-perpetuel
 date: 2026-12-25
 
 Almost all the big Swiss brands come from Geneva or the Jura. IWC comes from Schaffhausen, in the far north, and it was founded by a watchmaker from Boston.

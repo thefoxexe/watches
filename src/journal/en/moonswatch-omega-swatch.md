@@ -1,6 +1,6 @@
 titre: MoonSwatch: how good is the Omega x Swatch watch really?
 resume: Launched on 26 March 2022 with eleven models, the MoonSwatch filled the streets. Material, movement, how it differs from the real Speedmaster, and buying tips.
-image: moonswatch
+image: moonswatch-nuit
 date: 2026-12-28
 
 On 26 March 2022, queues formed outside Swatch shops around the world. Some stores had to close during the day. The reason: a Speedmaster in Bioceramic, signed by Omega and Swatch, at a Swatch price.

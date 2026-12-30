@@ -1,6 +1,6 @@
 titre: Aquadive Time-Depth: l’orologio degli anni 70 che misurava la profondità
 resume: 47 mm di acciaio, un movimento elettronico e una lancetta arancione per la profondità. Ritratto di un subacqueo che quasi nessuno conosce.
-image: aquadive
+image: aquadive-noir
 date: 2026-12-28
 
 Prima dei computer subacquei servivano un orologio al polso e un profondimetro accanto. Aquadive li ha messi nella stessa cassa.

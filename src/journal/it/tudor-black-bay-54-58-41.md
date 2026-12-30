@@ -1,6 +1,6 @@
 titre: Tudor Black Bay 54, 58 o 41: qual è il tuo?
 resume: 37, 39 o 41 mm: tre Tudor che in foto si somigliano e al polso per niente. Misure, movimenti, origini e come scegliere.
-image: tudor-pelagos
+image: tudor-pelagos-nuit
 date: 2026-12-28
 
 In foto si confondono. Al polso sono tre orologi diversi. Il Black Bay è il subacqueo più noto di Tudor, e la scelta si gioca quasi tutta sulla misura.

@@ -1,6 +1,6 @@
 titre: 30, 50, 100 oder 200 Meter: Wasserdichtheit richtig verstehen
 resume: Eine bis 30 Meter wasserdichte Uhr geht nicht auf 30 Meter. Was jede Zahl wirklich erlaubt und welche Fehler ein Zifferblatt ertränken.
-image: deepsea
+image: submariner-bleue
 date: 2026-12-23
 maj: 2026-12-25
 

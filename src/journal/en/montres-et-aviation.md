@@ -1,6 +1,6 @@
 titre: Watches and aviation: when the time told pilots where they were
 resume: Santos-Dumont, Lindbergh, Earhart, Carpenter: what pilots asked of watchmakers, and what is left of it on our watches.
-image: avenger
+image: navitimer
 date: 2026-12-25
 
 Before GPS, a pilot lost over the ocean had a compass, a map and a watch. The watch mattered more than you might think.

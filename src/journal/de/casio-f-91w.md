@@ -1,6 +1,6 @@
 titre: Casio F-91W: Warum die günstigste Uhr auch eine Ikone ist
 resume: 1989 erschienen und immer noch im Handel: Die F-91W wiegt 21 Gramm. Was sie gut macht, was nicht und wie du eine Fälschung erkennst.
-image: casio-f91w
+image: casio-f91w-noir
 date: 2026-12-28
 
 Die Casio F-91W kam im Juni 1989 heraus und hat sich seither kaum verändert. Oft ist sie die erste Uhr, die man vom eigenen Geld kauft, und man sieht sie an Studierenden genauso wie an Sammlern mit zehn viel teureren Uhren.

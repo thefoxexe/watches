@@ -1,6 +1,6 @@
 titre: Die Geschichte von Rolex: ein Waisenkind, eine Schwimmerin und eine Stiftung
 resume: Hans Wilsdorf war weder Schweizer noch Uhrmacher. Wie er Rolex von London nach Genf brachte und zur bekanntesten Uhr der Welt machte.
-image: submariner
+image: air-king
 date: 2026-12-25
 
 Eine Rolex war am tiefsten Punkt der Ozeane, und die Marke verkauft nach Schätzungen über eine Million Uhren im Jahr. Dabei war ihr Gründer weder Schweizer noch Uhrmacher.

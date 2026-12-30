@@ -1,6 +1,6 @@
 titre: Uhr pflegen: gute Gewohnheiten und solche, die schaden
 resume: Aufziehen, Datum, Magnete, Reinigung, Revision: was zu tun ist, wie oft, und was du vergessen kannst.
-image: hamilton
+image: corum-golden-bridge
 date: 2026-12-23
 maj: 2026-12-25
 

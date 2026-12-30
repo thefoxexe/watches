@@ -1,6 +1,6 @@
 titre: Accutron Spaceview: the watch that hums, and how not to get fooled
 resume: A 360 hertz tuning fork, no dial and many converted examples. A guide to the Bulova Accutron Spaceview.
-image: accutron
+image: accutron-nuit
 date: 2026-12-28
 
 Hold it to your ear. It does not tick, it hums. In 1960 Bulova’s Accutron replaced the balance wheel with a tiny tuning fork. It was the most modern watch in the world, nine years before the quartz watch.

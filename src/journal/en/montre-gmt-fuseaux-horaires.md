@@ -1,6 +1,6 @@
 titre: GMT watches: how to read and set two time zones
 resume: The 24-hour hand, the rotating bezel, and the difference between a true traveller’s GMT and an office GMT.
-image: gmt-noire
+image: gmt-noire-noir
 date: 2026-12-23
 
 A GMT watch carries a fourth hand that makes a single turn in 24 hours. It shows the time somewhere else, with no confusion between morning and evening. The idea took hold in the mid-1950s with the GMT-Master, designed by Rolex for Pan Am crews.

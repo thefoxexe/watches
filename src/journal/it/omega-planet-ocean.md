@@ -1,6 +1,6 @@
 titre: Omega Planet Ocean: il fratello maggiore del Seamaster
 resume: Nato nel 2005, il Planet Ocean scende a 600 metri. Generazioni, calibri 2500, 8500 e 8900, misure e consigli per scegliere quello giusto.
-image: planet-ocean-chrono
+image: planet-ocean-grise
 date: 2026-12-28
 
 Il Seamaster di James Bond lo conoscono tutti. Ma in Casino Royale, nel 2006, Daniel Craig ne porta un altro per una parte del film: un Planet Ocean, uscito un anno prima.
@@ -11,7 +11,7 @@ Il Seamaster di James Bond lo conoscono tutti. Ma in Casino Royale, nel 2006, Da
 - **2011.** Il [secondo](/modele/omega/23230422101001) riceve il [calibro 8500](/calibres/8500), progettato da Omega, con 60 ore di riserva e fondello trasparente. È anche più spesso.
 - **2016.** Il [terzo](/modele/omega/21530442101001) passa a 43,5 mm e al [calibro 8900](/calibres/8900), che resiste a forti campi magnetici. Lo accompagna uno da [39,5 mm](/modele/omega/21530402001001).
 
-![planet-ocean-grise|Un Planet Ocean Cronografo con ghiera grigia]
+![planet-ocean-chrono|Un Planet Ocean Chronograph con quadrante blu]
 
 ## Il cronografo
 

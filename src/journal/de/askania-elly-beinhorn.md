@@ -1,6 +1,6 @@
 titre: Askania Elly Beinhorn: die Berliner Uhr einer Fliegerin
 resume: Ein Name von Bordinstrumenten, eine Pilotin, die allein nach Afrika flog, und eine Unterschrift auf dem Zifferblatt. Eine Marke zum Entdecken.
-image: askania
+image: askania-nuit
 date: 2026-12-28
 
 Glashütte kennen alle. Berlin nennt fast niemand. Dabei entstehen dort noch immer Uhren, unter einem Namen, der viel älter ist als seine Schaufenster.

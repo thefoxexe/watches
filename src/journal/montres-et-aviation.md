@@ -1,6 +1,6 @@
 titre: Montres et aviation : quand l’heure disait aux pilotes où ils étaient
 resume: Santos-Dumont, Lindbergh, Earhart, Carpenter : ce que les pilotes ont demandé aux horlogers, et ce qu’il en reste sur nos montres.
-image: avenger
+image: navitimer
 date: 2026-12-25
 
 Avant le GPS, un pilote perdu au-dessus de l’océan avait une boussole, une carte et une montre. Et la montre comptait plus qu’on ne l’imagine.

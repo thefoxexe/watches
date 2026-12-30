@@ -1,6 +1,6 @@
 titre: 30, 50, 100 ou 200 mètres : l’étanchéité des montres sans se tromper
 resume: Une montre étanche à 30 mètres ne va pas à 30 mètres. Ce que chaque chiffre permet vraiment, et les erreurs qui noient un cadran.
-image: deepsea
+image: submariner-bleue
 date: 2026-12-23
 maj: 2026-12-25
 

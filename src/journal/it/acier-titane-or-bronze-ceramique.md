@@ -1,6 +1,6 @@
 titre: Acciaio, titanio, oro, bronzo, ceramica: quale cassa scegliere?
 resume: Peso, graffi, allergie, prezzo: pregi e difetti reali di ogni materiale, senza linguaggio da brochure.
-image: submariner-acier-or
+image: datejust-acier-or
 date: 2026-12-23
 
 Il materiale della cassa decide il peso, il comfort e il modo in cui l’orologio invecchierà. Nessuno è perfetto.

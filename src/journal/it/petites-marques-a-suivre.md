@@ -1,6 +1,6 @@
 titre: Dieci piccoli marchi di orologi da conoscere
 resume: Baltic, Yema, Lip, Furlan Marri, Christopher Ward, Studio Underd0g… Case indipendenti che meritano una deviazione.
-image: bracelet-cuir
+image: couchant
 date: 2026-12-23
 
 I grandi nomi prendono tutta la luce. Eppure molte idee recenti vengono da marchi che stanno in un solo ufficio. Eccone dieci, senza classifica.

@@ -1,6 +1,6 @@
 titre: Omega Planet Ocean: the Seamaster’s big sister
 resume: Born in 2005, the Planet Ocean goes down to 600 metres. Generations, calibres 2500, 8500 and 8900, sizes, and how to pick the right one.
-image: planet-ocean-chrono
+image: planet-ocean-grise
 date: 2026-12-28
 
 Everybody knows James Bond’s Seamaster. But in Casino Royale, in 2006, Daniel Craig wears another one for part of the film: a Planet Ocean, released a year earlier.
@@ -11,7 +11,7 @@ Everybody knows James Bond’s Seamaster. But in Casino Royale, in 2006, Daniel 
 - **2011.** The [second](/modele/omega/23230422101001) gets [calibre 8500](/calibres/8500), designed by Omega, with 60 hours of reserve and a clear back. It is also thicker.
 - **2016.** The [third](/modele/omega/21530442101001) grows to 43.5 mm and gets [calibre 8900](/calibres/8900), which resists strong magnetic fields. A [39.5 mm](/modele/omega/21530402001001) comes with it.
 
-![planet-ocean-grise|A Planet Ocean Chronograph with a grey bezel]
+![planet-ocean-chrono|A Planet Ocean Chronograph with a blue dial]
 
 ## The chronograph
 

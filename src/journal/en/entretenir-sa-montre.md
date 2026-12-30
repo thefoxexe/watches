@@ -1,6 +1,6 @@
 titre: Caring for your watch: good habits, and those that do damage
 resume: Winding, date, magnets, cleaning, servicing: what to do, how often, and what you can forget about.
-image: hamilton
+image: corum-golden-bridge
 date: 2026-12-23
 maj: 2026-12-25
 

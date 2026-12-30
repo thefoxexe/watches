@@ -1,6 +1,6 @@
 titre: Accutron Spaceview: die Uhr, die summt, und wie du nicht hereinfällst
 resume: Eine Stimmgabel mit 360 Hertz, kein Zifferblatt und viele umgebaute Exemplare. Der Ratgeber zur Bulova Accutron Spaceview.
-image: accutron
+image: accutron-nuit
 date: 2026-12-28
 
 Halte sie ans Ohr. Sie tickt nicht, sie summt. 1960 ersetzt Bulova in der Accutron die Unruh durch eine winzige Stimmgabel. Es ist die modernste Uhr der Welt, neun Jahre vor der Quarzuhr.

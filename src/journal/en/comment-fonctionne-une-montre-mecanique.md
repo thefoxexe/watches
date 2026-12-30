@@ -1,6 +1,6 @@
 titre: How a mechanical watch works, explained simply
 resume: Mainspring, gears, escapement, balance: what goes on under the dial, without jargon, with photos from the workshop.
-image: presage-dos
+image: zenith-squelette
 date: 2026-12-25
 
 A mechanical watch has no battery and no electronics. A spring unwinds, and everything else is there to stop it unwinding too fast. Remember that and you have understood the main thing.

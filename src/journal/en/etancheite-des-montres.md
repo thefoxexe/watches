@@ -1,6 +1,6 @@
 titre: 30, 50, 100 or 200 metres: watch water resistance without mistakes
 resume: A watch rated to 30 metres does not go to 30 metres. What each figure really allows, and the mistakes that drown a dial.
-image: deepsea
+image: submariner-bleue
 date: 2026-12-23
 maj: 2026-12-25
 

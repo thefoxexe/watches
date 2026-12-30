@@ -1,6 +1,6 @@
 titre: The history of Rolex: an orphan, a swimmer and a foundation
 resume: Hans Wilsdorf was neither Swiss nor a watchmaker. How he took Rolex from London to Geneva and made it the best-known watch in the world.
-image: submariner
+image: air-king
 date: 2026-12-25
 
 A Rolex has been to the deepest point of the oceans, and the brand is estimated to sell more than a million watches a year. Yet the man who created it was not Swiss, and he was not a watchmaker.

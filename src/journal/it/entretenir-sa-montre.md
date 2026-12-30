@@ -1,6 +1,6 @@
 titre: Curare l’orologio: i gesti giusti e quelli che fanno danni
 resume: Carica, data, magneti, pulizia, revisione: cosa fare, con che frequenza, e cosa si può dimenticare.
-image: hamilton
+image: corum-golden-bridge
 date: 2026-12-23
 maj: 2026-12-25
 

@@ -1,6 +1,6 @@
 titre: Impermeabile a 30, 50, 100 o 200 metri: cosa significa davvero
 resume: Un orologio impermeabile a 30 metri non scende a 30 metri. Cosa permette ogni numero e gli errori che allagano un quadrante.
-image: deepsea
+image: submariner-bleue
 date: 2026-12-23
 maj: 2026-12-25
 

@@ -1,6 +1,6 @@
 titre: Jaeger-LeCoultre e il Reverso: l’orologio nato da una partita di polo
 resume: Uno strumento che misura il micron, un movimento di 14 millimetri e una sfida lanciata in India: la storia di Jaeger-LeCoultre.
-image: reverso
+image: jaeger-calendrier
 date: 2026-12-25
 
 Il Reverso si gira. Spingi la cassa, la ruoti, e il vetro sparisce contro il polso. Il gesto ha quasi un secolo, e viene da un campo di polo.

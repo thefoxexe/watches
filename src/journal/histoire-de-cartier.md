@@ -1,6 +1,6 @@
 titre: L’histoire de Cartier : un collier, un immeuble et un char d’assaut
 resume: Trois frères, la première Santos, la Tank dessinée vue du dessus et la Crash tordue à Londres : comment un joaillier est devenu un géant de la montre.
-image: cartier
+image: cartier-nuit
 date: 2026-12-25
 maj: 2026-12-25
 

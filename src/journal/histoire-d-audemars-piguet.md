@@ -1,6 +1,6 @@
 titre: Audemars Piguet et la Royal Oak : la montre dessinée en une nuit
 resume: De la Vallée de Joux à la Royal Oak de 1972, comment une petite maison du Brassus a inventé la montre de sport de luxe.
-image: royal-oak
+image: royal-oak-nuit
 date: 2026-12-25
 
 En 1972, Audemars Piguet présente une montre en acier au prix d’une montre en or. On la dit trop grosse et trop chère. Elle va pourtant changer la maison, puis toute l’horlogerie.

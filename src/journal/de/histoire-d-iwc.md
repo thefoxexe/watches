@@ -1,6 +1,6 @@
 titre: Die Geschichte der IWC: ein Amerikaner am Rhein
 resume: Florentine Ariosto Jones, Carl Jung, zwei portugiesische Händler und eine Bombe, die nicht explodiert: die Geschichte der IWC Schaffhausen.
-image: iwc
+image: iwc-perpetuel
 date: 2026-12-25
 
 Fast alle großen Schweizer Marken kommen aus Genf oder dem Jura. Die IWC kommt aus Schaffhausen, ganz im Norden, und gegründet hat sie ein Uhrmacher aus Boston.

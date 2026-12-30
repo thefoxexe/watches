@@ -1,6 +1,6 @@
 titre: ETA, Sellita, Miyota, Seiko: quale movimento c’è nel tuo orologio?
 resume: Gli stessi calibri battono in centinaia di marchi. Come riconoscerli e quanto valgono davvero.
-image: seiko-5
+image: tissot-mouvement
 date: 2026-12-23
 
 Pochissimi marchi costruiscono i propri movimenti. La maggior parte li compra da alcuni specialisti, e non è un difetto: questi calibri sono conosciuti, riparabili ovunque e prodotti in grandi quantità.

@@ -1,6 +1,6 @@
 titre: Swiss Made: cosa garantisce davvero la scritta su un orologio
 resume: Il 60%, il movimento svizzero, il controllo finale: la regola dietro le due parole in fondo al quadrante, e cosa non dice.
-image: tissot
+image: rado-true
 date: 2026-12-23
 
 Due piccole parole alle 6, ai lati dell’indice. Hanno un significato legale preciso, fissato da un’ordinanza svizzera resa più severa nel 2017.

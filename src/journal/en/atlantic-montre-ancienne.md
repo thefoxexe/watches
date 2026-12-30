@@ -1,6 +1,6 @@
 titre: Atlantic: the Swiss brand the East loved and the West forgot
 resume: Founded in Bettlach in 1888, a star in Poland for decades. How to read and choose a vintage Atlantic.
-image: atlantic
+image: atlantic-nuit
 date: 2026-12-28
 
 In France or Switzerland, an old Atlantic means nothing to most people. In Poland, it is often grandfather’s watch. One brand, two memories.

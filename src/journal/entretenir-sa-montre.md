@@ -1,6 +1,6 @@
 titre: Entretenir sa montre : les bons gestes, et ceux qui abîment
 resume: Remontage, date, aimants, nettoyage, révision : ce qu’il faut faire, à quelle fréquence, et ce qu’on peut oublier.
-image: hamilton
+image: corum-golden-bridge
 date: 2026-12-23
 maj: 2026-12-25
 

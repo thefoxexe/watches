@@ -1,6 +1,6 @@
 titre: Casio F-91W: perché l’orologio più economico è anche un’icona
 resume: Uscito nel 1989 e ancora in vendita, l’F-91W pesa 21 grammi. Cosa fa bene, cosa no e come riconoscere un falso.
-image: casio-f91w
+image: casio-f91w-noir
 date: 2026-12-28
 
 Il Casio F-91W è uscito nel giugno 1989 e da allora non è quasi cambiato. Spesso è il primo orologio che si compra con i propri soldi, e lo vedi al polso di uno studente come di un collezionista che ne ha dieci molto più cari.

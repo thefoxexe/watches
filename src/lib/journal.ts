@@ -18,4 +18,7 @@ export function article(slug: string, text: string, art: Stock = new Map()): Art
 }
 /** L’article en deux morceaux, coupé avant son deuxième intertitre : l’invitation à rejoindre 10-10 se place entre les deux. */
 export const halves = (html: string): [string, string] => { const i = html.indexOf('<h2>', html.indexOf('<h2>') + 4); return i < 0 || !html.includes('<h2>') ? [html, ''] : [html.slice(0, i), html.slice(i)]; };
-export const sorted = (files: Record<string, string>, art?: Stock) => Object.entries(files).map(([p, t]) => article(p.replace(/^.*\/|\.md$/g, ''), t, art)).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'fr'));
+/** Les plus belles couvertures ouvrent le Journal. */
+const FRONT = 'histoire-de-rolex comment-fonctionne-une-montre-mecanique histoire-du-chronometrage-sportif montres-et-aviation etancheite-des-montres breitling-superocean-heritage histoire-de-patek-philippe complications-horlogeres histoire-d-omega cosc-metas-chronometre seiko-presage-cocktail-time comment-utiliser-un-chronographe'.split(' ');
+const rank = (s: string) => { const i = FRONT.indexOf(s); return i < 0 ? FRONT.length : i; };
+export const sorted = (files: Record<string, string>, art?: Stock) => Object.entries(files).map(([p, t]) => article(p.replace(/^.*\/|\.md$/g, ''), t, art)).sort((a, b) => rank(a.slug) - rank(b.slug) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title, 'fr'));

@@ -1,6 +1,6 @@
 titre: Tissot PRX oder Seastar: welche als erste Schweizer Uhr?
 resume: Die eine stammt von 1978 und passt zu allem, die andere hält 300 Meter aus. Größen, Werke und Schwächen der zwei gefragtesten Tissot.
-image: tissot-seastar
+image: tissot-prx
 date: 2026-12-28
 
 Als erste Schweizer Uhr tauchen zwei Tissot in jedem Gespräch auf. Oft haben sie dasselbe Werk, aber sie sind nicht für dieselben Leute gemacht.

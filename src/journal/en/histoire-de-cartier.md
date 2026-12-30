@@ -1,6 +1,6 @@
 titre: The history of Cartier: a necklace, a mansion and a tank
 resume: Three brothers, the first Santos, the Tank drawn from above and the Crash bent in London: how a jeweller became a giant of watchmaking.
-image: cartier
+image: cartier-nuit
 date: 2026-12-25
 maj: 2026-12-25
 

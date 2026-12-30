@@ -1,6 +1,6 @@
 titre: Tissot PRX o Seastar: quale come primo orologio svizzero?
 resume: Uno nasce nel 1978 e va con tutto, l’altro regge 300 metri. Misure, movimenti e difetti dei due Tissot più richiesti.
-image: tissot-seastar
+image: tissot-prx
 date: 2026-12-28
 
 Come primo orologio svizzero, due Tissot tornano in ogni discussione. Spesso hanno lo stesso movimento, ma non sono fatti per le stesse persone.

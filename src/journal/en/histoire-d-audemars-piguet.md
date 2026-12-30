@@ -1,6 +1,6 @@
 titre: Audemars Piguet and the Royal Oak: the watch drawn in one night
 resume: From the Vallée de Joux to the Royal Oak of 1972, how a small company in Le Brassus invented the luxury sports watch.
-image: royal-oak
+image: royal-oak-nuit
 date: 2026-12-25
 
 In 1972 Audemars Piguet unveiled a steel watch at the price of a gold one. People called it too big and too expensive. It went on to change the company, then all of watchmaking.

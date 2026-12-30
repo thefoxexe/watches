@@ -1,6 +1,6 @@
 titre: Warum Uhren immer 10:10 zeigen
 resume: Symmetrie, freies Logo, der Eindruck eines Lächelns: woher die Zeit in der Werbung kommt und welche Legenden du vergessen kannst.
-image: nomos
+image: tissot-prx
 date: 2026-12-23
 maj: 2026-12-25
 

@@ -1,6 +1,6 @@
 titre: Why watches always show 10:10
 resume: Symmetry, a clear logo, the impression of a smile: where the time in the adverts comes from, and the legends to forget.
-image: nomos
+image: tissot-prx
 date: 2026-12-23
 maj: 2026-12-25
 

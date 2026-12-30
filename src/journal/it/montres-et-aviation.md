@@ -1,6 +1,6 @@
 titre: Orologi e aviazione: quando l’ora diceva ai piloti dove si trovavano
 resume: Santos-Dumont, Lindbergh, Earhart, Carpenter: che cosa hanno chiesto i piloti agli orologiai, e che cosa ne resta sui nostri orologi.
-image: avenger
+image: navitimer
 date: 2026-12-25
 
 Prima del GPS, un pilota perso sopra l’oceano aveva una bussola, una carta e un orologio. E l’orologio contava più di quanto si pensi.

@@ -1,6 +1,6 @@
 titre: Cartier Panthère: sizes, years and what to know before buying
 resume: Born in 1983, dropped in 2004, back in 2017. How to choose a Panthère, old or recent, in steel or in steel and gold.
-image: cartier-nuit
+image: panthere
 date: 2026-12-28
 
 People often take the Panthère for a small Santos. The case is close, with its screws on the bezel. But the bracelet is everything: brick-shaped links, so supple that the watch wears like jewellery.

@@ -1,6 +1,6 @@
 titre: Les montres de chemin de fer : quatre minutes de retard et deux trains
 resume: Après l’accident de Kipton en 1891, les chemins de fer américains ont imposé des montres précises. L’histoire de Hamilton part de là.
-image: hamilton
+image: gousset
 date: 2026-12-25
 
 Aux États-Unis, à la fin du XIXe siècle, deux trains roulent souvent en sens inverse sur la même voie. Pour ne pas se rencontrer, ils n’ont qu’un horaire et la montre des équipages.

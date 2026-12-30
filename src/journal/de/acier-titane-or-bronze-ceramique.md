@@ -1,6 +1,6 @@
 titre: Stahl, Titan, Gold, Bronze, Keramik: welches Gehäuse?
 resume: Gewicht, Kratzer, Allergien, Preis: die echten Stärken und Schwächen jedes Materials, ohne Prospektsprache.
-image: submariner-acier-or
+image: datejust-acier-or
 date: 2026-12-23
 
 Das Gehäusematerial entscheidet über Gewicht, Komfort und darüber, wie die Uhr altert. Perfekt ist keines.

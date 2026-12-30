@@ -1,6 +1,6 @@
 titre: Tudor Black Bay 54, 58 oder 41: Welche passt zu dir?
 resume: 37, 39 oder 41 mm: drei Tudor, die auf Fotos gleich aussehen und am Arm gar nicht. Größen, Werke, Herkunft und Entscheidungshilfe.
-image: tudor-pelagos
+image: tudor-pelagos-nuit
 date: 2026-12-28
 
 Auf Fotos verwechselt man sie. Am Arm sind es drei verschiedene Uhren. Die Black Bay ist Tudors bekannteste Taucheruhr, und die Wahl hängt fast nur an der Größe.

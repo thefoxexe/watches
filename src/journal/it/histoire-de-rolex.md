@@ -1,6 +1,6 @@
 titre: La storia di Rolex: un orfano, una nuotatrice e una fondazione
 resume: Hans Wilsdorf non era svizzero e non era orologiaio. Da Londra a Ginevra, come ha reso Rolex l’orologio più conosciuto al mondo.
-image: submariner
+image: air-king
 date: 2026-12-25
 
 Un Rolex è sceso nel punto più profondo degli oceani, e secondo le stime il marchio vende più di un milione di orologi l’anno. Eppure chi l’ha creato non era svizzero e non era orologiaio.

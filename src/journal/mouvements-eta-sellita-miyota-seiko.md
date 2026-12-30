@@ -1,6 +1,6 @@
 titre: ETA, Sellita, Miyota, Seiko : quel mouvement dans votre montre ?
 resume: Les mêmes calibres battent dans des centaines de marques. Comment les reconnaître, et ce qu’ils valent vraiment.
-image: seiko-5
+image: tissot-mouvement
 date: 2026-12-23
 
 Très peu de marques fabriquent leurs mouvements. La plupart les achètent à quelques spécialistes, et ce n’est pas un défaut : ces calibres sont connus, réparables partout et produits en grand nombre.

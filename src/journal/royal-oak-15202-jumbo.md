@@ -1,6 +1,6 @@
 titre: Royal Oak « Jumbo » : 5402, 15202, 16202, les vraies différences
 resume: Cinquante ans, une silhouette, plusieurs références. Comment lire l’histoire de la Royal Oak Jumbo d’Audemars Piguet.
-image: royal-oak
+image: royal-oak-nuit
 date: 2026-12-28
 
 En 1972, Audemars Piguet présente une montre de sport en acier au prix d’une montre en or. Elle mesure 39 mm, ce qui est énorme pour l’époque. D’où son surnom : Jumbo.

@@ -1,6 +1,6 @@
 titre: Gli orologi da ferroviere: quattro minuti di ritardo e due treni
 resume: Dopo l’incidente di Kipton del 1891 le ferrovie americane hanno imposto orologi precisi. La storia di Hamilton parte da lì.
-image: hamilton
+image: gousset
 date: 2026-12-25
 
 Negli Stati Uniti, alla fine dell’Ottocento, due treni viaggiano spesso in senso opposto sullo stesso binario. Per non incontrarsi hanno solo un orario e l’orologio del personale.

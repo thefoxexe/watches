@@ -1,6 +1,6 @@
 titre: Tudor Pelagos: 25500, 25600, LHD, FXD, 39, come distinguerle
 resume: Tutte in titanio, tutte subacquee, ma molto diverse al polso. La guida alle referenze della Pelagos dal 2012.
-image: tudor-pelagos
+image: tudor-pelagos-nuit
 date: 2026-12-28
 
 La Pelagos è la Tudor più tecnica. Titanio, opaco ovunque, 500 metri nelle versioni grandi. Il nome non cambia dal 2012, l’orologio sì.

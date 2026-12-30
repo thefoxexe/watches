@@ -1,6 +1,6 @@
 titre: Atlantic: la marca svizzera che l’Est adorava e l’Ovest ha dimenticato
 resume: Fondata a Bettlach nel 1888, una star in Polonia per decenni. Come leggere e scegliere un vecchio Atlantic.
-image: atlantic
+image: atlantic-nuit
 date: 2026-12-28
 
 In Francia o in Svizzera un vecchio Atlantic non dice nulla a nessuno. In Polonia è spesso l’orologio del nonno. Una marca, due memorie.

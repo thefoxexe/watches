@@ -1,6 +1,6 @@
 titre: Accutron Spaceview: l’orologio che ronza, e come non farsi fregare
 resume: Un diapason a 360 hertz, niente quadrante e molti esemplari trasformati. La guida alla Bulova Accutron Spaceview.
-image: accutron
+image: accutron-nuit
 date: 2026-12-28
 
 Avvicinala all’orecchio. Non fa tic tac, ronza. Nel 1960 l’Accutron di Bulova sostituisce il bilanciere con un minuscolo diapason. È l’orologio più moderno del mondo, nove anni prima del quarzo.

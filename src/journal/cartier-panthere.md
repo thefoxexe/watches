@@ -1,6 +1,6 @@
 titre: Cartier Panthère : tailles, années et ce qu’il faut savoir avant d’acheter
 resume: Née en 1983, arrêtée en 2004, revenue en 2017. Comment choisir une Panthère, ancienne ou récente, en acier ou en acier et or.
-image: cartier-nuit
+image: panthere
 date: 2026-12-28
 
 On prend souvent la Panthère pour une petite Santos. Le boîtier est proche, avec ses vis sur la lunette. Mais tout est dans le bracelet : des maillons en briques, si souples que la montre se porte comme un bijou.

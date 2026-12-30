@@ -1,6 +1,6 @@
 titre: Zehn kleine Uhrenmarken, die du kennen solltest
 resume: Baltic, Yema, Lip, Furlan Marri, Christopher Ward, Studio Underd0g… Unabhängige Häuser, die einen Umweg wert sind.
-image: bracelet-cuir
+image: couchant
 date: 2026-12-23
 
 Die großen Namen stehen im Licht. Doch viele der neueren Ideen kommen von Marken, die in ein einziges Büro passen. Hier sind zehn, ohne Rangliste.

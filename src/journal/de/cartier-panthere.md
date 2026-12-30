@@ -1,6 +1,6 @@
 titre: Cartier Panthère: Größen, Jahre und was vor dem Kauf wichtig ist
 resume: 1983 geboren, 2004 eingestellt, 2017 zurück. So wählst du eine Panthère, alt oder neu, in Stahl oder in Stahl und Gold.
-image: cartier-nuit
+image: panthere
 date: 2026-12-28
 
 Oft hält man die Panthère für eine kleine Santos. Das Gehäuse ist ähnlich, mit Schrauben auf der Lünette. Entscheidend ist aber das Band: Glieder wie Ziegelsteine, so geschmeidig, dass sich die Uhr wie Schmuck trägt.

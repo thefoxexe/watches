@@ -1,6 +1,6 @@
 titre: Jaeger-LeCoultre et la Reverso : la montre née d’un match de polo
 resume: Un instrument qui mesure le micron, un mouvement de 14 millimètres et un défi lancé en Inde : l’histoire de Jaeger-LeCoultre.
-image: reverso
+image: jaeger-calendrier
 date: 2026-12-25
 
 La Reverso se retourne. On pousse le boîtier, on le fait pivoter, et le verre disparaît contre le poignet. Ce geste a presque un siècle, et il vient d’un terrain de polo.

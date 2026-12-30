@@ -1,6 +1,6 @@
 titre: Audemars Piguet und die Royal Oak: die Uhr, die in einer Nacht entstand
 resume: Vom Vallée de Joux zur Royal Oak von 1972: wie ein kleines Haus aus Le Brassus die Luxus-Sportuhr erfand.
-image: royal-oak
+image: royal-oak-nuit
 date: 2026-12-25
 
 1972 zeigt Audemars Piguet eine Stahluhr zum Preis einer Golduhr. Zu groß und zu teuer, heißt es. Doch sie verändert erst das Haus und dann die ganze Uhrmacherei.

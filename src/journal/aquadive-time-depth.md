@@ -1,6 +1,6 @@
 titre: Aquadive Time-Depth : la montre des années 70 qui mesurait la profondeur
 resume: 47 mm d’acier, un mouvement électronique et une aiguille orange pour la profondeur. Portrait d’une plongeuse que presque personne ne connaît.
-image: aquadive
+image: aquadive-noir
 date: 2026-12-28
 
 Avant les ordinateurs de plongée, il fallait une montre au poignet et un profondimètre à côté. Aquadive a mis les deux dans le même boîtier.

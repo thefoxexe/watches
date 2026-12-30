@@ -1,6 +1,6 @@
 titre: Atlantic: die Schweizer Marke, die der Osten liebte und der Westen vergaß
 resume: 1888 in Bettlach gegründet, jahrzehntelang ein Star in Polen. So liest und wählst du eine alte Atlantic.
-image: atlantic
+image: atlantic-nuit
 date: 2026-12-28
 
 In Frankreich oder der Schweiz sagt eine alte Atlantic kaum jemandem etwas. In Polen ist es oft Großvaters Uhr. Eine Marke, zwei Erinnerungen.

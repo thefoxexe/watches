@@ -1,6 +1,6 @@
 titre: Come funziona un orologio meccanico, spiegato semplice
 resume: Molla, ruotismo, scappamento, bilanciere: che cosa succede sotto il quadrante, senza gergo e con foto di laboratorio.
-image: presage-dos
+image: zenith-squelette
 date: 2026-12-25
 
 Un orologio meccanico non ha né pila né elettronica. Una molla si distende, e tutto il resto serve a impedirle di farlo troppo in fretta. Se ricordi questo, hai capito l’essenziale.

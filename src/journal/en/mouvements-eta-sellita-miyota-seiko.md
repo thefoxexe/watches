@@ -1,6 +1,6 @@
 titre: ETA, Sellita, Miyota, Seiko: which movement is in your watch?
 resume: The same calibres beat inside hundreds of brands. How to recognise them, and what they are really worth.
-image: seiko-5
+image: tissot-mouvement
 date: 2026-12-23
 
 Very few brands make their own movements. Most buy them from a handful of specialists, and that is no flaw: these calibres are well known, repairable anywhere and made in large numbers.

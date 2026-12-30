@@ -1,6 +1,6 @@
 titre: Accutron Spaceview : la montre qui chante, et comment ne pas se faire avoir
 resume: Un diapason à 360 hertz, pas de cadran et beaucoup d’exemplaires transformés. Le guide de la Bulova Accutron Spaceview.
-image: accutron
+image: accutron-nuit
 date: 2026-12-28
 
 Approchez-la de l’oreille. Elle ne fait pas tic-tac, elle bourdonne. En 1960, l’Accutron de Bulova remplace le balancier par un minuscule diapason. C’est la montre la plus moderne du monde, neuf ans avant la montre à quartz.

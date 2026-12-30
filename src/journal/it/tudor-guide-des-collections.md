@@ -1,6 +1,6 @@
 titre: Tudor: Black Bay, Pelagos, Ranger, quale scegliere?
 resume: La sorella minore di Rolex ha preso il suo volo. Le origini, i tre pilastri e le differenze tra le versioni.
-image: tudor-pelagos
+image: tudor-pelagos-nuit
 date: 2026-12-23
 
 Il nome Tudor viene registrato nel 1926 per conto di Hans Wilsdorf, il fondatore di Rolex. L’idea: offrire un orologio altrettanto affidabile a un prezzo più dolce. A lungo i Tudor hanno condiviso casse e corone con Rolex, con movimenti comprati altrove. Non è più così.

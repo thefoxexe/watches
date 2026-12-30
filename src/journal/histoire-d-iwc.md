@@ -1,6 +1,6 @@
 titre: L’histoire d’IWC : un Américain au bord du Rhin
 resume: Florentine Ariosto Jones, Carl Jung, deux marchands portugais et une bombe qui n’explose pas : l’histoire d’IWC Schaffhouse.
-image: iwc
+image: iwc-perpetuel
 date: 2026-12-25
 
 Presque toutes les grandes marques suisses viennent de Genève ou du Jura. IWC vient de Schaffhouse, tout au nord, et elle a été fondée par un horloger de Boston.

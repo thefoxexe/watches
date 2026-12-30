@@ -1,6 +1,6 @@
 titre: Aquadive Time-Depth: the seventies watch that measured depth
 resume: 47 mm of steel, an electronic movement and an orange hand for depth. Portrait of a dive watch almost nobody knows.
-image: aquadive
+image: aquadive-noir
 date: 2026-12-28
 
 Before dive computers, you wore a watch on your wrist and a depth gauge next to it. Aquadive put both in the same case.

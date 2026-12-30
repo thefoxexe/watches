@@ -1,6 +1,6 @@
 titre: Breitling Superocean Heritage : l’esprit de 1957
 resume: Une plongeuse née en 1957, un mouvement développé avec Tudor et une allure rétro. Histoire, versions et points à vérifier avant d’acheter.
-image: superocean
+image: superocean-noir
 date: 2026-12-28
 
 En 1957, Breitling présente deux montres de plongée d’un coup : la réf. 1004, avec trois aiguilles, et la réf. 807, un chronographe. Sur la seconde, l’aiguille des minutes du chronographe avançait si lentement que les collectionneurs l’ont surnommée « Slow Motion ».

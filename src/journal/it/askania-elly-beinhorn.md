@@ -1,6 +1,6 @@
 titre: Askania Elly Beinhorn: l’orologio berlinese di un’aviatrice
 resume: Un nome da strumenti di bordo, una pilota che volava da sola verso l’Africa e una firma sul quadrante. Una marca tedesca da scoprire.
-image: askania
+image: askania-nuit
 date: 2026-12-28
 
 Glashütte la conoscono tutti. Berlino quasi nessuno la cita. Eppure una marca vi fa ancora orologi, con un nome molto più antico delle sue vetrine.

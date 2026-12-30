@@ -1,6 +1,6 @@
 titre: Die Geschichte von Cartier: eine Kette, ein Haus und ein Panzer
 resume: Drei Brüder, die erste Santos, die Tank von oben gezeichnet und die in London verbogene Crash: wie ein Juwelier zum Uhrengiganten wurde.
-image: cartier
+image: cartier-nuit
 date: 2026-12-25
 maj: 2026-12-25
 

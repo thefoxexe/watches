@@ -1,6 +1,6 @@
 titre: Tudor Black Bay 54, 58 or 41: which one is for you?
 resume: 37, 39 or 41 mm: three Tudors that look alike in photos and nothing alike on the wrist. Sizes, movements, origins and how to choose.
-image: tudor-pelagos
+image: tudor-pelagos-nuit
 date: 2026-12-28
 
 In photos you mix them up. On the wrist they are three different watches. The Black Bay is Tudor’s best-known diver, and the choice comes down almost entirely to size.

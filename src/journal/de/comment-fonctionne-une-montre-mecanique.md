@@ -1,6 +1,6 @@
 titre: So funktioniert eine mechanische Uhr, einfach erklärt
 resume: Zugfeder, Räderwerk, Hemmung, Unruh: was unter dem Zifferblatt passiert, ohne Fachchinesisch und mit Fotos aus der Werkstatt.
-image: presage-dos
+image: zenith-squelette
 date: 2026-12-25
 
 Eine mechanische Uhr hat weder Batterie noch Elektronik. Eine Feder entspannt sich, und alles andere sorgt dafür, dass sie das nicht zu schnell tut. Wer das weiß, hat das Wichtigste verstanden.

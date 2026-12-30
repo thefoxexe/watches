@@ -1,6 +1,6 @@
 titre: Breitling Superocean Heritage: der Geist von 1957
 resume: Eine Taucheruhr von 1957, ein mit Tudor entwickeltes Werk und ein Retro-Look. Geschichte, Versionen und worauf du vor dem Kauf achtest.
-image: superocean
+image: superocean-noir
 date: 2026-12-28
 
 1957 stellte Breitling gleich zwei Taucheruhren vor: die Ref. 1004 mit drei Zeigern und die Ref. 807, einen Chronographen. Bei der zweiten lief der Minutenzeiger des Chronographen so langsam, dass Sammler sie „Slow Motion“ nannten.

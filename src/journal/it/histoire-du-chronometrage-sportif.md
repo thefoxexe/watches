@@ -1,6 +1,6 @@
 titre: Cronometrare lo sport: dall’occhio nudo al centesimo di secondo
 resume: Corse automobilistiche, Olimpiadi, traversata della Manica: come il cronometro è entrato nello sport, e che cosa ha dato ai nostri orologi.
-image: superocean
+image: daytona-or
 date: 2026-12-25
 
 Per molto tempo l’arrivo di una corsa si giudicava a occhio. Vinceva chi i giudici avevano visto passare per primo. Poi è arrivato il cronometro.

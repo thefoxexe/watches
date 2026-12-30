@@ -1,6 +1,6 @@
 titre: Breitling Superocean Heritage: lo spirito del 1957
 resume: Un subacqueo nato nel 1957, un movimento sviluppato con Tudor e un’aria rétro. Storia, versioni e cosa controllare prima di comprare.
-image: superocean
+image: superocean-noir
 date: 2026-12-28
 
 Nel 1957 Breitling presenta due orologi subacquei in un colpo solo: la ref. 1004, a tre lancette, e la ref. 807, un cronografo. Sul secondo la lancetta dei minuti del cronografo andava così piano che i collezionisti l’hanno soprannominato «Slow Motion».

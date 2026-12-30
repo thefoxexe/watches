@@ -1,6 +1,6 @@
 titre: Jaeger-LeCoultre and the Reverso: the watch born at a polo match
 resume: A tool that measures the micron, a 14-millimetre movement and a challenge made in India: the story of Jaeger-LeCoultre.
-image: reverso
+image: jaeger-calendrier
 date: 2026-12-25
 
 The Reverso flips. You push the case, turn it over, and the glass disappears against your wrist. The gesture is almost a century old, and it comes from a polo field.

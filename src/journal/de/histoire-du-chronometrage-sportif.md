@@ -1,6 +1,6 @@
 titre: Zeitmessung im Sport: vom blossen Auge zur Hundertstelsekunde
 resume: Autorennen, Olympia, Ärmelkanal: wie die Stoppuhr in den Sport kam und was unsere Uhren davon haben.
-image: superocean
+image: daytona-or
 date: 2026-12-25
 
 Lange wurde der Zieleinlauf mit dem Auge beurteilt. Gewonnen hatte, wen die Richter zuerst durchs Ziel kommen sahen. Dann mischte sich die Stoppuhr ein.

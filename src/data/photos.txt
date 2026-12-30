@@ -96,3 +96,10 @@ askania-nuit~Askania Elly Beinhorn, automatique~Raimond Spekking~https://commons
 aquadive-nuit~Aquadive Time-Depth, 1972~Patrizia Santi~https://commons.wikimedia.org/wiki/File:1972_Aquadive_Time-Depth_wrist_watch.jpg~CC BY-SA 4.0~aquadive~
 aerowatch-nuit~Aerowatch, chronographe à quartz 1942~Mgloor~https://commons.wikimedia.org/wiki/File:Aerowatch-chronograph-quartz-1942.jpg~CC BY-SA 3.0~aerowatch~
 bulova-nuit~Bulova Accutron Spaceview, à diapason~Joe Haupt~https://commons.wikimedia.org/wiki/File:Vintage_Bulova_Accutron_%22Spaceview%22_Men%27s_Watch_in_Original_Box_(8517077886).jpg~CC BY-SA 2.0~bulova~
+aquadive-noir~Aquadive Time-Depth, 1972~Patrizia Santi~https://commons.wikimedia.org/wiki/File:1972_Aquadive_Time-Depth_wrist_watch.jpg~CC BY-SA 4.0~aquadive~
+cartier-noir~Cartier Tank Française Chronoflex~EMore98~https://commons.wikimedia.org/wiki/File:Cartier_Tank_Francaise_cronografo_al_quarzo.jpg~CC BY-SA 4.0~cartier~
+casio-f91w-noir~Casio F-91W~Multicherry~https://commons.wikimedia.org/wiki/File:Casio_F-91W_watch_(2023)_(front_closeup_-_time)_(minor_retouch).jpg~CC BY-SA 4.0~casio~
+gmt-noire-noir~Rolex GMT-Master II 116710LN~Håkan Dahlström~https://commons.wikimedia.org/wiki/File:Rolex_GMT_Master_II_(4657617812).jpg~CC BY 2.0~rolex~
+panerai-noir~Panerai Luminor en titane, cadran tabac~Russ~https://commons.wikimedia.org/wiki/File:Panerai_55c_titanium_tobacco_dial_(27565749983).jpg~CC BY 2.0~panerai~
+superocean-noir~Breitling Superocean Heritage Chronographe~~https://images.unsplash.com/photo-1548169874-53e85f753f1e~Unsplash~breitling~
+panthere~Cartier Panthère au poignet~10-10~https://www.10-10.watch/salons/cartier~Tous droits réservés~cartier~^Panthère

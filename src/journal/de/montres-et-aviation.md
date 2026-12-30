@@ -1,6 +1,6 @@
 titre: Uhren und Luftfahrt: als die Zeit den Piloten sagte, wo sie sind
 resume: Santos-Dumont, Lindbergh, Earhart, Carpenter: was Piloten von den Uhrmachern wollten und was davon an unseren Uhren geblieben ist.
-image: avenger
+image: navitimer
 date: 2026-12-25
 
 Vor dem GPS hatte ein Pilot über dem Ozean einen Kompass, eine Karte und eine Uhr. Und die Uhr zählte mehr, als man denkt.

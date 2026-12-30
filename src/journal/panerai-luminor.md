@@ -1,6 +1,6 @@
 titre: Panerai Luminor : d’où vient ce drôle de pont sur la couronne ?
 resume: Plongeurs italiens, mouvements Rolex, retour en 1993 et coup de pouce de Stallone : l’histoire de la Luminor et comment choisir la sienne.
-image: panerai
+image: panerai-noir
 date: 2026-12-28
 
 On reconnaît une Luminor à dix mètres. Une boîte coussin, des chiffres énormes, et ce pont en demi-lune qui recouvre la couronne. Il n’est pas là pour faire joli.
@@ -20,8 +20,6 @@ Panerai ne vend au public qu’à partir de 1993, en petites séries, sans grand
 - **Luminor Base**, comme la [PAM00112](/modele/panerai/pam00112) : deux aiguilles, rien d’autre. La plus proche de l’esprit d’origine.
 - **Luminor Marina**, comme la [PAM00111](/modele/panerai/pam00111) ou la [PAM01312](/modele/panerai/pam01312), plus récente et automatique avec le [calibre P.9010](/calibres/p-9010) : une petite seconde à 9 heures.
 - **Luminor Due**, comme la [PAM00904](/modele/panerai/pam00904) : plus fine et plus petite, pour ceux que la taille freine.
-
-![panerai|Une Luminor en titane, cadran tabac]
 
 ## Titane ou acier ?
 

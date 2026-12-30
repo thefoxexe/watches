@@ -1,6 +1,6 @@
 titre: Panerai Luminor: Woher kommt dieser Bügel über der Krone?
 resume: Italienische Taucher, Werke von Rolex, ein Comeback 1993 und Hilfe von Stallone: die Geschichte der Luminor und wie du deine findest.
-image: panerai
+image: panerai-noir
 date: 2026-12-28
 
 Eine Luminor erkennst du auf zehn Meter. Kissenförmiges Gehäuse, riesige Zahlen und dieser halbmondförmige Bügel über der Krone. Er ist nicht zur Zierde da.
@@ -20,8 +20,6 @@ Erst ab 1993 verkaufte Panerai an alle, in kleinen Serien und ohne großen Erfol
 - **Luminor Base**, wie die [PAM00112](/modele/panerai/pam00112): zwei Zeiger, sonst nichts. Am nächsten am ursprünglichen Geist.
 - **Luminor Marina**, wie die [PAM00111](/modele/panerai/pam00111) oder die neuere [PAM01312](/modele/panerai/pam01312) mit Automatik und [Kaliber P.9010](/calibres/p-9010): kleine Sekunde bei 9 Uhr.
 - **Luminor Due**, wie die [PAM00904](/modele/panerai/pam00904): flacher und kleiner, für alle, die die Größe abschreckt.
-
-![panerai|Eine Luminor aus Titan mit tabakbraunem Zifferblatt]
 
 ## Titan oder Stahl?
 

@@ -1,6 +1,6 @@
 titre: Ten small watch brands worth knowing
 resume: Baltic, Yema, Lip, Furlan Marri, Christopher Ward, Studio Underd0g… Independent houses that deserve a detour.
-image: bracelet-cuir
+image: couchant
 date: 2026-12-23
 
 The big names take all the light. Yet many recent ideas come from brands that fit in a single office. Here are ten, in no particular order.

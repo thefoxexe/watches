@@ -1,6 +1,6 @@
 titre: Aquadive Time-Depth: die Uhr der Siebziger, die die Tiefe maß
 resume: 47 mm Stahl, ein elektronisches Werk und ein oranger Zeiger für die Tiefe. Porträt einer Taucheruhr, die kaum jemand kennt.
-image: aquadive
+image: aquadive-noir
 date: 2026-12-28
 
 Vor den Tauchcomputern trug man eine Uhr am Handgelenk und daneben einen Tiefenmesser. Aquadive steckte beides in ein Gehäuse.

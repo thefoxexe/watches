@@ -1,6 +1,6 @@
 titre: Chronograph und Tachymeter richtig benutzen
 resume: Drücker, Totalisatoren, Tachymeter, Telemeter, Pulsometer: wozu alles dient, was rund ums Zifferblatt steht.
-image: superocean
+image: tag-carrera
 date: 2026-12-23
 
 Drei Totalisatoren, zwei Drücker, eine Skala bis 500: Ein Chronograph sieht kompliziert aus. Dabei genügen drei Handgriffe.

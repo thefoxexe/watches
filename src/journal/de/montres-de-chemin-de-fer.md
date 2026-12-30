@@ -1,6 +1,6 @@
 titre: Eisenbahneruhren: vier Minuten zu spät und zwei Züge
 resume: Nach dem Unglück von Kipton 1891 verlangten die US-Bahnen genaue Uhren. Hier beginnt die Geschichte von Hamilton.
-image: hamilton
+image: gousset
 date: 2026-12-25
 
 In den USA fahren Ende des 19. Jahrhunderts oft zwei Züge in Gegenrichtung auf demselben Gleis. Damit sie sich nicht begegnen, gibt es nur einen Fahrplan und die Uhren des Personals.

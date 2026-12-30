@@ -1,6 +1,6 @@
 titre: Atlantic : la marque suisse que l’Est adorait et que l’Ouest a oubliée
 resume: Fondée à Bettlach en 1888, vedette en Pologne pendant des décennies. Comment lire et choisir une Atlantic ancienne.
-image: atlantic
+image: atlantic-nuit
 date: 2026-12-28
 
 En France ou en Suisse, une vieille Atlantic ne dit rien à personne. En Pologne, c’est souvent la montre du grand-père. La même marque, deux mémoires.

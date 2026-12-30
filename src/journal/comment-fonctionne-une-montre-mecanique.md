@@ -1,6 +1,6 @@
 titre: Comment fonctionne une montre mécanique, expliqué simplement
 resume: Ressort, rouage, échappement, balancier : ce qui se passe sous le cadran, sans jargon, avec des photos d’atelier.
-image: presage-dos
+image: zenith-squelette
 date: 2026-12-25
 
 Une montre mécanique n’a ni pile ni électronique. Un ressort se détend, et tout le reste sert à l’empêcher de se détendre trop vite. Si vous retenez cela, vous avez compris l’essentiel.

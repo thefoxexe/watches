@@ -1,6 +1,6 @@
 titre: Timing sport: from the naked eye to a hundredth of a second
 resume: Motor racing, the Olympics, the Channel: how the stopwatch entered sport, and what it gave to our watches.
-image: superocean
+image: daytona-or
 date: 2026-12-25
 
 For a long time the finish of a race was judged by eye. The winner was whoever the judges had seen cross first. Then the stopwatch joined in.

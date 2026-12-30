@@ -1,6 +1,6 @@
 titre: Chronométrer le sport : du juge à l’œil nu au centième de seconde
 resume: Courses automobiles, Jeux olympiques, traversée de la Manche : comment le chronomètre est entré dans le sport, et ce qu’il a donné à nos montres.
-image: superocean
+image: daytona-or
 date: 2026-12-25
 
 Pendant longtemps, l’arrivée d’une course se jugeait à l’œil. Le vainqueur était celui que les juges avaient vu passer le premier. Puis le chronomètre s’en est mêlé.

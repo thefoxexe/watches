@@ -1,6 +1,6 @@
 titre: Tissot PRX or Seastar: which one for a first Swiss watch?
 resume: One dates back to 1978 and goes with everything, the other handles 300 metres. Sizes, movements and flaws of the two most wanted Tissots.
-image: tissot-seastar
+image: tissot-prx
 date: 2026-12-28
 
 For a first Swiss watch, two Tissots come up in every conversation. They often share the same movement, but they aren’t made for the same people.

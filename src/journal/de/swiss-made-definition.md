@@ -1,6 +1,6 @@
 titre: Swiss Made: was die Angabe bei einer Uhr wirklich garantiert
 resume: Die 60 %, das Schweizer Werk, die Endkontrolle: die Regel hinter den zwei Wörtern unten auf dem Zifferblatt und was sie nicht sagt.
-image: tissot
+image: rado-true
 date: 2026-12-23
 
 Zwei kleine Wörter bei 6 Uhr, links und rechts des Index. Sie haben eine genaue rechtliche Bedeutung, festgelegt in einer Schweizer Verordnung, die 2017 verschärft wurde.

@@ -1,6 +1,6 @@
 titre: Cartier Panthère: misure, anni e cosa sapere prima di comprarla
 resume: Nata nel 1983, fermata nel 2004, tornata nel 2017. Come scegliere una Panthère, vecchia o recente, in acciaio o acciaio e oro.
-image: cartier-nuit
+image: panthere
 date: 2026-12-28
 
 Spesso si scambia la Panthère per una piccola Santos. La cassa è simile, con le viti sulla lunetta. Ma il segreto è il bracciale: maglie a mattoncino, così morbide che l’orologio si porta come un gioiello.

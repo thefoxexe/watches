@@ -1,6 +1,6 @@
 titre: La storia di Cartier: una collana, un palazzo e un carro armato
 resume: Tre fratelli, il primo Santos, il Tank disegnato dall’alto e il Crash deformato a Londra: come un gioielliere è diventato un gigante degli orologi.
-image: cartier
+image: cartier-nuit
 date: 2026-12-25
 maj: 2026-12-25
 

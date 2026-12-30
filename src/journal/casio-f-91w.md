@@ -1,6 +1,6 @@
 titre: Casio F-91W : pourquoi la montre la moins chère est aussi une icône
 resume: Sortie en 1989 et toujours en vente, la F-91W pèse 21 grammes. Ce qu’elle fait bien, ce qu’elle ne fait pas et comment repérer une fausse.
-image: casio-f91w
+image: casio-f91w-noir
 date: 2026-12-28
 
 La Casio F-91W est sortie en juin 1989 et n’a presque pas changé depuis. C’est souvent la première montre qu’on s’achète avec son propre argent, et on la voit aussi bien au poignet d’un étudiant que d’un collectionneur qui possède dix montres bien plus chères.

@@ -1,6 +1,6 @@
 titre: Railroad watches: four minutes late, and two trains
 resume: After the Kipton wreck of 1891, American railroads demanded accurate watches. The story of Hamilton starts there.
-image: hamilton
+image: gousset
 date: 2026-12-25
 
 In the United States at the end of the 19th century, two trains often ran in opposite directions on the same track. To avoid meeting, all they had was a timetable and the crews’ watches.

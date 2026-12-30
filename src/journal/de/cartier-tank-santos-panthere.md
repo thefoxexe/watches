@@ -1,6 +1,6 @@
 titre: Cartier: Tank, Santos, Panthère, die Formuhren
 resume: Rechteck, Quadrat, Oval: die Geschichte der großen Cartier-Uhren und wie du dich zwischen ihnen entscheidest.
-image: coffret
+image: cartier-noir
 date: 2026-12-23
 
 Die meisten Marken zeichnen runde Uhren und versuchen, sie unterscheidbar zu machen. Cartier machte es umgekehrt: zuerst eine Form, dann die Uhr darin. Über ein Jahrhundert später erkennt man sie auf zwanzig Meter.

@@ -1,6 +1,6 @@
 titre: La storia di IWC: un americano in riva al Reno
 resume: Florentine Ariosto Jones, Carl Jung, due mercanti portoghesi e una bomba che non esplode: la storia di IWC Schaffhausen.
-image: iwc
+image: iwc-perpetuel
 date: 2026-12-25
 
 Quasi tutti i grandi marchi svizzeri vengono da Ginevra o dal Giura. IWC viene da Sciaffusa, nell’estremo nord, e l’ha fondata un orologiaio di Boston.

@@ -1,6 +1,6 @@
 titre: Jaeger-LeCoultre und die Reverso: die Uhr, die beim Polo entstand
 resume: Ein Gerät, das Mikrometer misst, ein Werk von 14 Millimetern und eine Herausforderung in Indien: die Geschichte von Jaeger-LeCoultre.
-image: reverso
+image: jaeger-calendrier
 date: 2026-12-25
 
 Die Reverso lässt sich umdrehen. Gehäuse schieben, wenden, und das Glas verschwindet am Handgelenk. Die Bewegung ist fast hundert Jahre alt und stammt von einem Polofeld.

@@ -1,6 +1,6 @@
 titre: Perché gli orologi segnano sempre le 10:10
 resume: Simmetria, logo libero, impressione di un sorriso: da dove viene l’ora delle pubblicità e le leggende da dimenticare.
-image: nomos
+image: tissot-prx
 date: 2026-12-23
 maj: 2026-12-25
 

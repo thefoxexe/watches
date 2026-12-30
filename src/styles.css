@@ -682,3 +682,5 @@ input:not([type=checkbox], [type=file], [type=range]), select, textarea { border
 /* Les pages de référencement : une vraie photo au poignet, à côté du texte sur ordinateur. */
 .worn { margin: 8px 0 18px; } .worn img { display: block; width: 100%; max-width: 420px; height: auto; border-radius: 4px; }
 @media (min-width: 1100px) { .worn { float: right; width: 320px; margin: 0 0 28px 48px; } }
+/* Une seule boîte de réception : l'étiquette dit quand la montre est à vous. */
+.inbox small em { font-style: normal; color: var(--or); margin-left: 10px; }

@@ -1,6 +1,6 @@
 titre: L’histoire de Rolex : un orphelin, une nageuse et une fondation
 resume: Hans Wilsdorf n’était ni suisse ni horloger. De Londres à Genève, comment il a fait de Rolex la montre la plus connue du monde.
-image: submariner
+image: air-king
 date: 2026-12-25
 
 Rolex est descendue au plus profond des océans et vend, selon les estimations, plus d’un million de montres par an. L’homme qui l’a créée n’était pourtant pas suisse, et il n’était pas horloger.

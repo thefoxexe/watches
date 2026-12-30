@@ -1,6 +1,6 @@
 titre: Breitling Superocean Heritage: the spirit of 1957
 resume: A diver born in 1957, a movement developed with Tudor, and a retro look. History, versions and what to check before buying.
-image: superocean
+image: superocean-noir
 date: 2026-12-28
 
 In 1957 Breitling launched two dive watches at once: ref. 1004, with three hands, and ref. 807, a chronograph. On the second one, the chronograph’s minute hand moved so slowly that collectors nicknamed it "Slow Motion".
