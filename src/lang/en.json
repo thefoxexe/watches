@@ -1253,5 +1253,15 @@
 "Collez le lien de suivi ou ajoutez la photo de la quittance.": "Paste the tracking link or add a photo of the receipt.",
 "Lien de suivi": "Tracking link",
 "Copiez-le depuis le mail ou l’application du transporteur.": "Copy it from the carrier’s email or app.",
-"Elle suffit si vous n’avez pas de lien de suivi.": "It is enough if you have no tracking link."
+"Elle suffit si vous n’avez pas de lien de suivi.": "It is enough if you have no tracking link.",
+"Jusqu’à 10 photos ou vidéos : le cadran, le fond, le bracelet, la boîte, les papiers et les défauts.": "Up to 10 photos or videos: dial, caseback, bracelet, box, papers and flaws.",
+"Cette vidéo est trop lourde : 50 Mo au plus, soit environ 20 secondes. Raccourcissez-la dans votre galerie.": "This video is too large: 50 MB at most, around 20 seconds. Trim it in your gallery.",
+"Cette vidéo n’est pas lisible. Essayez un MP4.": "This video can’t be read. Try an MP4.",
+"Une minute au plus par vidéo.": "One minute at most per video.",
+"Votre navigateur ne lit pas cette vidéo.": "Your browser can’t play this video.",
+"Lire la vidéo": "Play video",
+"{0} vidéos au plus.": "{0} videos at most.",
+"Ajouter des photos ou des vidéos": "Add photos or videos",
+"Jusqu’à {0} fichiers, dont {1} vidéos. Sur ordinateur, glissez-les ici.": "Up to {0} files, including {1} videos. On a computer, drop them here.",
+"La vidéo n’a pas pu être envoyée. Réessayez.": "The video couldn’t be uploaded. Try again."
 }

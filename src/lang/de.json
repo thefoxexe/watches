@@ -1253,5 +1253,15 @@
 "Collez le lien de suivi ou ajoutez la photo de la quittance.": "Füge den Sendungslink ein oder ein Foto der Quittung hinzu.",
 "Lien de suivi": "Sendungslink",
 "Copiez-le depuis le mail ou l’application du transporteur.": "Kopiere ihn aus der E-Mail oder App des Versanddienstes.",
-"Elle suffit si vous n’avez pas de lien de suivi.": "Sie genügt, wenn du keinen Sendungslink hast."
+"Elle suffit si vous n’avez pas de lien de suivi.": "Sie genügt, wenn du keinen Sendungslink hast.",
+"Jusqu’à 10 photos ou vidéos : le cadran, le fond, le bracelet, la boîte, les papiers et les défauts.": "Bis zu 10 Fotos oder Videos: Zifferblatt, Boden, Band, Box, Papiere und Mängel.",
+"Cette vidéo est trop lourde : 50 Mo au plus, soit environ 20 secondes. Raccourcissez-la dans votre galerie.": "Dieses Video ist zu groß: höchstens 50 MB, etwa 20 Sekunden. Kürze es in deiner Galerie.",
+"Cette vidéo n’est pas lisible. Essayez un MP4.": "Dieses Video ist nicht lesbar. Versuche ein MP4.",
+"Une minute au plus par vidéo.": "Höchstens eine Minute pro Video.",
+"Votre navigateur ne lit pas cette vidéo.": "Dein Browser kann dieses Video nicht abspielen.",
+"Lire la vidéo": "Video abspielen",
+"{0} vidéos au plus.": "Höchstens {0} Videos.",
+"Ajouter des photos ou des vidéos": "Fotos oder Videos hinzufügen",
+"Jusqu’à {0} fichiers, dont {1} vidéos. Sur ordinateur, glissez-les ici.": "Bis zu {0} Dateien, davon {1} Videos. Am Computer hierher ziehen.",
+"La vidéo n’a pas pu être envoyée. Réessayez.": "Das Video konnte nicht hochgeladen werden. Versuche es erneut."
 }

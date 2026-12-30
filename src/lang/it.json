@@ -1253,5 +1253,15 @@
 "Collez le lien de suivi ou ajoutez la photo de la quittance.": "Incolla il link di tracciamento o aggiungi la foto della ricevuta.",
 "Lien de suivi": "Link di tracciamento",
 "Copiez-le depuis le mail ou l’application du transporteur.": "Copialo dall’email o dall’app del corriere.",
-"Elle suffit si vous n’avez pas de lien de suivi.": "Basta quella se non hai un link di tracciamento."
+"Elle suffit si vous n’avez pas de lien de suivi.": "Basta quella se non hai un link di tracciamento.",
+"Jusqu’à 10 photos ou vidéos : le cadran, le fond, le bracelet, la boîte, les papiers et les défauts.": "Fino a 10 foto o video: quadrante, fondello, bracciale, scatola, documenti e difetti.",
+"Cette vidéo est trop lourde : 50 Mo au plus, soit environ 20 secondes. Raccourcissez-la dans votre galerie.": "Questo video è troppo pesante: 50 MB al massimo, circa 20 secondi. Accorcialo nella galleria.",
+"Cette vidéo n’est pas lisible. Essayez un MP4.": "Questo video non è leggibile. Prova un MP4.",
+"Une minute au plus par vidéo.": "Un minuto al massimo per video.",
+"Votre navigateur ne lit pas cette vidéo.": "Il tuo browser non riproduce questo video.",
+"Lire la vidéo": "Riproduci il video",
+"{0} vidéos au plus.": "{0} video al massimo.",
+"Ajouter des photos ou des vidéos": "Aggiungi foto o video",
+"Jusqu’à {0} fichiers, dont {1} vidéos. Sur ordinateur, glissez-les ici.": "Fino a {0} file, di cui {1} video. Sul computer, trascinali qui.",
+"La vidéo n’a pas pu être envoyée. Réessayez.": "Il video non è stato caricato. Riprova."
 }

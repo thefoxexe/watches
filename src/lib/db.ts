@@ -11,7 +11,9 @@ export interface Who { id: string; handle: string; name: string; avatar: string 
 export const house = (id: string) => id.startsWith('00000000-0000-4000-8000-10000000');
 export const OFFICIAL = '00000000-0000-4000-8000-1000000000ff', official = (id?: string) => id === OFFICIAL; // ses annonces restent dans le fil et sur son profil, jamais dans les murs de photos
 /** Une photo d'un carrousel : son adresse et sa taille. */
-export interface Slide { p: string; w: number; h: number }
+export interface Slide { p: string; w: number; h: number; /** Vidéo ; `p` est alors son image d'attente. */ v?: string }
+/** Tous les fichiers d'une liste, vidéos comprises, pour les effacer ensemble. */
+export const files = (l: Slide[]) => l.flatMap((x) => (x.v ? [x.p, x.v] : [x.p]));
 /** L'ordre de la collection, choisi par son propriétaire. */
 export type Shelf = 'prestige' | 'recent' | 'brand' | 'year' | 'mine';
 export interface Profile extends Who { bio: string; city: string; closed: boolean; shelf?: Shelf; hidden: boolean; findable: boolean; num: number | null; lang: string | null; dream: string; since: number | null; followers: number; following: number; posts: number; created_at: string }
