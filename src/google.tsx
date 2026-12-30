@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Account, Handle, Tongue } from './pages/Account';
+import { Account, Handle, Hero, Tongue } from './pages/Account';
 import { A, go, useApp } from './lib/app';
 import { db, explain, get } from './lib/db';
 import { source, step } from './lib/source';
@@ -23,7 +23,7 @@ export function Pick() {
     } catch (x) { setErr((x as Error).message); }
     setBusy(false);
   };
-  return <div className="sign"><div>    <form className="fields" onSubmit={save}><h1>{tr('Choisissez votre pseudo')}</h1><p className="mut">{tr('Vous êtes connecté avec Google. Il ne manque que le nom sous lequel les autres vous verront.')}</p>
+  return <div className="sign"><Hero /><div>    <form className="fields" onSubmit={save}><h1>{tr('Choisissez votre pseudo')}</h1><p className="mut">{tr('Vous êtes connecté avec Google. Il ne manque que le nom sous lequel les autres vous verront.')}</p>
       <Handle value={handle} set={setHandle} />{err && <p className="err" role="alert">{err}</p>}<button className="btn" disabled={busy || !ok}>{busy ? tr('Un instant…') : tr('Entrer sur 10-10')}</button>
       <p className="fine"><A href="/confidentialite">{tr('Voir la page Confidentialité')}</A></p></form><Tongue /></div></div>;
 }

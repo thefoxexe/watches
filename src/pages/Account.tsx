@@ -40,7 +40,7 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
   useEffect(() => { if (me && !tried.current && (mode === 'connexion' || mode === 'inscription')) go(landing(me.handle), true); }, [me, mode]); // déjà connecté : rien à faire ici
   const join = mode === 'inscription'; useEffect(() => { if (join && ready && !me) step('ouvert'); }, [join, ready, me]);
   const T = { connexion: [tr('Bon retour'), tr('Se connecter')], inscription: [tr('Vous portez quoi ?'), tr('Créer mon compte')], oubli: [tr('Mot de passe oublié'), tr('Recevoir un lien')], 'mot-de-passe': [tr('Nouveau mot de passe'), tr('Enregistrer')] }[mode];
-  return <div className="sign"><div>
+  return <div className="sign"><Hero /><div>
     {sent ? <><h1>{tr('Regardez vos e-mails')}</h1><p className="lead">{sent}</p><p className="mut">{tr('Rien reçu ? Vérifiez les courriers indésirables.')}</p></> : <form className="fields" onSubmit={submit} key={mode} onInput={() => join && step('ecrit')} onInvalid={(e) => join && step(STUCK[(e.target as HTMLElement).id] ?? 'bloque-case')}>
       <h1>{T[0]}</h1>
       {join && <p className="say">{tr('Montrez votre montre et trouvez ceux qui ont la même. C’est gratuit et ça prend une minute.')}</p>}{join && !mail && <Google more={() => { setMail(true); setTimeout(() => document.getElementById('a-handle')?.focus()); }} />}{mode === 'connexion' && <Google />}{join && !mail ? <Places /> : <>
@@ -53,6 +53,8 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
       {mode === 'connexion' ? <p><A href="/compte/inscription">{tr('Créer un compte')}</A><br /><A href="/compte/oubli">{tr('Mot de passe oublié')}</A></p> : <p><A href="/compte">{tr('J’ai déjà un compte')}</A></p>}
     </form>}<Tongue /></div></div>;
 }
+/** La photo à côté du formulaire. */
+export const Hero = () => <figure><img src="/photos/site/inscription.webp" width={1024} height={1025} alt="" fetchPriority="high" /></figure>;
 /** Les places de fondateur qui restent, comptées par la base. */
 function Places() { const n = useData(() => get<number>(db.rpc('places_left')), []).data; return n ? <p className="places"><A href="/fondateurs">{n > 1 ? tr('Encore {0} numéros de fondateur', n) : tr('Il reste une place.')}</A></p> : null; }
 /** Le pseudo, vérifié pendant qu'on l'écrit : libre ou déjà pris. */

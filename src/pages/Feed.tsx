@@ -104,7 +104,7 @@ export function Search() {
     get<Thread[]>(db.from('threads').select(THREAD).ilike('title', like).order('last_at', { ascending: false }).limit(12)),
   ])), [s]);
   const [people, threads] = r.data ?? [[], []];
-  return <div className="wrap page search">
+  return <div className="wrap page search"><h1 className="skip">{tr('Explorer les photos de montres')}</h1>
     <form className="seek-top" role="search" onSubmit={(e) => { e.preventDefault(); put(q); box.current?.blur(); }}><Icon n="find" /><input ref={box} id="q" type="search" enterKeyHint="search" autoComplete="off" autoCapitalize="off" spellCheck={false} value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr('Marque, modèle ou référence')} aria-label={tr('Rechercher')} />{q ? <button type="button" onClick={() => { setQ(''); box.current?.focus(); }} aria-label={tr('Effacer')}><Icon n="x" /></button> : <kbd aria-hidden="true">/</kbd>}</form>
     {s.length >= 2 && <>
       {!!hit.length && <section><h2>{tr('Marques')}</h2><ul className="marks">{hit.slice(0, 8).map((b) => <li key={b.slug}><A href={`/salons/${b.slug}`}>{hasLogo(b.slug) && <span className="spot"><Logo brand={b.slug} /></span>}<b>{b.name}{b.followers > 0 && <small>{plural(b.followers, 'abonné')}</small>}</b><Icon n="right" /></A></li>)}</ul></section>}

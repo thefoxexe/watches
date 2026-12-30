@@ -12,7 +12,7 @@
 /* Ouverture, une fois par visite : la lumière passe sur le logo, les aiguilles s'ouvrent. Si l'image tarde, on n'attend pas. */
 body { margin: 0; background: #0b0b0c; }
 .open { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #0c0c0c; pointer-events: none; animation: open-end .35s 1.3s ease-in forwards; } .open.go { animation: open-go .35s 1.75s ease-in forwards; } .seen .open { display: none; }
-.open img { width: min(84vw, 440px); height: auto; } @keyframes open-end { to { opacity: 0; visibility: hidden; } } @keyframes open-go { to { opacity: 0; visibility: hidden; } }
+.open img { width: min(46vw, 210px); height: auto; } @keyframes open-end { to { opacity: 0; visibility: hidden; } } @keyframes open-go { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .open { display: none; } }
 /* La page écrite par le serveur reste lisible si le script tarde, sans clignoter avant lui. */
 .js #root > main.plain { animation: late .3s 3s both; } @keyframes late { from { opacity: 0; } }
