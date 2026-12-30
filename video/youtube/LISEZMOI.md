@@ -2,7 +2,9 @@
 
 ## Publication
 
-**Titre** : 10-10 : le réseau social des passionnés de montres (et sa marketplace)
+**Titre** : J’ai créé le réseau social des passionnés de montres | 10-10
+
+**Miniature** : `miniature.jpg` (faite avec `mini.html` et `mini.cjs`)
 
 **Description** :
 
