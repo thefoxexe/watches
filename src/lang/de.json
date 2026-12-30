@@ -1249,5 +1249,9 @@
 "Vous payez maintenant, puis vous vous voyez à {0}. Le vendeur est payé quand vous confirmez avoir la montre.": "Du zahlst jetzt, dann trefft ihr euch in {0}. Der Verkäufer wird bezahlt, wenn du bestätigst, dass du die Uhr hast.",
 "Vous payez maintenant, puis vous vous voyez. Le vendeur est payé quand vous confirmez avoir la montre.": "Du zahlst jetzt, dann trefft ihr euch. Der Verkäufer wird bezahlt, wenn du bestätigst, dass du die Uhr hast.",
 "Donnez la montre, puis touchez ce bouton. L’acheteur confirme dans 10-10 et l’argent est à vous.": "Übergib die Uhr und tippe dann auf diesen Knopf. Der Käufer bestätigt in 10-10 und das Geld gehört dir.",
-"Je l’ai remise en main propre": "Ich habe sie persönlich übergeben"
+"Je l’ai remise en main propre": "Ich habe sie persönlich übergeben",
+"Collez le lien de suivi ou ajoutez la photo de la quittance.": "Füge den Sendungslink ein oder ein Foto der Quittung hinzu.",
+"Lien de suivi": "Sendungslink",
+"Copiez-le depuis le mail ou l’application du transporteur.": "Kopiere ihn aus der E-Mail oder App des Versanddienstes.",
+"Elle suffit si vous n’avez pas de lien de suivi.": "Sie genügt, wenn du keinen Sendungslink hast."
 }

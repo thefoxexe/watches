@@ -1249,5 +1249,9 @@
 "Vous payez maintenant, puis vous vous voyez à {0}. Le vendeur est payé quand vous confirmez avoir la montre.": "Paghi ora, poi vi incontrate a {0}. Il venditore viene pagato quando confermi di avere l’orologio.",
 "Vous payez maintenant, puis vous vous voyez. Le vendeur est payé quand vous confirmez avoir la montre.": "Paghi ora, poi vi incontrate. Il venditore viene pagato quando confermi di avere l’orologio.",
 "Donnez la montre, puis touchez ce bouton. L’acheteur confirme dans 10-10 et l’argent est à vous.": "Consegna l’orologio, poi tocca questo pulsante. L’acquirente conferma su 10-10 e i soldi sono tuoi.",
-"Je l’ai remise en main propre": "L’ho consegnato di persona"
+"Je l’ai remise en main propre": "L’ho consegnato di persona",
+"Collez le lien de suivi ou ajoutez la photo de la quittance.": "Incolla il link di tracciamento o aggiungi la foto della ricevuta.",
+"Lien de suivi": "Link di tracciamento",
+"Copiez-le depuis le mail ou l’application du transporteur.": "Copialo dall’email o dall’app del corriere.",
+"Elle suffit si vous n’avez pas de lien de suivi.": "Basta quella se non hai un link di tracciamento."
 }

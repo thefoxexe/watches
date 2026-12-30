@@ -1249,5 +1249,9 @@
 "Vous payez maintenant, puis vous vous voyez à {0}. Le vendeur est payé quand vous confirmez avoir la montre.": "You pay now, then you meet in {0}. The seller is paid when you confirm you have the watch.",
 "Vous payez maintenant, puis vous vous voyez. Le vendeur est payé quand vous confirmez avoir la montre.": "You pay now, then you meet. The seller is paid when you confirm you have the watch.",
 "Donnez la montre, puis touchez ce bouton. L’acheteur confirme dans 10-10 et l’argent est à vous.": "Hand over the watch, then tap this button. The buyer confirms in 10-10 and the money is yours.",
-"Je l’ai remise en main propre": "I handed it over in person"
+"Je l’ai remise en main propre": "I handed it over in person",
+"Collez le lien de suivi ou ajoutez la photo de la quittance.": "Paste the tracking link or add a photo of the receipt.",
+"Lien de suivi": "Tracking link",
+"Copiez-le depuis le mail ou l’application du transporteur.": "Copy it from the carrier’s email or app.",
+"Elle suffit si vous n’avez pas de lien de suivi.": "It is enough if you have no tracking link."
 }
