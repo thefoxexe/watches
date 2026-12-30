@@ -46,7 +46,7 @@ elif v=='5':
     put(M,sl(0,3.5),0,.9); put(M,sl(8,14.5),3.5); put(M,sl(8,13),10); put(M,sl(17,20.5),15,1.15,.004,.3); slam(0,.5)
     for i,a in enumerate((.75,.85,1.0,1.25,1.4,1.6,1.72,1.84,2.05,2.2)): fx(clack(),a,.16+.02*i,(-.4,.4)[i%2]); fx(tic(2300+180*i),a,.8,(.4,-.4)[i%2]) # chaque pièce se pose
     fx(met(1318,1.2),2.22,.14); monte(2.7,3.5,.5); slam(3.5,.9); beats(4,6.2,.22); wh(.4,6.3,.7); fx(boom(.4,50,9),6.5,.5); fx(tic(2300),7.6,1.1); wh(.4,8.15,.6); monte(9.2,10,.5); slam(10,.8)
-    for i,a in enumerate((11.5,12,12.5,13)): fx(met(784*2**(i*3/12),.9),a,.17,(-.4,.4)[i%2]); fx(clack(),a,.3); fx(boom(.3,60,11),a,.5)
+    for i,a in enumerate((10.5,11.25,12,12.75)): fx(met(784*2**(i*3/12),.9),a,.17,(-.4,.4)[i%2]); fx(clack(),a,.3); fx(boom(.3,60,11),a,.5)
     monte(14.2,15,.6); slam(15,.9)
 else:
     n=int(4.0*R); t=np.arange(n)/R; gr=rng.normal(0,1,n); gr=gr-np.convolve(gr,np.ones(5)/5,'same'); am=.55+.9*np.convolve(rng.random(n),np.ones(400)/400,'same'); buz=np.sign(np.sin(TAU*118*t))*.10+np.sin(TAU*59*t)*.22 # l'arc du laser
