@@ -1,28 +1,47 @@
-import { useState } from 'react';
-import { A, go, useApp, useHead } from '../lib/app';
-import { mark, tr } from '../lib/i18n';
-import { soon, ten } from '../lib/ten';
+import { useEffect, useRef, useState } from 'react';
+import { go, useApp, useHead } from '../lib/app';
+import { db, get } from '../lib/db';
+import { locale, mark, tr } from '../lib/i18n';
+import { clock, soon } from '../lib/ten';
 import { Dial, Week } from '../ritual';
 import { Icon } from '../ui';
 
 const WRISTS = ['orient', 'jaeger', 'seiko-5', 'datejust', 'panthere', 'seamaster-cuir'];
-const RULES = [
-  [mark('10 h 10'), mark('L’alerte'), mark('Tout le monde la reçoit à 10 h 10, à l’heure de son pays.')],
-  [mark('5 min'), mark('La photo'), mark('Vous photographiez la montre que vous portez, sur le moment. Pas d’import depuis la galerie.')],
-  [mark('10 h 16'), mark('Le retard'), mark('Après 10 h 15, ça compte encore, mais votre retard s’affiche sur la photo.')],
-  [mark('+1'), mark('La flamme'), mark('Une par jour de suite, affichée sur votre profil. Un joker par semaine couvre un oubli.')],
-  [mark('Demain'), mark('La remise à zéro'), mark('Au 10 h 10 suivant, toutes les photos disparaissent et on recommence.')],
+const STEPS = [
+  [mark('10 h 10. L’alerte sonne.'), mark('Tout le monde la reçoit à 10 h 10, à l’heure de son pays.')],
+  [mark('Cinq minutes pour la photo.'), mark('La montre que vous portez, prise sur le moment. Après 10 h 15, votre retard s’affiche.')],
+  [mark('Vous découvrez celles des autres.'), mark('Sans votre photo du jour, elles restent floues.')],
+  [mark('Une flamme de plus.'), mark('Une par jour de suite, affichée sur votre profil. Un joker par semaine couvre un oubli.')],
 ] as const;
-/** Le concept, à toucher : tant qu'on n'a pas montré la sienne, les autres restent floues. */
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Un plan 3D joué une fois quand il arrive à l'écran, puis arrêté sur 10 h 10. */
+function Shot({ n, w, h, className }: { n: string; w: number; h: number; className?: string }) {
+  const v = useRef<HTMLVideoElement>(null), [still] = useState(calm);
+  useEffect(() => { const el = v.current; if (!el) return; const o = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; o.disconnect(); el.play().catch(() => {}); }, { threshold: .35 }); o.observe(el); return () => o.disconnect(); }, []);
+  return still ? <img className={className} src={`/film/${n}.webp`} width={w} height={h} alt="" /> : <video ref={v} className={className} src={`/film/${n}.mp4`} width={w} height={h} muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} />;
+}
+/** Le téléphone, à l'échelle : l'écran verrouillé et sa notification, l'appareil photo, les autres, la flamme. */
+function Phone({ at }: { at: number }) {
+  const [left, setLeft] = useState(3e5);
+  useEffect(() => { if (at !== 1) return; setLeft(3e5); const t = setInterval(() => setLeft((n) => n - 1000), 700); return () => clearInterval(t); }, [at]);
+  return <div className="phone-t" data-at={at} aria-hidden="true"><div>
+    <section className="lock-t"><img src="/film/dix.webp" alt="" /><p>{new Date(2027, 0, 1).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' }).replace(/ 1 janvier/, ' 1er janvier')}</p><b>10:10</b><div><img src="/marque/appli-180.png" alt="" width={40} height={40} /><span><b>⌚ {tr('Il est 10 h 10')}<small>{tr('maintenant')}</small></b>{tr('Vous avez jusqu’à 10 h 15 pour montrer votre montre.')}</span></div></section>
+    <section className="cam-t"><img src="/photos/site/poignet-seiko-5.jpg" alt="" /><p><Dial left={left} size={38} />{clock(left)}</p><i /></section>
+    <section className="grid-t">{WRISTS.map((w, i) => <figure key={w} style={{ transitionDelay: `${.9 + i * .07}s` }}><img src={`/photos/site/poignet-${w}.jpg`} alt="" loading="lazy" style={{ transitionDelay: `${.9 + i * .07}s` }} /><Icon n="lock" /></figure>)}</section>
+    <section className="flame-t"><img src="/photos/site/poignet-seiko-5.jpg" alt="" /><img className="mark-t" src="/marque/10-10-or.png" alt="" /><b>10:12</b><span>{tr('À l’heure')}</span><Week n={7} /><em>{tr('{0} jours de suite', 7)}</em></section>
+  </div></div>;
+}
 export function TenPage() {
-  const { me } = useApp(), [mine, setMine] = useState(false), wait = soon(), t = ten();
+  const { me, attempt, toast } = useApp(), [at, setAt] = useState(0), [hold, setHold] = useState(calm), wait = soon(), show = useRef<HTMLElement>(null);
   useHead(tr('Le 10-10 : chaque jour à 10 h 10, montrez votre montre | 10-10'), tr('Chaque jour à 10 h 10, cinq minutes pour montrer la montre que vous portez.'));
-  const act = <button type="button" className="btn" onClick={() => go(me ? wait ? '/compte/notifications' : '/now' : '/compte/inscription')}>{me ? wait ? tr('Activer l’alerte de 10 h 10') : tr('Faire mon 10-10') : tr('Rejoindre gratuitement')}</button>;
-  return <div className="wrap page ten-p">
-    <header><Dial size={260} left={!wait && t.left ? t.left : undefined} /><div><h1>{tr('Le 10-10')}</h1><p className="lede">{tr('Chaque jour à 10 h 10, cinq minutes pour montrer la montre que vous portez.')}</p>{wait && <p className="gold">{tr('Le premier a lieu le 1er janvier.')}</p>}<p className="row">{act}</p></div></header>
-    <section className="try-t"><div><h2>{mine ? tr('Et voilà celles des autres.') : tr('Montrez la vôtre, voyez celles des autres.')}</h2><p>{mine ? tr('Elles restent visibles jusqu’au prochain 10 h 10.') : tr('Sans votre photo du jour, celles des autres restent floues.')}</p><button type="button" className="btn line" aria-pressed={mine} onClick={() => setMine(!mine)}>{mine ? tr('Recommencer') : tr('Essayer')}</button></div>
-      <ul data-open={mine}>{WRISTS.map((w, i) => <li key={w} style={{ transitionDelay: `${i * 45}ms` }}><img src={`/photos/site/poignet-${w}.jpg`} alt="" loading="lazy" /><Icon n="lock" /></li>)}</ul></section>
-    <section><h2>{tr('Comment ça se passe')}</h2><ol className="rules-t">{RULES.map(([k, h, p]) => <li key={h}><b>{tr(k)}</b><div><h3>{tr(h)}</h3><p>{tr(p)}</p>{k === '+1' && <Week n={5} />}</div></li>)}</ol></section>
-    <section className="why-t"><h2>{tr('Pourquoi 10 h 10 ?')}</h2><p>{tr('Regardez les photos de montres dans les vitrines et les publicités : presque toutes marquent 10 h 10. Les aiguilles forment un sourire et encadrent le nom de la marque. C’est l’heure des montres, c’est devenu notre rendez-vous.')}</p><p className="row">{act}{!me && <A className="btn line" href="/comment-ca-marche">{tr('Découvrir le site')}</A>}</p></section>
+  useEffect(() => { if (hold) return; const t = setTimeout(() => { const r = show.current?.getBoundingClientRect(); if (r && r.top < innerHeight && r.bottom > 0) setAt((at + 1) % STEPS.length); else setAt(0); }, 3800); return () => clearTimeout(t); }, [at, hold]);
+  // La vraie alerte, tout de suite, sur ses propres appareils.
+  const send = () => attempt(async () => { if (await get<boolean>(db.rpc('push_ten'))) toast(tr('Envoyée. Elle arrive dans quelques secondes.')); else go('/compte/notifications'); });
+  const act = <p className="row"><button type="button" className="btn" onClick={() => go(me ? wait ? '/compte/notifications' : '/now' : '/compte/inscription')}>{me ? wait ? tr('Activer l’alerte de 10 h 10') : tr('Faire mon 10-10') : tr('Rejoindre gratuitement')}</button>{me && <button type="button" className="btn line" onClick={send}>{tr('Voir l’alerte sur mon téléphone')}</button>}</p>;
+  return <div className="page-t">
+    <header><Shot n="dix" w={720} h={1280} /><div><h1>{tr('Il est 10 h 10.').replace('10 h 10', '10\u00a0h\u00a010')}</h1><p>{tr('Chaque jour, cinq minutes pour montrer la montre que vous portez.')}</p>{wait && <p className="gold">{tr('Le premier 10-10 a lieu le 1er janvier.')}</p>}{act}</div></header>
+    <section className="show-t" ref={show}><Phone at={at} /><ol>{STEPS.map(([h, p], i) => <li key={h}><button type="button" aria-current={at === i ? 'step' : undefined} onClick={() => { setAt(i); setHold(true); }}><b>{tr(h)}</b><span>{tr(p)}</span></button></li>)}</ol><p className="dots-t">{STEPS.map(([h], i) => <button key={h} type="button" aria-label={tr(h)} aria-current={at === i ? 'step' : undefined} onClick={() => { setAt(i); setHold(true); }} />)}</p></section>
+    <section className="wall-t"><div><h2>{tr('Pourquoi 10 h 10 ?')}</h2><p>{tr('Regardez les montres dans les vitrines et les publicités : presque toutes marquent 10 h 10. Les aiguilles sourient et encadrent le nom de la marque.')}</p><p>{tr('C’est l’heure des montres. C’est devenu la nôtre.')}</p></div><Shot n="mur" w={1080} h={1428} /></section>
+    <section className="end-t"><Dial size={96} /><h2>{tr('Demain, tout recommence.')}</h2><p>{tr('Au 10 h 10 suivant, toutes les photos disparaissent et on recommence.')}</p>{act}</section>
   </div>;
 }

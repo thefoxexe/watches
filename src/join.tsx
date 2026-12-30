@@ -9,7 +9,7 @@ export function Invite({ title, text }: { title?: string; text?: string }) {
   return <aside className="call"><b>{title ?? tr('Et vous, vous portez quoi ?')}</b><p>{text ?? tr('Montrez votre montre et trouvez ceux qui ont la même. C’est gratuit et ça prend une minute.')}</p><A className="btn" href="/compte/inscription">{tr('Rejoindre gratuitement')}</A></aside>;
 }
 const KEY = 'invite-fermee', shut = () => { try { return !!sessionStorage.getItem(KEY); } catch { return false; } };
-const QUIET = /^\/(compte|comptes|publier|now|activite|moderation|statistiques|desabonner|charte|confidentialite|credits|fondateurs|concours|marketplace)(\/|$)/;
+const QUIET = /^\/(compte|comptes|publier|now|activite|moderation|statistiques|desabonner|charte|confidentialite|credits|fondateurs|concours|le-10-10|marketplace)(\/|$)/;
 /** La petite barre du bas : elle attend qu'on ait commencé à lire, s'efface devant une autre invitation, et une fermeture vaut pour toute la visite. */
 export function Stick() {
   const { me, ready, brandName } = useApp(), path = usePath(), [off, setOff] = useState(shut), [on, setOn] = useState(false), idle = off || !!me || !ready || QUIET.test(path);
