@@ -1,3 +1,4 @@
+import { playing } from '../lib/game';
 import { useState, type FormEvent } from 'react';
 import { offer } from '../lib/keep';
 import { NONE, Choose, Tag, type Step } from '../choose';
@@ -28,7 +29,7 @@ export function Publish() {
       if (own) await attempt(() => sendPics(me!.id, s.pics.slice(0, 1), async (photos) => { const n = await get<{ id: string }>(db.from('watches').insert({ brand, model, ref, photos }).select('id').single()); await get(db.from('posts').update({ watch: n.id }).eq('id', id)); }));
       return true;
     });
-    if (ok) { if (!me!.num) get<{ num: number | null } | null>(db.from('profiles').select('num').eq('id', me!.id).maybeSingle()).then((p) => { if (p?.num) toast(tr('Le N° {0} est à vous.', String(p.num).padStart(3, '0'))); }, () => {}); reloadMe(); go(`/photo/${id}`, true); offer('photo'); }
+    if (ok) { if (!me!.num) get<{ num: number | null } | null>(db.from('profiles').select('num').eq('id', me!.id).maybeSingle()).then((p) => { if (p?.num) toast(tr('Le N° {0} est à vous.', String(p.num).padStart(3, '0'))); }, () => {}); reloadMe(); go(playing() ? '/concours' : `/photo/${id}`, true); offer('photo'); }
     setBusy(false);
   };
   return <form className="wrap page publish" data-on={on} onSubmit={send}>

@@ -1,11 +1,11 @@
 """Son de la série : python mix.py <vidéo> <musique.wav>. La musique (120 à la minute) tombe sur les coupes, tout le reste est fabriqué ici."""
 import numpy as np,wave,sys,subprocess
-v,mus=sys.argv[1],sys.argv[2]; R=48000; TAU=2*np.pi; rng=np.random.default_rng(int(v)); D={'1':14.25,'2':14.5,'3':13.75,'4':15}[v]; N=int(D*R)
+v,mus=sys.argv[1],sys.argv[2]; R=48000; TAU=2*np.pi; rng=np.random.default_rng(int(v)); D={'1':14.25,'2':14.5,'3':13.75,'4':15,'5':18.5}[v]; N=int(D*R)
 def L(f): w=wave.open(f); return np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2).astype(float)/32768
 def ton(k): # même vitesse, autre hauteur
     if not k: return L(mus)
     subprocess.run(['ffmpeg','-v','error','-y','-i',mus,'-af',f'asetrate={R*2**(k/12)},aresample={R},atempo={2**(-k/12)}','ton%s.wav'%v],check=True); return L('ton%s.wav'%v)
-m=ton({'1':0,'2':3,'3':-3,'4':0}[v]); X=np.zeros((N,2)); M=np.zeros((N,2)); T=lambda d:np.arange(int(d*R))/R
+m=ton({'1':0,'2':3,'3':-3,'4':0,'5':0}[v]); X=np.zeros((N,2)); M=np.zeros((N,2)); T=lambda d:np.arange(int(d*R))/R
 def put(o,x,at,g=1,fi=.004,fo=.03):
     x=x.copy(); a,b=int(fi*R),int(fo*R); x[:a]*=np.linspace(0,1,a)[:,None]; x[-b:]*=np.linspace(1,0,b)[:,None]; i=int(at*R); n=min(len(x),N-i); o[i:i+n]+=x[:n]*g
 sl=lambda a,b:m[int(a*R):int(b*R)]
@@ -42,11 +42,23 @@ elif v=='4':
     wh(.4,6.3,.7); fx(boom(.4,50,9),6.5,.5); fx(tic(2300),7.62,1.1); fx(met(1318,.8),7.64,.10); monte(8.2,9,.6); slam(9,.9)
     for i,a in enumerate([.75]+[1.25+.125*j for j in range(5)]): fx(met(784*2**(i*2/12),.6),9+a,.12,(-.4,.4)[i%2]); fx(clack(),9+a,.22); fx(tic(2600+200*i),9+a,.7)
     monte(11.2,12,.6); slam(12,.9)
+elif v=='5':
+    put(M,sl(0,3.5),0,.9); put(M,sl(8,14.5),3.5); put(M,sl(8,13),10); put(M,sl(17,20.5),15,1.15,.004,.3); slam(0,.5)
+    for i,a in enumerate((.75,.85,1.0,1.25,1.4,1.6,1.72,1.84,2.05,2.2)): fx(clack(),a,.16+.02*i,(-.4,.4)[i%2]); fx(tic(2300+180*i),a,.8,(.4,-.4)[i%2]) # chaque pièce se pose
+    fx(met(1318,1.2),2.22,.14); monte(2.7,3.5,.5); slam(3.5,.9); beats(4,6.2,.22); wh(.4,6.3,.7); fx(boom(.4,50,9),6.5,.5); fx(tic(2300),7.6,1.1); wh(.4,8.15,.6); monte(9.2,10,.5); slam(10,.8)
+    for i,a in enumerate((11.5,12,12.5,13)): fx(met(784*2**(i*3/12),.9),a,.17,(-.4,.4)[i%2]); fx(clack(),a,.3); fx(boom(.3,60,11),a,.5)
+    monte(14.2,15,.6); slam(15,.9)
 else:
     n=int(4.0*R); t=np.arange(n)/R; gr=rng.normal(0,1,n); gr=gr-np.convolve(gr,np.ones(5)/5,'same'); am=.55+.9*np.convolve(rng.random(n),np.ones(400)/400,'same'); buz=np.sign(np.sin(TAU*118*t))*.10+np.sin(TAU*59*t)*.22 # l'arc du laser
     fx((gr*.30*am+buz)*np.minimum(1,t/.03),0,.42)
     for _ in range(150): fx(tic(rng.uniform(5000,9500)),rng.uniform(0,3.95),rng.uniform(.04,.22),rng.uniform(-.8,.8))
     put(M,sl(0,4.0),0,.9); slam(0,.5); fx(boom(1.4,42,2.5),2.0,.8); monte(3.0,4.0,.55); slam(4.0,1.05); fx(met(1174,1.6),4.0,.12); put(M,sl(8,14.78),4.0); put(M,sl(17,20),10.75,1.15,.004,.3)
     wh(.4,5.8,.7); fx(boom(.4,50,9),6,.5); wh(.8,6.5,.3); fx(met(1568,.9),7.27,.12); fx(tic(2600),7.25,.9); monte(8.3,9,.45); slam(9,.75); monte(10.1,10.75,.45); slam(10.75,.85)
-pk=np.abs(X).max(1); h=int(.09*R); d=np.convolve(np.clip(pk/.9,0,1),np.ones(h)/h,'same'); o=M*.62*(1-.35*d)[:,None]+X*.40; o=np.tanh(o*1.15)/1.15; k=int(.25*R); o[-k:]*=np.linspace(1,0,k)[:,None]
+pk=np.abs(X).max(1); h=int(.09*R); d=np.convolve(np.clip(pk/.9,0,1),np.ones(h)/h,'same'); o=M*.62*(1-.35*d)[:,None]+X*.40
+if v=='5': # la voix, devant ; la musique s'efface dessous
+    import hashlib,re; V=np.zeros(N); C=[l.split('~')[1].strip() for l in open(sys.argv[3],encoding='utf8') if '~' in l]; G=np.zeros(N)
+    for c,at in zip(C,(.35,3.75,6.58,10.2,11.6,15.45)):
+        raw=subprocess.run(['ffmpeg','-v','error','-i','vx/'+hashlib.md5(c.encode()).hexdigest()[:12]+'.wav','-af','silenceremove=start_periods=1:start_threshold=-45dB,highpass=f=75,acompressor=threshold=-20dB:ratio=3:attack=5:release=90,equalizer=f=3200:t=q:w=1:g=2.5','-ac','1','-ar',str(R),'-f','f32le','-'],capture_output=True,check=True).stdout; x=np.frombuffer(raw,'<f4').astype(float); x=x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.17; i=int(at*R); x=x[:N-i]; V[i:i+len(x)]+=x; G[i:i+len(x)]=1; print(round(at+len(x)/R,2),c)
+    h=int(.12*R); G=np.convolve(G,np.ones(h)/h,'same'); o=o*(1-.62*G)[:,None]+V[:,None]*1.35
+o=np.tanh(o*1.15)/1.15; k=int(.25*R); o[-k:]*=np.linspace(1,0,k)[:,None]
 w=wave.open(f'mix{v}.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(R); w.writeframes((np.clip(o,-1,1)*32767).astype('<i2').tobytes())

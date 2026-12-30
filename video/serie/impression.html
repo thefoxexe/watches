@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:A;src:url(a/archivo-wdth.woff2);font-weight:100 900;font-stretch:62% 125%}body{margin:0;background:#000}</style><canvas id=c width=4096 height=4096></canvas><script>
+// Ce qui est imprimé sur le cadran, en blanc sur noir : 1 unité = 10 mm, rayon 1,6
+window.go=async()=>{await document.fonts.load('600 40px A');const c=document.getElementById('c'),x=c.getContext('2d'),K=4096/3.2;x.fillRect(0,0,4096,4096);x.fillStyle=x.strokeStyle='#fff';x.translate(2048,2048);x.textAlign='center';x.textBaseline='middle';
+const T=(s,X,Y,h,w,f='A',r=0)=>{x.save();x.translate(X*K,-Y*K);x.rotate(r);x.font=`${w} ${h*K}px ${f}`;x.fontStretch='expanded';if('fontStretch' in c.style||1)c.style.fontStretch='125%';const m=x.measureText(s);x.fillText(s,0,(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);x.restore()};
+x.fontStretch='extra-expanded';x.letterSpacing=(.012*K)+'px';x.save();x.scale(1.12,1);T('CASIO',0.005,.70,.148,700);x.restore();x.letterSpacing='0px';T('WR 50M',0,-.72,.118,500,'"Roboto Slab","DejaVu Serif",serif');
+for(let i=0;i<60;i++){const a=i*Math.PI/30;if(i%5==0){const n=i||60;x.save();x.scale(1,1);T(String(n).padStart(2,'0'),1.44*Math.sin(a),1.44*Math.cos(a),.118,480,'A',a+(i>=20&&i<=40?Math.PI:0));x.restore()}
+ if(i%5){const b=a;x.save();x.rotate(b);x.fillRect(-.005*K,-1.482*K,.010*K,.084*K);x.restore()}}
+x.letterSpacing='4px';for(const[s,a]of[['JAPAN',-1],['MOV’T',1]]){const b=Math.PI-a*.17;T(s,1.475*Math.sin(b),1.475*Math.cos(b),.036,600,'A',b+Math.PI)}}
+</script>

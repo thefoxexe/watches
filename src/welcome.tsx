@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import { A, useApp, useData } from './lib/app';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { A, go, useApp, useData } from './lib/app';
 import { db, get } from './lib/db';
-import { useGame } from './lib/game';
+import { useGame, willPlay } from './lib/game';
 import { tr } from './lib/i18n';
 import { Icon } from './ui';
 
@@ -26,8 +27,19 @@ export function Start({ people }: { people: () => void }) {
     <ol>{steps.map((s) => <li key={s.t} data-ok={s.ok}>{s.run && !s.ok ? <button type="button" onClick={s.run}><i /><span>{s.t}</span><Icon n="right" /></button> : <A href={s.href ?? '/'}><i>{s.ok && <Icon n="check" />}</i><span>{s.t}</span>{!s.ok && <Icon n="right" />}</A>}</li>)}</ol></section>;
 }
 
-/** En haut du fil, pendant le concours seulement, jusqu'à ce que la personne participe. */
+const SEEN = 'concours-vu', DAY = 864e5;
+/** Le concours, sur l'accueil : une fenêtre au centre, une fois par jour au plus, puis un rappel en haut du fil. Qui participe garde le rappel, pour inviter ses amis. */
 export function Win() {
-  const g = useGame().data; if (g?.state !== 'ouvert' || g.mine) return null;
-  return <A className="win" href="/concours"><img src="/concours/casio-cuir.webp" width={830} height={630} alt="" /><span><b>{tr('Gagnez cette montre')}</b><small>{tr('Postez une photo de la vôtre. C’est gratuit.')}</small></span><Icon n="right" /></A>;
+  const { me } = useApp(), g = useGame().data, on = g?.state === 'ouvert', ref = useRef<HTMLDialogElement>(null), [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!on || g.mine) return;
+    try { if (Date.now() - +(localStorage.getItem(SEEN) ?? 0) < DAY) return; } catch { return; }
+    const t = setTimeout(() => { if (!document.querySelector('dialog[open]')) setOpen(true); }, 900); return () => clearTimeout(t);
+  }, [on, !!g?.mine]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (open) { ref.current?.showModal(); ref.current?.focus(); try { localStorage.setItem(SEEN, String(Date.now())); } catch { /* navigation privée */ } } }, [open]);
+  if (!on) return null;
+  const play = () => { ref.current?.close(); if (me) return go('/concours'); willPlay(); go('/compte/inscription'); };
+  return <><A className="win" href="/concours"><img src="/concours/casio-cuir.webp" width={830} height={630} alt="" /><span><b>{g.mine ? tr('Invitez vos amis') : tr('Gagnez cette montre')}</b><small>{g.mine ? tr('3 chances de plus pour chaque ami qui poste sa montre.') : tr('Postez une photo de la vôtre. C’est gratuit.')}</small></span><Icon n="right" /></A>
+    {open && createPortal(<dialog ref={ref} className="pop-g" tabIndex={-1} aria-labelledby="pop-t" onClose={() => setOpen(false)} onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}><button type="button" className="shut-x" onClick={() => ref.current?.close()} aria-label={tr('Fermer')}><Icon n="x" /></button>
+      <img src="/concours/casio-3d.webp" width={900} height={900} alt={tr('Casio à cadran vert et bracelet en acier')} /><div><h2 id="pop-t">{tr('Gagnez cette montre')}</h2><p>{tr('Postez une photo de la vôtre et invitez vos amis : plus ils sont nombreux, plus vous avez de chances.')}</p><button type="button" className="btn" onClick={play}>{tr('Je participe')}</button><small>{tr('Gratuit, en une minute.')}</small></div></dialog>, document.body)}</>;
 }
