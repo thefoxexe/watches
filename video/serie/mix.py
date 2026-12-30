@@ -1,11 +1,11 @@
 """Son de la série : python mix.py <vidéo> <musique.wav>. La musique (120 à la minute) tombe sur les coupes, tout le reste est fabriqué ici."""
 import numpy as np,wave,sys,subprocess
-v,mus=sys.argv[1],sys.argv[2]; R=48000; TAU=2*np.pi; rng=np.random.default_rng(int(v)); D={'1':14.25,'2':14.5,'3':13.75,'4':15,'5':18.5}[v]; N=int(D*R)
+v,mus=sys.argv[1],sys.argv[2]; R=48000; TAU=2*np.pi; rng=np.random.default_rng(int(v)); D={'1':14.25,'2':14.5,'3':13.75,'4':15,'5':18.5,'6':18.5}[v]; N=int(D*R)
 def L(f): w=wave.open(f); return np.frombuffer(w.readframes(w.getnframes()),'<i2').reshape(-1,2).astype(float)/32768
 def ton(k): # même vitesse, autre hauteur
     if not k: return L(mus)
     subprocess.run(['ffmpeg','-v','error','-y','-i',mus,'-af',f'asetrate={R*2**(k/12)},aresample={R},atempo={2**(-k/12)}','ton%s.wav'%v],check=True); return L('ton%s.wav'%v)
-m=ton({'1':0,'2':3,'3':-3,'4':0,'5':0}[v]); X=np.zeros((N,2)); M=np.zeros((N,2)); T=lambda d:np.arange(int(d*R))/R
+m=ton({'1':0,'2':3,'3':-3,'4':0,'5':0,'6':0}[v]); X=np.zeros((N,2)); M=np.zeros((N,2)); T=lambda d:np.arange(int(d*R))/R
 def put(o,x,at,g=1,fi=.004,fo=.03):
     x=x.copy(); a,b=int(fi*R),int(fo*R); x[:a]*=np.linspace(0,1,a)[:,None]; x[-b:]*=np.linspace(1,0,b)[:,None]; i=int(at*R); n=min(len(x),N-i); o[i:i+n]+=x[:n]*g
 sl=lambda a,b:m[int(a*R):int(b*R)]
@@ -48,6 +48,23 @@ elif v=='5':
     fx(met(1318,1.2),2.22,.14); monte(2.7,3.5,.5); slam(3.5,.9); beats(4,6.2,.22); wh(.4,6.3,.7); fx(boom(.4,50,9),6.5,.5); fx(tic(2300),7.6,1.1); wh(.4,8.15,.6); monte(9.2,10,.5); slam(10,.8)
     for i,a in enumerate((10.5,11.25,12,12.75)): fx(met(784*2**(i*3/12),.9),a,.17,(-.4,.4)[i%2]); fx(clack(),a,.3); fx(boom(.3,60,11),a,.5)
     monte(14.2,15,.6); slam(15,.9)
+elif v=='6': # le 10-10 quotidien
+    put(M,sl(0,1.5),0,.8); put(M,sl(8,15.6),1.5); put(M,sl(8,13.6),9.0); put(M,sl(17,20.8),14,1.15,.004,.3); slam(0,.35)
+    q=0. # les aiguilles filent : un tic de plus en plus serré, puis l'arrêt net
+    while q<1.42: fx(tic(3600+900*q),q,.55,.25*np.sin(q*9)); q+=.075-.030*q
+    monte(.5,1.5,.6); slam(1.5,1); fx(met(1318,1.3),1.5,.13); wh(.3,2.85,.6)
+    q=3.0
+    while q<3.95: fx(tic(rng.uniform(2800,5200)),q,.30,rng.uniform(-.8,.8)); q+=.028
+    monte(3.2,4,.45); slam(4,.95)
+    for i in range(9): fx(met(784*2**(i*2/12),.7),4+i*.03,.045,(i%3-1)*.6)
+    wh(.4,5.35,.7); [fx(met(f,.8),5.95+d,.22) for f,d in((1568,0),(2093,.11))]; fx(boom(.25,60,14),5.95,.4); fx(tic(2300),6.6,1.1)
+    for k in range(3): fx(tic(3300 if k%2 else 2300),6.9+k*.45,.6)
+    fx(clack(),7.95,.8); fx(tic(1900),7.95,1.2); fx(clack(),8.02,.45); wh(.4,8.35,.5); wh(.4,9.0,.6); fx(boom(.5,55,9),9.35,.6); monte(9.4,10,.5); slam(10,.9)
+    for i in range(6): fx(met(1046*2**(i*2/12),.6),10+i*.035,.06,(-.5,.5)[i%2])
+    n=int(2.5*R); w=np.convolve(rng.normal(0,1,n),np.ones(60)/60,'same')*(.6+1.6*np.convolve(rng.random(n),np.ones(900)/900,'same')); fx(w*np.linspace(.4,1,n),11.5,1.5) # le feu
+    for _ in range(90): fx(clack()*rng.uniform(.2,1),11.5+rng.uniform(0,2.4),.10,rng.uniform(-.7,.7))
+    for i in range(7): a=11.5+.25*i; fx(met(784*2**([0,2,4,5,7,9,12][i]/12),.8),a,.15,(-.3,.3)[i%2]); fx(boom(.35,60,11),a,.55); fx(tic(2600),a,.6)
+    monte(13.2,14,.6); slam(14,.95)
 else:
     n=int(4.0*R); t=np.arange(n)/R; gr=rng.normal(0,1,n); gr=gr-np.convolve(gr,np.ones(5)/5,'same'); am=.55+.9*np.convolve(rng.random(n),np.ones(400)/400,'same'); buz=np.sign(np.sin(TAU*118*t))*.10+np.sin(TAU*59*t)*.22 # l'arc du laser
     fx((gr*.30*am+buz)*np.minimum(1,t/.03),0,.42)
@@ -55,9 +72,9 @@ else:
     put(M,sl(0,4.0),0,.9); slam(0,.5); fx(boom(1.4,42,2.5),2.0,.8); monte(3.0,4.0,.55); slam(4.0,1.05); fx(met(1174,1.6),4.0,.12); put(M,sl(8,14.78),4.0); put(M,sl(17,20),10.75,1.15,.004,.3)
     wh(.4,5.8,.7); fx(boom(.4,50,9),6,.5); wh(.8,6.5,.3); fx(met(1568,.9),7.27,.12); fx(tic(2600),7.25,.9); monte(8.3,9,.45); slam(9,.75); monte(10.1,10.75,.45); slam(10.75,.85)
 pk=np.abs(X).max(1); h=int(.09*R); d=np.convolve(np.clip(pk/.9,0,1),np.ones(h)/h,'same'); o=M*.62*(1-.35*d)[:,None]+X*.40
-if v=='5': # la voix, devant ; la musique s'efface dessous
+if v in'56': # la voix, devant ; la musique s'efface dessous
     import hashlib,re; V=np.zeros(N); C=[l.split('~')[1].strip() for l in open(sys.argv[3],encoding='utf8') if '~' in l]; G=np.zeros(N)
-    for c,at in zip(C,(.35,3.75,6.58,10.2,12.0,15.45)):
+    for c,at in zip(C,{'5':(.35,3.75,6.58,10.2,12.0,15.45),'6':(1.56,3.12,5.72,8.62,11.65,14.45)}[v]):
         raw=subprocess.run(['ffmpeg','-v','error','-i','vx/'+hashlib.md5(c.encode()).hexdigest()[:12]+'.wav','-af','silenceremove=start_periods=1:start_threshold=-45dB,highpass=f=75,acompressor=threshold=-20dB:ratio=3:attack=5:release=90,equalizer=f=3200:t=q:w=1:g=2.5','-ac','1','-ar',str(R),'-f','f32le','-'],capture_output=True,check=True).stdout; x=np.frombuffer(raw,'<f4').astype(float); x=x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.17; i=int(at*R); x=x[:N-i]; V[i:i+len(x)]+=x; G[i:i+len(x)]=1; print(round(at+len(x)/R,2),c)
     h=int(.12*R); G=np.convolve(G,np.ones(h)/h,'same'); o=o*(1-.62*G)[:,None]+V[:,None]*1.35
 o=np.tanh(o*1.15)/1.15; k=int(.25*R); o[-k:]*=np.linspace(1,0,k)[:,None]
