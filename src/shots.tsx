@@ -5,6 +5,8 @@ import { FAMOUS, fame } from './lib/shelf';
 import { cover, showcase, credit, under, pics, pictured, type Pic } from './lib/photos';
 import { Logo, hasLogo } from './logo';
 import { lang, tr } from './lib/i18n';
+import { plural } from './lib/util';
+import { Glide } from './glide';
 import { olds } from './lib/journal';
 import archives from './data/archives.txt?raw';
 export const OLD = olds(archives);
@@ -33,7 +35,7 @@ export function useFaces() {
 export function Houses({ mark }: { mark?: string }) {
   const { brands } = useApp(), talk = mark !== undefined, first = [...new Set([...FAMOUS.filter(hasLogo), ...PICS.map((p) => p.brand).filter(Boolean)])].sort((a, b) => fame(a) - fame(b) || +hasLogo(b) - +hasLogo(a)), all = [...first, ...brands.filter((b) => b.salon && b.posts > 0 && !first.includes(b.slug)).sort((a, b) => b.posts - a.posts).map((b) => b.slug)];
   if (talk) { const n = (s: string) => (s === mark ? 1e6 : brands.find((b) => b.slug === s)?.threads ?? 0); for (const b of brands) if (b.salon && (b.threads || b.slug === mark) && !all.includes(b.slug)) all.push(b.slug); all.sort((a, b) => n(b) - n(a)); }
-  return <ul className="houses" data-talk={talk} aria-label={talk ? tr('Filtrer par marque') : tr('Marques')}>{all.flatMap((s) => { const b = brands.find((x) => x.slug === s); return b ? [<li key={s}><A href={talk ? (s === mark ? '/salons' : `/salons?marque=${s}`) : `/salons/${s}`} aria-current={s === mark || undefined}><i className="spot"><Logo brand={s} /></i><b>{b.name}</b></A></li>] : []; })}</ul>;
+  return <Glide label={talk ? tr('Filtrer par marque') : tr('Marques')} talk={talk}>{all.flatMap((s) => { const b = brands.find((x) => x.slug === s); return b ? [<li key={s}><A href={talk ? (s === mark ? '/salons' : `/salons?marque=${s}`) : `/salons/${s}`} aria-current={s === mark || undefined}><i className="spot"><Logo brand={s} /></i><b>{b.name}</b>{!talk && b.followers > 0 && <small>{plural(b.followers, 'abonné')}</small>}</A></li>] : []; })}</Glide>;
 }
 export function Credits() {
   useHead(tr('Photos et crédits | 10-10'), tr('Les photographes et les licences des photos de montres utilisées par 10-10.'));

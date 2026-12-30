@@ -9,7 +9,9 @@ import { settle, startNav } from './lib/nav';
 import { Guide } from './pages/Guide';
 import { Ink } from './motion';
 import { Avatar, Icon, Missing, Wait } from './ui';
-import { Account, Charter, Notifications, Settings } from './pages/Account';
+import { Account, Charter } from './pages/Account';
+import { Settings } from './pages/Settings';
+import { Brands } from './pages/Brands';
 import { Home, Search } from './pages/Feed';
 import { Activity, Member, Moderation } from './pages/Member';
 import { MomentPage } from './pages/Moment';
@@ -28,6 +30,7 @@ import { Pick } from './google';
 import { Stick } from './join';
 import { keepFriend, useFriend } from './lib/game';
 
+import { soon } from './lib/ten';
 import { TenPage } from './pages/Ten';
 const GamePage = lazy(() => import('./pages/Game')), Journal = lazy(() => import('./pages/Journal')), Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats }))), Shop = lazy(() => import('./pages/Shop').then((m) => ({ default: m.Shop }))), Desk = lazy(() => import('./pages/Desk').then((m) => ({ default: m.Desk })));
 // Le site a été mis à jour pendant que l'appli était ouverte : ses anciens morceaux n'existent plus, on la recharge une fois.
@@ -60,12 +63,12 @@ function Page() {
     case 'credits': return <Credits />;
     case 'plan-du-site': case 'calibres': case 'tailles': case 'pays': case 'glossaire': case 'collection-de-montres': case 'comment-ca-marche': return c ? <Missing /> : <Guide key={a + b} />;
     case 'publier': return member(<Publish />);
-    case 'now': return member(<MomentPage />);
+    case 'now': return soon() ? <TenPage /> : member(<MomentPage />);
     case 'activite': return member(<Activity />);
     case 'moderation': return member(me?.team ? <Moderation /> : <Missing />);
     case 'comptes': return member(me?.team ? <Suspense fallback={<Wait />}><Desk /></Suspense> : <Missing />);
     case 'statistiques': return member(me?.team ? <Suspense fallback={<Wait />}><Stats /></Suspense> : <Missing />);
-    case 'compte': return b === 'pseudo' ? <Pick /> : b === 'reglages' ? member(<Settings />) : b === 'notifications' ? member(<Notifications />) : b === 'mot-de-passe' ? member(<Account mode="mot-de-passe" />) : b === 'inscription' || b === 'oubli' ? <Account mode={b} /> : b ? <Missing /> : <Account mode="connexion" />;
+    case 'compte': return b === 'pseudo' ? <Pick /> : b === 'reglages' ? member(<Settings part={c} />) : b === 'notifications' ? member(<Settings part="notifications" />) : b === 'marques' ? member(<Brands />) : b === 'mot-de-passe' ? member(<Account mode="mot-de-passe" />) : b === 'inscription' || b === 'oubli' ? <Account mode={b} /> : b ? <Missing /> : <Account mode="connexion" />;
     default: return <Missing />;
   }
 }

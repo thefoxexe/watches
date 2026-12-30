@@ -1,6 +1,5 @@
-import { playing } from './lib/game';
 import { useEffect, useState, type FormEvent } from 'react';
-import { Account, Handle, Hero, Tongue } from './pages/Account';
+import { Account, Handle, Tongue } from './pages/Account';
 import { A, go, useApp } from './lib/app';
 import { db, explain, get } from './lib/db';
 import { source, step } from './lib/source';
@@ -20,12 +19,11 @@ export function Pick() {
       if (!HANDLE.test(handle)) throw new Error(tr('Pseudo : 3 à 20 caractères, lettres sans accent, chiffres et tirets.'));
       if (handle !== me.handle) { const { error } = await db.from('profiles').update({ handle, name: handle }).eq('id', me.id); if (error) { step('pseudo-pris'); throw new Error(error.code === '23505' ? tr('Ce pseudo est déjà pris.') : explain(error)); } }
       const r = await db.auth.updateUser({ data: { handle, source: source() } }); if (r.error) throw new Error(explain(r.error));
-      await get(db.from('profiles').select('id').eq('id', me.id).single()); await reloadMe(); toast(tr('Bienvenue sur 10-10.')); go(playing() ? '/concours' : `/m/${handle}`, true);
+      await get(db.from('profiles').select('id').eq('id', me.id).single()); await reloadMe(); toast(tr('Bienvenue sur 10-10.')); go('/compte/marques', true);
     } catch (x) { setErr((x as Error).message); }
     setBusy(false);
   };
-  return <div className="sign"><Hero /><div><img src="/marque/aiguilles.webp" width={104} height={42} alt="" />
-    <form className="fields" onSubmit={save}><h1>{tr('Choisissez votre pseudo')}</h1><p className="mut">{tr('Vous êtes connecté avec Google. Il ne manque que le nom sous lequel les autres vous verront.')}</p>
+  return <div className="sign"><div>    <form className="fields" onSubmit={save}><h1>{tr('Choisissez votre pseudo')}</h1><p className="mut">{tr('Vous êtes connecté avec Google. Il ne manque que le nom sous lequel les autres vous verront.')}</p>
       <Handle value={handle} set={setHandle} />{err && <p className="err" role="alert">{err}</p>}<button className="btn" disabled={busy || !ok}>{busy ? tr('Un instant…') : tr('Entrer sur 10-10')}</button>
       <p className="fine"><A href="/confidentialite">{tr('Voir la page Confidentialité')}</A></p></form><Tongue /></div></div>;
 }
