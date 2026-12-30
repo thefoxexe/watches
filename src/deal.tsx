@@ -13,8 +13,8 @@ export function Case({ open }: { open: boolean }) {
 }
 
 /** Où est la montre : chez le vendeur, en route, chez l'acheteur. */
-export function Journey({ status, sent, photo }: { status: string; sent?: boolean; photo: string }) {
-  const at = status === 'terminee' || status === 'litige' ? 2 : status === 'envoyee' ? 1 : 0, says = [tr('Chez le vendeur'), tr('En route'), tr('Chez l’acheteur')];
+export function Journey({ status, sent, photo, hand }: { status: string; sent?: boolean; photo: string; hand?: boolean }) {
+  const at = status === 'terminee' || status === 'litige' ? 2 : status === 'envoyee' ? 1 : 0, says = [tr('Chez le vendeur'), hand ? tr('Main propre') : tr('En route'), tr('Chez l’acheteur')];
   if (status === 'remboursee' && sent) return null; // on ne sait plus où elle est
   return <div className="xch"><div className="line-x" aria-hidden="true" style={{ '--p': at } as React.CSSProperties}><i /><i /><i /><em><img src={photo} alt="" /></em></div><ol className="ends-x">{says.map((t, k) => <li key={t} aria-current={k === at ? 'step' : undefined}>{t}</li>)}</ol></div>;
 }

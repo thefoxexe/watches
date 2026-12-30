@@ -139,10 +139,10 @@ export function Report({ kind, id, path }: { kind: string; id: string; path?: st
   </>;
 }
 /** Suppression en deux temps, sans fenêtre du navigateur. */
-export function Remove({ what = tr('Supprimer'), yes = tr('Oui, supprimer'), done = tr('Supprimé.'), run }: { what?: string; yes?: string; done?: string; run: () => Promise<unknown> }) {
+export function Remove({ what = tr('Supprimer'), yes = tr('Oui, supprimer'), done = tr('Supprimé.'), big, run }: { what?: string; yes?: string; done?: string; big?: boolean; run: () => Promise<unknown> }) {
   const [sure, setSure] = useState(false), { attempt } = useApp();
   return sure ? <span className="sure"><button type="button" className="text warn" onClick={() => attempt(run, done)}>{yes}</button><button type="button" className="text" onClick={() => setSure(false)}>{tr('Annuler')}</button></span>
-    : <button type="button" className="text" onClick={() => setSure(true)}>{what}</button>;
+    : <button type="button" className={big ? 'btn go' : 'text'} onClick={() => setSure(true)}>{what}</button>;
 }
 /** Des photos de membres en petit, chacune signée en bas à droite. */
 export function Mosaic({ list }: { list: Post[] }) {
