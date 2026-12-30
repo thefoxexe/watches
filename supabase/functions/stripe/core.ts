@@ -5,7 +5,7 @@ const HEAD = { 'access-control-allow-origin': '*', 'access-control-allow-headers
 const out = (code: number, body: unknown) => new Response(JSON.stringify(body), { status: code, headers: { ...HEAD, 'content-type': 'application/json' } });
 /** Les pays où Stripe peut virer depuis une plateforme suisse. */
 export const PAYS = new Set(['AT', 'AU', 'BE', 'BG', 'CA', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GB', 'GR', 'HR', 'HU', 'IE', 'IT', 'LI', 'LT', 'LU', 'LV', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SE', 'SG', 'SI', 'SK', 'US']);
-class Refus extends Error { code: string; constructor(m: string, code = '') { super(m); this.code = code; } }
+class Refus extends Error { code: string; at: string; log: string; constructor(m: string, code = '', at = '', log = '') { super(m); this.code = code; this.at = at; this.log = log; } }
 
 /** La part du vendeur dans la monnaie encaissée : le prix, moins les frais de carte. */
 export const part = (gross: number, fee: number, price: number, total: number) => Math.round((gross * price) / total) - fee;
@@ -17,7 +17,7 @@ export function make(env: Env) {
   const call = async (path: string, body?: Any, once?: string): Promise<Any> => {
     if (!/^(sk|rk)_live_/.test(env.key)) throw new Refus('marche_cle');
     const r = await fetch(`${env.api}/v1/${path}`, { method: body ? 'POST' : 'GET', headers: { authorization: `Bearer ${env.key}`, 'stripe-version': '2024-06-20', ...(body && { 'content-type': 'application/x-www-form-urlencoded' }), ...(once && { 'idempotency-key': once }) }, body: body && form(body).toString() });
-    const d = await r.json().catch(() => ({})); if (!r.ok) throw new Refus(String(d.error?.message ?? `Stripe ${r.status}`), String(d.error?.code ?? '')); return d;
+    const d = await r.json().catch(() => ({})); if (!r.ok) throw new Refus(String(d.error?.message ?? `Stripe ${r.status}`), String(d.error?.code ?? ''), `${body ? 'POST' : 'GET'} /v1/${path.split('?')[0]}`, String(d.error?.request_log_url ?? '')); return d;
   };
   const who = async (r: Request) => { const a = r.headers.get('authorization') ?? ''; if (!a) return null; const u = await fetch(`${env.base}/auth/v1/user`, { headers: { apikey: env.service, authorization: a } }); return u.ok ? ((await u.json()) as { id: string; email?: string }) : null; };
 
@@ -95,6 +95,6 @@ export function make(env: Env) {
       if (b.act === 'sell') return out(200, await seller(me.id, String(b.land ?? '')));
       if (b.act === 'setup') return out(200, await setup(me.id, b.on !== false, String(b.land ?? 'CH')));
       return out(400, { error: 'act' });
-    } catch (e) { const m = (e as Error).message; console.error(b.act ?? b.type, m); const known = e instanceof Refus && /^(marche_\w+|interdit)$/.test(m); return out(known ? 400 : 502, { error: known ? m : 'marche_panne', ...(b.act === 'setup' && { detail: m }) }); }
+    } catch (e) { const m = (e as Error).message; console.error(b.act ?? b.type, m, e instanceof Refus ? `${e.at} ${e.code}` : ''); const known = e instanceof Refus && /^(marche_\w+|interdit)$/.test(m); return out(known ? 400 : 502, { error: known ? m : 'marche_panne', ...(b.act === 'setup' && { detail: m, ...(e instanceof Refus && { at: e.at, log: e.log }) }) }); }
   };
 }
