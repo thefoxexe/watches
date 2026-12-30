@@ -41,3 +41,5 @@ export function iban(raw: string) {
   let m = 0; for (const c of v.slice(4) + v.slice(0, 4)) m = Number(`${m}${parseInt(c, 36)}`) % 97;
   return m === 1 ? v : '';
 }
+/** Les frais de service, en centimes : 5 % jusqu'à 2'000, 3 % de 2'000 à 10'000, 1,5 % au-dessus (même calcul que private.market_cut). */
+export const fee = (c: number) => Math.round((Math.min(c, 2e5) * 500 + Math.max(Math.min(c, 1e6) - 2e5, 0) * 300 + Math.max(c - 1e6, 0) * 150) / 1e4);

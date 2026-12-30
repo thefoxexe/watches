@@ -281,7 +281,6 @@
 "Accepter et payer": "Accept and pay",
 "L’acheteur paie": "The buyer pays",
 "Le paiement par carte bancaire s’ouvre au montant exact, frais compris. Dès que c’est réglé, les deux voient que le paiement est validé.": "Card payment opens for the exact amount, fees included. Once it’s settled, both sides see that the payment went through.",
-"Paiement sécurisé, 5 %": "Secure payment, 5%",
 "CHF 19": "CHF 19",
 "Total": "Total",
 "CHF 399": "CHF 399",
@@ -316,7 +315,6 @@
 "Payé quand la montre est là.": "Paid once the watch is there.",
 "Voici ce que nous préparons. L’acheteur paie tout de suite, le vendeur touche l’argent une fois la montre reçue et vérifiée. Personne n’a à faire confiance à l’aveugle.": "Here is what we’re preparing. The buyer pays right away, the seller gets the money once the watch has been received and checked. Nobody has to trust blindly.",
 "Les frais": "The fees",
-"L’acheteur paie 5 % en plus du prix : c’est ce qui garde l’argent à l’abri jusqu’à la réception. Les frais de paiement par carte sont déduits du virement au vendeur. Mettre une annonce en ligne ne coûte rien.": "The buyer pays 5% on top of the price: that is what keeps the money safe until the watch arrives. Card payment fees are deducted from the seller’s transfer. Listing a watch is free.",
 "Les membres réguliers": "Regular members",
 "Après 10 transactions réussies, achats et ventes confondus, vous payez 2 % au lieu de 5 % sur vos achats. Elles comptent à partir de CHF 100, avec des membres différents et sans litige.": "After 10 successful transactions, purchases and sales combined, you pay 2% instead of 5% on your purchases. They count from CHF 100, with different members and without a dispute.",
 "Un problème": "A problem",
@@ -914,7 +912,6 @@
 "Photographiez le cadran, le fond, le bracelet et les défauts.": "Photograph the dial, the back, the bracelet and any flaws.",
 "Vous recevez {0}, moins les frais de carte.": "You receive {0}, minus card fees.",
 "Votre montre, authentique, comme sur les photos.": "Your own watch, authentic, as in the photos.",
-"Frais de service, {0} %": "Service fee, {0}%",
 "Où l’envoyer ?": "Where should it go?",
 "Le vendeur voit votre adresse seulement après le paiement.": "The seller only sees your address after payment.",
 "Payez toujours sur 10-10. Ailleurs, vous n’êtes pas protégé.": "Always pay on 10-10. Anywhere else, you’re not protected.",
@@ -989,7 +986,6 @@
 "Trouvez un accord dans le chat, sinon 10-10 décide.": "Find an agreement in the chat, otherwise 10-10 decides.",
 "De l’annonce au poignet.": "From listing to wrist.",
 "Voici ce que nous préparons : une vente suivie du premier message à l’ouverture du colis, dans tous les pays.": "Here is what we are building: a sale followed from the first message to the unboxing, in every country.",
-"L’acheteur paie 5 % de frais de service en plus du prix. Les frais de paiement par carte sont déduits du virement au vendeur. Mettre une annonce en ligne ne coûte rien.": "The buyer pays a 5% service fee on top of the price. Card fees are deducted from the seller’s payout. Listing a watch is free.",
 "Bientôt sur 10-10 : acheter et vendre des montres entre passionnés, avec un chat, des offres et un colis suivi.": "Coming soon to 10-10: buy and sell watches between enthusiasts, with chat, offers and tracked shipping.",
 "Acheter et vendre des montres entre passionnés, avec un chat, des offres et un colis suivi.": "Buy and sell watches between enthusiasts, with chat, offers and tracked shipping.",
 "Après 10 transactions réussies, achats et ventes confondus, vous payez 2 % au lieu de 5 % sur vos achats. Elles comptent à partir d’un prix de 100, avec des membres différents et sans litige.": "After 10 successful transactions, purchases and sales combined, you pay 2% instead of 5% on your purchases. They count from a price of 100, with different members and without a dispute.",
@@ -1441,5 +1437,6 @@
 "Vos j’aime portent votre nom : les membres qui voient la photo peuvent voir qui a réagi.": "Your likes carry your name: members who can see the photo can see who reacted.",
 "En compte privé, les autres vous envoient une demande d’abonnement. Vos publications, vos photos du jour, votre collection et la liste de vos abonnés ne sont visibles que par les abonnés que vous acceptez. Ceux que vous aviez déjà le restent, et vous pouvez les retirer depuis votre profil.": "With a private account, others send you a follow request. Only the followers you accept can see your posts, daily photos, collection and follower list. The followers you already had stay, and you can remove them from your profile.",
 "discussion|discussions": "discussion|discussions",
-"Vous vendez": "You’re selling"
+"Vous vendez": "You’re selling",
+"Frais de service : 5 % jusqu’à {0}, 3 % jusqu’à {1}, 1,5 % au-dessus.": "Service fee: 5% up to {0}, 3% up to {1}, 1.5% above that."
 }

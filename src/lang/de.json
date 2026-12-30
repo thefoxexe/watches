@@ -281,7 +281,6 @@
 "Accepter et payer": "Annehmen und bezahlen",
 "L’acheteur paie": "Der Käufer bezahlt",
 "Le paiement par carte bancaire s’ouvre au montant exact, frais compris. Dès que c’est réglé, les deux voient que le paiement est validé.": "Die Kartenzahlung öffnet sich mit dem genauen Betrag, Gebühren inbegriffen. Sobald bezahlt ist, sehen beide, dass die Zahlung bestätigt ist.",
-"Paiement sécurisé, 5 %": "Sichere Zahlung, 5 %",
 "CHF 19": "CHF 19",
 "Total": "Total",
 "CHF 399": "CHF 399",
@@ -316,7 +315,6 @@
 "Payé quand la montre est là.": "Bezahlt, wenn die Uhr da ist.",
 "Voici ce que nous préparons. L’acheteur paie tout de suite, le vendeur touche l’argent une fois la montre reçue et vérifiée. Personne n’a à faire confiance à l’aveugle.": "Das bereiten wir vor. Der Käufer bezahlt sofort, der Verkäufer bekommt das Geld, sobald die Uhr angekommen und geprüft ist. Niemand muss blind vertrauen.",
 "Les frais": "Die Gebühren",
-"L’acheteur paie 5 % en plus du prix : c’est ce qui garde l’argent à l’abri jusqu’à la réception. Les frais de paiement par carte sont déduits du virement au vendeur. Mettre une annonce en ligne ne coûte rien.": "Der Käufer zahlt 5 % zusätzlich zum Preis: Das hält das Geld bis zum Empfang sicher. Die Kartengebühren werden von der Überweisung an den Verkäufer abgezogen. Eine Anzeige einzustellen kostet nichts.",
 "Les membres réguliers": "Regelmäßige Mitglieder",
 "Après 10 transactions réussies, achats et ventes confondus, vous payez 2 % au lieu de 5 % sur vos achats. Elles comptent à partir de CHF 100, avec des membres différents et sans litige.": "Nach 10 erfolgreichen Transaktionen, Käufe und Verkäufe zusammen, zahlst du 2 % statt 5 % auf deine Käufe. Sie zählen ab CHF 100, mit verschiedenen Mitgliedern und ohne Streitfall.",
 "Un problème": "Ein Problem",
@@ -914,7 +912,6 @@
 "Photographiez le cadran, le fond, le bracelet et les défauts.": "Fotografiere Zifferblatt, Boden, Armband und alle Makel.",
 "Vous recevez {0}, moins les frais de carte.": "Du erhältst {0} abzüglich Kartengebühren.",
 "Votre montre, authentique, comme sur les photos.": "Deine eigene Uhr, echt, wie auf den Fotos.",
-"Frais de service, {0} %": "Servicegebühr, {0} %",
 "Où l’envoyer ?": "Wohin damit?",
 "Le vendeur voit votre adresse seulement après le paiement.": "Der Verkäufer sieht deine Adresse erst nach der Zahlung.",
 "Payez toujours sur 10-10. Ailleurs, vous n’êtes pas protégé.": "Zahle immer auf 10-10. Anderswo bist du nicht geschützt.",
@@ -989,7 +986,6 @@
 "Trouvez un accord dans le chat, sinon 10-10 décide.": "Einigt euch im Chat, sonst entscheidet 10-10.",
 "De l’annonce au poignet.": "Von der Anzeige ans Handgelenk.",
 "Voici ce que nous préparons : une vente suivie du premier message à l’ouverture du colis, dans tous les pays.": "Das bereiten wir vor: ein Verkauf, begleitet von der ersten Nachricht bis zum Auspacken, in jedem Land.",
-"L’acheteur paie 5 % de frais de service en plus du prix. Les frais de paiement par carte sont déduits du virement au vendeur. Mettre une annonce en ligne ne coûte rien.": "Der Käufer zahlt 5 % Servicegebühr zusätzlich zum Preis. Kartengebühren werden von der Auszahlung an den Verkäufer abgezogen. Ein Inserat kostet nichts.",
 "Bientôt sur 10-10 : acheter et vendre des montres entre passionnés, avec un chat, des offres et un colis suivi.": "Bald auf 10-10: Uhren unter Liebhabern kaufen und verkaufen, mit Chat, Angeboten und verfolgtem Versand.",
 "Acheter et vendre des montres entre passionnés, avec un chat, des offres et un colis suivi.": "Uhren unter Liebhabern kaufen und verkaufen, mit Chat, Angeboten und verfolgtem Versand.",
 "Après 10 transactions réussies, achats et ventes confondus, vous payez 2 % au lieu de 5 % sur vos achats. Elles comptent à partir d’un prix de 100, avec des membres différents et sans litige.": "Nach 10 erfolgreichen Transaktionen, Käufe und Verkäufe zusammen, zahlst du 2 % statt 5 % auf deine Käufe. Sie zählen ab einem Preis von 100, mit verschiedenen Mitgliedern und ohne Streitfall.",
@@ -1441,5 +1437,6 @@
 "Vos j’aime portent votre nom : les membres qui voient la photo peuvent voir qui a réagi.": "Deine „Gefällt mir“ tragen deinen Namen: Mitglieder, die das Foto sehen, können auch sehen, wer reagiert hat.",
 "En compte privé, les autres vous envoient une demande d’abonnement. Vos publications, vos photos du jour, votre collection et la liste de vos abonnés ne sont visibles que par les abonnés que vous acceptez. Ceux que vous aviez déjà le restent, et vous pouvez les retirer depuis votre profil.": "Bei einem privaten Konto schicken dir andere eine Anfrage. Nur Follower, die du annimmst, sehen deine Beiträge, Tagesfotos, deine Sammlung und deine Followerliste. Bisherige Follower bleiben, und du kannst sie in deinem Profil entfernen.",
 "discussion|discussions": "Diskussion|Diskussionen",
-"Vous vendez": "Du verkaufst"
+"Vous vendez": "Du verkaufst",
+"Frais de service : 5 % jusqu’à {0}, 3 % jusqu’à {1}, 1,5 % au-dessus.": "Servicegebühr: 5 % bis {0}, 3 % bis {1}, 1,5 % darüber."
 }
