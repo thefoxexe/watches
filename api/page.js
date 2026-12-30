@@ -36,6 +36,13 @@ export async function describe(kind, id) {
     const [x] = await ask(`watches?id=eq.${id}&select=model,ref,note,photos,brand,marque:brands!brand(name),who:profiles!owner(handle)`); if (!x) return null; const t = `${x.marque.name} ${x.model}`;
     return { title: `${t}${x.ref ? ` ${x.ref}` : ''} de @${x.who.handle} | 10-10`, text: cut(x.note || `Dans la collection de @${x.who.handle}.`), image: photo(x.photos[0]?.p), html: `<h1>${esc(t)}</h1>${p(x.ref)}${p(x.note)}`, noindex: true };
   }
+  if (kind === 'annonce' && UUID.test(id)) {
+    const [x] = await ask(`listings?id=eq.${id}&select=model,ref,year,state,price,currency,body,place,photos,status,created_at,brand,marque:brands!brand(name),seller:profiles!seller(handle)`); if (!x) return null;
+    const t = `${x.marque.name} ${x.model}`, sum = `${x.price.toLocaleString('fr-CH')} ${x.currency}`, state = { neuve: 'neuve', excellent: 'excellent état', 'tres-bon': 'très bon état', bon: 'bon état', 'a-reviser': 'à réviser' }[x.state], on = x.status === 'active';
+    return { title: `${t}${x.ref ? ` ${x.ref}` : ''} à vendre, ${sum} | 10-10`, text: cut(`${t}, ${[state, x.year, x.place].filter(Boolean).join(', ')}. ${x.body || 'À vendre entre passionnés sur 10-10.'}`), image: photo(x.photos[0].p), url: `/marketplace/annonce/${id}`, noindex: !on,
+      html: `<p><a href="/marketplace">Marketplace</a></p><h1>${esc(t)}</h1><p><b>${esc(sum)}</b></p><p>${esc([state, x.year, x.ref, x.place].filter(Boolean).join(', '))}</p>${x.photos.map((s, i) => `<img src="${esc(photo(s.p))}" alt="${esc(`${t} à vendre, photo ${i + 1}`)}"${i ? ' loading="lazy"' : ''}>`).join('')}${p(x.body)}<p>Vendue par <a href="/m/${esc(x.seller.handle)}">@${esc(x.seller.handle)}</a></p><p><a href="/salons/${esc(x.brand)}">${esc(x.marque.name)}</a></p>`,
+      ld: { '@type': 'Product', name: t, ...(x.ref && { mpn: x.ref }), brand: { '@type': 'Brand', name: x.marque.name }, image: x.photos.map((s) => photo(s.p)), description: x.body || t, offers: { '@type': 'Offer', price: x.price, priceCurrency: x.currency, availability: `https://schema.org/${on ? 'InStock' : 'SoldOut'}`, itemCondition: `https://schema.org/${x.state === 'neuve' ? 'NewCondition' : 'UsedCondition'}`, url: `${SITE}/marketplace/annonce/${id}`, seller: { '@type': 'Person', name: `@${x.seller.handle}` } } } };
+  }
   if (kind === 'salons' && /^[a-z0-9-]{1,60}$/.test(id)) { // une marque ajoutée après la mise en ligne
     const [x] = await ask(`brands?slug=eq.${id}&select=name`); if (!x) return null;
     return { title: `${x.name} : histoire, modèles et photos | 10-10`, text: `${x.name} sur 10-10 : les modèles et les photos des membres.`, image: photo(), html: `<h1>${esc(x.name)}</h1><p>${esc(x.name)} sur 10-10 : les modèles et les photos des membres.</p>` };
@@ -54,6 +61,6 @@ export default async function page(req, res) {
   for (let i = 0; i < 3 && !shell; i++) shell = await fetch(`https://${host}/app.html`, { signal: AbortSignal.timeout(3000) }).then((r) => (r.ok ? r.text() : undefined)).catch(() => undefined);
   if (!shell) { res.setHeader('content-type', 'text/html; charset=utf-8'); res.setHeader('cache-control', 'no-store'); res.setHeader('retry-after', '2'); return res.status(503).send('<!doctype html><meta http-equiv="refresh" content="2"><title>10-10</title><body style="background:#0b0b0c">'); } // pendant une mise en ligne : on réessaie tout seul
   let x, code = 200, html = shell; // la base ne répond pas : le site s'ouvre quand même
-  try { x = await describe(String(kind), String(id)); code = x ? 200 : 404; html = fill(shell, x, `/${kind}/${id}`); } catch (e) { console.error(e); }
+  try { x = await describe(String(kind), String(id)); code = x ? 200 : 404; html = fill(shell, x, x?.url ?? `/${kind}/${id}`); } catch (e) { console.error(e); }
   res.setHeader('content-type', 'text/html; charset=utf-8'); res.setHeader('cache-control', 'public, max-age=0, s-maxage=120, stale-while-revalidate=600'); res.status(code).send(html);
 }

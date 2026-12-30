@@ -38,7 +38,13 @@ export async function get<T>(q: PromiseLike<{ data: unknown; error: { message: s
   if (error) throw new Error(explain(error));
   return data as T;
 }
-const SHOP: Record<string, string> = { marche_ferme: mark('La marketplace n’est pas encore ouverte.'), marche_pris: mark('Cette montre n’est plus disponible.'), marche_bloque: mark('Vous ne pouvez pas écrire à ce membre.'), marche_adresse: mark('Vérifiez l’adresse de livraison.'), marche_suivi: mark('Indiquez le transporteur et le numéro de suivi.'), marche_motif: mark('Expliquez le problème en une phrase au moins.'), marche_banque: mark('Ajoutez d’abord un compte bancaire valide.'), marche_etat: mark('Cette étape est déjà passée. Rechargez la page.'), marche_inconnu: mark('Aucun membre ne porte ce pseudo.'), marche_stripe: mark('Reliez d’abord Stripe.'), marche_en_cours: mark('Une vente est en cours. Terminez-la avant de supprimer votre compte.') };
+/** Demande à notre fonction de paiement. Elle répond par un code d'erreur que « explain » traduit. */
+export async function stripe<T = unknown>(act: string, more: Record<string, unknown> = {}): Promise<T> {
+  const { data, error } = await db.functions.invoke('stripe', { body: { act, ...more } });
+  if (error) { const r = await (error as { context?: Response }).context?.json?.().catch(() => null); throw new Error(r?.detail ?? explain({ message: r?.error ?? error.message ?? '' })); }
+  return data as T;
+}
+const SHOP: Record<string, string> = { marche_ferme: mark('La marketplace n’est pas encore ouverte.'), marche_pris: mark('Cette montre n’est plus disponible.'), marche_bloque: mark('Vous ne pouvez pas écrire à ce membre.'), marche_adresse: mark('Vérifiez l’adresse de livraison.'), marche_suivi: mark('Indiquez le transporteur et le numéro de suivi.'), marche_motif: mark('Expliquez le problème en une phrase au moins.'), marche_banque: mark('Activez d’abord vos paiements.'), marche_main: mark('Cette montre se remet en main propre. Écrivez au vendeur.'), marche_carte: mark('Cette montre ne peut pas encore être payée par carte. Écrivez au vendeur.'), marche_pays: mark('Les paiements ne sont pas encore possibles dans ce pays.'), marche_conteste: mark('Le paiement est contesté auprès de la banque. La commande est en pause.'), marche_panne: mark('Le service de paiement ne répond pas. Rien n’a été débité, réessayez dans un instant.'), marche_cle: mark('Le service de paiement ne répond pas. Rien n’a été débité, réessayez dans un instant.'), marche_etat: mark('Cette étape est déjà passée. Rechargez la page.'), marche_inconnu: mark('Aucun membre ne porte ce pseudo.'), marche_stripe: mark('Reliez d’abord Stripe.'), marche_en_cours: mark('Une vente est en cours. Terminez-la avant de supprimer votre compte.') };
 export function explain(e: { message: string; code?: string }): string {
   const m = e.message;
   if (m.includes('trop_rapide')) return tr('Vous allez un peu vite. Réessayez dans une heure.');

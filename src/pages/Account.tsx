@@ -1,3 +1,4 @@
+import { landing } from '../sale';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { A, go, useApp, useData } from '../lib/app';
 import { db, explain, get, type Profile } from '../lib/db';
@@ -31,13 +32,13 @@ export function Account({ mode }: { mode: 'connexion' | 'inscription' | 'oubli' 
         if (!HANDLE.test(handle)) { step('bloque-pseudo'); throw new Error(tr('Pseudo : 3 à 20 caractères, lettres sans accent, chiffres et tirets.')); }
         if (!(await get<boolean>(db.rpc('handle_free', { h: handle })))) { step('pseudo-pris'); throw new Error(tr('Ce pseudo est déjà pris.')); }
         const r = await db.auth.signUp({ email, password, options: { data: { handle, name: handle, source: source() }, emailRedirectTo: location.origin } }); if (r.error) step(/already|exists/.test(r.error.code ?? r.error.message) ? 'email-pris' : 'erreur'); ok(r);
-        if (r.data.session) { toast(tr('Bienvenue sur 10-10.')); go(`/m/${handle}`, true); } else setSent(tr('Un lien de confirmation vient de partir vers {0}. Ouvrez-le pour activer votre compte.', email));
+        if (r.data.session) { toast(tr('Bienvenue sur 10-10.')); go(landing(handle), true); } else setSent(tr('Un lien de confirmation vient de partir vers {0}. Ouvrez-le pour activer votre compte.', email));
       } else if (mode === 'oubli') { ok(await db.auth.resetPasswordForEmail(email, { redirectTo: back() })); setSent(tr('Si un compte existe pour {0}, un lien vient de partir pour choisir un nouveau mot de passe.', email)); }
       else { ok(await db.auth.updateUser({ password })); toast(tr('Mot de passe changé.')); go('/', true); }
     } catch (x) { setErr((x as Error).message); }
     setBusy(false);
   };
-  useEffect(() => { if (me && !tried.current && (mode === 'connexion' || mode === 'inscription')) go(`/m/${me.handle}`, true); }, [me, mode]); // déjà connecté : rien à faire ici
+  useEffect(() => { if (me && !tried.current && (mode === 'connexion' || mode === 'inscription')) go(landing(me.handle), true); }, [me, mode]); // déjà connecté : rien à faire ici
   const join = mode === 'inscription'; useEffect(() => { if (join && ready && !me) step('ouvert'); }, [join, ready, me]);
   const T = { connexion: [tr('Bon retour'), tr('Se connecter')], inscription: [tr('Rejoindre 10-10'), tr('Créer mon compte')], oubli: [tr('Mot de passe oublié'), tr('Recevoir un lien')], 'mot-de-passe': [tr('Nouveau mot de passe'), tr('Enregistrer')] }[mode];
   return <div className="sign"><figure><img src="/photos/site/connexion.jpg" alt="" /></figure><div><img src="/marque/aiguilles.webp" width={104} height={42} alt="" />
@@ -111,9 +112,10 @@ export function Settings() {
 /** Les notifications, sur leur propre page : l'appareil, un essai, et ce qui mérite d'être signalé. */
 export const Notifications = () => <div className="wrap page narrow settings"><A className="back" href="/activite"><Icon n="left" />{tr('Activité')}</A><h1>{tr('Notifications')}</h1><Alerts /><h2>{tr('Application')}</h2><Install /></div>;
 export const Charter = () => <div className="wrap page narrow prose"><h1>{tr('La charte')}</h1>
-  <h2>{tr('Ce qu’on publie')}</h2><p>{tr('Vos photos, de vos montres. Pas de photo prise ailleurs, pas de contrefaçon, pas d’annonce de vente tant que la marketplace n’est pas ouverte.')}</p>
+  <h2>{tr('Ce qu’on publie')}</h2><p>{tr('Vos photos, de vos montres. Pas de photo prise ailleurs, pas de contrefaçon. Les ventes se font sur la marketplace, pas dans le fil.')}</p>
   <h2>{tr('Comment on se parle')}</h2><p>{tr('On peut ne pas aimer une montre et rester courtois avec la personne qui la porte. Les insultes, le harcèlement et le démarchage sont retirés.')}</p><p>{tr('Pour lancer la communauté, 10-10 anime aussi quelques comptes, qui publient et discutent. Ils ne vendent rien.')}</p>
   <h2>{tr('Votre sécurité')}</h2><p>{tr('Une collection a de la valeur. N’indiquez pas votre adresse, évitez les numéros de série visibles et les photos qui montrent où vous habitez. La position GPS est retirée de vos photos avant l’envoi.')}</p>
   <h2>{tr('Vos données')}</h2><p>{tr('Ce que nous gardons, qui le voit et comment l’effacer :')} <A href="/confidentialite">{tr('voir la page Confidentialité')}</A>.</p>
   <h2>{tr('Un problème ?')}</h2><p>{tr('Utilisez « Signaler » sous le contenu concerné : l’équipe le relit.')} {tr('Pour tout le reste, écrivez à')} <a href={`mailto:${MAIL}`}>{MAIL}</a>.</p>
-  <h2>{tr('Marques et photos')}</h2><p>{tr('10-10 est indépendant : les noms de marques appartiennent à leurs propriétaires et servent à classer les photos. Les photos du décor viennent de photographes qui les partagent librement :')}{' '}<A href="/credits">{tr('voir les crédits')}</A>{tr('. Rien n’est en vente dans la marketplace floutée.')}</p></div>;
+  <h2>{tr('Acheter et vendre')}</h2><p>{tr('On vend une montre authentique, à soi, montrée telle qu’elle est : ses défauts sont dans l’annonce. 10-10 met les membres en relation et n’est pas le vendeur. Une annonce trompeuse est retirée, et son auteur aussi.')}</p>
+  <h2>{tr('Marques et photos')}</h2><p>{tr('10-10 est indépendant : les noms de marques appartiennent à leurs propriétaires et servent à classer les photos. Les photos du décor viennent de photographes qui les partagent librement :')}{' '}<A href="/credits">{tr('voir les crédits')}</A>.</p></div>;

@@ -10,7 +10,7 @@ import { Icon } from './ui';
 import { tr } from './lib/i18n';
 
 /** Une ou plusieurs photos : on glisse du doigt, ou on clique sur les flèches. */
-export function Slides({ hero, list, label, shape, first, src = photoUrl, onAt, children }: { hero?: string; onAt?: (i: number) => void; list: Slide[]; label: string; shape?: number; first?: boolean; src?: (p: string) => string; children?: ReactNode }) {
+export function Slides({ hero, thumbs, list, label, shape, first, src = photoUrl, onAt, children }: { hero?: string; thumbs?: boolean; onAt?: (i: number) => void; list: Slide[]; label: string; shape?: number; first?: boolean; src?: (p: string) => string; children?: ReactNode }) {
   const [at, setAt] = useState(0), box = useRef<HTMLDivElement>(null), n = list.length, i = Math.min(at, n - 1);
   const to = (e: MouseEvent, k: number) => { e.preventDefault(); e.stopPropagation(); box.current?.scrollTo({ left: k * box.current.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   return <div className="slides" data-many={n > 1} role={n > 1 ? 'group' : undefined} aria-label={n > 1 ? `${label}, ${n} photos` : undefined}>
@@ -18,7 +18,8 @@ export function Slides({ hero, list, label, shape, first, src = photoUrl, onAt, 
     {n > 1 && <><span className="nth" aria-hidden="true">{i + 1}/{n}</span>
       {i > 0 && <button type="button" className="step" data-to="prev" aria-label={tr('Photo précédente')} onClick={(e) => to(e, i - 1)}><Icon n="left" /></button>}
       {i < n - 1 && <button type="button" className="step" data-to="next" aria-label={tr('Photo suivante')} onClick={(e) => to(e, i + 1)}><Icon n="right" /></button>}
-      <span className="dots" aria-hidden="true">{list.map((x, k) => <i key={x.p} data-on={k === i} />)}</span></>}
+      {!thumbs && <span className="dots" aria-hidden="true">{list.map((x, k) => <i key={x.p} data-on={k === i} />)}</span>}</>}
+    {thumbs && n > 1 && <ul className="thumbs">{list.map((x, k) => <li key={x.p}><button type="button" aria-label={tr('Photo {0}', k + 1)} aria-pressed={k === i} onClick={(e) => to(e, k)}><img src={src(x.p)} alt="" loading="lazy" /></button></li>)}</ul>}
     {children}
   </div>;
 }

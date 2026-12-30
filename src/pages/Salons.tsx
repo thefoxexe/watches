@@ -1,4 +1,5 @@
 import { Logo, hasLogo } from '../logo';
+import { OnSale } from '../sale';
 import { Plus } from './Guide';
 import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode, Suspense, lazy } from 'react';
 import { offer } from '../lib/keep';
@@ -84,6 +85,7 @@ export function Salon({ slug }: { slug: string }) {
   return <>
     <header className="wrap house" data-pic={!!pic} data-bare={!pic}>{pic && <><img src={pic.wide} alt={pic.label} width={1200} height={800} />{under(pic) && <A className="sig" href="/credits">{under(pic)}</A>}</>}<A className="back" href="/explorer"><Icon n="left" />{tr('Explorer')}</A><div className="between"><h1>{hasLogo(slug) ? <><span className="crest"><Logo brand={slug} /></span><span className={['luch', 'slava'].includes(slug) ? undefined : 'unseen'}>{b.name}</span></> : b.name}</h1><Follow kind="brand_follows" id={slug} onChange={(n) => setD((x) => x + n)} /></div><p><Count n={b.posts} one="photo" /><Count n={b.followers + d} one="abonné" /></p></header>
     <div className="wrap told"><Plus key={slug} n={0} /><Invite title={tr('Vous portez une {0} ?', b.name)} text={tr('Montrez-la, ajoutez-la à votre collection et échangez avec ceux qui ont la même. C’est gratuit.')} /></div>
+    <OnSale brand={slug} title={tr('{0} à vendre', b.name)} />
     <div className="wrap end-page"><h2 className="shown">{tr('Les photos des membres')}</h2><Feed even signed k={slug} empty={<><h2>{tr('Pas encore de photo {0}', b.name)}</h2><p>{tr('La vôtre peut être la première.')}</p>{me && <A className="btn" href="/publier">{tr('Publier')}</A>}</>} query={(before, n) => { let q = db.from('posts').select(POST).neq('author', OFFICIAL).eq('brand', slug).order('created_at', { ascending: false }).limit(n); if (before) q = q.lt('created_at', before); return get<Post[]>(q); }} /><Plus key={slug} n={1} /></div>
   </>;
 }

@@ -11,6 +11,7 @@ import { At, Avatar, By, Feed, Follow, Icon, Missing, Remove, Report, Share, Wai
 import { Nudge } from '../install';
 import { SAY as WEAR, Viewer, useMoments } from './Moment';
 import { Logo } from '../logo';
+import { OnSale } from '../sale';
 import { Dial, Order, useWatchForm } from './Watch';
 import { tr, mark, word, locale } from '../lib/i18n';
 
@@ -35,6 +36,7 @@ export function Member({ handle }: { handle: string }) {
       <div className="bio">{(p.name !== p.handle || !!p.num) && <p className="name">{p.name !== p.handle && <span>{p.name}</span>}{p.num && <Number n={p.num} />}</p>}{!p.num && mine && <Seat />}{(p.city || p.since) && <p className="at">{[p.city, p.since && tr('passionné depuis {0}', p.since)].filter(Boolean).join(', ')}</p>}{p.bio && <p className="body">{p.bio}</p>}{p.dream && <p className="dream">{tr('Rêve de')} <b>{p.dream}</b></p>}</div></header>
     {!mine && me?.team && <Suspense fallback={null}><JoinAs target={p.id} handle={p.handle} load={q.load} /></Suspense>}
     {!blocked && !locked && (mine || watches.length > 0) && <ul className="reel" aria-label={tr('Collection')}>{mine && <li><button type="button" onClick={form.open}><span className="disc add"><Icon n="plus" /></span>{tr('Ajouter')}</button></li>}{watches.map((w) => <li key={w.id}><A href={`/montre/${w.id}`}><span className="disc">{w.photos[0] ? <img src={photoUrl(w.photos[0].p)} alt="" loading="lazy" /> : <Logo brand={w.brand} />}</span>{w.model}</A></li>)}</ul>}
+    {!blocked && !locked && <OnSale seller={p.id} title={mine ? tr('Mes montres en vente') : tr('En vente')} />}
     {!locked && <div className="filter icons" role="group" aria-label={tr('Contenu du profil')}>{TABS.map(([k, l, i]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => { nav.back = false; setTab(k); }}><Icon n={i} /><span>{l}</span></button>)}<Ink /></div>}
     {blocked ? <div className="empty shut"><p>{tr('Vous avez masqué ce membre.')}</p></div>
     : locked ? <div className="empty shut"><span className="disc"><Icon n="lock" /></span><h2>{tr('Ce compte est privé')}</h2><p>{has('follow_requests', p.id) ? tr('Votre demande est envoyée. Vous verrez ses photos dès que @{0} l’aura acceptée.', p.handle) : tr('Abonnez-vous pour demander à voir ses photos et sa collection.')}</p></div>

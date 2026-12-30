@@ -15,6 +15,10 @@
       "destination": "/api/page?kind=salons&id=:id&l=:l"
     },
     {
+      "source": "/marketplace/annonce/:id",
+      "destination": "/api/page?kind=annonce&id=:id"
+    },
+    {
       "source": "/membres.xml",
       "destination": "/api/membres"
     },

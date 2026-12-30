@@ -11,7 +11,6 @@ export function Founders() {
     {!me?.num && !!left && <p className="row"><A className="btn" href={me ? '/publier' : '/compte/inscription'}>{me ? tr('Publier ma première photo') : tr('Prendre mon numéro')}</A></p>}</>;
   return <div className="wrap page narrow prose airy"><Film n="fond" className="short" /><h1>{tr('Les 100 fondateurs')}</h1><p>{tr('Les 100 premiers membres lancent 10-10 avec nous. Voici ce qu’ils y gagnent.')}</p>{go}
     <h2>{tr('Un numéro à vie')}</h2><p>{tr('Il s’affiche en doré à côté de votre nom. Il ne change plus et ne sera jamais redonné à quelqu’un d’autre.')}</p>
-    <h2>{tr('La marketplace avant les autres')}</h2><p>{tr('Le jour de l’ouverture, les fondateurs entrent en premier, pour acheter comme pour vendre.')}</p>
     <h2>{tr('Un groupe rien que pour eux')}</h2><p>{tr('Quand les fondateurs seront assez nombreux, nous ouvrirons un groupe privé. On s’y entraidera entre passionnés, et vos idées y décideront de la suite de 10-10.')}</p>
     <h2>{tr('Comment en faire partie')}</h2><p>{tr('Créez votre compte : votre numéro est réservé. Publiez une photo de montre dans les 14 jours, et il est à vous. Sinon, la place revient à quelqu’un d’autre.')}</p>
     {go}</div>;
