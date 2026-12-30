@@ -1,0 +1,36 @@
+// Le mail du concours, dans les quatre langues : une version pour qui a déjà posté sa montre, une pour les autres. Aucun suivi d'ouverture ni de clic.
+export interface Job { member: string; to: string; handle: string; lang: string | null; token: string; posted: boolean; ends: string }
+type V = { s: string; t: (h: string) => string; b: string; go: string };
+type T = { yes: V; no: V; until: (d: string) => string; link: string; why: string; stop: string; off: string; alt: string };
+const SAY: Record<string, T> = {
+  fr: { yes: { s: 'Vous participez : cette Casio est à gagner', t: (h) => `${h}, vous participez`, b: 'Vous avez déjà posté votre montre : vous êtes dans le tirage au sort pour gagner cette Casio à cadran vert, neuve. Vous n’avez rien d’autre à faire.', go: 'Inviter mes amis' },
+    no: { s: 'Cette Casio est à gagner : postez votre montre', t: (h) => `${h}, cette montre est à gagner`, b: 'Postez une photo de votre montre, n’importe laquelle, et vous entrez dans le tirage au sort pour gagner cette Casio à cadran vert, neuve. C’est gratuit.', go: 'Poster ma montre' },
+    until: (d) => `Jusqu’au ${d}`, link: 'Votre lien d’invitation', why: 'Chaque ami qui vient avec ce lien et poste sa montre augmente vos chances de gagner.', stop: 'Ne plus recevoir de mails', off: 'Vous recevez ce mail parce que vous avez un compte sur 10-10. Casio n’organise pas ce concours.', alt: 'Casio à cadran vert' },
+  en: { yes: { s: 'You’re in: win this Casio', t: (h) => `${h}, you’re in`, b: 'You’ve already posted your watch, so you’re in the draw to win this new green-dial Casio. There’s nothing else to do.', go: 'Invite my friends' },
+    no: { s: 'Win this Casio: post your watch', t: (h) => `${h}, you could win this watch`, b: 'Post a photo of your watch, any watch, and you’re in the draw to win this new green-dial Casio. It’s free.', go: 'Post my watch' },
+    until: (d) => `Until ${d}`, link: 'Your invite link', why: 'Every friend who joins with this link and posts their watch improves your odds.', stop: 'Stop these emails', off: 'You’re getting this email because you have an account on 10-10. Casio does not run this giveaway.', alt: 'Casio with a green dial' },
+  de: { yes: { s: 'Du bist dabei: Gewinne diese Casio', t: (h) => `${h}, du bist dabei`, b: 'Du hast deine Uhr schon gepostet und nimmst damit an der Verlosung dieser neuen Casio mit grünem Zifferblatt teil. Mehr musst du nicht tun.', go: 'Freunde einladen' },
+    no: { s: 'Gewinne diese Casio: Poste deine Uhr', t: (h) => `${h}, diese Uhr gibt es zu gewinnen`, b: 'Poste ein Foto deiner Uhr, egal welcher, und du nimmst an der Verlosung dieser neuen Casio mit grünem Zifferblatt teil. Kostenlos.', go: 'Meine Uhr posten' },
+    until: (d) => `Bis ${d}`, link: 'Dein Einladungslink', why: 'Jeder Freund, der über diesen Link kommt und seine Uhr postet, erhöht deine Gewinnchancen.', stop: 'Diese Mails nicht mehr erhalten', off: 'Du erhältst diese E-Mail, weil du ein Konto bei 10-10 hast. Casio veranstaltet dieses Gewinnspiel nicht.', alt: 'Casio mit grünem Zifferblatt' },
+  it: { yes: { s: 'Partecipi: puoi vincere questo Casio', t: (h) => `${h}, partecipi`, b: 'Hai già pubblicato il tuo orologio: sei nell’estrazione per vincere questo Casio nuovo con quadrante verde. Non devi fare altro.', go: 'Invita i miei amici' },
+    no: { s: 'Vinci questo Casio: pubblica il tuo orologio', t: (h) => `${h}, puoi vincere questo orologio`, b: 'Pubblica una foto del tuo orologio, uno qualsiasi, ed entri nell’estrazione per vincere questo Casio nuovo con quadrante verde. È gratis.', go: 'Pubblica il mio orologio' },
+    until: (d) => `Fino al ${d}`, link: 'Il tuo link d’invito', why: 'Ogni amico che arriva con questo link e pubblica il suo orologio aumenta le tue possibilità di vincere.', stop: 'Non ricevere più queste mail', off: 'Ricevi questa mail perché hai un account su 10-10. Casio non organizza questo concorso.', alt: 'Casio con quadrante verde' },
+};
+const TAG: Record<string, string> = { fr: 'fr-CH', en: 'en-GB', de: 'de-CH', it: 'it-CH' }, SITE = 'https://www.10-10.watch', SERIF = "Didot,'Bodoni 72','Bodoni MT',Georgia,'Times New Roman',serif", SANS = 'Helvetica,Arial,sans-serif';
+export function write(j: Job, base: string) {
+  const l = j.lang && j.lang in SAY ? j.lang : 'fr', t = SAY[l], v = j.posted ? t.yes : t.no, d = t.until(new Date(j.ends).toLocaleDateString(TAG[l], { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Zurich' }));
+  const title = v.t(`@${j.handle}`), url = `${SITE}${j.posted ? '/concours' : '/publier'}`, mine = `${SITE}/concours?ami=${j.handle}`, off = `${SITE}/desabonner?t=${j.token}&q=activite`; // le pseudo n'a que des lettres simples, des chiffres et des tirets
+  const row = (s: string, css: string) => `<tr><td align="center" style="${css}">${s}</td></tr>`, table = (s: string, css: string) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="${css}">${s}</table>`;
+  const body = [
+    row(`<a href="${SITE}"><img src="${SITE}/marque/mail.jpg" width="560" alt="10-10" style="display:block;width:100%;max-width:560px;height:auto;border:0;color:#efd3a0;font:40px ${SERIF}"></a>`, ''),
+    row(title, `padding:4px 24px 6px;font:30px/1.2 ${SERIF};color:#ffffff`),
+    row(`<a href="${SITE}/concours"><img src="${SITE}/concours/mail.jpg" width="560" alt="${t.alt}" style="display:block;width:100%;max-width:560px;height:auto;border:0;color:#a79f92;font:16px ${SANS}"></a>`, ''),
+    row(v.b, `padding:22px 30px 24px;font:17px/1.6 ${SANS};color:#e4ddd2`),
+    row(`<a href="${url}" style="display:inline-block;padding:16px 36px;border-radius:4px;background:#ddb877;color:#17120a;font:bold 16px ${SANS};text-decoration:none">${v.go}</a>`, 'padding:0 24px 12px'),
+    row(d, `padding:0 24px 30px;font:14px/1.5 ${SANS};color:#a79f92`),
+    row(table(row(t.link, `padding:20px 18px 6px;font:15px/1.4 ${SANS};color:#b9a27a`) + row(`<a href="${mine}" style="color:#f3dcae;text-decoration:underline;word-break:break-all">${mine.replace('https://www.', '')}</a>`, `padding:0 18px 8px;font:bold 17px/1.5 ${SANS}`) + row(t.why, `padding:0 22px 20px;font:14px/1.55 ${SANS};color:#a79f92`), 'border:1px solid #8a6b3c;border-radius:12px;background:#15120d'), 'padding:0 24px 34px'),
+    row(`<a href="${off}" style="color:#a79f92;text-decoration:underline">${t.stop}</a><br><span style="font-size:12px;color:#7d766b">${t.off}</span>`, `padding:22px 30px 40px;border-top:1px solid #26221b;font:14px/1.9 ${SANS};color:#a79f92`),
+  ].join('');
+  return { subject: v.s, text: [title, v.b, `${v.go} : ${url}`, d, `${t.link} : ${mine}`, t.why, `${t.stop} : ${off}`, t.off].join('\n\n'), headers: { 'List-Unsubscribe': `<${base}/functions/v1/mail?stop=${j.token}&q=activite>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+    html: `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="dark"><title>${v.s}</title></head><body style="margin:0;background:#080807"><div style="display:none">${v.b}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#080807"><tr><td align="center">${table(body, 'max-width:560px;margin:0 auto')}</td></tr></table></body></html>` };
+}

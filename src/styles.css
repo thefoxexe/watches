@@ -602,3 +602,4 @@ input:not([type=checkbox], [type=file], [type=range]), select, textarea { border
 .rules-g summary { cursor: pointer; font-size: 17px; color: var(--mut); padding: 10px 0; } .rules-g[open] summary { margin-bottom: 12px; }
 .pop-g:focus { outline: 0; } .pop-g > img { mask-image: linear-gradient(#000 82%, #0000); }
 @media (max-width: 860px) { [data-me=true] .hero-g > img { aspect-ratio: 2 / 1; } [data-me=true] .hero-g .lede { display: none; } [data-me=true] .hero-g > div { padding-top: 18px; gap: 12px; } [data-me=true] .mate-g { margin-top: 18px; padding: 18px; } .mate-g { gap: 14px; } }
+.post-g { display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
