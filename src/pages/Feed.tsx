@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { A, go, useApp, useData } from '../lib/app';
 import { OFFICIAL, POST, THREAD, db, get, type Post, type Thread, type Who, WHO } from '../lib/db';
 import { fame } from '../lib/shelf';
@@ -55,27 +55,28 @@ export function Home() {
       : <Feed big fresh={fresh} key="t" k="t" empty={<First />} query={(b, n) => read('all_feed', b, n)} />}</div><Side /></div>
   </>;
 }
-/** Une colonne plus haute que l'écran défile avec la page, dans les deux sens, puis s'arrête à son bout : tout se lit sans aller au bas du fil. */
-function useDrift(col: RefObject<HTMLElement | null>) {
-  useEffect(() => {
-    let was = scrollY, top = 88;
-    const set = () => { const el = col.current; if (!el) return; const y = Math.max(0, scrollY); top = Math.min(88, Math.max(top - (y - was), Math.min(88, innerHeight - el.offsetHeight - 24))); was = y; el.style.top = `${top}px`; };
-    const size = new ResizeObserver(set); size.observe(col.current!); set(); addEventListener('scroll', set, { passive: true }); addEventListener('resize', set);
-    return () => { size.disconnect(); removeEventListener('scroll', set); removeEventListener('resize', set); };
-  }, [col]);
+/** La colonne tient toujours dans l'écran et ne défile pas : on retire des lignes, une liste après l'autre, jusqu'à ce que tout entre. */
+function useFit(col: RefObject<HTMLElement | null>, full: number[], key: unknown) {
+  const [cut, setCut] = useState(0), [, turn] = useState(0), lines = [...full]; let left = cut;
+  while (left && lines.some((n) => n > 1)) { const k = lines.indexOf(Math.max(...lines)); lines[k]--; left--; }
+  const bare = left > 0; if (bare) lines[2] = 0; if (left > 1) lines[1] = 0;
+  useLayoutEffect(() => { setCut(0); }, [key]);
+  useLayoutEffect(() => { const el = col.current; if (el?.clientHeight && el.scrollHeight > el.clientHeight + 1 && left < 3) setCut((n) => n + 1); });
+  useEffect(() => { let h = innerHeight; const f = () => { if (innerHeight !== h) { h = innerHeight; setCut(0); turn((n) => n + 1); } }; addEventListener('resize', f); document.fonts?.ready.then(() => turn((n) => n + 1)); return () => removeEventListener('resize', f); }, []);
+  return lines;
 }
 /** À droite du fil : soi, des membres et des salons à suivre, les discussions du moment. */
 function Side() {
   const { me, brands } = useApp(), d = useData(() => Promise.all([
     get<Who[]>(db.from('profiles').select(WHO).gt('posts', 0).order('followers', { ascending: false }).limit(6)), get<Thread[]>(db.from('threads').select(THREAD).order('last_at', { ascending: false }).limit(4)),
   ]), []).data, people = (d?.[0] ?? []).filter((p) => p.id !== me?.id).slice(0, 5), salons = ['rolex', 'omega', 'seiko', 'cartier', 'vintage'].flatMap((s) => brands.filter((b) => b.slug === s));
-  const col = useRef<HTMLElement>(null); useDrift(col);
+  const col = useRef<HTMLElement>(null), [np, nt, ns] = useFit(col, [people.length, d?.[1].length ?? 0, salons.length], `${people.length}-${d?.[1].length}-${salons.length}-${me?.id}`);
   return <aside className="side" ref={col}>
     {me ? <A className="by" href={`/m/${me.handle}`}><Avatar who={me} size={44} /><span><b><At who={me} /></b><small>{tr('Voir mon profil')}</small></span></A> : null}
-    {!!people.length && <><h3>{tr('Membres à suivre')}</h3><ul>{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={38} /><b><At who={p} /></b></A><Follow slim kind="follows" id={p.id} /></li>)}</ul></>}
-    {!!d?.[1].length && <><h3>{tr('Ça discute')}</h3><ul>{d[1].map((t) => <li key={t.id}><A className="hot" href={`/sujet/${t.id}`}><Heard t={t} part="title" /><small>{t.replies ? plural(t.replies, 'réponse') : tr('Soyez le premier à répondre')}</small></A></li>)}</ul></>}
-    <h3>{tr('Salons à suivre')}</h3><ul>{salons.map((b) => <li key={b.slug}><A className="by" href={`/salons/${b.slug}`}>{hasLogo(b.slug) ? <span className="av spot" style={{ width: 38, height: 38 }}><Logo brand={b.slug} /></span> : <span className="av" style={{ width: 38, height: 38 }}>{b.name[0]}</span>}<b>{b.name}</b></A><Follow slim kind="brand_follows" id={b.slug} /></li>)}</ul>
-    <p className="legal"><A href="/comment-ca-marche">{tr('Comment ça marche')}</A><A href="/journal">{tr('Le Journal')}</A><A href="/fondateurs">{tr('Les 100 fondateurs')}</A><A href="/charte">{tr('Charte')}</A><A href="/confidentialite">{tr('Confidentialité')}</A><a href={`mailto:${MAIL}`}>{tr('Contact')}</a><A href="/credits">{tr('Photos et crédits')}</A><A href="/plan-du-site">{tr('Plan du site')}</A><span>{tr('10-10 est indépendant des marques.')}</span></p>
+    {!!people.length && <><h3>{tr('Membres à suivre')}</h3><ul>{people.slice(0, np).map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} size={38} /><b><At who={p} /></b></A><Follow slim kind="follows" id={p.id} /></li>)}</ul></>}
+    {!!d && nt > 0 && <><h3>{tr('Ça discute')}</h3><ul>{d[1].slice(0, nt).map((t) => <li key={t.id}><A className="hot" href={`/sujet/${t.id}`}><Heard t={t} part="title" /><small>{t.replies ? plural(t.replies, 'réponse') : tr('Soyez le premier à répondre')}</small></A></li>)}</ul></>}
+    {ns > 0 && <><h3>{tr('Salons à suivre')}</h3><ul>{salons.slice(0, ns).map((b) => <li key={b.slug}><A className="by" href={`/salons/${b.slug}`}>{hasLogo(b.slug) ? <span className="av spot" style={{ width: 38, height: 38 }}><Logo brand={b.slug} /></span> : <span className="av" style={{ width: 38, height: 38 }}>{b.name[0]}</span>}<b>{b.name}</b></A><Follow slim kind="brand_follows" id={b.slug} /></li>)}</ul></>}
+    <p className="legal"><A href="/le-10-10">{tr('Le 10-10')}</A><A href="/comment-ca-marche">{tr('Comment ça marche')}</A><A href="/journal">{tr('Le Journal')}</A><A href="/fondateurs">{tr('Les 100 fondateurs')}</A><A href="/charte">{tr('Charte')}</A><A href="/confidentialite">{tr('Confidentialité')}</A><a href={`mailto:${MAIL}`}>{tr('Contact')}</a><A href="/credits">{tr('Photos et crédits')}</A><A href="/plan-du-site">{tr('Plan du site')}</A><span>{tr('10-10 est indépendant des marques.')}</span></p>
     <Tongue />
   </aside>;
 }

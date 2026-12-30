@@ -40,7 +40,7 @@ export function Publish() {
       {!w && v.brand && <label className="switch"><span><b>{tr('Ajouter à ma collection')}</b><small>{tr('Une fiche à son nom, sur votre profil')}</small></span><input type="checkbox" name="own" role="switch" checked={keep} onChange={(e) => collect(e.target.checked)} /></label>}
       <button className="btn go" disabled={busy || s.busy}>{busy ? tr('Publication…') : tr('Publier')}</button>
       <p className="mut">{tr('En publiant, vous confirmez que ces photos et cette montre sont à vous. La position GPS est retirée des photos avant l’envoi.')}</p>
-    </div> : <p className="mut also"><A href="/now"><Icon n="bolt" />{tr('Plutôt en direct, pour 24 heures : What are you wearing?')}</A></p>}
+    </div> : <p className="mut also"><A href="/now"><Icon n="bolt" />{tr('Plutôt en direct, pour aujourd’hui : What are you wearing?')}</A></p>}
     {ask && <Choose key={ask} photo={s.pics[0]?.p} start={v} at={ask} mine={mine} need={ask !== 'brand'} refs={keep} done={choose} close={() => { setAsk(''); if (!v.model) setKeep(false); }} />}
   </form>;
 }

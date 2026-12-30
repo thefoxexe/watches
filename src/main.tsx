@@ -28,6 +28,7 @@ import { Pick } from './google';
 import { Stick } from './join';
 import { keepFriend, useFriend } from './lib/game';
 
+import { TenPage } from './pages/Ten';
 const GamePage = lazy(() => import('./pages/Game')), Journal = lazy(() => import('./pages/Journal')), Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats }))), Shop = lazy(() => import('./pages/Shop').then((m) => ({ default: m.Shop }))), Desk = lazy(() => import('./pages/Desk').then((m) => ({ default: m.Desk })));
 // Le site a été mis à jour pendant que l'appli était ouverte : ses anciens morceaux n'existent plus, on la recharge une fois.
 addEventListener('vite:preloadError', () => { try { const k = 'recharge', t = Date.now(); if (t - +(sessionStorage.getItem(k) ?? 0) < 60000) return; sessionStorage.setItem(k, String(t)); location.reload(); } catch { /* sans stockage, on n'insiste pas */ } });
@@ -54,6 +55,7 @@ function Page() {
     case 'confidentialite': return <Privacy />;
     case 'desabonner': return <Unsubscribe />;
     case 'fondateurs': return <Founders />;
+    case 'le-10-10': return <TenPage />;
     case 'concours': return <Suspense fallback={<Wait />}><GamePage /></Suspense>;
     case 'credits': return <Credits />;
     case 'plan-du-site': case 'calibres': case 'tailles': case 'pays': case 'glossaire': case 'collection-de-montres': case 'comment-ca-marche': return c ? <Missing /> : <Guide key={a + b} />;

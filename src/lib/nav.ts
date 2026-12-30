@@ -3,7 +3,7 @@ import { calm, launching } from '../motion';
 import { lang } from './i18n';
 
 /** Les pages qui existent dans chaque langue : /en, /de et /it devant l'adresse. Le reste (membres, photos, réglages) n'a qu'une adresse. */
-const SHARED = new Set(['', 'salons', 'modele', 'journal', 'explorer', 'marketplace', 'fondateurs', 'concours', 'charte', 'confidentialite', 'credits', 'plan-du-site', 'calibres', 'tailles', 'pays', 'glossaire', 'collection-de-montres', 'comment-ca-marche']), PREFIX = /^\/(en|de|it)(?=\/|$)/;
+const SHARED = new Set(['', 'salons', 'modele', 'journal', 'explorer', 'marketplace', 'fondateurs', 'le-10-10', 'concours', 'charte', 'confidentialite', 'credits', 'plan-du-site', 'calibres', 'tailles', 'pays', 'glossaire', 'collection-de-montres', 'comment-ca-marche']), PREFIX = /^\/(en|de|it)(?=\/|$)/;
 export const bare = (p: string) => p.replace(PREFIX, '') || '/';
 export const local = (href: string) => { if (href[0] !== '/') return href; const [, p, rest] = /^([^?#]*)(.*)$/.exec(href)!, b = bare(p); return lang() === 'fr' || !SHARED.has(b.split('/')[1]) ? b + rest : `/${lang()}${b === '/' ? '' : b}${rest}`; };
 /** L'adresse suit la langue affichée. */
