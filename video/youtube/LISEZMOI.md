@@ -4,7 +4,7 @@
 
 **Titre** : J’ai créé le réseau social des passionnés de montres | 10-10
 
-**Miniature** : `miniature.jpg` (faite avec `mini.html` et `mini.cjs`)
+**Miniature** : au choix parmi `miniature-1.jpg` à `miniature-4.jpg` (faites avec `mini.html` et `mini.cjs`)
 
 **Description** :
 
