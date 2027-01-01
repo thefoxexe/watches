@@ -704,7 +704,6 @@
 "Le catalogue": "Der Katalog",
 "Une question, un avis avant d’acheter, une trouvaille : posez-la, un passionné répond.": "Eine Frage, eine Meinung vor dem Kauf, ein Fund: Stell sie, ein Uhrenfan antwortet.",
 "Jusqu’à {0} photos. Sur ordinateur, glissez-les ici.": "Bis zu {0} Fotos. Am Computer einfach hierher ziehen.",
-"Le réseau social des passionnés de montres.": "Das soziale Netzwerk für Uhrenfans.",
 "Montrez votre montre, rangez votre collection, parlez-en avec ceux qui la connaissent.": "Zeig deine Uhr, ordne deine Sammlung, sprich mit Leuten, die sie kennen.",
 "Publiez une photo de votre montre": "Poste ein Foto deiner Uhr",
 "Ajoutez une montre à votre collection": "Füge deiner Sammlung eine Uhr hinzu",
@@ -1068,7 +1067,6 @@
 "Une alerte sur cet appareil, et le silence la nuit.": "Eine Mitteilung auf diesem Gerät, nachts bleibt es still.",
 "Me prévenir": "Ja, bitte",
 "Si vous arrivez par une publicité ou un autre site, nous retenons lequel au moment de l’inscription, pour savoir ce qui nous fait connaître. Nous comptons aussi les visites et les étapes de l’inscription, sans savoir de qui il s’agit. Rien n’est transmis aux régies publicitaires.": "Wenn du über eine Anzeige oder eine andere Website kommst, merken wir uns bei der Registrierung, welche es war, um zu wissen, wie man uns findet. Wir zählen auch Besuche und Schritte der Registrierung, ohne zu wissen, von wem sie stammen. Nichts davon geht an Werbenetzwerke.",
-"Montrez la vôtre et découvrez celles des autres.": "Zeig deine und entdecke die der anderen.",
 "Rejoindre gratuitement": "Kostenlos beitreten",
 "Encore {0} numéros de fondateur": "Noch {0} Gründernummern",
 "Et vous, vous portez quoi ?": "Und was trägst du?",
@@ -1300,8 +1298,6 @@
 "@{0} vous invite": "@{0} lädt dich ein",
 "Postez une photo de votre montre. Une Casio à cadran vert, neuve, est tirée au sort parmi ceux qui participent.": "Poste ein Foto deiner Uhr. Unter allen Teilnehmenden wird eine neue Casio mit grünem Zifferblatt verlost.",
 "Casio à cadran vert et bracelet en acier": "Casio mit grünem Zifferblatt und Stahlband",
-"Postez une photo de la vôtre et invitez vos amis : plus ils sont nombreux, plus vous avez de chances.": "Poste ein Foto von deiner und lade deine Freunde ein: Je mehr mitmachen, desto besser deine Chancen.",
-"Gratuit, en une minute.": "Kostenlos, in einer Minute.",
 "Chaque ami qui vient avec ce lien et poste sa montre augmente vos chances de gagner.": "Jeder Freund, der über diesen Link kommt und seine Uhr postet, erhöht deine Gewinnchancen.",
 "amis invités": "Freunde eingeladen",
 "ami invité": "Freunde eingeladen",
@@ -1586,5 +1582,6 @@
 "Rester en {0}": "Bei {0} bleiben",
 "Les ventes par virement sont en euros. Donnez à Stripe un IBAN qui les accepte ; sinon, l’argent est changé dans la monnaie de votre compte, avec des frais de change.": "Verkäufe per Überweisung laufen in Euro. Gib Stripe eine IBAN, die Euro annimmt; sonst wird das Geld in die Währung deines Kontos umgerechnet, mit Wechselgebühren.",
 "Exception : le compte officiel @10-10 et quelques comptes sont tenus par l’équipe, qui lit et répond aux messages que vous leur envoyez.": "Ausnahme: Das offizielle Konto @10-10 und einige weitere werden vom Team geführt, das die Nachrichten an sie liest und beantwortet.",
-"Si vous signalez, l’équipe voit les derniers messages de cette conversation.": "Wenn du meldest, sieht das Team die letzten Nachrichten dieser Unterhaltung."
+"Si vous signalez, l’équipe voit les derniers messages de cette conversation.": "Wenn du meldest, sieht das Team die letzten Nachrichten dieser Unterhaltung.",
+"Vous portez quoi aujourd’hui ?": "Was trägst du heute?"
 }

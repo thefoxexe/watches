@@ -704,7 +704,6 @@
 "Le catalogue": "The catalogue",
 "Une question, un avis avant d’acheter, une trouvaille : posez-la, un passionné répond.": "A question, a second opinion before you buy, a find: post it, an enthusiast will answer.",
 "Jusqu’à {0} photos. Sur ordinateur, glissez-les ici.": "Up to {0} photos. On a computer, drop them here.",
-"Le réseau social des passionnés de montres.": "The social network for watch enthusiasts.",
 "Montrez votre montre, rangez votre collection, parlez-en avec ceux qui la connaissent.": "Show your watch, organise your collection, talk with people who know it.",
 "Publiez une photo de votre montre": "Post a photo of your watch",
 "Ajoutez une montre à votre collection": "Add a watch to your collection",
@@ -1068,7 +1067,6 @@
 "Une alerte sur cet appareil, et le silence la nuit.": "An alert on this device, and silence at night.",
 "Me prévenir": "Notify me",
 "Si vous arrivez par une publicité ou un autre site, nous retenons lequel au moment de l’inscription, pour savoir ce qui nous fait connaître. Nous comptons aussi les visites et les étapes de l’inscription, sans savoir de qui il s’agit. Rien n’est transmis aux régies publicitaires.": "If you arrive from an ad or another site, we record which one when you sign up, to learn how people find us. We also count visits and sign-up steps, without knowing who they belong to. Nothing is passed on to advertising networks.",
-"Montrez la vôtre et découvrez celles des autres.": "Show yours and discover what others wear.",
 "Rejoindre gratuitement": "Join for free",
 "Encore {0} numéros de fondateur": "{0} founder numbers left",
 "Et vous, vous portez quoi ?": "What are you wearing?",
@@ -1300,8 +1298,6 @@
 "@{0} vous invite": "@{0} invited you",
 "Postez une photo de votre montre. Une Casio à cadran vert, neuve, est tirée au sort parmi ceux qui participent.": "Post a photo of your watch. A new green-dial Casio goes to one participant drawn at random.",
 "Casio à cadran vert et bracelet en acier": "Casio with a green dial and steel bracelet",
-"Postez une photo de la vôtre et invitez vos amis : plus ils sont nombreux, plus vous avez de chances.": "Post a photo of yours and invite your friends: the more who join, the better your odds.",
-"Gratuit, en une minute.": "Free, takes a minute.",
 "Chaque ami qui vient avec ce lien et poste sa montre augmente vos chances de gagner.": "Every friend who joins with this link and posts their watch improves your odds.",
 "amis invités": "friends invited",
 "ami invité": "friends invited",
@@ -1586,5 +1582,6 @@
 "Rester en {0}": "Stay in {0}",
 "Les ventes par virement sont en euros. Donnez à Stripe un IBAN qui les accepte ; sinon, l’argent est changé dans la monnaie de votre compte, avec des frais de change.": "Bank transfer sales are in euros. Give Stripe an IBAN that accepts them; otherwise the money is converted to your account’s currency, with exchange fees.",
 "Exception : le compte officiel @10-10 et quelques comptes sont tenus par l’équipe, qui lit et répond aux messages que vous leur envoyez.": "Exception: the official @10-10 account and a few others are run by the team, which reads and answers the messages you send them.",
-"Si vous signalez, l’équipe voit les derniers messages de cette conversation.": "If you report, the team sees the latest messages in this conversation."
+"Si vous signalez, l’équipe voit les derniers messages de cette conversation.": "If you report, the team sees the latest messages in this conversation.",
+"Vous portez quoi aujourd’hui ?": "What are you wearing today?"
 }
