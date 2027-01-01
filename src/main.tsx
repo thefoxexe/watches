@@ -87,7 +87,7 @@ function Shell() {
   // Pas de compte : « Rejoindre » à la place de « Publier ». Une session gardée sur l'appareil évite que le bouton change pendant le chargement.
   const guest = !me && (ready || !held()), post = guest ? () => go('/compte/inscription') : publish, face = <><Icon n={guest ? 'watch' : 'plus'} /><span>{guest ? tr('Rejoindre') : tr('Publier')}</span></>;
   const mine = me ? `/m/${me.handle}` : '/compte';
-  const NAV = [['/', tr('Accueil'), 'home'], ['/explorer', tr('Explorer'), 'find'], ['/salons', tr('Discussions'), 'chat'], ['/marketplace', tr('Marketplace'), 'bag']] as const;
+  const NAV = [['/', tr('Accueil'), 'home'], ['/explorer', tr('Explorer'), 'find'], ['/salons', tr('Forum'), 'chat'], ['/marketplace', tr('Marketplace'), 'bag']] as const;
   const tabOf = ([h, l, i]: (typeof NAV)[number]) => <A key={h} href={h} aria-current={cur(h)}><Icon n={i} /><span>{l}</span></A>;
   return <>
     <a className="skip" href="#main">{tr('Aller au contenu')}</a>
