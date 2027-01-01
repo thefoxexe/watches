@@ -1,0 +1,46 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:A;src:url(a/archivo-latin-wght-normal.woff2);font-weight:100 900}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:A;color:#fff;position:relative}i{font-style:normal;color:#ffc55c}
+#bg{position:absolute;inset:0;width:1080px;height:1920px}#gr{position:absolute;inset:0}
+#cap{position:absolute;z-index:9;left:70px;right:70px;top:215px;text-align:center;font-weight:830;line-height:1.02;letter-spacing:-.04em;text-wrap:balance;text-shadow:0 3px 0 #0006,0 10px 44px #000b}
+#cap span{display:inline-block;white-space:pre}
+.k{position:absolute;z-index:5;visibility:hidden;overflow:hidden;border-radius:46px;background:#0b0b0c;box-shadow:0 40px 110px #000d,0 0 0 2px #ffffff1f}.k img{display:block;position:absolute;left:0}
+#ex{position:absolute;z-index:9;left:0;right:0;top:1660px;text-align:center;font-size:24px;color:#fff9}
+#fin{position:absolute;inset:0;z-index:12}.e{position:absolute;left:60px;right:60px;text-align:center;opacity:0}.btn{display:inline-block;background:#f6f4ef;color:#0b0b0b;font-size:62px;font-weight:800;letter-spacing:-.03em;border-radius:30px;padding:36px 70px}
+</style><img id=bg><div id=gr></div><div id=cap></div>
+<div class=k id=post style="left:220px;top:470px;width:640px;height:690px"><img src=ui/post.png style="width:640px;top:0"></div>
+<div class=k id=c0 style="left:90px;top:470px;width:900px;height:226px"><img src=ui/com0.png style="width:840px;left:30px;top:16px"></div>
+<div class=k id=c1 style="left:90px;top:714px;width:900px;height:226px"><img src=ui/com1.png style="width:840px;left:30px;top:16px"></div>
+<div class=k id=c2 style="left:90px;top:958px;width:900px;height:226px"><img src=ui/com2.png style="width:840px;left:30px;top:16px"></div>
+<div class=k id=q style="left:70px;top:470px;width:940px;height:444px"><img src=ui/titre.png style="width:940px;top:0"></div>
+<div class=k id=r style="left:70px;top:934px;width:940px;height:222px"><img src=ui/rep.png style="width:880px;left:30px;top:16px"></div>
+<div class=k id=dm style="left:90px;top:470px;width:900px;height:690px"><img id=dmi style="width:900px;bottom:0"></div>
+<div id=ex>Exemples d’affichage</div>
+<div id=fin><div class=e id=l1 style="top:300px"><img src=a/10-10-or.png style="width:640px"></div><div class=e id=l2 style="top:770px;font-size:74px;font-weight:800;letter-spacing:-.035em;line-height:1.08;text-shadow:0 4px 30px #000">Le réseau social<br><i>des passionnés de montres</i></div><div class=e id=l3 style="top:1010px"><span class=btn>Rejoins 10-10.watch</span></div><div class=e id=l4 style="top:1185px;font-size:40px;font-weight:650;text-shadow:0 2px 20px #000">C’est gratuit.</div></div>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),E=x=>1-(1-cl(x))**4,back=x=>{x=cl(x);return 1+2.2*(x-1)**3+1.2*(x-1)**2},D=27.9,N=Math.round(D*24),pad=i=>String(i).padStart(4,'0');
+const SC=[['rue',0,2.75],['bureau',2.75,4.65],['resto',4.65,6.4],['canape',6.4,8.5],['club',8.5,13.95],['fond',13.95,21.4],['bande',21.4,26.55]];
+const LEN={rue:33,bureau:23,resto:22,canape:25,club:67,fond:90,bande:51};
+// légende, mot à mot, calée sur la voix : [début, fin, taille, [[mot, moment]…]]
+const C=[[.3,2.72,112,[['Ce',.3],['matin,',.4],['tu',.95],['as',1.02],['mis',1.15],['ta',1.35],['*plus',1.55],['*belle',1.7],['*montre.',1.9]]],
+[2.8,4.05,120,[['Au',2.8],['bureau…',2.95]]],[4.05,4.63,230,[['Rien.',4.05]]],[4.7,6,120,[['Au',4.7],['restaurant…',5.02]]],[6.0,6.38,230,[['Rien.',6.0]]],[6.5,7.45,130,[['Tes',6.5],['amis ?',6.66]]],[7.45,8.45,230,[['Rien.',7.45]]],
+[8.62,10.42,124,[['Ici,',8.62],['tout',9.27],['le',9.37],['monde',9.48],['*l’a',9.7],['*vue.',9.93]]],
+[10.5,13.9,100,[['10-10.',10.5],['Le',11.42],['réseau',11.52],['social',11.85],['*des',12.3],['*passionnés',12.55],['*de',12.98],['*montres.',13.1]]],
+[13.98,15.1,106,[['Tu',13.98],['montres',14.1],['*la',14.35],['*tienne.',14.47]]],[15.2,16.6,96,[['On',15.2],['te',15.28],['demande',15.4],['*son',15.72],['*histoire.',15.88]]],
+[16.75,17.85,100,[['Tu',16.75],['poses',16.88],['*une',17.08],['*question,',17.2]]],[17.88,19.3,108,[['et',17.88],['quelqu’un',18.05],['*sait.',18.52]]],
+[19.4,21.38,94,[['Tu',19.4],['écris',19.52],['à',19.84],['ceux',19.96],['qui',20.16],['portent',20.36],['*la',20.6],['*même.',20.72]]],
+[21.55,24.85,100,[['Ici,',21.55],['personne',22.38],['ne',22.7],['te',22.82],['dira',22.98],['que',23.3],['c’est',23.46],['*« juste',23.74],['*une',23.95],['*montre ».',24.1]]]];
+window.load=async()=>{for(const i of[0,1,2]){const m=new Image;m.src=`ui/dm${i}.png`;await m.decode()}await Promise.all([...document.images].filter(i=>i.src).map(i=>i.decode().catch(()=>console.log('manque',i.src))));await document.fonts.load('800 20px A');await document.fonts.ready};
+const pop=(id,t,a,b,r=0)=>{const e=$(id),on=t>=a&&t<b;e.style.visibility=on?'visible':'hidden';if(on){const k=back((t-a)/.32);e.style.transform=`translateY(${(1-k)*260}px) scale(${.78+.22*k}) rotate(${r*(1.6-.6*k)}deg)`}};
+window.src=t=>{const s=SC.find(s=>t>=s[1]&&t<s[2])||SC.at(-1);return `r/${s[0]}/${pad(Math.min(LEN[s[0]]-1,Math.floor((Math.min(t,26.5)-s[1])*12+.001)))}.jpg`};
+window.draw=t=>{const u=src(t);if($('bg').getAttribute('src')!=u)$('bg').src=u;
+ // La couleur s'éteint à chaque « rien », et revient d'un coup au club.
+ let sat=1,br=1,z=1;for(const [a,b] of[[4.05,4.65],[6.0,6.4],[7.45,8.5]])if(t>=a&&t<b){const k=E((t-a)/.18);sat=1-.72*k;br=1-.22*k;z=1+.05*k+.03*(t-a)}
+ for(const a of[2.75,4.65,6.4,8.5,13.95,21.4]){const q=t-a;if(q>=0&&q<.4)z=Math.max(z,1+.055*Math.exp(-q*12))}
+ const end=t>=24.95,ek=E((t-24.95)/.5);if(end)br=1-.68*ek;
+ $('bg').style.cssText=`filter:saturate(${1.06*sat}) brightness(${br}) contrast(1.03);transform:scale(${z})`;$('gr').style.background=end?'none':'linear-gradient(#000a 0,#0005 17%,#0000 34%)';
+ const c=C.find(c=>t>=c[0]&&t<c[1]),e=$('cap');e.style.visibility=c&&!end?'visible':'hidden';if(c){e.style.fontSize=c[2]+'px';e.innerHTML=c[3].map(([w,a])=>{const g=w[0]=='*',k=back((t-a+.04)/.16),on=t>=a-.04;return `<span style="opacity:${on?1:0};transform:translateY(${on?(1-k)*26:0}px) scale(${on?.86+.14*k:1});${g?'color:#ffc55c':''}">${g?w.slice(1):w}</span>`}).join(' ')}
+ pop('post',t,14.25,15.2,-1.5);pop('c0',t,15.25,16.72,-1);pop('c1',t,15.6,16.72,.8);pop('c2',t,15.95,16.72,-.6);pop('q',t,16.85,19.32,-.8);pop('r',t,18.45,19.32,.8);pop('dm',t,19.45,21.4,-.8);$('dmi').src=`ui/dm${t<20.1?0:t<20.7?1:2}.png`;
+ $('ex').style.visibility=t>=14.25&&t<21.4?'visible':'hidden';
+ const g=(i,a)=>{const x=(t-a)/.36;$(i).style.opacity=cl(x*3);$(i).style.transform=`translateY(${(1-back(x))*60}px)`};g('l1',24.98);g('l2',25.15);g('l3',25.35);g('l4',26.05);if(t>26.6)$('l3').style.transform=`scale(${1+.03*Math.max(0,Math.sin((t-26.6)*Math.PI*2))})`};
+</script>

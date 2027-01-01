@@ -85,7 +85,7 @@ def fond(): # devant un fond uni, pour les écrans de l'appli : il se prend en p
             if v<1.1: h.r(h.arm[0],-34); h.r(h.elb[0],-78+3*w,16); h.r(h.head,18); h.face('plat',(0,-.9),.3,10,blink(t,1.5))
             else: b=back((v-1.1)/.3); h.r(h.head,-4,0,5); h.face('oh' if v<1.45 else 'rire',(.1,.4),1.1*b,0,0,1.1); h.r(h.arm[0],-60*b,0,-10); h.r(h.elb[0],-95*b,10)
         else: h.r(h.arm[0],-34); h.r(h.elb[0],-76+4*w,16); h.r(h.head,15,0,4*sin(t*3)); h.face('rire' if int(t*2)%3 else 'joie',(0,-.8),.3,0,blink(t,1.9))
-        h.root.location.z=.02*abs(sin(t*3)); shot((.05*sin(t),-3.55,1.42),(0,0,2.02),31,0,3.5,(0,-.2,1.4))
+        h.root.location.z=.02*abs(sin(t*3)); shot((.05*sin(t),-3.55,1.42),(0,0,2.20),31,0,3.5,(0,-.2,1.4))
     return pose,7.5
 def bande(): # la bande avance vers nous
     salle(); h=Toon(**HERO); G=[(0,0),(-.86,.35),(.86,.35),(-1.62,1.0),(1.62,1.0),(-.45,1.5),(.50,1.55)]; Q=[h]+[folk(i,big=1.05) for i in(1,0,3,2,7,4)]
@@ -95,5 +95,5 @@ def bande(): # la bande avance vers nous
             if u>0: q.show(u,12)
             q.face('joie' if (t+i*.3)%2.2>.6 else 'rire',(-x*.15,0),.5,0,blink(t,2.2,i*.31))
         y=2.6-.95*t; shot((.25*sin(t*.5),y-3.3+.10*t,.95),(0,y+.3,1.38),28,0,2.6,(0,y,1.3))
-    return pose,5.2
+    return pose,4.25
 SC=dict(rue=rue,bureau=bureau,resto=resto,canape=canape,club=club,fond=fond,bande=bande)
