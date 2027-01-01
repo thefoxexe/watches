@@ -64,10 +64,11 @@ export function Install() {
   useRedraw(); const [open, setOpen] = useState(false); if (installed()) return <p className="ok"><Icon n="check" />{tr('10-10 est installée sur cet appareil.')}</p>;
   return <div className="app-in"><img src="/marque/favicon-192.png" alt="" width={56} height={56} /><p><b>{tr('Installer 10-10')}</b><small>{tr('Une icône sur votre écran d’accueil, en plein écran.')}</small></p><button type="button" className="btn" onClick={() => (ask ? prompt() : setOpen(true))}>{ask ? tr('Installer') : tr('Comment faire')}</button>{open && <Sheet close={() => setOpen(false)} />}</div>;
 }
-interface Prefs { comments: boolean; replies: boolean; follows: boolean; likes: boolean; friends: boolean; market: boolean; daily: boolean; quiet: boolean; mail: boolean; mail_comments: boolean; mail_follows: boolean; mail_likes: boolean; mail_friends: boolean; mail_market: boolean; mail_weekly: boolean }
-const BASE: Prefs = { comments: true, replies: true, follows: true, likes: true, friends: true, market: true, daily: true, quiet: true, mail: true, mail_comments: true, mail_follows: true, mail_likes: true, mail_friends: true, mail_market: true, mail_weekly: true };
+interface Prefs { comments: boolean; replies: boolean; follows: boolean; likes: boolean; friends: boolean; market: boolean; daily: boolean; quiet: boolean; mail: boolean; mail_comments: boolean; mail_follows: boolean; mail_likes: boolean; mail_friends: boolean; mail_market: boolean; mail_weekly: boolean; messages: boolean; mail_messages: boolean }
+const BASE: Prefs = { comments: true, replies: true, follows: true, likes: true, friends: true, market: true, daily: true, quiet: true, mail: true, mail_comments: true, mail_follows: true, mail_likes: true, mail_friends: true, mail_market: true, mail_weekly: true, messages: true, mail_messages: true };
 /** Chaque type, avec son réglage par mail et sur le téléphone. */
 const KINDS: [string, string, keyof Prefs | null, keyof Prefs | null][] = [
+  [mark('Messages privés'), mark('Avec le nom et le début du message'), 'mail_messages', 'messages'],
   [mark('Commentaires et réponses'), mark('Sous vos photos et dans vos discussions'), 'mail_comments', 'comments'],
   [mark('Abonnés'), mark('Nouveaux abonnés et demandes'), 'mail_follows', 'follows'],
   [mark('J’aime'), mark('Regroupés, jamais un par un'), 'mail_likes', 'likes'],

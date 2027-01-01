@@ -2,7 +2,7 @@ import { Film } from '../film';
 import { Suspense, lazy, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { A, useApp, useData, useHead } from '../lib/app';
 import { Invite } from '../join';
-import { POST, WHO, db, get, photoUrl, official, type Post, type Profile, type Watch, type Who } from '../lib/db';
+import { POST, WHO, db, get, photoUrl, house, official, type Post, type Profile, type Watch, type Who } from '../lib/db';
 import { arrange } from '../lib/shelf';
 import { nav } from '../lib/nav';
 import { ago } from '../lib/util';
@@ -10,12 +10,14 @@ import { Ink, Roll } from '../motion';
 import { lit } from '../lib/ten';
 import { At, Avatar, By, Feed, Flames, Follow, Icon, Missing, Remove, Report, Share, Wait } from '../ui';
 import { Nudge } from '../install';
+import { write } from '../lib/dm';
 import { SAY as WEAR, Viewer, useMoments } from './Moment';
 import { Logo } from '../logo';
 import { Window } from '../sale';
 import { Dial, Order, useWatchForm } from './Watch';
 import { tr, mark, word, locale } from '../lib/i18n';
 
+const Told = lazy(() => import('./Messages').then((m) => ({ default: m.Told })));
 const JoinAs = lazy(() => import('../as').then((m) => ({ default: m.JoinAs })));
 type Tab = 'photos' | 'collection' | 'shop' | 'saves';
 export function Member({ handle }: { handle: string }) {
@@ -32,7 +34,7 @@ export function Member({ handle }: { handle: string }) {
   const kept = (rows: { post: Post | null }[]) => rows.flatMap((x) => x.post ?? []); // une photo devenue privée ne revient pas
   return <div className="me">
     <header className="card-me">{now.data?.length && !blocked && !locked ? <button type="button" className="live" onClick={() => setLook(true)} aria-label={`${WEAR} Voir la photo de @${p.handle}`}><Avatar who={p} size={150} /><span>24h</span></button> : <Avatar who={p} size={150} />}<div className="top"><h1><At who={p} />{p.hidden && <span className="key" title={tr('Compte privé')}><Icon n="lock" /></span>}{mine && <A className="gear" href="/compte/reglages" aria-label={tr('Réglages')}><Icon n="gear" /></A>}</h1>
-      <p className="do">{mine ? <><A className="btn line" href="/compte/reglages">{tr('Modifier le profil')}</A><Share path={`/m/${p.handle}`}>{tr('Partager')}</Share>{me?.team && <><A className="btn line" href="/moderation">{tr('À valider')}</A><A className="btn line" href="/statistiques">Statistiques</A><A className="btn line" href="/comptes">Mes comptes</A></>}</> : <><Follow kind="follows" id={p.id} onChange={(n) => setD((x) => x + n)} /><Share path={`/m/${p.handle}`}>{tr('Partager')}</Share></>}</p></div>
+      <p className="do">{mine ? <><A className="btn line" href="/compte/reglages">{tr('Modifier le profil')}</A><Share path={`/m/${p.handle}`}>{tr('Partager')}</Share>{me?.team && <><A className="btn line" href="/moderation">{tr('À valider')}</A><A className="btn line" href="/statistiques">Statistiques</A><A className="btn line" href="/comptes">Mes comptes</A></>}</> : <><Follow kind="follows" id={p.id} onChange={(n) => setD((x) => x + n)} />{!house(p.id) && !blocked && <button type="button" className="btn line" onClick={() => gate(tr('Créez un compte pour écrire à un membre')) && attempt(() => write(p.id))}>{tr('Message')}</button>}<Share path={`/m/${p.handle}`}>{tr('Partager')}</Share></>}</p></div>
       <p className="nums"><span>{few(p.posts, 'publication')}</span>{count('followers', few(Math.max(0, p.followers + d), 'abonné'))}{count('following', few(p.following, 'abonnement'))}</p>
       <div className="bio">{(p.name !== p.handle || !!p.num) && <p className="name">{p.name !== p.handle && <span>{p.name}</span>}{p.num && <Number n={p.num} />}</p>}{lit(p) > 0 && <p className="fire"><Flames n={lit(p)} /><span>{lit(p) > 1 ? tr('jours de suite au 10-10') : tr('Première flamme au 10-10')}{(p.flame_best ?? 0) > lit(p) && `, ${tr('record {0}', p.flame_best!)}`}</span></p>}{!p.num && mine && <Seat />}{(p.city || p.since) && <p className="at">{[p.city, p.since && tr('passionné depuis {0}', p.since)].filter(Boolean).join(', ')}</p>}{p.bio && <p className="body">{p.bio}</p>}{p.dream && <p className="dream">{tr('Rêve de')} <b>{p.dream}</b></p>}</div></header>
     {!mine && me?.team && <Suspense fallback={null}><JoinAs target={p.id} handle={p.handle} load={q.load} /></Suspense>}
@@ -93,5 +95,5 @@ export function Moderation() {
     if (await attempt(() => get(db.rpc('open_salon', { request: r.id, title })), tr('Le salon {0} est ouvert.', title))) await Promise.all([q.load(), reloadBrands()]); setBusy(false); };
   return <div className="wrap page narrow"><h1>{tr('À valider')}</h1>
     <h2>{tr('Salons proposés')}</h2>{salons.length ? <ul className="notes">{salons.map((r) => <li key={r.id}><form className="ask" onSubmit={(e) => accept(e, r)}><label>{tr('Proposé par @{0}, {1}', r.member.handle, ago(r.created_at))}<input name="title" defaultValue={r.name} required minLength={2} maxLength={40} /></label>{r.why && <p className="body mut">{r.why}</p>}<p className="row"><button className="btn" disabled={busy}>{tr('Accepter')}</button><Remove what={tr('Refuser')} run={async () => { await get(db.from('salon_requests').delete().eq('id', r.id)); await q.load(); }} /></p></form></li>)}</ul> : <p className="mut">{tr('Aucune proposition en attente.')}</p>}
-    <h2 style={{ marginTop: 56 }}>{tr('Signalements')}</h2>{reports.length ? <ul className="notes">{reports.map((r) => <li key={r.id}><b>{{ posts: tr('Photo'), comments: tr('Commentaire'), threads: tr('Sujet'), replies: tr('Réponse'), profiles: tr('Membre'), watches: tr('Montre'), moments: tr('What are you wearing?'), listings: tr('Annonce'), wants: tr('Recherche') }[r.kind]}</b><p className="body">{r.reason}</p><p className="row"><A className="btn line" href={r.path}>{tr('Ouvrir')}</A><Remove what={tr('Classer')} run={async () => { await get(db.from('reports').delete().eq('id', r.id)); await q.load(); }} /></p></li>)}</ul> : <p className="mut">{tr('Aucun signalement.')}</p>}</div>;
+    <h2 style={{ marginTop: 56 }}>{tr('Signalements')}</h2>{reports.length ? <ul className="notes">{reports.map((r) => <li key={r.id}><b>{{ posts: tr('Photo'), comments: tr('Commentaire'), threads: tr('Sujet'), replies: tr('Réponse'), profiles: tr('Membre'), watches: tr('Montre'), moments: tr('What are you wearing?'), listings: tr('Annonce'), wants: tr('Recherche'), dm: 'Message privé' }[r.kind]}</b><p className="body">{r.reason}</p><p className="row">{r.kind === 'dm' ? <Suspense fallback={null}><Told id={r.id} /></Suspense> : <A className="btn line" href={r.path}>{tr('Ouvrir')}</A>}<Remove what={tr('Classer')} run={async () => { await get(db.from('reports').delete().eq('id', r.id)); await q.load(); }} /></p></li>)}</ul> : <p className="mut">{tr('Aucun signalement.')}</p>}</div>;
 }

@@ -28,11 +28,13 @@ import { Analytics, type BeforeSendEvent } from '@vercel/analytics/react';
 import { startSource } from './lib/source';
 import { Pick } from './google';
 import { Stick } from './join';
+import { Leaving } from './links';
+import { connect, useMail } from './lib/dm';
 import { keepFriend, useFriend } from './lib/game';
 
 import { soon } from './lib/ten';
 import { TenPage } from './pages/Ten';
-const GamePage = lazy(() => import('./pages/Game')), Journal = lazy(() => import('./pages/Journal')), Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats }))), Shop = lazy(() => import('./pages/Shop').then((m) => ({ default: m.Shop }))), Desk = lazy(() => import('./pages/Desk').then((m) => ({ default: m.Desk })));
+const GamePage = lazy(() => import('./pages/Game')), Journal = lazy(() => import('./pages/Journal')), Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats }))), Shop = lazy(() => import('./pages/Shop').then((m) => ({ default: m.Shop }))), Mail = lazy(() => import('./pages/Messages').then((m) => ({ default: m.Messages }))), Desk = lazy(() => import('./pages/Desk').then((m) => ({ default: m.Desk })));
 // Le site a été mis à jour pendant que l'appli était ouverte : ses anciens morceaux n'existent plus, on la recharge une fois.
 addEventListener('vite:preloadError', () => { try { const k = 'recharge', t = Date.now(); if (t - +(sessionStorage.getItem(k) ?? 0) < 60000) return; sessionStorage.setItem(k, String(t)); location.reload(); } catch { /* sans stockage, on n'insiste pas */ } });
 const UUID = /^[0-9a-f-]{36}$/;
@@ -65,6 +67,7 @@ function Page() {
     case 'publier': return member(<Publish />);
     case 'now': return soon() ? <TenPage /> : member(<MomentPage />);
     case 'activite': return member(<Activity />);
+    case 'messages': return member(<Suspense fallback={<Wait />}><Mail id={b} /></Suspense>);
     case 'moderation': return member(me?.team ? <Moderation /> : <Missing />);
     case 'comptes': return member(me?.team ? <Suspense fallback={<Wait />}><Desk /></Suspense> : <Missing />);
     case 'statistiques': return member(me?.team ? <Suspense fallback={<Wait />}><Stats /></Suspense> : <Missing />);
@@ -78,7 +81,8 @@ const tenTen = () => { const d = new Date(); return d.getHours() % 12 === 10 && 
 function Shell() {
   useFriend();
   const [ten, setTen] = useState(tenTen); useEffect(() => { const t = setInterval(() => setTen(tenTen()), 5000); return () => clearInterval(t); }, []);
-  const path = usePath(), { me, ready, gate, unseen } = useApp(), brand = path.startsWith('/salons/'), cur = (p: string) => (p === '/' ? path === '/' : brand ? p === '/explorer' : path.startsWith(p)) ? ('page' as const) : undefined;
+  const path = usePath(), { me, ready, gate, unseen } = useApp(), mail = useMail(), brand = path.startsWith('/salons/'), cur = (p: string) => (p === '/' ? path === '/' : brand ? p === '/explorer' : path.startsWith(p)) ? ('page' as const) : undefined;
+  const own = me?.id ?? null; useEffect(() => { if (ready) connect(own); }, [ready, own]);
   const publish = () => (!ready || gate(tr('Créez un compte pour publier vos photos'))) && go('/publier');
   // Pas de compte : « Rejoindre » à la place de « Publier ». Une session gardée sur l'appareil évite que le bouton change pendant le chargement.
   const guest = !me && (ready || !held()), post = guest ? () => go('/compte/inscription') : publish, face = <><Icon n={guest ? 'watch' : 'plus'} /><span>{guest ? tr('Rejoindre') : tr('Publier')}</span></>;
@@ -91,9 +95,9 @@ function Shell() {
       <A className="brand" href="/" data-ten={ten} title={ten ? tr('Il est 10 h 10.') : undefined} aria-label={tr('10-10, accueil')}><img src="/marque/aiguilles.webp" width={62} height={25} alt="" /></A>
       <nav aria-label={tr('Navigation principale')}>{NAV.map(tabOf)}<Ink /></nav>
       <button type="button" className="btn post" onClick={post}>{face}</button>
-      <div className="end"><A className="mob" href="/marketplace" aria-current={cur('/marketplace')} aria-label={tr('Marketplace')}><Icon n="bag" /></A>{me ? <><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? tr('Activité, {0} nouvelles', unseen) : tr('Activité')}><Icon n="bell" /><span>{tr('Activité')}</span>{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label={tr('Mon profil')} aria-current={cur(mine)}><Avatar who={me} size={28} /><span>{tr('Profil')}</span></A></> : ready && <A className="in" href="/compte"><Icon n="user" /><span>{tr('Connexion')}</span></A>}</div>
+      <div className="end"><A className="mob" href="/marketplace" aria-current={cur('/marketplace')} aria-label={tr('Marketplace')}><Icon n="bag" /></A>{me ? <><A href="/messages" aria-current={cur('/messages')} aria-label={mail ? tr('Messages, {0} non lus', mail) : tr('Messages')}><Icon n="send" /><span>{tr('Messages')}</span>{mail > 0 && <i className="badge">{mail > 9 ? '9+' : mail}</i>}</A><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? tr('Activité, {0} nouvelles', unseen) : tr('Activité')}><Icon n="bell" /><span>{tr('Activité')}</span>{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label={tr('Mon profil')} aria-current={cur(mine)}><Avatar who={me} size={28} /><span>{tr('Profil')}</span></A></> : ready && <A className="in" href="/compte"><Icon n="user" /><span>{tr('Connexion')}</span></A>}</div>
     </header>
-    <main id="main" tabIndex={-1}><Page /></main><Offer /><Stick />
+    <main id="main" tabIndex={-1}><Page /></main><Offer /><Stick /><Leaving />
     <nav className="bar" aria-label={tr('Navigation mobile')}>{NAV.slice(0, 2).map(tabOf)}<button type="button" onClick={post}>{face}</button>{NAV.slice(2, 3).map(tabOf)}<A href={mine} aria-current={cur(mine)}>{me ? <Avatar who={me} size={28} /> : <Icon n="user" />}<span>{me || !guest ? tr('Profil') : tr('Connexion')}</span></A><Ink /></nav>
   </>;
 }
@@ -106,5 +110,5 @@ class Guard extends Component<{ children: ReactNode }, { bad: boolean }> {
 const Root = () => <Shell key={useApp().lang} />;
 startNav(); startApp(); startSource(!held()); keepFriend();
 /** Mesure d'audience de Vercel : jamais les pages privées, et une adresse sans ses paramètres (sauf ceux des publicités). */
-const count = (e: BeforeSendEvent) => { const u = new URL(e.url); if (/^(\/(en|de|it))?\/(compte|comptes|activite|statistiques|moderation|publier|desabonner|now|marketplace\/.)/.test(u.pathname)) return null; for (const k of [...u.searchParams.keys()]) if (!/^(pub|utm_\w+)$/.test(k)) u.searchParams.delete(k); return { ...e, url: u.href }; };
+const count = (e: BeforeSendEvent) => { const u = new URL(e.url); if (/^(\/(en|de|it))?\/(compte|comptes|activite|messages|statistiques|moderation|publier|desabonner|now|marketplace\/.)/.test(u.pathname)) return null; for (const k of [...u.searchParams.keys()]) if (!/^(pub|utm_\w+)$/.test(k)) u.searchParams.delete(k); return { ...e, url: u.href }; };
 startLang().then(settle).then(() => createRoot(document.getElementById('root')!).render(<StrictMode><Guard><AppProvider><Root /></AppProvider></Guard><Analytics beforeSend={count} /></StrictMode>));

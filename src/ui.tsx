@@ -1,3 +1,4 @@
+import { Words } from './links';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type FormEvent, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { A, useApp, useData, type Ballot, useHead } from './lib/app';
 import { db, get, photoUrl, slides, official, type Post, type Thread, type Who, house } from './lib/db';
@@ -13,6 +14,7 @@ const PATHS = {
   flame: 'M12 21.500c-4 0-6.800-2.700-6.800-6.400 0-3.100 1.900-4.900 3.300-6.800.4 1.300 1 2.100 1.900 2.600C10.200 7.500 11.400 4.700 14 2.500c.1 3 1.300 4.500 2.700 6.300 1.200 1.600 2.100 3.400 2.100 6.200 0 3.900-2.800 6.500-6.800 6.500Z',
   eye: 'M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12ZM12 9.200a2.800 2.800 0 1 0 0 5.600a2.800 2.800 0 0 0 0-5.600Z',
   heart: 'M12 20.500S3.500 15.500 3.500 9.300A4.600 4.600 0 0 1 12 6.700a4.600 4.600 0 0 1 8.500 2.600c0 6.200-8.500 11.200-8.500 11.200Z',
+  send: 'M20.500 3.500 10 14M20.500 3.500 14 20.500l-4-6.500-6.500-4z', alert: 'M12 3.500 2.500 20h19zM12 10v4.500M12 17.400h.01',
   dots: 'M5 12h.01M12 12h.01M19 12h.01',
   chat: 'M20.500 11.800c0 4.200-3.800 7.500-8.500 7.500-1.300 0-2.500-.2-3.600-.7L3.500 20l1.500-4a7 7 0 0 1-1.500-4.200c0-4.200 3.800-7.500 8.500-7.500s8.500 3.300 8.500 7.500Z',
   camera: 'M4 7.500h3.500L9.300 5h5.400l1.800 2.500H20v11.500H4zM12 16.200a3.400 3.400 0 1 0 0-6.800 3.400 3.400 0 0 0 0 6.800Z', flip: 'M4.500 10.500A8 8 0 0 1 19 8.500M19.500 4.500v4.200h-4.200M19.500 13.500A8 8 0 0 1 5 15.500M4.500 19.500v-4.200h4.200', bolt: 'M13 3.500 5.500 13.500H11l-1 7 7.500-10H12z', spin: 'M7.500 9.500h9v10h-9zM4.500 9A7.500 7.500 0 0 1 12 3.500M9.800 1.500 12 3.500 9.800 5.500', crop: 'M7 3v14h14M3 7h14v14',
@@ -125,10 +127,10 @@ export function Follow({ kind, id, onChange, slim, back }: { slim?: boolean; bac
   if (asked) return <button type="button" className={slim ? 'sub' : 'btn line'} title={tr('Annuler la demande')} aria-label={tr('Demande envoyée. Toucher pour l’annuler.')} onClick={() => toggle('follow_requests', id)}>{tr('Demandé')}</button>;
   return <button type="button" className={slim ? 'sub' : on ? 'btn line' : 'btn'} aria-pressed={on} data-hit={hit > 0 && on} onClick={async () => { if (!gate(kind === 'follows' ? tr('Créez un compte pour vous abonner à ce membre') : tr('Créez un compte pour vous abonner à ce salon'))) return; const n = await toggle(kind, id); onChange?.(n); }}>{on ? tr('Abonné') : back ? tr('S’abonner en retour') : tr('S’abonner')}</button>;
 }
-export function Report({ kind, id, path }: { kind: string; id: string; path?: string }) {
+export function Report({ kind, id, path, label = tr('Signaler') }: { kind: string; id: string; path?: string; label?: string }) {
   const { gate, attempt } = useApp(), ref = useRef<HTMLDialogElement>(null);
   return <>
-    <button type="button" className="text" onClick={() => gate(tr('Créez un compte pour signaler un contenu')) && ref.current?.showModal()}>{tr('Signaler')}</button>
+    <button type="button" className="text" onClick={() => gate(tr('Créez un compte pour signaler un contenu')) && ref.current?.showModal()}>{label}</button>
     <dialog ref={ref} aria-label={tr('Signaler')}>
       <form onSubmit={async (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); const f = e.currentTarget, reason = String(new FormData(f).get('reason'));
         if (await attempt(() => get(db.from('reports').insert({ kind, target: id, path: path ?? location.pathname, reason })), tr('Merci. L’équipe va regarder.'))) { f.reset(); ref.current?.close(); } }}>
@@ -224,7 +226,7 @@ export function useSay<T extends Record<string, string>>(kind: 'threads' | 'repl
 export function Heard({ t, part }: { t: Thread; part: 'title' | 'body' }) {
   const { lang, me } = useApp(), at = useRef<HTMLSpanElement>(null), [got, setGot] = useState<{ to: string; s: string }>(), { id, title, body } = t, all = `${title} ${body}`, l = guess(all), auto = !robot && !!l && l !== lang && t.author?.id !== me?.id;
   useEffect(() => { if (!auto) return; let live = true; const o = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; o.disconnect(); canSay().then((y) => (y ? say('threads', id, { title, body }, lang) : null)).then((x) => { if (live && x?.[part]) setGot({ to: lang, s: x[part] }); }).catch(() => {}); }, { rootMargin: '900px 0px' }); o.observe(at.current!); return () => { live = false; o.disconnect(); }; }, [auto, lang, id, title, body, part]);
-  return <span ref={at}>{fr(auto && got?.to === lang ? got.s : t[part])}</span>;
+  return <span ref={at}>{part === 'body' ? <Words t={auto && got?.to === lang ? got.s : t.body} /> : fr(auto && got?.to === lang ? got.s : t.title)}</span>;
 }
 /** Un texte de membre et son bouton, quand il n'y a pas d'autre rangée d'actions. */
-export const Said = ({ kind, id, field, text, by, before }: { kind: 'comments' | 'posts'; id: string; field: string; text: string; by?: string; before?: ReactNode }) => { const s = useSay(kind, id, { [field]: text }, by); return <><p className="body">{before}{s.text[field]}</p>{s.button}</>; };
+export const Said = ({ kind, id, field, text, by, before }: { kind: 'comments' | 'posts'; id: string; field: string; text: string; by?: string; before?: ReactNode }) => { const s = useSay(kind, id, { [field]: text }, by); return <><p className="body">{before}<Words t={s.text[field]} /></p>{s.button}</>; };

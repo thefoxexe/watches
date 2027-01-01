@@ -22,7 +22,7 @@ async function count(d) {
 addEventListener('push', (e) => {
   let d = {}; try { d = e.data.json(); } catch { /* message vide */ }
   if (d.tick && !live) return;
-  e.waitUntil(Promise.all([d.until > Date.now() && live ? count(d) : registration.showNotification(d.title || '10-10', { ...look(d), renotify: !!(d.now && d.tag), ...(d.now && { vibrate: [180, 90, 180, 90, 360] }) }), d.unread && navigator.setAppBadge ? navigator.setAppBadge(d.unread).catch(() => {}) : 0]));
+  e.waitUntil(Promise.all([d.until > Date.now() && live ? count(d) : registration.showNotification(d.title || '10-10', { ...look(d), renotify: !!((d.now || d.again) && d.tag), ...(d.now && { vibrate: [180, 90, 180, 90, 360] }) }), d.unread && navigator.setAppBadge ? navigator.setAppBadge(d.unread).catch(() => {}) : 0]));
 });
 addEventListener('notificationclose', (e) => { if (e.notification.data?.hush) e.waitUntil(hush(e.notification)); });
 addEventListener('notificationclick', (e) => {

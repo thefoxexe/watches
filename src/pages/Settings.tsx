@@ -18,6 +18,7 @@ function Switch({ id, on, title, text, set, said }: { id: string; on: boolean; t
 function Mine() {
   const { me, attempt, reloadMe } = useApp(), [busy, setBusy] = useState(false), m = me!, [handle, setHandle] = useState(m.handle), [raw, setRaw] = useState<File | null>(null);
   const avatar = (s: Shot) => { setBusy(true); attempt(async () => { const path = `${m.id}/avatar-${Date.now()}.jpg`, up = await db.storage.from('photos').upload(path, s.blob, { contentType: 'image/jpeg' }); if (up.error) throw new Error(tr('La photo n’a pas pu être envoyée.')); await get(db.from('profiles').update({ avatar: path }).eq('id', m.id)); if (m.avatar && !m.avatar.startsWith('site/')) await db.storage.from('photos').remove([m.avatar]); await reloadMe(); }, tr('Photo de profil changée.')).then(() => setBusy(false)); };
+  const bare = () => { setBusy(true); attempt(async () => { await get(db.from('profiles').update({ avatar: null }).eq('id', m.id)); if (m.avatar && !m.avatar.startsWith('site/')) await db.storage.from('photos').remove([m.avatar]); await reloadMe(); }, tr('Photo de profil retirée.')).then(() => setBusy(false)); };
   const save = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault(); if (busy) return; const f = new FormData(e.currentTarget), s = (k: string) => String(f.get(k) ?? '').trim(); setBusy(true);
     const ok = await attempt(async () => {
@@ -27,7 +28,7 @@ function Mine() {
       if (error) throw new Error(error.code === '23505' ? tr('@{0} est déjà pris.', handle) : explain(error)); await reloadMe();
     }, tr('Profil enregistré.')); setBusy(false); if (ok) go(`/m/${handle}`);
   };
-  return <><div className="row face-s"><Avatar who={m} size={72} /><label className="btn line">{busy ? tr('Envoi…') : tr('Changer la photo')}<input id="s-av" className="hid" type="file" accept="image/*" disabled={busy} onChange={(e) => { setRaw(e.target.files?.[0] ?? null); e.target.value = ''; }} /></label></div>{raw && <Crop src={raw} only={1} round done={avatar} close={() => setRaw(null)} />}
+  return <><div className="row face-s"><Avatar who={m} size={72} /><label className="btn line">{busy ? tr('Envoi…') : tr('Changer la photo')}<input id="s-av" className="hid" type="file" accept="image/*" disabled={busy} onChange={(e) => { setRaw(e.target.files?.[0] ?? null); e.target.value = ''; }} /></label>{m.avatar && <button type="button" className="text" disabled={busy} onClick={bare}>{tr('Retirer la photo')}</button>}</div>{raw && <Crop src={raw} only={1} round done={avatar} close={() => setRaw(null)} />}
     <form className="fields" onSubmit={save}><Handle value={handle} set={setHandle} own={m.handle} />
       <label>{tr('Nom')}<input id="s-name" name="name" maxLength={40} defaultValue={m.name === m.handle ? '' : m.name} placeholder={tr('Facultatif')} autoComplete="name" /></label>
       <label>{tr('Biographie')}<textarea id="s-bio" name="bio" rows={3} maxLength={240} defaultValue={m.bio} placeholder={tr('Ce que vous aimez, ce que vous cherchez')} /></label>
@@ -46,7 +47,7 @@ function Seen() {
 function Leave() {
   const { me, attempt } = useApp(), m = me!, [word, setWord] = useState('');
   const quit = () => attempt(async () => {
-    for (const b of ['photos', 'moments']) for (;;) { const { data, error } = await db.storage.from(b).list(m.id, { limit: 100 }); if (error) throw new Error(explain(error)); if (!data.length) break; const r = await db.storage.from(b).remove(data.map((x) => `${m.id}/${x.name}`)); if (r.error || !r.data?.length) throw new Error(tr('Vos photos n’ont pas pu être effacées. Réessayez.')); }
+    for (const b of ['photos', 'moments', 'messages']) for (;;) { const { data, error } = await db.storage.from(b).list(m.id, { limit: 100 }); if (error) throw new Error(explain(error)); if (!data.length) break; const r = await db.storage.from(b).remove(data.map((x) => `${m.id}/${x.name}`)); if (r.error || !r.data?.length) throw new Error(tr('Vos photos n’ont pas pu être effacées. Réessayez.')); }
     await get(db.rpc('delete_me')); await db.auth.signOut({ scope: 'local' }); go('/', true);
   }, tr('Votre compte et vos photos sont effacés.'));
   return <><p>{tr('Vos photos, commentaires, sujets et votre collection seront effacés pour de bon.')}</p>

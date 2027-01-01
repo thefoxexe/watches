@@ -43,11 +43,11 @@
       "destination": "/api/membres"
     },
     {
-      "source": "/:a(publier|now|activite|moderation|comptes|statistiques|desabonner|compte|modele)/:b*",
+      "source": "/:a(publier|now|activite|messages|moderation|comptes|statistiques|desabonner|compte|modele)/:b*",
       "destination": "/app"
     },
     {
-      "source": "/:a(publier|now|activite|moderation|comptes|statistiques|desabonner|compte|concours)",
+      "source": "/:a(publier|now|activite|messages|moderation|comptes|statistiques|desabonner|compte|concours)",
       "destination": "/app"
     },
     {
