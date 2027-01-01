@@ -1,8 +1,9 @@
-import { Suspense, lazy, useRef, useState, type FormEvent } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { A, go, useApp, useData, useHead } from '../lib/app';
 import { Invite } from '../join';
 import { POST, WHO, db, get, house, slides, type Note, type Post } from '../lib/db';
+import { aimed, land } from '../lib/nav';
 import { amended, forget, known, offer } from '../lib/keep';
 import { bare, ago, plural } from '../lib/util';
 import { Loupe, usePinch } from '../motion';
@@ -14,8 +15,9 @@ const Voice = lazy(() => import('../as').then((m) => ({ default: m.Voice })));
 const AsOne = lazy(() => import('../as').then((m) => ({ default: m.AsOne })));
 
 export function PhotoPage({ id }: { id: string }) {
-  const { me, brandName, gate, attempt, list } = useApp(), { toast } = useApp(), [body, setBody] = useState(''), [sending, setSending] = useState(false), [voice, setVoice] = useState(''), [at, setAt] = useState(''), { pop, onClick } = useDouble(id), box = usePinch<HTMLElement>(), [loupe, setLoupe] = useState(false), born = useRef(''), [to, setTo] = useState<Note | null>(null), [fix, setFix] = useState<{ id: string } & Partial<Post>>();
+  const { me, brandName, gate, attempt, list } = useApp(), { toast } = useApp(), [body, setBody] = useState(''), [sending, setSending] = useState(false), [voice, setVoice] = useState(''), [at, setAt] = useState(''), { pop, onClick } = useDouble(id), box = usePinch<HTMLElement>(), [loupe, setLoupe] = useState(false), born = useRef(''), goal = useMemo(aimed, [id]), [to, setTo] = useState<Note | null>(null), [fix, setFix] = useState<{ id: string } & Partial<Post>>();
   const q = useData(() => Promise.all([get<Post | null>(db.from('posts').select(POST).eq('id', id).maybeSingle()), get<Note[]>(db.from('comments').select(`id,body,parent,likes,created_at,author:profiles!author(${WHO})`).eq('post', id).order('created_at').limit(300))]), [id]);
+  const ready = !!q.data; useEffect(() => { if (ready && goal) land(goal); }, [ready, goal]);
   const raw = q.data ? q.data[0] : known(id), post = raw && { ...raw, ...(q.data ? undefined : amended(id)), ...(fix?.id === id ? fix : undefined) }; useHead(post ? `${alt(post, brandName(post.brand))} | 10-10` : undefined, post?.caption || undefined);
   if (!post) return q.data ? <Missing what={tr('Cette photo')} /> : <Wait error={q.error} />;
   const p = post, notes = q.data?.[1] ?? [];
@@ -39,7 +41,7 @@ export function PhotoPage({ id }: { id: string }) {
         <Acts p={p} onComment={() => (me ? document.getElementById('c-body')?.focus() : gate(tr('Créez un compte pour commenter')))} />
         <h2>{notes.length ? plural(notes.length, 'commentaire') : q.data ? tr('Aucun commentaire') : p.comments ? plural(p.comments, 'commentaire') : tr('Commentaires')}</h2>
         {q.error && <p className="mut" role="alert">{q.error}</p>}
-        <ul className="notes">{shown.filter((n) => root(n) === n).map((n) => { const under = shown.filter((x) => x !== n && root(x) === n); return <li key={n.id} data-born={n.id === born.current}>{note(n)}{(under.length > 0 || (to && root(to) === n)) && <ul className="under">{under.map((x) => <li key={x.id} data-born={x.id === born.current}>{note(x)}</li>)}{to && root(to) === n && <li key="form">{form}</li>}</ul>}</li>; })}</ul>
+        <ul className="notes">{shown.filter((n) => root(n) === n).map((n) => { const under = shown.filter((x) => x !== n && root(x) === n); return <li key={n.id} data-note={n.id} data-born={n.id === (born.current || goal)}>{note(n)}{(under.length > 0 || (to && root(to) === n)) && <ul className="under">{under.map((x) => <li key={x.id} data-note={x.id} data-born={x.id === (born.current || goal)}>{note(x)}</li>)}{to && root(to) === n && <li key="form">{form}</li>}</ul>}</li>; })}</ul>
         {!to && form}
         {team && <Suspense fallback={null}><AsOne post={id} load={q.load} /></Suspense>}
         <Invite />

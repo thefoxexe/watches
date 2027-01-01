@@ -11,6 +11,7 @@ import { ago, fr, heat, plural, shrink, slugify, tree, type Node } from '../lib/
 import { Ink, calm } from '../motion';
 import { Houses, showcaseOf } from '../shots';
 import { under } from '../lib/photos';
+import { aimed, land } from '../lib/nav';
 import { At, BrandSelect, By, Count, Feed, Follow, Ghost, Heard, Icon, Missing, Mosaic, Remove, Report, Share, Vote, Wait, useSay } from '../ui';
 import { tr } from '../lib/i18n';
 /** Des rangées pleines : jamais une photo seule au milieu des sujets. */
@@ -98,15 +99,15 @@ function Write({ thread, parent, done, focus }: { thread: string; parent?: strin
 }
 function Branch({ n, thread, load, born, deep = 0 }: { n: Node<Reply>; thread: string; load: (id?: string) => Promise<unknown>; born: string; deep?: number }) {
   const { me, gate, list } = useApp(), [open, setOpen] = useState(false), hidden = list('blocks').includes(n.author.id), row = useRef<HTMLLIElement>(null);
-  useEffect(() => { if (n.id === born) row.current?.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }); }, [born, n.id]); // la réponse qu'on vient d'écrire
+  useEffect(() => { if (n.id !== born) return; if (n.id === aimed()) land(n.id); else row.current?.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }); }, [born, n.id]); // la réponse qu'on vient d'écrire
   const said = useSay('replies', n.id, { body: n.body }, n.author?.id);
-  return <li ref={row} className="branch" data-born={n.id === born}><By who={n.author} size={30}>{ago(n.created_at)}</By>{hidden ? <p className="mut">{tr('Réponse d’un membre masqué.')}</p> : <p className="body">{fr(said.text.body)}</p>}
+  return <li ref={row} className="branch" data-note={n.id} data-born={n.id === born}><By who={n.author} size={30}>{ago(n.created_at)}</By>{hidden ? <p className="mut">{tr('Réponse d’un membre masqué.')}</p> : <p className="body">{fr(said.text.body)}</p>}
     <div className="tools"><Vote kind="reply_votes" id={n.id} n={n.votes} /><button type="button" className="text" onClick={() => gate(tr('Créez un compte pour répondre')) && setOpen(!open)}>{tr('Répondre')}</button>{!hidden && said.button}{me?.id === n.author.id || me?.team ? <Remove run={async () => { await get(db.from('replies').delete().eq('id', n.id)); await load(); }} /> : <Report kind="replies" id={n.id} />}</div>
     {open && <Write focus thread={thread} parent={n.id} done={async (id) => { setOpen(false); await load(id); }} />}
     {!!n.kids.length && <ul data-flat={deep > 3}>{n.kids.map((k) => <Branch key={k.id} n={k} thread={thread} load={load} born={born} deep={deep + 1} />)}</ul>}</li>;
 }
 export function ThreadPage({ id }: { id: string }) {
-  const { brandName } = useApp(), born = useRef('');
+  const { brandName } = useApp(), born = useRef(aimed());
   const q = useData(() => Promise.all([get<Thread | null>(db.from('threads').select(THREAD).eq('id', id).maybeSingle()), get<Reply[]>(db.from('replies').select(`id,parent,body,votes,created_at,author:profiles!author(${WHO})`).eq('thread', id).order('votes', { ascending: false }).order('created_at').limit(500))]), [id]);
   const topic = q.data?.[0]; useHead(topic ? `${topic.title} | ${brandName(topic.brand)} | 10-10` : undefined, topic?.body.slice(0, 155) || undefined);
   if (!q.data) return <Wait error={q.error} />;

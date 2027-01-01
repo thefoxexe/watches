@@ -35,6 +35,15 @@ function restore(y: number) {
   let n = 0, stop = false; const quit = () => { stop = true; }; for (const k of ['wheel', 'touchstart', 'keydown']) addEventListener(k, quit, { once: true, passive: true });
   const f = () => { if (stop) return; scrollTo(0, y); if (scrollY < y - 2 && n++ < 120) requestAnimationFrame(f); }; f();
 }
+/** Le commentaire désigné par l'adresse (?mot=…) : on y arrive d'un coup, au milieu de l'écran, et il s'éclaire. */
+export const aimed = () => (nav.back ? '' : new URLSearchParams(location.search).get('mot') ?? '');
+export function land(id: string) {
+  let stop = false, last = 0; const quit = () => { stop = true; }, from = Date.now(); for (const k of ['wheel', 'touchstart', 'keydown']) addEventListener(k, quit, { once: true, passive: true });
+  const f = () => { // tant que les images au-dessus se chargent, il reste au milieu, même suivi d'un long fil
+    const e = document.querySelector<HTMLElement>(`[data-note="${CSS.escape(id)}"]`); if (stop || !e || Date.now() - from > 1500) return;
+    const r = e.getBoundingClientRect(), y = Math.max(0, Math.round(scrollY + r.top - Math.max(70, (innerHeight - Math.min(r.height, 160)) / 2))); if (y !== last) scrollTo(0, last = y); requestAnimationFrame(f); };
+  f();
+}
 export function go(to: string, replace = false) {
   const path = local(to);
   if (path === where() && !replace) { if (scrollY > 40) scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); else dispatchEvent(new Event('encore')); return; } // déjà là : on remonte, puis on actualise
