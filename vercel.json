@@ -11,6 +11,36 @@
       "source": "/:l(en|de|it)/calibres/1120",
       "destination": "/:l/calibres",
       "permanent": true
+    },
+    {
+      "source": "/m/yannlegall",
+      "destination": "/m/yannou",
+      "permanent": true
+    },
+    {
+      "source": "/m/ninakellner",
+      "destination": "/m/ninak",
+      "permanent": true
+    },
+    {
+      "source": "/m/samrochaz",
+      "destination": "/m/samtictac",
+      "permanent": true
+    },
+    {
+      "source": "/m/marcobernasca",
+      "destination": "/m/bernascamarco",
+      "permanent": true
+    },
+    {
+      "source": "/m/lucas-mottier",
+      "destination": "/m/lucasmotte",
+      "permanent": true
+    },
+    {
+      "source": "/m/elodie-girardet",
+      "destination": "/m/elogrdt",
+      "permanent": true
     }
   ],
   "rewrites": [
