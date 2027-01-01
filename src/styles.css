@@ -614,6 +614,7 @@ input:not([type=checkbox], [type=file], [type=range]), select, textarea { border
 small em[data-ok] { margin-left: 9px; font-style: normal; font-weight: 650; color: #fff; } small em[data-ok=true] { color: #f2cf96; }
 @media (min-width: 701px) and (max-width: 1239px) { .rail .end, .rail .end > a, .rail .end > a:not(.own) { width: 100%; } .rail .end > a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; } }
 .side { top: 88px; height: calc(100dvh - 88px - 18px - env(safe-area-inset-bottom)); overflow: hidden; align-content: start; } .side .hot > :first-child { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.gold { color: #e6c38c; }
 .side { display: flex; flex-direction: column; } .side > h3:first-child { margin-top: 0; } .side .legal { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: auto; padding-top: 16px; } .side .legal > span { flex-basis: 100%; }
 @media (max-width: 700px) { .side { display: none; } }
 .page-t { --w: min(1180px, 100% - 2 * var(--pad)); background: #050505; padding-bottom: 60px; } .page-t > * { width: var(--w); margin-inline: auto; } .page-t h1, .page-t h2 { font-family: var(--display); font-weight: 700; font-stretch: 100%; line-height: .98; letter-spacing: -.045em; margin: 0; } .page-t h1 { font-size: clamp(58px, 8.400vw, 124px); } .page-t h2 { font-size: clamp(40px, 5.200vw, 76px); } .page-t p { margin: 0; } .page-t .gold { color: #e6c38c; font-weight: 600; }
