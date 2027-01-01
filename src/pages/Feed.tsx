@@ -107,7 +107,7 @@ export function Search() {
       {!!hit.length && <section><h2>{tr('Marques')}</h2><ul className="marks">{hit.slice(0, 8).map((b) => <li key={b.slug}><A href={`/salons/${b.slug}`}>{hasLogo(b.slug) && <span className="spot"><Logo brand={b.slug} /></span>}<b>{b.name}{b.followers > 0 && <small>{plural(b.followers, 'abonné')}</small>}</b><Icon n="right" /></A></li>)}</ul></section>}
       <Models q={s} />
       {!!people.length && <section><h2>{tr('Membres')}</h2><ul className="people">{people.map((p) => <li key={p.id}><A className="by" href={`/m/${p.handle}`}><Avatar who={p} /><span><b><At who={p} /></b>{p.city && <small>{p.city}</small>}</span></A></li>)}</ul></section>}
-      {!!threads.length && <section><h2>{tr('Discussions')}</h2><ul className="lines">{threads.map((t) => <li key={t.id}><A href={`/sujet/${t.id}`}><b><Heard t={t} part="title" /></b><small>{plural(t.replies, 'réponse')}</small></A></li>)}</ul></section>}
+      {!!threads.length && <section><h2>{tr('Forum')}</h2><ul className="lines">{threads.map((t) => <li key={t.id}><A href={`/sujet/${t.id}`}><b><Heard t={t} part="title" /></b><small>{plural(t.replies, 'réponse')}</small></A></li>)}</ul></section>}
       <section><h2>{tr('Photos')}</h2>
       <Feed k={s} empty={<p>{tr('Aucune photo pour « {0} ».', s)}</p>} query={(before, n) => { let x = db.from('posts').select(POST).neq('author', OFFICIAL).or([`model.ilike."${like}"`, `caption.ilike."${like}"`, hit.length && `brand.in.(${hit.map((b) => b.slug)})`].filter(Boolean).join(',')).order('created_at', { ascending: false }).limit(n); if (before) x = x.lt('created_at', before); return get<Post[]>(x); }} /></section>
     </>}
