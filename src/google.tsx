@@ -10,7 +10,7 @@ import { tr } from './lib/i18n';
 export function Pick() {
   const { me, toast, reloadMe } = useApp(), [handle, setHandle] = useState(''), [err, setErr] = useState(''), [busy, setBusy] = useState(false), [ok, setOk] = useState(false), id = me?.id;
   // La session gardée ici peut être ancienne : c'est le compte qui dit si le pseudo est déjà choisi.
-  useEffect(() => { if (!id) return; let on = true; db.auth.getUser().then(async ({ data }) => { if (!on) return; if (data.user?.user_metadata.handle) { await db.auth.refreshSession(); go('/', true); } else setOk(true); }); return () => { on = false; }; }, [id]);
+  useEffect(() => { if (!id) return; let on = true; db.auth.getUser().then(async ({ data }) => { if (!on) return; if (data.user?.user_metadata.handle) { await db.auth.refreshSession(); let to = '/'; try { to = sessionStorage.getItem('vers') ?? '/'; } catch { /* navigation privée */ } go(to, true); } else setOk(true); }); return () => { on = false; }; }, [id]);
   useEffect(() => { if (ok && me) { const h = me.handle.replace(/-\d+$/, ''); setHandle((x) => x || (HANDLE.test(h) && h !== 'membre' ? h : '')); } }, [ok]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!me) return <Account mode="connexion" />;
   const save = async (e: FormEvent) => {

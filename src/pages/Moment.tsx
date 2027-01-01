@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { Camera, Crop, justNow, native, takePhoto, type Shot } from '../camera';
-import { Film } from '../film';
-import { NONE, Choose, Shutter, Tag } from '../choose';
+
+import { NONE, Choose, Tag } from '../choose';
 import { A, go, useApp, useData } from '../lib/app';
 import { WHO, db, get, type Watch, type Who } from '../lib/db';
 import { days, done, lit, soon, ten } from '../lib/ten';
@@ -158,6 +158,6 @@ export function MomentPage() {
     {shot ? <form className="fields" onSubmit={send}><figure><img src={shot.url} alt={tr('Votre photo')} width={shot.w} height={shot.h} /><Tag v={v} empty={tr('Quelle montre ?')} onClick={() => setAsk(true)} /></figure>
       <div className="fields"><label>{tr('Un mot')}<input id="n-line" name="line" maxLength={120} placeholder={tr('Facultatif')} autoComplete="off" /></label>
         <p className="row"><button className="btn" disabled={busy}>{busy ? tr('Un instant…') : tr('Publier jusqu’au prochain 10-10')}</button><button type="button" className="btn line" disabled={busy} onClick={take}>{tr('Reprendre')}</button></p></div>{ask && <Choose photo={shot.url} mine={mine} done={(x) => { setV(x); setAsk(false); }} close={() => setAsk(false)} />}</form>
-    : <><p className="lede">{tr('Ce que vous portez, maintenant. La photo se prend ici, sans passer par votre galerie, et disparaît au prochain 10-10.')}</p><Film n="jour" /><Shutter onClick={take}>{tr('Photographier')}</Shutter></>}
+    : <button type="button" className="snap" onClick={take}><b aria-hidden="true">10</b><b aria-hidden="true">10</b><span><i /><i /><i /><i /><em>{tr('Touchez pour prendre la photo')}</em><u /></span></button>}
     {cam && <Camera ratio={9 / 16} title={SAY} done={(s) => { keep(s); setCam(false); }} close={() => setCam(false)} />}{raw && <Crop src={raw} only={9 / 16} done={keep} close={() => setRaw(null)} />}</div>;
 }

@@ -407,7 +407,6 @@
 "Un mot": "Due parole",
 "Publier jusqu’au prochain 10-10": "Pubblica fino al prossimo 10-10",
 "Reprendre": "Rifai",
-"Ce que vous portez, maintenant. La photo se prend ici, sans passer par votre galerie, et disparaît au prochain 10-10.": "Quello che indossi, adesso. La foto si scatta qui, senza passare dalla galleria, e sparisce al prossimo 10-10.",
 "Photographier": "Scatta una foto",
 "Créez un compte pour commenter": "Crea un account per commentare",
 "Loupe": "Lente",
@@ -1574,5 +1573,8 @@
 "Les ventes par virement sont en euros. Donnez à Stripe un IBAN qui les accepte ; sinon, l’argent est changé dans la monnaie de votre compte, avec des frais de change.": "Le vendite con bonifico sono in euro. Dai a Stripe un IBAN che li accetti; altrimenti il denaro viene cambiato nella valuta del tuo conto, con spese di cambio.",
 "Exception : le compte officiel @10-10 et quelques comptes sont tenus par l’équipe, qui lit et répond aux messages que vous leur envoyez.": "Eccezione: l’account ufficiale @10-10 e alcuni altri sono gestiti dal team, che legge i messaggi inviati a loro e risponde.",
 "Si vous signalez, l’équipe voit les derniers messages de cette conversation.": "Se segnali, il team vede gli ultimi messaggi di questa conversazione.",
-"Vous portez quoi aujourd’hui ?": "Cosa porti oggi al polso?"
+"Vous portez quoi aujourd’hui ?": "Cosa porti oggi al polso?",
+"Touchez pour prendre la photo": "Tocca per scattare la foto",
+"Vous ne recevrez plus le rappel du 10-10.": "Non riceverai più il promemoria del 10-10.",
+"Ne plus recevoir le rappel du 10-10 ?": "Non ricevere più il promemoria del 10-10?"
 }

@@ -407,7 +407,6 @@
 "Un mot": "A few words",
 "Publier jusqu’au prochain 10-10": "Post until the next 10-10",
 "Reprendre": "Retake",
-"Ce que vous portez, maintenant. La photo se prend ici, sans passer par votre galerie, et disparaît au prochain 10-10.": "What you’re wearing, right now. The photo is taken here, not picked from your gallery, and disappears at the next 10-10.",
 "Photographier": "Take a photo",
 "Créez un compte pour commenter": "Create an account to comment",
 "Loupe": "Loupe",
@@ -1574,5 +1573,8 @@
 "Les ventes par virement sont en euros. Donnez à Stripe un IBAN qui les accepte ; sinon, l’argent est changé dans la monnaie de votre compte, avec des frais de change.": "Bank transfer sales are in euros. Give Stripe an IBAN that accepts them; otherwise the money is converted to your account’s currency, with exchange fees.",
 "Exception : le compte officiel @10-10 et quelques comptes sont tenus par l’équipe, qui lit et répond aux messages que vous leur envoyez.": "Exception: the official @10-10 account and a few others are run by the team, which reads and answers the messages you send them.",
 "Si vous signalez, l’équipe voit les derniers messages de cette conversation.": "If you report, the team sees the latest messages in this conversation.",
-"Vous portez quoi aujourd’hui ?": "What are you wearing today?"
+"Vous portez quoi aujourd’hui ?": "What are you wearing today?",
+"Touchez pour prendre la photo": "Tap to take the photo",
+"Vous ne recevrez plus le rappel du 10-10.": "You won’t get the 10-10 reminder any more.",
+"Ne plus recevoir le rappel du 10-10 ?": "Stop the 10-10 reminder?"
 }

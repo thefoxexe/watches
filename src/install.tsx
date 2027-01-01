@@ -64,8 +64,8 @@ export function Install() {
   useRedraw(); const [open, setOpen] = useState(false); if (installed()) return <p className="ok"><Icon n="check" />{tr('10-10 est installée sur cet appareil.')}</p>;
   return <div className="app-in"><img src="/marque/favicon-192.png" alt="" width={56} height={56} /><p><b>{tr('Installer 10-10')}</b><small>{tr('Une icône sur votre écran d’accueil, en plein écran.')}</small></p><button type="button" className="btn" onClick={() => (ask ? prompt() : setOpen(true))}>{ask ? tr('Installer') : tr('Comment faire')}</button>{open && <Sheet close={() => setOpen(false)} />}</div>;
 }
-interface Prefs { comments: boolean; replies: boolean; follows: boolean; likes: boolean; friends: boolean; market: boolean; daily: boolean; quiet: boolean; mail: boolean; mail_comments: boolean; mail_follows: boolean; mail_likes: boolean; mail_friends: boolean; mail_market: boolean; mail_weekly: boolean; messages: boolean; mail_messages: boolean }
-const BASE: Prefs = { comments: true, replies: true, follows: true, likes: true, friends: true, market: true, daily: true, quiet: true, mail: true, mail_comments: true, mail_follows: true, mail_likes: true, mail_friends: true, mail_market: true, mail_weekly: true, messages: true, mail_messages: true };
+interface Prefs { comments: boolean; replies: boolean; follows: boolean; likes: boolean; friends: boolean; market: boolean; daily: boolean; quiet: boolean; mail: boolean; mail_comments: boolean; mail_follows: boolean; mail_likes: boolean; mail_friends: boolean; mail_market: boolean; mail_weekly: boolean; messages: boolean; mail_messages: boolean; mail_daily: boolean }
+const BASE: Prefs = { comments: true, replies: true, follows: true, likes: true, friends: true, market: true, daily: true, quiet: true, mail: true, mail_comments: true, mail_follows: true, mail_likes: true, mail_friends: true, mail_market: true, mail_weekly: true, messages: true, mail_messages: true, mail_daily: true };
 /** Chaque type, avec son réglage par mail et sur le téléphone. */
 const KINDS: [string, string, keyof Prefs | null, keyof Prefs | null][] = [
   [mark('Messages privés'), mark('Avec le nom et le début du message'), 'mail_messages', 'messages'],
@@ -74,7 +74,7 @@ const KINDS: [string, string, keyof Prefs | null, keyof Prefs | null][] = [
   [mark('J’aime'), mark('Regroupés, jamais un par un'), 'mail_likes', 'likes'],
   [mark('Photos de vos abonnements'), mark('Une alerte par personne et par jour, au plus'), 'mail_friends', 'friends'],
   [mark('Marketplace'), mark('Son ouverture, puis les messages et les offres'), 'mail_market', 'market'],
-  [mark('Le 10-10'), mark('Chaque jour à 10 h 10 : cinq minutes pour montrer votre montre'), null, 'daily'],
+  [mark('Le 10-10'), mark('Chaque jour à 10 h 10 : cinq minutes pour montrer votre montre'), 'mail_daily', 'daily'],
   [mark('Le résumé du dimanche'), mark('Les plus belles photos de la semaine'), 'mail_weekly', null],
 ];
 export function Alerts() {
@@ -121,8 +121,8 @@ function Offered({ what, close }: { what: string; close: () => void }) {
 }
 /** Le lien au bas des mails : couper sans se connecter. Un bouton, car certaines messageries ouvrent les liens toutes seules. */
 export function Unsubscribe() {
-  const { attempt } = useApp(), q = new URLSearchParams(location.search), [t] = useState(q.get('t') ?? ''), week = q.get('q') === 'semaine', [done, setDone] = useState(false), [busy, setBusy] = useState(false);
-  const stop = async () => { setBusy(true); await attempt(async () => { if (!/^[0-9a-f-]{36}$/.test(t) || !(await get<boolean>(db.rpc('mail_stop', { t, what: week ? 'semaine' : 'activite' })))) throw new Error(tr('Ce lien n’est plus valable. Réglez vos mails depuis votre compte.')); setDone(true); }); setBusy(false); };
-  return <div className="empty page">{done ? <><h1>{tr('C’est fait')}</h1><p>{week ? tr('Vous ne recevrez plus le résumé du dimanche.') : tr('Vous ne recevrez plus de mails de notification.')}</p></> : <><h1>{week ? tr('Ne plus recevoir le résumé du dimanche ?') : tr('Ne plus recevoir les mails de notification ?')}</h1><p>{tr('Tout restera visible dans l’application.')}</p><button type="button" className="btn" disabled={busy} onClick={stop}>{tr('Me désinscrire')}</button></>}
+  const { attempt } = useApp(), q = new URLSearchParams(location.search), [t] = useState(q.get('t') ?? ''), week = q.get('q') === 'semaine', ten = q.get('q') === 'dix', [done, setDone] = useState(false), [busy, setBusy] = useState(false);
+  const stop = async () => { setBusy(true); await attempt(async () => { if (!/^[0-9a-f-]{36}$/.test(t) || !(await get<boolean>(db.rpc('mail_stop', { t, what: week ? 'semaine' : ten ? 'dix' : 'activite' })))) throw new Error(tr('Ce lien n’est plus valable. Réglez vos mails depuis votre compte.')); setDone(true); }); setBusy(false); };
+  return <div className="empty page">{done ? <><h1>{tr('C’est fait')}</h1><p>{week ? tr('Vous ne recevrez plus le résumé du dimanche.') : ten ? tr('Vous ne recevrez plus le rappel du 10-10.') : tr('Vous ne recevrez plus de mails de notification.')}</p></> : <><h1>{week ? tr('Ne plus recevoir le résumé du dimanche ?') : ten ? tr('Ne plus recevoir le rappel du 10-10 ?') : tr('Ne plus recevoir les mails de notification ?')}</h1><p>{tr('Tout restera visible dans l’application.')}</p><button type="button" className="btn" disabled={busy} onClick={stop}>{tr('Me désinscrire')}</button></>}
     <p><A href="/compte/notifications">{tr('Choisir ce que je reçois')}</A></p></div>;
 }

@@ -407,7 +407,6 @@
 "Un mot": "Ein paar Worte",
 "Publier jusqu’au prochain 10-10": "Bis zum nächsten 10-10 posten",
 "Reprendre": "Neu aufnehmen",
-"Ce que vous portez, maintenant. La photo se prend ici, sans passer par votre galerie, et disparaît au prochain 10-10.": "Was du gerade trägst. Das Foto entsteht hier, nicht aus deiner Galerie, und verschwindet beim nächsten 10-10.",
 "Photographier": "Fotografieren",
 "Créez un compte pour commenter": "Erstelle ein Konto, um zu kommentieren",
 "Loupe": "Lupe",
@@ -1574,5 +1573,8 @@
 "Les ventes par virement sont en euros. Donnez à Stripe un IBAN qui les accepte ; sinon, l’argent est changé dans la monnaie de votre compte, avec des frais de change.": "Verkäufe per Überweisung laufen in Euro. Gib Stripe eine IBAN, die Euro annimmt; sonst wird das Geld in die Währung deines Kontos umgerechnet, mit Wechselgebühren.",
 "Exception : le compte officiel @10-10 et quelques comptes sont tenus par l’équipe, qui lit et répond aux messages que vous leur envoyez.": "Ausnahme: Das offizielle Konto @10-10 und einige weitere werden vom Team geführt, das die Nachrichten an sie liest und beantwortet.",
 "Si vous signalez, l’équipe voit les derniers messages de cette conversation.": "Wenn du meldest, sieht das Team die letzten Nachrichten dieser Unterhaltung.",
-"Vous portez quoi aujourd’hui ?": "Was trägst du heute?"
+"Vous portez quoi aujourd’hui ?": "Was trägst du heute?",
+"Touchez pour prendre la photo": "Tippen, um das Foto zu machen",
+"Vous ne recevrez plus le rappel du 10-10.": "Du erhältst die 10-10-Erinnerung nicht mehr.",
+"Ne plus recevoir le rappel du 10-10 ?": "Keine 10-10-Erinnerung mehr?"
 }
