@@ -1,6 +1,6 @@
 import { clock, step } from './lib/ten';
 import { tr } from './lib/i18n';
-import { Icon } from './ui';
+import { FLAME, Icon } from './ui';
 
 /** Le signe du 10-10 : un cadran doré. Pendant les cinq minutes, l'anneau se vide et l'aiguille avance pour de vrai ; sinon, il sourit à 10 h 10. */
 export function Dial({ left, size = 132 }: { left?: number; size?: number }) {
@@ -21,22 +21,48 @@ export const Week = ({ n }: { n: number }) => { const k = n ? ((n - 1) % 7) + 1 
 export const Timer = ({ left }: { left: number }) => <time role="timer" aria-label={tr('Temps restant')}>{clock(left)}</time>;
 
 const pic = (src: string, cors = false) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); if (cors) i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = no; i.src = src; });
-/** L'image à partager : sa photo, le tampon, ses flammes, et l'adresse. Format story. */
-async function card(url: string, late: number, n: number, handle: string) {
-  const [photo, logo] = await Promise.all([pic(url, true), pic('/marque/10-10-or.png')]); await document.fonts.load('700 40px "Archivo Variable"').catch(() => {});
-  const c = document.createElement('canvas'), W = c.width = 1080, H = c.height = 1920, g = c.getContext('2d')!, k = Math.max(W / photo.width, H / photo.height), F = '"Archivo Variable", Arial, sans-serif';
-  g.drawImage(photo, (W - photo.width * k) / 2, (H - photo.height * k) / 2, photo.width * k, photo.height * k);
-  const shade = (y0: number, y1: number, a: number) => { const s = g.createLinearGradient(0, y0, 0, y1); s.addColorStop(0, `rgba(5,5,5,${a})`); s.addColorStop(1, 'rgba(5,5,5,0)'); g.fillStyle = s; g.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); }; shade(0, 620, .8); shade(H, H - 900, .92);
-  g.drawImage(logo, W / 2 - 170, 210, 340, 340 * logo.height / logo.width); g.textAlign = 'center';
-  const or = g.createLinearGradient(240, 1240, 840, 1500); or.addColorStop(0, '#fff1d2'); or.addColorStop(.5, '#d9b077'); or.addColorStop(1, '#a87a41');
-  g.fillStyle = or; g.font = `750 ${late ? 112 : 170}px ${F}`; g.fillText(punctual(late), W / 2, 1520, W - 120);
-  if (n > 1) { g.fillStyle = '#ff9a3d'; g.font = `650 46px ${F}`; g.fillText(`🔥 ${tr('{0} jours de suite', n)}`, W / 2, 1612); }
-  g.fillStyle = '#ffffffc8'; g.font = `600 40px ${F}`; g.fillText(`@${handle}  |  10-10.watch`, W / 2, 1700);
-  return new Promise<Blob>((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('image'))), 'image/jpeg', .93));
+/** L'image à partager, format story. La photo entière devient un cadran : le chemin de fer doré des montres rectangulaires l'entoure, et « 10 » « 10 » se lisent là où pointent les aiguilles à 10 h 10. */
+export async function card(x: Ten10, n: number, handle: string) {
+  const [photo, logo] = await Promise.all([pic(x.url, true), pic('/marque/10-10-or.png')]); await document.fonts.load('700 40px "Archivo Variable"').catch(() => {});
+  const c = document.createElement('canvas'), W = c.width = 1080, H = c.height = 1920, g = c.getContext('2d')!, late = x.late ?? 0, font = (w: number, s: number) => { g.font = `${w} ${s}px "Archivo Variable", Arial, sans-serif`; };
+  const gold = (x0: number, y0: number, x1: number, y1: number) => { const o = g.createLinearGradient(x0, y0, x1, y1); o.addColorStop(0, '#fff1d2'); o.addColorStop(.45, '#d9b077'); o.addColorStop(1, '#9a6f3a'); return o; };
+  // le fond : la photo elle-même, très sombre et floue, pour que chaque image ait sa couleur
+  g.fillStyle = '#0b0b0c'; g.fillRect(0, 0, W, H);
+  const t = document.createElement('canvas'); t.width = 27; t.height = 48; const q = t.getContext('2d')!, z = Math.max(27 / photo.width, 48 / photo.height); q.drawImage(photo, (27 - photo.width * z) / 2, (48 - photo.height * z) / 2, photo.width * z, photo.height * z); g.imageSmoothingQuality = 'high'; g.globalAlpha = .34; g.drawImage(t, 0, 0, W, H); g.globalAlpha = 1;
+  const v = g.createRadialGradient(W / 2, 900, 300, W / 2, 900, 1150); v.addColorStop(0, 'rgba(11,11,12,.35)'); v.addColorStop(1, 'rgba(11,11,12,.96)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  // l'en-tête
+  g.textAlign = 'center'; const lw = 250, lh = lw * logo.height / logo.width; g.drawImage(logo, (W - lw) / 2, 138, lw, lh);
+  // la photo, jamais coupée
+  const k = Math.min(800 / photo.width, 1000 / photo.height), w = photo.width * k, h = photo.height * k, cx = W / 2, cy = 905, rr = (m: number, r: number) => { g.beginPath(); g.roundRect(cx - w / 2 - m, cy - h / 2 - m, w + 2 * m, h + 2 * m, r); };
+  g.save(); rr(0, 44); g.clip(); g.drawImage(photo, cx - w / 2, cy - h / 2, w, h); g.restore();
+  // le chemin de fer : soixante minutes, douze heures
+  const or = gold(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), IN = 22, OUT = 50; g.strokeStyle = or; g.lineWidth = 2.5; rr(IN, 62); g.stroke(); rr(OUT, 86); g.stroke();
+  g.save(); const ring = new Path2D(); ring.roundRect(cx - w / 2 - OUT, cy - h / 2 - OUT, w + 2 * OUT, h + 2 * OUT, 86); ring.roundRect(cx - w / 2 - IN, cy - h / 2 - IN, w + 2 * IN, h + 2 * IN, 62); g.clip(ring, 'evenodd');
+  const A = w / 2 + 36, B = h / 2 + 36; g.fillStyle = or;
+  for (let i = 0; i < 60; i++) { // à pas réguliers le long du cadre, en partant de midi
+    const P = 4 * (A + B), d = (i / 60) * P, [px, py, side] = d < A ? [d, -B, 0] : d < A + 2 * B ? [A, d - A - B, 1] : d < 3 * A + 2 * B ? [2 * A + 2 * B - d, B, 0] : d < 3 * A + 4 * B ? [-A, 3 * A + 3 * B - d, 1] : [d - P, -B, 0], f = i % 5 ? 3 : 11;
+    if (side) g.fillRect(cx + px - 30, cy + py - f / 2, 60, f); else g.fillRect(cx + px - f / 2, cy + py - 30, f, 60);
+  }
+  g.restore();
+  // « 10 » et « 10 », à la place des aiguilles
+  const y10 = cy - (w / 2 + 36) / Math.tan(Math.PI / 3); font(800, 58); g.textBaseline = 'middle';
+  for (const s of [-1, 1]) { const X = cx + s * (w / 2 + 36); g.fillStyle = '#0b0b0c'; g.beginPath(); g.roundRect(X - 46, y10 - 42, 92, 84, 26); g.fill(); g.strokeStyle = or; g.lineWidth = 3; g.stroke(); g.fillStyle = gold(X - 40, y10 - 30, X + 40, y10 + 30); g.fillText('10', X, y10 + 4); }
+  // à l'heure ou en retard : le cachet, à cheval sur le cadre
+  const bottom = cy + h / 2 + 36; font(800, 46); const word = punctual(late), ww = g.measureText(word).width + 84; g.beginPath(); g.roundRect(cx - ww / 2, bottom - 46, ww, 92, 46);
+  if (late) { g.fillStyle = '#0b0b0c'; g.fill(); g.strokeStyle = or; g.lineWidth = 3; g.stroke(); g.fillStyle = '#f3dfba'; } else { g.fillStyle = gold(cx - ww / 2, bottom - 46, cx + ww / 2, bottom + 46); g.fill(); g.fillStyle = '#17110a'; }
+  g.fillText(word, cx, bottom + 3); g.textBaseline = 'alphabetic';
+  // la montre, son porteur, ses jours de suite
+  let y = Math.max(bottom + 150, 1560); const watch = [x.name, x.model].filter(Boolean).join(' '); g.fillStyle = '#f6f3ec';
+  if (watch) { let s = 68; do font(780, s -= 2); while (s > 34 && g.measureText(watch).width > W - 150); g.fillText(watch, cx, y, W - 150); y += 74; }
+  font(600, 42); const at = `@${handle}`, fl = n > 1 ? String(n) : '', gap = fl ? 34 : 0, a1 = g.measureText(at).width; font(800, 44); const a2 = fl ? g.measureText(fl).width + 52 : 0, x0 = cx - (a1 + gap + a2) / 2; g.textAlign = 'left'; font(600, 42); g.fillStyle = '#ffffffc4'; g.fillText(at, x0, y);
+  if (fl) { g.save(); g.translate(x0 + a1 + gap, y - 40); g.scale(2, 2); g.fillStyle = '#ff9a3d'; g.fill(new Path2D(FLAME)); g.restore(); font(800, 44); g.fillStyle = '#ff9a3d'; g.fillText(fl, x0 + a1 + gap + 52, y); }
+  g.textAlign = 'center'; font(700, 36); g.fillStyle = gold(cx - 200, 0, cx + 200, 0); g.fillText('10-10.watch', cx, 1800);
+  return new Promise<Blob>((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('image'))), 'image/jpeg', .94));
 }
 /** Vers les applis du téléphone ; sur ordinateur, l'image se télécharge. */
-export async function shareTen(x: { url: string; late: number | null }, n: number, handle: string) {
-  const b = await card(x.url, x.late ?? 0, n, handle), f = new File([b], '10-10.jpg', { type: 'image/jpeg' });
+export interface Ten10 { url: string; late: number | null; model?: string; name?: string }
+export async function shareTen(x: Ten10, n: number, handle: string) {
+  const b = await card(x, n, handle), f = new File([b], '10-10.jpg', { type: 'image/jpeg' });
   if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if ((e as Error).name === 'AbortError') return; } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = '10-10.jpg'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
 }
