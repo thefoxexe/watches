@@ -4,7 +4,7 @@ import { Camera, Crop, justNow, native, takePhoto, type Shot } from '../camera';
 
 import { NONE, Choose, Tag } from '../choose';
 import { A, go, useApp, useData } from '../lib/app';
-import { WHO, db, get, type Watch, type Who } from '../lib/db';
+import { WHO, db, get, official, type Watch, type Who } from '../lib/db';
 import { days, done, lit, soon, ten } from '../lib/ten';
 import { Dial, Timer, punctual, shareTen } from '../ritual';
 import { ago, plural } from '../lib/util';
@@ -40,7 +40,7 @@ async function sweep(id: string) {
   const r = await box().remove(old.map((x) => x.photo)); if (!r.error) await get(db.from('moments').delete().in('id', old.map((x) => x.id)));
 }
 
-/** Tant qu'on n'a pas montré sa montre depuis le dernier 10 h 10, celles des autres restent floues. */
+/** Tant qu'on n'a pas montré sa montre depuis le dernier 10 h 10, celles des autres restent floues. Sauf la story du compte officiel, visible de tous. */
 const useVeil = () => { const { me } = useApp(); return !soon() && (!me || !done(me)); };
 const until = (ms: number) => { const m = Math.max(1, Math.ceil(ms / 6e4)); return (m < 60 ? tr('{0} min', m) : tr('{0} h', Math.round(m / 60))).replace(' ', '\u00a0'); };
 const useNow = (fast: boolean) => { const [, set] = useState(0); useEffect(() => { const t = setInterval(() => set((n) => n + 1), fast ? 250 : 5000); return () => clearInterval(t); }, [fast]); };
@@ -70,7 +70,7 @@ function What({ n, own, close }: { n: number; own: boolean; close: () => void })
 let fresh: File | null = null; // la photo prise depuis le fil, en route vers la page de publication
 /** `followed` : comme le fil « Abonnements », seulement soi et les membres qu'on suit. */
 export function Moments({ fresh: turn = 0, followed }: { fresh?: number; followed?: boolean }) {
-  const { me, gate, toast, list } = useApp(), q = useMoments(), [at, setAt] = useState(-1), [from, setFrom] = useState<Point>(), [, again] = useState(0), follows = list('follows'), all = (q.data ?? []).filter((g) => !followed || g[0].author.id === me?.id || follows.includes(g[0].author.id)), mine = all.find((g) => g[0].author.id === me?.id), others = all.filter((g) => g !== mine), seen = read(), veil = useVeil(), shoot = async () => { if (!gate(tr('Créez un compte pour montrer ce que vous portez'))) return; if (native()) { const f = await takePhoto(); if (!f) return; if (!justNow(f)) return toast(LATE); fresh = f; } go('/now'); };
+  const { me, gate, toast, list } = useApp(), q = useMoments(), [at, setAt] = useState(-1), [from, setFrom] = useState<Point>(), [, again] = useState(0), follows = list('follows'), all = (q.data ?? []).filter((g) => !followed || g[0].author.id === me?.id || official(g[0].author.id) || follows.includes(g[0].author.id)), mine = all.find((g) => g[0].author.id === me?.id), news = all.find((g) => g !== mine && official(g[0].author.id)), others = all.filter((g) => g !== mine && g !== news), seen = read(), veil = useVeil(), shoot = async () => { if (!gate(tr('Créez un compte pour montrer ce que vous portez'))) return; if (native()) { const f = await takePhoto(); if (!f) return; if (!justNow(f)) return toast(LATE); fresh = f; } go('/now'); };
   useEffect(() => { if (me) sweep(me.id).catch(() => {}); }, [me?.id]);
   useEffect(() => { const id = setTimeout(() => { setAt(-1); q.load(); again((n) => n + 1); }, ten().next + 1500); return () => clearTimeout(id); }, [q.data]); // eslint-disable-line -- à 10 h 10, tout repart de zéro
   useEffect(() => { if (turn) q.load(); }, [turn]); // eslint-disable-line
@@ -79,10 +79,11 @@ export function Moments({ fresh: turn = 0, followed }: { fresh?: number; followe
   return <section className="now" aria-label={SAY}>
     <ul>
       {soon() ? <li className="count-t"><A href="/le-10-10"><span className="halo"><b>{days() ? tr('J-{0}', days()) : '10:10'}</b></span><span><b>{SAY}</b><small>{days() ? tr('Premier 10-10 le 1er janvier, à 10 h 10') : tr('Le premier 10-10, c’est ce matin.')}</small></span></A></li> : <li className="self">{mine ? <button type="button" onClick={(e) => open(e, mine)} aria-label={tr('Voir la vôtre')}><span className="halo" data-new={ring(mine)}><img src={mine.at(-1)!.url} alt="" /></span>{tr('Vous')}</button> : <button type="button" onClick={shoot} aria-label={tr('Prendre la vôtre')}><span className="halo empty-halo">{me ? <Avatar who={me} size={66} /> : <Icon n="camera" />}</span>{tr('Vous')}</button>}<button type="button" className="plus" onClick={shoot} aria-label={SAY}><Icon n="plus" /></button></li>}
+      {news && <li className="news"><button type="button" onClick={(e) => open(e, news)} aria-label={tr('Voir la story de @{0}', news[0].author.handle)}><span className="halo" data-new={ring(news)}><Avatar who={news[0].author} size={66} /></span><span className="nm"><At who={news[0].author} /></span></button></li>}
       {!soon() && <Ask shoot={shoot} others={others} />}
       {!veil && others.map((g) => <li key={g[0].author.id}><button type="button" onClick={(e) => open(e, g)}><span className="halo" data-new={ring(g)} data-veil={veil}><img src={g.at(-1)!.url} alt="" /></span><span className="nm">@{g[0].author.handle}</span><Flames n={lit(g[0].author)} /></button></li>)}
     </ul>
-    {at >= 0 && all[at] && <Viewer all={all} start={at} from={from} close={() => { setAt(-1); again((n) => n + 1); }} changed={q.load} />}
+    {at >= 0 && all[at] && <Viewer all={veil && all[at] === news ? [news] : all} start={veil && all[at] === news ? 0 : at} from={from} close={() => { setAt(-1); again((n) => n + 1); }} changed={q.load} />}
   </section>;
 }
 
@@ -93,7 +94,7 @@ export function Viewer({ all, start, from, close, changed }: { all: Moment[][]; 
   const { me, brandName, gate } = useApp(), closed = useVeil(), dlg = useRef<HTMLDialogElement>(null), firstNew = (g: Moment[]) => { const s = read(), i = g.findIndex((x) => !s.includes(x.id)); return i < 0 ? 0 : i; };
   const [pos, setPos] = useState(() => [start, firstNew(all[start])]), [hold, setHold] = useState(false), [ready, setReady] = useState(false), down = useRef(0), dir = useRef(0), p0 = useRef<Point>([0, 0]), drag = useRef<Point>([0, 0]), g = all[pos[0]], x = g?.[Math.min(pos[1], g.length - 1)];
   useEffect(() => { dlg.current?.showModal(); dlg.current?.focus(); }, []);
-  const own = !!x && x.author.id === me?.id, veil = closed && !own;
+  const own = !!x && x.author.id === me?.id, veil = closed && !own && !official(x?.author.id);
   useEffect(() => { if (x && !veil) saw(x.id); setReady(false); setHold(false); }, [x?.id]); // eslint-disable-line
   useEffect(() => { if (x && me && !own && !veil) db.rpc('saw', { what: x.id }).then(() => {}, () => {}); }, [x?.id, me?.id]); // eslint-disable-line
   if (!x) return null;
@@ -107,7 +108,7 @@ export function Viewer({ all, start, from, close, changed }: { all: Moment[][]; 
     onPointerUp: (e: PointerEvent<HTMLElement>) => { const [x, y] = drag.current; setHold(false); if (Math.max(Math.abs(x), Math.abs(y)) < 12) return; down.current = 1; if (y > 110 && y > Math.abs(x)) return quit(); slide(e, false); if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y)) hop(x < 0 ? 1 : -1); },
     onPointerLeave: () => setHold(false), onPointerCancel: (e: PointerEvent<HTMLElement>) => { setHold(false); slide(e, false); }, onContextMenu: (e: MouseEvent) => e.preventDefault(), onClick: () => { if (Date.now() - down.current < 350 || !down.current) step(d); down.current = 0; } });
   return <dialog ref={dlg} tabIndex={-1} className="viewer" aria-label={`${SAY} @${x.author.handle}`} style={from && { '--ox': `${from[0]}px`, '--oy': `${from[1]}px` } as CSSProperties} onCancel={(e) => { if (e.target === e.currentTarget) { e.preventDefault(); quit(); } }} onClose={(e) => e.target === e.currentTarget && close()} onKeyDown={(e) => { if (e.target instanceof HTMLTextAreaElement) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); }}>
-    <div className="frame" key={x.author.id} data-dir={dir.current} data-veil={veil}><img key={x.id} style={{ animationPlayState: hold || !ready ? 'paused' : 'running' }} src={x.url} alt={tr('Montre de @{0}{1}', x.author.handle, x.brand ? `, ${brandName(x.brand)} ${x.model}` : '')} onLoad={() => setReady(true)} onError={() => setReady(true)} draggable={false} />
+    <div className="frame" key={x.author.id} data-dir={dir.current} data-veil={veil} data-whole={official(x.author.id)}><img key={x.id} style={{ animationPlayState: hold || !ready ? 'paused' : 'running' }} src={x.url} alt={tr('Montre de @{0}{1}', x.author.handle, x.brand ? `, ${brandName(x.brand)} ${x.model}` : '')} onLoad={() => setReady(true)} onError={() => setReady(true)} draggable={false} />
       <button type="button" className="tap" aria-label={tr('Précédente')} {...tap(-1)} /><button type="button" className="tap next" aria-label={tr('Suivante')} {...tap(1)} />
       <div className="over-v"><p className="bars" aria-hidden="true">{g.map((m, i) => <i key={m.id} data-past={i < pos[1]}>{i === pos[1] && <b key={x.id} style={{ animationPlayState: hold || !ready ? 'paused' : 'running' }} onAnimationEnd={() => step(1)} />}</i>)}</p>
         <div className="between"><A className="by" href={`/m/${x.author.handle}`}><Avatar who={x.author} size={36} /><span><b><At who={x.author} /> <Flames n={lit(x.author)} /></b><small>{ago(x.created_at)}{x.late !== null && <em data-ok={!x.late}>{punctual(x.late)}</em>}</small></span></A><button type="button" className="shut-v" onClick={quit} aria-label={tr('Fermer')}><Icon n="x" /></button></div></div>
