@@ -674,7 +674,7 @@
 "Mail": "Email",
 "Téléphone": "Phone",
 "Silence la nuit": "Quiet at night",
-"Rien sur le téléphone de 22 h à 8 h. Le matin, une seule alerte résume la nuit.": "Nothing on your phone from 10 pm to 8 am. In the morning, a single alert sums up the night.",
+"Rien sur le téléphone de 22 h à 8 h, sauf les messages privés. Le matin, une seule alerte résume la nuit.": "Nothing on your phone from 10 pm to 8 am, except private messages. In the morning, one alert sums up the night.",
 "Ce lien n’est plus valable. Réglez vos mails depuis votre compte.": "This link is no longer valid. Manage your emails from your account.",
 "C’est fait": "Done",
 "Vous ne recevrez plus le résumé du dimanche.": "You won’t receive the Sunday summary anymore.",

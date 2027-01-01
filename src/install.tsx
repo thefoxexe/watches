@@ -93,7 +93,7 @@ export function Alerts() {
     {on && <p className="row"><button type="button" className="btn line" onClick={test}><Icon n="bell" />{tr('Envoyer un essai')}</button></p>}
     {pref && <><div className="choice"><div className="cols"><h2>{tr('Me prévenir pour')}</h2><span>{tr('Mail')}</span><span>{tr('Téléphone')}</span></div>
       {KINDS.map(([l, d, m, p]) => <div key={l} className="kind"><p><b>{tr(l)}</b><small>{tr(d)}</small></p>{box(m, tr(l), pref.mail, tr('Mail'))}{box(p, tr(l), any || !!on, tr('Téléphone'))}</div>)}</div>
-      <label className="switch"><span><b>{tr('Silence la nuit')}</b><small>{tr('Rien sur le téléphone de 22 h à 8 h. Le matin, une seule alerte résume la nuit.')}</small></span><input id="p-quiet" type="checkbox" role="switch" checked={pref.quiet} onChange={(e) => save({ quiet: e.target.checked })} /></label></>}</>;
+      <label className="switch"><span><b>{tr('Silence la nuit')}</b><small>{tr('Rien sur le téléphone de 22 h à 8 h, sauf les messages privés. Le matin, une seule alerte résume la nuit.')}</small></span><input id="p-quiet" type="checkbox" role="switch" checked={pref.quiet} onChange={(e) => save({ quiet: e.target.checked })} /></label></>}</>;
 }
 /** Une invitation, une seule fois : installer l'appli sur téléphone, puis activer les notifications. */
 export function Nudge({ home }: { home?: boolean }) {
