@@ -46,10 +46,10 @@ const until = (ms: number) => { const m = Math.max(1, Math.ceil(ms / 6e4)); retu
 const useNow = (fast: boolean) => { const [, set] = useState(0); useEffect(() => { const t = setInterval(() => set((n) => n + 1), fast ? 250 : 5000); return () => clearInterval(t); }, [fast]); };
 /** « 10-10 » ne se coupe jamais en fin de ligne. */
 const whole = (t: string) => t.replace(/10-10/g, '10\u2060-\u206010');
-/** L'invitation du jour, à côté de « Vous » : la question et le bouton. Pendant les cinq minutes, le temps qui reste ; une fois le 10-10 fait, plus rien. */
-function Ask({ shoot }: { shoot: () => void }) {
+/** L'invitation du jour, à côté de « Vous » : la question, le bouton, et derrière, floues, les montres des autres. Pendant les cinq minutes, le temps qui reste ; une fois le 10-10 fait, elle laisse la place aux stories. */
+function Ask({ shoot, others }: { shoot: () => void; others: Moment[][] }) {
   const { me } = useApp(), t = ten(), ok = !!me && done(me), on = t.left > 0 && !ok; useNow(on || t.next < 6e4); if (ok) return null;
-  return <li className="ask-now" data-on={on}><button type="button" onClick={shoot}><b>{SAY}</b><span><em>{whole(tr('Faire mon 10-10'))}</em>{on ? <Timer left={t.left} /> : me && <Flames n={lit(me)} />}</span></button></li>;
+  return <li className="ask-now" data-on={on}><button type="button" onClick={shoot}>{!!others.length && <i aria-hidden="true">{others.slice(0, 6).map((g) => <span key={g[0].author.id} className="halo" data-new data-veil><img src={g.at(-1)!.url} alt="" /></span>)}</i>}<b>{SAY}</b><span><em>{whole(tr('Faire mon 10-10'))}</em>{on ? <Timer left={t.left} /> : me && <Flames n={lit(me)} />}</span></button></li>;
 }
 /** Les flammes, sur un profil. Les toucher explique ce que c'est ; sur le sien, on y retrouve aussi son 10-10 du jour. */
 export function Fire({ who, best, mine }: { who: Who & { flames?: number; flame_day?: string | null; joker_day?: string | null }; best?: number; mine: boolean }) {
@@ -79,8 +79,8 @@ export function Moments({ fresh: turn = 0, followed }: { fresh?: number; followe
   return <section className="now" aria-label={SAY}>
     <ul>
       {soon() ? <li className="count-t"><A href="/le-10-10"><span className="halo"><b>{days() ? tr('J-{0}', days()) : '10:10'}</b></span><span><b>{SAY}</b><small>{days() ? tr('Premier 10-10 le 1er janvier, à 10 h 10') : tr('Le premier 10-10, c’est ce matin.')}</small></span></A></li> : <li className="self">{mine ? <button type="button" onClick={(e) => open(e, mine)} aria-label={tr('Voir la vôtre')}><span className="halo" data-new={ring(mine)}><img src={mine.at(-1)!.url} alt="" /></span>{tr('Vous')}</button> : <button type="button" onClick={shoot} aria-label={tr('Prendre la vôtre')}><span className="halo empty-halo">{me ? <Avatar who={me} size={66} /> : <Icon n="camera" />}</span>{tr('Vous')}</button>}<button type="button" className="plus" onClick={shoot} aria-label={SAY}><Icon n="plus" /></button></li>}
-      {!soon() && <Ask shoot={shoot} />}
-      {others.map((g) => <li key={g[0].author.id}><button type="button" onClick={(e) => open(e, g)}><span className="halo" data-new={ring(g)} data-veil={veil}><img src={g.at(-1)!.url} alt="" /></span><span className="nm">@{g[0].author.handle}</span><Flames n={lit(g[0].author)} /></button></li>)}
+      {!soon() && <Ask shoot={shoot} others={others} />}
+      {!veil && others.map((g) => <li key={g[0].author.id}><button type="button" onClick={(e) => open(e, g)}><span className="halo" data-new={ring(g)} data-veil={veil}><img src={g.at(-1)!.url} alt="" /></span><span className="nm">@{g[0].author.handle}</span><Flames n={lit(g[0].author)} /></button></li>)}
     </ul>
     {at >= 0 && all[at] && <Viewer all={all} start={at} from={from} close={() => { setAt(-1); again((n) => n + 1); }} changed={q.load} />}
   </section>;
