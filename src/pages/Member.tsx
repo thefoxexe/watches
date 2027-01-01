@@ -7,11 +7,10 @@ import { arrange } from '../lib/shelf';
 import { nav } from '../lib/nav';
 import { ago } from '../lib/util';
 import { Ink, Roll } from '../motion';
-import { lit } from '../lib/ten';
-import { At, Avatar, By, Feed, Flames, Follow, Icon, Missing, Remove, Report, Share, Wait } from '../ui';
+import { At, Avatar, By, Feed, Follow, Icon, Missing, Remove, Report, Share, Wait } from '../ui';
 import { Nudge } from '../install';
 import { write } from '../lib/dm';
-import { SAY as WEAR, Viewer, useMoments } from './Moment';
+import { Fire, SAY as WEAR, Viewer, useMoments } from './Moment';
 import { Logo } from '../logo';
 import { Window } from '../sale';
 import { Dial, Order, useWatchForm } from './Watch';
@@ -36,7 +35,7 @@ export function Member({ handle }: { handle: string }) {
     <header className="card-me">{now.data?.length && !blocked && !locked ? <button type="button" className="live" onClick={() => setLook(true)} aria-label={`${WEAR} Voir la photo de @${p.handle}`}><Avatar who={p} size={150} /><span>24h</span></button> : <Avatar who={p} size={150} />}<div className="top"><h1><At who={p} />{p.hidden && <span className="key" title={tr('Compte privé')}><Icon n="lock" /></span>}{mine && <A className="gear" href="/compte/reglages" aria-label={tr('Réglages')}><Icon n="gear" /></A>}</h1>
       <p className="do">{mine ? <><A className="btn line" href="/compte/reglages">{tr('Modifier le profil')}</A><Share path={`/m/${p.handle}`}>{tr('Partager')}</Share>{me?.team && <><A className="btn line" href="/moderation">{tr('À valider')}</A><A className="btn line" href="/statistiques">Statistiques</A><A className="btn line" href="/comptes">Mes comptes</A></>}</> : <><Follow kind="follows" id={p.id} onChange={(n) => setD((x) => x + n)} />{!house(p.id) && !blocked && <button type="button" className="btn line" onClick={() => gate(tr('Créez un compte pour écrire à un membre')) && attempt(() => write(p.id))}>{tr('Message')}</button>}<Share path={`/m/${p.handle}`}>{tr('Partager')}</Share></>}</p></div>
       <p className="nums"><span>{few(p.posts, 'publication')}</span>{count('followers', few(Math.max(0, p.followers + d), 'abonné'))}{count('following', few(p.following, 'abonnement'))}</p>
-      <div className="bio">{(p.name !== p.handle || !!p.num) && <p className="name">{p.name !== p.handle && <span>{p.name}</span>}{p.num && <Number n={p.num} />}</p>}{lit(p) > 0 && <p className="fire"><Flames n={lit(p)} /><span>{lit(p) > 1 ? tr('jours de suite au 10-10') : tr('Première flamme au 10-10')}{(p.flame_best ?? 0) > lit(p) && `, ${tr('record {0}', p.flame_best!)}`}</span></p>}{!p.num && mine && <Seat />}{(p.city || p.since) && <p className="at">{[p.city, p.since && tr('passionné depuis {0}', p.since)].filter(Boolean).join(', ')}</p>}{p.bio && <p className="body">{p.bio}</p>}{p.dream && <p className="dream">{tr('Rêve de')} <b>{p.dream}</b></p>}</div></header>
+      <div className="bio">{(p.name !== p.handle || !!p.num) && <p className="name">{p.name !== p.handle && <span>{p.name}</span>}{p.num && <Number n={p.num} />}</p>}<Fire who={p} best={p.flame_best} mine={mine} />{!p.num && mine && <Seat />}{(p.city || p.since) && <p className="at">{[p.city, p.since && tr('passionné depuis {0}', p.since)].filter(Boolean).join(', ')}</p>}{p.bio && <p className="body">{p.bio}</p>}{p.dream && <p className="dream">{tr('Rêve de')} <b>{p.dream}</b></p>}</div></header>
     {!mine && me?.team && <Suspense fallback={null}><JoinAs target={p.id} handle={p.handle} load={q.load} /></Suspense>}
     {!blocked && !locked && (mine || watches.length > 0) && <ul className="reel" aria-label={tr('Collection')}>{mine && <li><button type="button" onClick={form.open}><span className="disc add"><Icon n="plus" /></span>{tr('Ajouter')}</button></li>}{watches.map((w) => <li key={w.id}><A href={`/montre/${w.id}`}><span className="disc">{w.photos[0] ? <img src={photoUrl(w.photos[0].p)} alt="" loading="lazy" /> : <Logo brand={w.brand} />}</span>{w.model}</A></li>)}</ul>}
     {!locked && <div className="filter icons" role="group" aria-label={tr('Contenu du profil')}>{TABS.map(([k, l, i]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => { nav.back = false; setTab(k); }}><Icon n={i} /><span>{l}</span></button>)}<Ink /></div>}
