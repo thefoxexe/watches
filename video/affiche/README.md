@@ -1,0 +1,1 @@
+Vidéo verticale du 10-10 dans le dessin « affiche » (16,5 s). Dans un dossier de travail : copier `film.html`, `a.woff2` (Archivo), les photos de poignet, `v.mp3` (voix) et `m.mp3` (musique), puis `cap.cjs`, `son.py` et `fin.sh`.
