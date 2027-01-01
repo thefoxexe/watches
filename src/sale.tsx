@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { A, go, useApp, useData, useHead } from './lib/app';
 import { WHO, db, get, photoUrl, stripe, type Slide, type Watch, type Who } from './lib/db';
 import { lang, locale, mark, tr } from './lib/i18n';
-import { CURS, PAID_IN, curStore, home, land, lands, local, money } from './lib/money';
+import { CURS, PAID_IN, curStore, home, inEuro, land, lands, local, money } from './lib/money';
 import { Case } from './deal';
 import { Logo } from './logo';
 import { Icon, Wait } from './ui';
@@ -93,6 +93,6 @@ export function Activate({ p, load, first }: { p: Payee | null; load: () => Prom
   if (p?.ready) return <button type="button" className="to-bank" disabled={busy} onClick={open}><span>{tr('Compte bancaire')}</span><em>{p.bank ? `•••• ${p.bank}` : tr('Actif')}</em><Icon n="right" /></button>;
   return <section className="ready-m"><h2>{p?.sent ? tr('Stripe vérifie votre compte') : p ? tr('Terminez votre compte vendeur') : tr('Créez votre compte vendeur')}</h2><p>{p?.sent ? tr('Cela prend souvent quelques minutes. S’il manque un document, le bouton vous le dira.') : tr('Stripe, notre service de paiement, vérifie votre identité et votre compte bancaire une seule fois. 10-10 ne voit ni vos papiers ni votre IBAN.')}</p>
     {first && !p?.sent && <ol className="three">{[[tr('Votre identité'), tr('Nom, adresse et date de naissance.')], [tr('Votre banque'), tr('L’IBAN où arrive l’argent de vos ventes.')], [tr('Votre première annonce'), tr('Des photos, un prix, et c’est en ligne.')]].map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ol>}
-    {!p?.sent && <label className="fields">{tr('Votre pays')}<select id="m-land" value={to} onChange={(e) => setTo(e.target.value)}>{lands(PAID_IN).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>}
+    {!p?.sent && <label className="fields">{tr('Votre pays')}<select id="m-land" value={to} onChange={(e) => setTo(e.target.value)}>{lands(PAID_IN).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>}{!p?.sent && !inEuro(to) && <p className="bank-m"><b>{tr('Votre compte bancaire peut-il recevoir des euros ?').replace(' ?', '\u00a0?')}</b>{tr('Les ventes par virement sont en euros. Donnez à Stripe un IBAN qui les accepte ; sinon, l’argent est changé dans la monnaie de votre compte, avec des frais de change.')}</p>}
     <button type="button" className="btn go" disabled={busy} onClick={open}>{busy ? tr('Un instant…') : p?.sent ? tr('Voir où ça en est') : p ? tr('Continuer') : tr('Créer mon compte vendeur')}</button>{first && <A className="text" href="/marketplace/vendre">{tr('Préparer d’abord mon annonce')}</A>}</section>;
 }

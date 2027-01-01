@@ -1575,5 +1575,16 @@
 "Chaque jour à 10 h 10, tout le monde montre la montre qu’il porte. Une flamme de plus par jour de suite.": "Ogni giorno alle 10:10 tutti mostrano l’orologio che portano. Una fiamma in più per ogni giorno di fila.",
 "Compris": "Ho capito",
 "Concours en cours": "Concorso in corso",
-"{0} j": "{0} g"
+"{0} j": "{0} g",
+"Le virement se fait en euros": "Il bonifico si fa in euro",
+"Indiquez alors votre prix en euros.": "Indica poi il tuo prezzo in euro.",
+"Votre prix est converti au taux du jour. Vous pourrez encore le changer.": "Il tuo prezzo è convertito al cambio di oggi. Puoi ancora modificarlo.",
+"Votre compte bancaire peut-il recevoir des euros ?": "Il tuo conto bancario può ricevere euro?",
+"Vérifiez auprès de votre banque. Sinon, l’argent est changé dans la monnaie de votre compte, avec des frais de change.": "Verifica con la tua banca. Altrimenti il denaro viene cambiato nella valuta del tuo conto, con spese di cambio.",
+"Oui, passer en euros": "Sì, passa agli euro",
+"Passer en euros": "Passa agli euro",
+"Rester en {0}": "Resta in {0}",
+"Les ventes par virement sont en euros. Donnez à Stripe un IBAN qui les accepte ; sinon, l’argent est changé dans la monnaie de votre compte, avec des frais de change.": "Le vendite con bonifico sono in euro. Dai a Stripe un IBAN che li accetti; altrimenti il denaro viene cambiato nella valuta del tuo conto, con spese di cambio.",
+"Exception : le compte officiel @10-10 et quelques comptes sont tenus par l’équipe, qui lit et répond aux messages que vous leur envoyez.": "Eccezione: l’account ufficiale @10-10 e alcuni altri sono gestiti dal team, che legge i messaggi inviati a loro e risponde.",
+"Si vous signalez, l’équipe voit les derniers messages de cette conversation.": "Se segnali, il team vede gli ultimi messaggi di questa conversazione."
 }

@@ -5,6 +5,8 @@ export const RATE: Record<string, number> = { EUR: 1, CHF: 1.07, GBP: 1.15, USD:
 export const LANDS = ['AT', 'AU', 'BE', 'CA', 'CH', 'CZ', 'DE', 'DK', 'ES', 'FI', 'FR', 'GB', 'GR', 'HK', 'HU', 'IE', 'IT', 'JP', 'LI', 'LU', 'MC', 'NL', 'NO', 'NZ', 'PL', 'PT', 'RO', 'SE', 'SG', 'US'];
 /** Là où Stripe peut virer l'argent d'un vendeur (comme PAYS dans la fonction « stripe »). */
 export const PAID_IN = LANDS.filter((c) => !['HK', 'JP', 'MC', 'NZ'].includes(c));
+/** Les pays où un compte en banque ordinaire est en euros. */
+export const inEuro = (c: string) => ['AT', 'BE', 'DE', 'ES', 'FI', 'FR', 'GR', 'IE', 'IT', 'LU', 'MC', 'NL', 'PT'].includes(c);
 /** Un montant en centimes, sans décimales quand il tombe juste. */
 export const money = (c: number, cur: string) => (c / 100).toLocaleString(locale(), { style: 'currency', currency: cur, currencyDisplay: 'narrowSymbol', minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
 export const land = (c: string) => new Intl.DisplayNames([locale()], { type: 'region' }).of(c) ?? c;

@@ -28,5 +28,7 @@ export function typing(chat: string, me: string, hear: (on: boolean) => void) {
   db.realtime.setAuth().then(() => c.subscribe((s) => { up = s === 'SUBSCRIBED'; })).catch(() => {});
   return { say: (x: boolean) => { if (!up || (x && Date.now() - sent < 2500) || (!x && !sent)) return; sent = x ? Date.now() : 0; c.send({ type: 'broadcast', event: 'ecrit', payload: { who: me, on: x } }); }, stop: () => { clearTimeout(t); db.removeChannel(c); } };
 }
+/** La même demande, pour soi ou au nom d'un compte tenu par l'équipe. */
+export const ask = (f: string, a: Record<string, unknown> = {}, as?: string) => (as ? db.rpc('dm_as', { who: as, f, a }) : db.rpc(f, a));
 /** Ouvre la conversation avec ce membre, neuve ou non. */
 export const write = async (who: string) => go(`/messages/${await get<string>(db.rpc('dm_open', { who }))}`);

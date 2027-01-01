@@ -1575,5 +1575,16 @@
 "Chaque jour à 10 h 10, tout le monde montre la montre qu’il porte. Une flamme de plus par jour de suite.": "Every day at 10:10, everyone shows the watch they’re wearing. One more flame for each day in a row.",
 "Compris": "Got it",
 "Concours en cours": "Giveaway on now",
-"{0} j": "{0} d"
+"{0} j": "{0} d",
+"Le virement se fait en euros": "Bank transfers are in euros",
+"Indiquez alors votre prix en euros.": "You’ll then set your price in euros.",
+"Votre prix est converti au taux du jour. Vous pourrez encore le changer.": "Your price is converted at today’s rate. You can still change it.",
+"Votre compte bancaire peut-il recevoir des euros ?": "Can your bank account receive euros?",
+"Vérifiez auprès de votre banque. Sinon, l’argent est changé dans la monnaie de votre compte, avec des frais de change.": "Check with your bank. If not, the money is converted to your account’s currency, with exchange fees.",
+"Oui, passer en euros": "Yes, switch to euros",
+"Passer en euros": "Switch to euros",
+"Rester en {0}": "Stay in {0}",
+"Les ventes par virement sont en euros. Donnez à Stripe un IBAN qui les accepte ; sinon, l’argent est changé dans la monnaie de votre compte, avec des frais de change.": "Bank transfer sales are in euros. Give Stripe an IBAN that accepts them; otherwise the money is converted to your account’s currency, with exchange fees.",
+"Exception : le compte officiel @10-10 et quelques comptes sont tenus par l’équipe, qui lit et répond aux messages que vous leur envoyez.": "Exception: the official @10-10 account and a few others are run by the team, which reads and answers the messages you send them.",
+"Si vous signalez, l’équipe voit les derniers messages de cette conversation.": "If you report, the team sees the latest messages in this conversation."
 }
