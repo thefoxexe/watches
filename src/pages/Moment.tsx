@@ -5,8 +5,8 @@ import { Film } from '../film';
 import { NONE, Choose, Shutter, Tag } from '../choose';
 import { A, go, useApp, useData } from '../lib/app';
 import { WHO, db, get, type Watch, type Who } from '../lib/db';
-import { days, done, lit, saved, soon, ten } from '../lib/ten';
-import { Dial, Timer, Week, behind, punctual, shareTen } from '../ritual';
+import { days, done, lit, soon, ten } from '../lib/ten';
+import { Dial, Timer, punctual, shareTen } from '../ritual';
 import { ago, plural } from '../lib/util';
 import { calm, launch } from '../motion';
 import { At, Avatar, By, Flames, Icon, Remove, Report, Wait } from '../ui';
@@ -46,14 +46,10 @@ const until = (ms: number) => { const m = Math.max(1, Math.ceil(ms / 6e4)); retu
 const useNow = (fast: boolean) => { const [, set] = useState(0); useEffect(() => { const t = setInterval(() => set((n) => n + 1), fast ? 250 : 5000); return () => clearInterval(t); }, [fast]); };
 /** « 10-10 » ne se coupe jamais en fin de ligne. */
 const whole = (t: string) => t.replace(/10-10/g, '10\u2060-\u206010');
-/** Le rendez-vous du jour, en haut du fil : l'attente, les cinq minutes, le retard, puis la récompense. */
-function Rdv({ shoot }: { shoot: () => void }) {
-  const { me } = useApp(), t = ten(), wait = soon(), ok = !!me && !wait && done(me), n = me ? lit(me) : 0, on = t.left > 0 && !wait && !ok; useNow(on || t.next < 6e4); if (ok) return null; // c'est fait : plus rien ici, tout est sur le profil
-  const [title, text] = on ? [tr('C’est l’heure du 10-10'), n > 1 ? tr('Vos {0} flammes sont en jeu.', n) : tr('Montrez la montre que vous portez.')]
-    : me ? [tr('Votre 10-10 vous attend'), saved(me) ? tr('Votre joker de la semaine a sauvé vos flammes hier.') : n ? tr('Vos flammes s’éteignent dans {0}.', until(t.next)) : `${behind(t.late)}${tr(', ça compte encore.')}`]
-    : [tr('Chaque jour, à 10 h 10'), tr('Tout le monde montre sa montre. Le prochain dans {0}.', until(t.next))];
-  return <div className="ten" data-on={on}><Dial left={on ? t.left : undefined} size={on ? 148 : 84} /><div>{on && <Timer left={t.left} />}<b>{whole(title)}</b><p>{whole(text)}</p>{me && !on && <p className="row7"><Week n={n} />{n > 0 && <Flames n={n} />}</p>}<A className="how" href="/le-10-10">{tr('Comment ça marche')}</A></div>
-    <button type="button" className={on ? 'btn go' : 'btn'} aria-label={tr('Faire mon 10-10')} onClick={shoot}><Icon n="camera" /><span>{tr('Faire mon 10-10')}</span></button></div>;
+/** L'invitation du jour, à côté de « Vous » : la question et le bouton. Pendant les cinq minutes, le temps qui reste ; une fois le 10-10 fait, plus rien. */
+function Ask({ shoot }: { shoot: () => void }) {
+  const { me } = useApp(), t = ten(), ok = !!me && done(me), on = t.left > 0 && !ok; useNow(on || t.next < 6e4); if (ok) return null;
+  return <li className="ask-now" data-on={on}><button type="button" onClick={shoot}><b>{SAY}</b><span><em>{whole(tr('Faire mon 10-10'))}</em>{on ? <Timer left={t.left} /> : me && <Flames n={lit(me)} />}</span></button></li>;
 }
 /** Les flammes, sur un profil. Les toucher explique ce que c'est ; sur le sien, on y retrouve aussi son 10-10 du jour. */
 export function Fire({ who, best, mine }: { who: Who & { flames?: number; flame_day?: string | null; joker_day?: string | null }; best?: number; mine: boolean }) {
@@ -80,11 +76,11 @@ export function Moments({ fresh: turn = 0, followed }: { fresh?: number; followe
   useEffect(() => { if (turn) q.load(); }, [turn]); // eslint-disable-line
   const open = (e: MouseEvent<HTMLElement>, g: Moment[]) => { setFrom(middle(e.currentTarget.querySelector('.halo')!)); setAt(all.indexOf(g)); };
   const ring = (g: Moment[]) => g.some((x) => !seen.includes(x.id));
-  return <section className="now" aria-label={SAY}>{!soon() && <Rdv shoot={shoot} />}
+  return <section className="now" aria-label={SAY}>
     <ul>
       {soon() ? <li className="count-t"><A href="/le-10-10"><span className="halo"><b>{days() ? tr('J-{0}', days()) : '10:10'}</b></span><span><b>{SAY}</b><small>{days() ? tr('Premier 10-10 le 1er janvier, à 10 h 10') : tr('Le premier 10-10, c’est ce matin.')}</small></span></A></li> : <li className="self">{mine ? <button type="button" onClick={(e) => open(e, mine)} aria-label={tr('Voir la vôtre')}><span className="halo" data-new={ring(mine)}><img src={mine.at(-1)!.url} alt="" /></span>{tr('Vous')}</button> : <button type="button" onClick={shoot} aria-label={tr('Prendre la vôtre')}><span className="halo empty-halo">{me ? <Avatar who={me} size={66} /> : <Icon n="camera" />}</span>{tr('Vous')}</button>}<button type="button" className="plus" onClick={shoot} aria-label={SAY}><Icon n="plus" /></button></li>}
+      {!soon() && <Ask shoot={shoot} />}
       {others.map((g) => <li key={g[0].author.id}><button type="button" onClick={(e) => open(e, g)}><span className="halo" data-new={ring(g)} data-veil={veil}><img src={g.at(-1)!.url} alt="" /></span><span className="nm">@{g[0].author.handle}</span><Flames n={lit(g[0].author)} /></button></li>)}
-      {q.data && !soon() && others.length < 3 && <li className="ask-now"><button type="button" onClick={shoot}><b>{SAY}</b><span>{whole(tr('Votre montre, en direct, jusqu’au prochain 10-10.'))}</span></button></li>}
     </ul>
     {at >= 0 && all[at] && <Viewer all={all} start={at} from={from} close={() => { setAt(-1); again((n) => n + 1); }} changed={q.load} />}
   </section>;
