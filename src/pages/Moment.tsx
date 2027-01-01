@@ -132,7 +132,7 @@ function Views({ id, back }: { id: string; back: () => void }) {
   useEffect(() => { if (open) ref.current?.showModal(); }, [open]);
   return <><button type="button" className="eyes" disabled={!q.data} onClick={() => setOpen(true)}><Icon n="eye" />{q.data ? plural(n, 'vue') : ' '}{hearts > 0 && <><Icon n="heart" fill />{hearts}</>}</button>
     {open && createPortal(<dialog ref={ref} className="folk" aria-labelledby="seen-t" onCancel={(e) => e.stopPropagation()} onClose={(e) => { e.stopPropagation(); setOpen(false); back(); }}><div className="between"><h2 id="seen-t">{tr('Ils ont vu cette photo')}</h2><button type="button" onClick={() => ref.current?.close()} aria-label={tr('Fermer')}><Icon n="x" /></button></div>
-      {!q.data ? <Wait error={q.error} /> : n ? <ul>{q.data.map((v) => <li key={v.who.id}><By who={v.who} size={44} />{v.on && <Icon n="heart" fill />}<small className="mut">{ago(v.created_at)}</small></li>)}</ul> : <p className="mut">{tr('Personne pour l’instant.')}</p>}</dialog>, document.body)}</>;
+      {!q.data ? <Wait slim error={q.error} /> : n ? <ul>{q.data.map((v) => <li key={v.who.id}><By who={v.who} size={44} />{v.on && <Icon n="heart" fill />}<small className="mut">{ago(v.created_at)}</small></li>)}</ul> : <p className="mut">{tr('Personne pour l’instant.')}</p>}</dialog>, document.body)}</>;
 }
 
 /** Prendre la sienne : appareil photo d'abord, le reste est facultatif. */

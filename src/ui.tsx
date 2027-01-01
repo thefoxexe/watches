@@ -71,7 +71,7 @@ function Reactors({ kind, post, close }: { kind: 'likes'; post: string; close: (
   const ref = useRef<HTMLDialogElement>(null), { me } = useApp(), q = useData(() => get<Who[]>(db.rpc('reactions', { kind, what: post })), []);
   useEffect(() => { ref.current?.showModal(); }, []);
   return <dialog ref={ref} className="folk" onClose={close} aria-labelledby="reac-t"><div className="between"><h2 id="reac-t">{tr('Ils aiment cette photo')}</h2><button type="button" onClick={() => ref.current?.close()} aria-label={tr('Fermer')}><Icon n="x" /></button></div>
-    {!q.data ? <Wait error={q.error} /> : q.data.length ? <ul>{q.data.map((x) => <li key={x.id}><By who={x} size={44} />{x.id !== me?.id && <Follow slim kind="follows" id={x.id} />}</li>)}</ul> : <p className="mut">{tr('Personne pour l’instant.')}</p>}</dialog>;
+    {!q.data ? <Wait slim error={q.error} /> : q.data.length ? <ul>{q.data.map((x) => <li key={x.id}><By who={x} size={44} />{x.id !== me?.id && <Follow slim kind="follows" id={x.id} />}</li>)}</ul> : <p className="mut">{tr('Personne pour l’instant.')}</p>}</dialog>;
 }
 /** Double appui : aimer, là où le doigt s'est posé. Chaque appui de plus fait partir un cœur de plus, sans jamais retirer le premier. */
 export function useDouble(id: string) {
@@ -188,8 +188,11 @@ export function Feed({ query, k, empty, big, even, signed, fresh = 0 }: { fresh?
 export const Ghost = ({ kind }: { kind: 'stream' | 'grid' | 'rows' }) => <div className="ghost" data-kind={kind} role="status" aria-label={tr('Chargement')}>{Array.from({ length: kind === 'stream' ? 2 : kind === 'rows' ? 5 : 9 }, (_, i) => <i key={i}><b /><b /><b /></i>)}</div>;
 /** Attente : un trait doré, en haut de l'écran, ou sous la liste quand la suite arrive. */
 export const Sweep = ({ more }: { more?: boolean }) => <p className={more ? 'sweep more' : 'sweep'} role="status" aria-label={tr('Chargement')}><i /></p>;
-export const Wait = ({ error }: { error?: string }) => (error ? <p className="wait page" role="alert">{error}</p> : <Sweep />);
-export const Missing = ({ what = tr('Cette page') }: { what?: string }) => { useHead(tr('Page introuvable | 10-10'), undefined, true); return <div className="empty page"><h1>{tr('{0} n’existe pas', what)}</h1><p>{tr('Le lien est peut-être ancien, ou le contenu a été retiré.')}</p><A className="btn" href="/">{tr('Revenir au fil')}</A></div>; };
+export const Wait = ({ error, slim }: { error?: string; slim?: boolean }) => (error ? slim ? <p className="wait" role="alert">{error}{' '}<button type="button" className="text" onClick={() => location.reload()}>{tr('Recharger')}</button></p> : <Broken title={tr('La page n’a pas pu se charger')} text={error}><Again /></Broken> : <Sweep />);
+/** Une montre au verre brisé, pour tout ce qui ne marche pas : page introuvable, page arrêtée, chargement manqué. Toujours une sortie. */
+export const Broken = ({ title, text, code, children }: { title: string; text: string; code?: string; children: ReactNode }) => <div className="broken page" role={code ? undefined : 'alert'}><img src="/marque/verre-brise.webp" width={900} height={900} alt="" /><div>{code && <b>{code}</b>}<h1>{title}</h1><p>{text}</p><div className="do">{children}</div></div></div>;
+export const Again = () => <><button type="button" className="btn" onClick={() => location.reload()}>{tr('Recharger')}</button><a className="btn line" href="/">{tr('Revenir au fil')}</a></>;
+export const Missing = ({ what = tr('Cette page') }: { what?: string }) => { useHead(tr('Page introuvable | 10-10'), undefined, true); return <Broken code="404" title={tr('{0} n’existe pas', what)} text={tr('Le lien est peut-être ancien, ou le contenu a été retiré.')}><A className="btn" href="/">{tr('Revenir au fil')}</A><A className="btn line" href="/explorer">{tr('Explorer')}</A></Broken>; };
 export const Count = ({ n, one, many }: { n: number; one: string; many?: string }) => (n ? <span className="count">{plural(n, one, many)}</span> : null);
 export function BrandSelect({ value }: { value?: string }) {
   const brands = useApp().brands.filter((b) => b.salon), last = ['horlogerie', 'vintage', 'autres'];

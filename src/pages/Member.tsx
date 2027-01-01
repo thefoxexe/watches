@@ -63,7 +63,7 @@ function People({ kind, p, mine, close, changed }: { kind: 'followers' | 'follow
   const ref = useRef<HTMLDialogElement>(null), q = useData(() => get<Who[]>(db.rpc('people', { kind, who: p.id })), []);
   useEffect(() => { ref.current?.showModal(); }, []);
   return <dialog ref={ref} className="folk" onClose={close} aria-labelledby="folk-t"><div className="between"><h2 id="folk-t">{kind === 'followers' ? tr('Abonnés') : tr('Abonnements')}</h2><button type="button" onClick={() => ref.current?.close()} aria-label={tr('Fermer')}><Icon n="x" /></button></div>
-    {!q.data ? <Wait error={q.error} /> : q.data.length ? <ul>{q.data.map((x) => <li key={x.id}><By who={x} size={44} />{mine && kind === 'followers' ? <Remove what={tr('Retirer')} run={async () => { await get(db.rpc('drop_follower', { who: x.id })); await Promise.all([q.load(), changed()]); }} /> : <Follow slim kind="follows" id={x.id} />}</li>)}</ul> : <p className="mut">{tr('Personne pour l’instant.')}</p>}</dialog>;
+    {!q.data ? <Wait slim error={q.error} /> : q.data.length ? <ul>{q.data.map((x) => <li key={x.id}><By who={x} size={44} />{mine && kind === 'followers' ? <Remove what={tr('Retirer')} run={async () => { await get(db.rpc('drop_follower', { who: x.id })); await Promise.all([q.load(), changed()]); }} /> : <Follow slim kind="follows" id={x.id} />}</li>)}</ul> : <p className="mut">{tr('Personne pour l’instant.')}</p>}</dialog>;
 }
 /** Compte privé : les demandes d'abonnement, à accepter ou à refuser. */
 function Asks() {

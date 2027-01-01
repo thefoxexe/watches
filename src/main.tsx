@@ -8,7 +8,7 @@ import { configured } from './lib/db';
 import { settle, startNav } from './lib/nav';
 import { Guide } from './pages/Guide';
 import { Ink } from './motion';
-import { Avatar, Icon, Missing, Wait } from './ui';
+import { Again, Avatar, Broken, Icon, Missing, Wait } from './ui';
 import { Account, Charter } from './pages/Account';
 import { Settings } from './pages/Settings';
 import { Brands } from './pages/Brands';
@@ -97,14 +97,16 @@ function Shell() {
       <button type="button" className="btn post" onClick={post}>{face}</button>
       <div className="end"><A className="mob" href="/marketplace" aria-current={cur('/marketplace')} aria-label={tr('Marketplace')}><Icon n="bag" /></A>{me ? <><A href="/messages" aria-current={cur('/messages')} aria-label={mail ? tr('Messages, {0} non lus', mail) : tr('Messages')}><Icon n="send" /><span>{tr('Messages')}</span>{mail > 0 && <i className="badge">{mail > 9 ? '9+' : mail}</i>}</A><A href="/activite" aria-current={cur('/activite')} aria-label={unseen ? tr('Activité, {0} nouvelles', unseen) : tr('Activité')}><Icon n="bell" /><span>{tr('Activité')}</span>{unseen > 0 && <i className="badge">{unseen > 9 ? '9+' : unseen}</i>}</A><A className="own" href={mine} aria-label={tr('Mon profil')} aria-current={cur(mine)}><Avatar who={me} size={28} /><span>{tr('Profil')}</span></A></> : ready && <A className="in" href="/compte"><Icon n="user" /><span>{tr('Connexion')}</span></A>}</div>
     </header>
-    <main id="main" tabIndex={-1}><Page /></main><Offer /><Stick /><Leaving />
+    <main id="main" tabIndex={-1}><Guard at={path}><Page /></Guard></main><Offer /><Stick /><Leaving />
     <nav className="bar" aria-label={tr('Navigation mobile')}>{NAV.slice(0, 2).map(tabOf)}<button type="button" onClick={post}>{face}</button>{NAV.slice(2, 3).map(tabOf)}<A href={mine} aria-current={cur(mine)}>{me ? <Avatar who={me} size={28} /> : <Icon n="user" />}<span>{me || !guest ? tr('Profil') : tr('Connexion')}</span></A><Ink /></nav>
   </>;
 }
-class Guard extends Component<{ children: ReactNode }, { bad: boolean }> {
+/** Une page qui plante ne casse qu'elle : le menu reste, et changer de page suffit à repartir. */
+class Guard extends Component<{ children: ReactNode; at?: string }, { bad: boolean }> {
   state = { bad: false };
+  componentDidUpdate(was: { at?: string }) { if (this.state.bad && was.at !== this.props.at) this.setState({ bad: false }); }
   static getDerivedStateFromError() { return { bad: true }; }
-  render() { return this.state.bad ? <div className="empty page"><h1>{tr('La page s’est arrêtée')}</h1><p>{tr('Rechargez-la, vos publications ne sont pas perdues.')}</p><button className="btn" onClick={() => location.reload()}>{tr('Recharger')}</button></div> : this.props.children; }
+  render() { return this.state.bad ? <Broken title={tr('La page s’est arrêtée')} text={tr('Rechargez-la, vos publications ne sont pas perdues.')}><Again /></Broken> : this.props.children; }
 }
 /** Changer de langue redessine tout. */
 const Root = () => <Shell key={useApp().lang} />;

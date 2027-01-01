@@ -61,6 +61,6 @@ r.resolution_x=W; r.resolution_y=W*16//9; r.image_settings.file_format='JPEG'; r
 i0,i1=round(A*12),round(B_*12); L=range(i0,i1) if sel=='all' else [round(float(x)*12) for x in sel.split(',')]
 for i in L:
     p=f'{out}/{i:04d}.jpg'; t=i/12+.0005
-    if sel=='all' and (i%mod!=kk or os.path.exists(p) or (plan=='ding' and 19.25<=t<20.6)): continue
+    if sel=='all' and (i%mod!=kk or os.path.exists(p) or (plan=='ding' and 19.25<=t<20.58)): continue
     a=time.time(); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.name not in FIX]; [bpy.data.meshes.remove(d) for d in list(bpy.data.meshes) if not d.users]
     fn(t); bpy.context.view_layer.update(); r.filepath=os.path.abspath(p); bpy.ops.render.render(write_still=True); print('IMG',i,round(time.time()-a,1),flush=True)

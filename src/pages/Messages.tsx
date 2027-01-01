@@ -28,7 +28,7 @@ export function Messages({ id }: { id: string }) {
       {!on && <nav className="tabs-d"><A href="/messages" aria-current={!asks ? 'page' : undefined}>{tr('Messages')}</A><A href="/messages/demandes" aria-current={asks ? 'page' : undefined}>{tr('Demandes')}{wait.length > 0 && <b>{wait.length}</b>}</A></nav>}
       {asks ? <p className="mut">{tr('Ces membres ne font pas partie de vos abonnements. Ils ne savent pas que vous avez lu leur message tant que vous n’avez pas accepté.')}</p> : on ? <p className="mut">Vous répondez au nom de ce compte.</p> : <Find all={all} />}
       {!asks && !on && !!desk.data?.length && <nav className="desk-d" aria-label="Mes comptes">{desk.data.map((w) => <A key={w.id} href={`/messages/compte-${w.handle}`}><Avatar who={w} size={44} /><span>{w.handle}</span>{w.fresh > 0 && <i aria-label={tr('Non lu')}>{w.fresh}</i>}</A>)}</nav>}
-      {!q.data ? <Wait error={q.error} /> : <>{list.length ? <ul className="rows-d">{list.map((t) => <Line key={t.id} t={t} at={id} me={on?.id ?? me.id} />)}</ul> : <div className="empty none-d"><Icon n="send" /><h2>{asks ? tr('Aucune demande') : tr('Écrivez votre premier message')}</h2>{!asks && <p>{tr('Cherchez un membre ci-dessus, ou ouvrez son profil et touchez Message.')}</p>}</div>}</>}</section>
+      {!q.data ? <Wait slim error={q.error} /> : <>{list.length ? <ul className="rows-d">{list.map((t) => <Line key={t.id} t={t} at={id} me={on?.id ?? me.id} />)}</ul> : <div className="empty none-d"><Icon n="send" /><h2>{asks ? tr('Aucune demande') : tr('Écrivez votre premier message')}</h2>{!asks && <p>{tr('Cherchez un membre ci-dessus, ou ouvrez son profil et touchez Message.')}</p>}</div>}</>}</section>
     {open ? <Thread key={id} id={id} changed={again} as={as} setAs={setAs} desk={desk.data} /> : <section className="void-d"><Icon n="send" /><p>{tr('Choisissez une conversation.')}</p></section>}</div>;
 }
 function Find({ all }: { all: Talk[] }) {
@@ -62,7 +62,7 @@ function Thread({ id, changed, as, setAs, desk }: { id: string; changed: () => v
   useEffect(() => { const v = window.visualViewport; if (!v || !matchMedia('(pointer: coarse)').matches) return; const f = () => setRoom(v.scale === 1 && innerHeight - v.height > 120 ? { top: v.offsetTop, height: v.height } : undefined); v.addEventListener('resize', f); v.addEventListener('scroll', f); return () => { v.removeEventListener('resize', f); v.removeEventListener('scroll', f); }; }, []);
   useLayoutEffect(stick, [room?.height]);
   useLayoutEffect(() => { const b = box.current; if (b) { b.style.height = 'auto'; b.style.height = `${Math.min(b.scrollHeight, 132)}px`; } }, [text]);
-  if (q.data === undefined) return <section className="talk-d"><Wait error={q.error} /></section>; if (!q.data) return <section className="talk-d"><Missing what={tr('Cette conversation')} /></section>;
+  if (q.data === undefined) return <section className="talk-d"><Wait slim error={q.error} /></section>; if (!q.data) return <section className="talk-d"><Missing what={tr('Cette conversation')} /></section>;
   const { t } = q.data, o = t.who, ask = t.asked, first = !t.ok && !ask, sent = list.filter((x) => x.author === me!.id).length, full = first && sent >= 3, fresh = Date.now() - Date.parse(t.since) < 14 * 864e5;
   const push = async (x: Local) => {
     low.current = true; setMine((l) => [...l.filter((y) => y.id !== x.id), { ...x, state: 'part' }]);
