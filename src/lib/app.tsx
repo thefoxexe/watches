@@ -98,6 +98,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
     return () => data.subscription.unsubscribe();
   }, [loadUser, reloadBrands]);
+  useEffect(() => { // l'heure du membre : le 10-10 et ses rappels suivent son fuseau
+    if (!me) return; const id = me.id, tz = Intl.DateTimeFormat().resolvedOptions().timeZone, key = `${id} ${tz}`; if (!tz) return;
+    try { if (localStorage.getItem('fuseau') === key) return; } catch { return; }
+    (async () => { if ((await db.from('push_prefs').insert({ tz })).error && (await db.from('push_prefs').update({ tz }).eq('member', id)).error) return; localStorage.setItem('fuseau', key); })().catch(() => {});
+  }, [me?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { // nouvelles activités au retour sur l'onglet
     const f = () => { if (!document.hidden && uid.current) db.from('notifications').select('id', { count: 'exact', head: true }).eq('seen', false).then((r) => setUnseen(r.count ?? 0)); };
     document.addEventListener('visibilitychange', f); const t = setInterval(f, 90000);

@@ -1,4 +1,4 @@
--- Le rappel du 10-10 par mail, pour qui n'a pas l'alerte sur son téléphone : à 10 h 10 chez soi, sept fois au plus, jamais si la photo est déjà faite. Éteint au départ.
+-- Le rappel du 10-10 par mail, pour qui n'a pas l'alerte sur son téléphone : à 10 h 10 chez soi, sept fois au plus, jamais si la photo est déjà faite. Éteint au départ, allumé le 2 janvier 2027.
 alter table public.push_prefs add column mail_daily boolean not null default true;
 grant insert (mail_daily), update (mail_daily) on public.push_prefs to authenticated;
 create table private.ten_daily (member uuid not null references public.profiles on delete cascade, day date not null, primary key (member, day));
