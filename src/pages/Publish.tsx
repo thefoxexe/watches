@@ -5,7 +5,7 @@ import { offer } from '../lib/keep';
 import { NONE, Choose, Tag, type Step } from '../choose';
 import { A, go, useApp, useData } from '../lib/app';
 import { catalog } from '../lib/catalog';
-import { db, get, type Watch } from '../lib/db';
+import { db, get, photoUrl, type Watch } from '../lib/db';
 import { flat, range } from '../lib/watches';
 import type { Sort } from '../models';
 import { launch } from '../motion';
@@ -23,14 +23,14 @@ export function Publish() {
   const collect = async (yes: boolean) => { setKeep(yes); if (!yes) return; if (!v.model) return setAsk('model'); if (!v.ref && range(await catalog(), v.brand).some((l) => flat(l.name) === flat(v.model) && l.refs.length > 1)) setAsk('ref'); };
   const send = async (e: FormEvent) => {
     e.preventDefault(); if (busy || s.busy || !on) return; if (own && !v.model) { setAsk('model'); return toast(tr('Choisissez le modèle pour l’ajouter à votre collection.')); }
-    const { model, ref } = v, brand = v.brand || 'horlogerie'; let id = ''; setBusy(true);
+    const { model, ref } = v, brand = v.brand || 'horlogerie'; let id = '', img = ''; setBusy(true);
     const ok = await launch({ img: s.pics[0].p, ticks: 60, wait: tr('Publication…'), ok: tr('C’est en ligne.'), sub: v.brand ? `${brandName(brand)} ${model}`.trim() : undefined }, async () => {
-      if (!(await attempt(() => sendPics(me!.id, s.pics, async ([a, ...more]) => { id = (await get<{ id: string }>(db.from('posts').insert({ photo: a.p, w: a.w, h: a.h, more, brand, model, caption: cap.trim(), ...(w ? { watch: w.id } : {}) }).select('id').single())).id; })))) return false;
+      if (!(await attempt(() => sendPics(me!.id, s.pics, async ([a, ...more]) => { img = photoUrl(a.p); id = (await get<{ id: string }>(db.from('posts').insert({ photo: a.p, w: a.w, h: a.h, more, brand, model, caption: cap.trim(), ...(w ? { watch: w.id } : {}) }).select('id').single())).id; })))) return false;
       // La collection garde sa propre copie : supprimer la publication ne la vide pas.
       if (own) await attempt(() => sendPics(me!.id, s.pics.slice(0, 1), async (photos) => { const n = await get<{ id: string }>(db.from('watches').insert({ brand, model, ref, photos }).select('id').single()); await get(db.from('posts').update({ watch: n.id }).eq('id', id)); }));
       return true;
     });
-    if (ok) { if (!me!.num) get<{ num: number | null } | null>(db.from('profiles').select('num').eq('id', me!.id).maybeSingle()).then((p) => { if (p?.num) toast(tr('Le N° {0} est à vous.', String(p.num).padStart(3, '0'))); }, () => {}); reloadMe(); go(playing() ? '/concours' : `/photo/${id}`, true); offer('photo'); }
+    if (ok) { if (!me!.num) get<{ num: number | null } | null>(db.from('profiles').select('num').eq('id', me!.id).maybeSingle()).then((p) => { if (p?.num) toast(tr('Le N° {0} est à vous.', String(p.num).padStart(3, '0'))); }, () => {}); reloadMe(); go(playing() ? '/concours' : `/photo/${id}`, true); offer('photo', { img, name: v.brand ? `${brandName(brand)} ${model}`.trim() : undefined }); }
     setBusy(false);
   };
   return <form className="wrap page publish" data-on={on} onSubmit={send}>

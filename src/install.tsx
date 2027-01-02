@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { A, useApp } from './lib/app';
 import { db, get } from './lib/db';
+import type { Hint } from './lib/keep';
 import { mark, tr } from './lib/i18n';
 import { Icon } from './ui';
 
@@ -14,7 +15,11 @@ const boxed = () => /Instagram|FBAN|FBAV|musical_ly|BytedanceWebview|TikTok/i.te
 const phone = () => matchMedia('(pointer: coarse)').matches;
 const zone = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Zurich'; } catch { return 'Europe/Zurich'; } };
 const installed = () => matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
-const can = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const can = () => !boxed() && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+/** Il y a un chemin vers les notifications : ici même, par l'installation (Apple), ou en sortant d'Instagram ou de TikTok. */
+const way = () => can() || ios() || boxed(), detour = () => phone() && !installed() && (!!ask || ios() || boxed());
+/** Android : sortir du navigateur caché vers Chrome, sur la page qui active les alertes. */
+const CHROME = `intent://${location.host}/compte/notifications#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(`${location.origin}/compte/notifications`)};end`;
 export function startApp() {
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e as Ask; tell(); });
   addEventListener('appinstalled', () => { ask = null; tell(); });
@@ -45,19 +50,19 @@ function usePush() {
 /** Activer les notifications d'un geste ; sur téléphone, on propose d'abord l'installation si elle n'est pas faite. */
 function useAlerts() {
   const push = usePush(), [sheet, setSheet] = useState(false);
-  const start = () => (phone() && !installed() && (ask || ios()) ? setSheet(true) : push.flip(true));
+  const start = async () => { if (detour()) setSheet(true); else await push.flip(true); };
   return { ...push, start, sheet: sheet && <Sheet close={() => setSheet(false)} then={can() ? () => push.flip(true) : undefined} /> };
 }
 /** Android : un seul bouton. iPhone et iPad : Apple n'en offre pas, on montre donc les gestes. */
 function Sheet({ close, then }: { close: () => void; then?: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null), [one] = useState(() => !!ask), box = boxed(), shut = () => ref.current?.close();
+  const ref = useRef<HTMLDialogElement>(null), [one] = useState(() => !!ask), box = boxed(), out = box && !ios(), shut = () => ref.current?.close();
   useEffect(() => { ref.current?.showModal(); }, []);
   const steps: ReactNode[] = !ios() ? [tr('Ouvrez le menu de votre navigateur.'), tr('Choisissez « Installer » ou « Ajouter à l’écran d’accueil ».')]
     : [...(box ? [tr('Touchez le menu ··· puis « Ouvrir dans le navigateur ».')] : []), <>{tr('Touchez Partager')} <Share /> <small>{tr('Vous ne le voyez pas ? Il est dans le menu ··· de Safari.')}</small></>, tr('Choisissez « Sur l’écran d’accueil », puis « Ajouter ».'), tr('Ouvrez 10-10 depuis sa nouvelle icône, connectez-vous et touchez « Activer ».')];
-  return createPortal(<dialog ref={ref} className="add" onClose={close} aria-labelledby="add-t"><img src="/marque/favicon-192.png" alt="" width={72} height={72} /><h2 id="add-t">{tr('10-10 sur votre écran d’accueil')}</h2>
-    {one ? <><p>{then ? tr('Installez l’application, puis les notifications s’activent.') : tr('Une icône sur votre écran d’accueil, en plein écran.')}</p><button type="button" className="btn" onClick={async () => { await prompt().catch(() => false); shut(); then?.(); }}>{tr('Installer')}</button></>
+  return createPortal(<dialog ref={ref} className="add" onClose={close} aria-labelledby="add-t"><img src="/marque/favicon-192.png" alt="" width={72} height={72} /><h2 id="add-t">{out ? tr('Activer les alertes') : tr('10-10 sur votre écran d’accueil')}</h2>
+    {out ? <><p>{tr('Instagram et TikTok bloquent les alertes. Ouvrez 10-10 dans Chrome, connectez-vous, puis activez-les.')}</p><a className="btn" href={CHROME}>{tr('Ouvrir dans Chrome')}</a></> : one ? <><p>{then ? tr('Installez l’application, puis les notifications s’activent.') : tr('Une icône sur votre écran d’accueil, en plein écran.')}</p><button type="button" className="btn" onClick={async () => { await prompt().catch(() => false); shut(); then?.(); }}>{tr('Installer')}</button></>
       : <>{then === undefined && ios() && <p>{tr('Sur iPhone et iPad, les notifications passent par l’application installée. C’est vite fait :')}</p>}<ol>{steps.map((x, i) => <li key={i}><span>{x}</span></li>)}</ol></>}
-    {then ? <button type="button" className="text" onClick={() => { shut(); then(); }}>{tr('Activer sans installer')}</button> : <button type="button" className={one ? 'text' : 'btn line'} onClick={shut}>{one ? tr('Plus tard') : tr('J’ai compris')}</button>}</dialog>, document.body);
+    {then ? <button type="button" className="text" onClick={() => { shut(); then(); }}>{tr('Activer sans installer')}</button> : <button type="button" className={one || out ? 'text' : 'btn line'} onClick={shut}>{one || out ? tr('Plus tard') : tr('J’ai compris')}</button>}</dialog>, document.body);
 }
 const Share = () => <svg className="share" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.600" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 9.500H5.500v11h13v-11H16M12 14.500v-12M8.500 6 12 2.500 15.500 6" /></svg>;
 export function Install() {
@@ -84,7 +89,7 @@ export function Alerts() {
   const save = async (part: Partial<Prefs>) => { const was = pref!, next = { ...was, ...part }, row = { ...next, tz: zone() }; setPref(next); const { error } = await db.from('push_prefs').insert(row); if (error && !(await attempt(() => get(db.from('push_prefs').update(row).eq('member', me!.id))))) setPref(was); };
   const test = () => attempt(async () => { if (!(await get<boolean>(db.rpc('push_test')))) throw new Error(tr('Cet appareil n’est plus inscrit. Coupez puis réactivez les notifications.')); }, tr('Envoyée. Elle arrive dans quelques secondes.'));
   const box = (k: keyof Prefs | null, label: string, live: boolean, by: string) => (k ? <input id={`p-${k}`} type="checkbox" role="switch" aria-label={`${label}, ${by}`} checked={live && pref![k]} onChange={(e) => { const v = e.target.checked; if (!live) { save(k.startsWith('mail') ? { mail: true, [k]: true } : { [k]: true }); if (!k.startsWith('mail')) start(); return; } save(k === 'comments' ? { comments: v, replies: v } : { [k]: v }); }} /> : <i aria-hidden="true" />);
-  const here = phone() ? tr('Sur ce téléphone') : tr('Sur cet appareil'), ready = can() || ios();
+  const here = phone() ? tr('Sur ce téléphone') : tr('Sur cet appareil'), ready = way();
   return <>{sheet}<div className="kinds ways">
     <div className="switch still"><span><b>{tr('Dans l’application')}</b><small>{tr('Tout arrive dans Activité.')}</small></span><em>{tr('Toujours')}</em></div>
     {pref && <label className="switch"><span><b>{tr('Par mail')}</b><small>{tr('Regroupées, et seulement ce que vous n’avez pas encore vu.')}</small></span><input id="p-mail" type="checkbox" role="switch" checked={pref.mail} onChange={(e) => save({ mail: e.target.checked })} /></label>}
@@ -100,24 +105,34 @@ export function Nudge({ home }: { home?: boolean }) {
   useRedraw(); const { me } = useApp(), { on, busy, start, sheet } = useAlerts(), [open, setOpen] = useState(false), add = !!home && !installed(), key = add ? 'appli-vu' : home ? 'alerte-appli' : 'alerte-vu', [gone, setGone] = useState(() => { try { return !!localStorage.getItem(key); } catch { return true; } });
   const shut = () => { try { localStorage.setItem(key, '1'); } catch { /* navigation privée */ } setGone(true); };
   if (gone) return null;
-  if (add ? !phone() || !(ask || ios()) : !me || on !== false || !(can() || ios()) || ('Notification' in window && Notification.permission === 'denied')) return sheet || null;
+  if (add ? !phone() || !(ask || ios() || boxed()) : !me || on !== false || !way() || ('Notification' in window && Notification.permission === 'denied')) return sheet || null;
   return <div className="app-in nudge"><img src="/marque/favicon-192.png" alt="" width={48} height={48} />{add ? <p><b>{tr('10-10 sur votre écran d’accueil')}</b><small>{tr('Une icône sur votre écran d’accueil, en plein écran.')}</small></p> : <p><b>{tr('Soyez là à 10 h 10')}</b><small>{tr('L’alerte du 10-10, les commentaires et les réponses, sur cet appareil.')}</small></p>}
     {add ? <button type="button" className="btn" onClick={() => (ask ? prompt() : setOpen(true))}>{ask ? tr('Installer') : tr('Comment faire')}</button> : <button type="button" className="btn" disabled={busy} onClick={start}>{tr('Activer')}</button>}<button type="button" className="shut-x" onClick={shut} aria-label={tr('Fermer')}><Icon n="x" /></button>{open && <Sheet close={() => setOpen(false)} />}{sheet}</div>;
 }
-/** Juste après un commentaire ou une photo : proposer d'être prévenu. Deux fois au plus, à deux semaines d'écart. */
-const LATER = 14 * 864e5, offers = () => { try { return JSON.parse(localStorage.getItem('alerte-apres') ?? '[]') as number[]; } catch { return [0, 0]; } };
+/** Juste après un commentaire ou une photo : proposer d'être prévenu. Deux fois au plus, à deux semaines d'écart ; une photo et un mot se comptent à part. */
+const LATER = 14 * 864e5, slot = (w: Hint['what']) => (w === 'mot' ? 'alerte-apres' : 'alerte-photo'), offers = (w: Hint['what']) => { try { return JSON.parse(localStorage.getItem(slot(w)) ?? '[]') as number[]; } catch { return [0, 0]; } };
 export function Offer() {
-  const [what, setWhat] = useState('');
-  useEffect(() => { let t = 0; const f = (e: Event) => { const l = offers(), d = (e as CustomEvent<string>).detail; clearTimeout(t); if (l.length < 2 && Date.now() - (l.at(-1) ?? 0) > LATER) t = window.setTimeout(() => setWhat(d), 1200); }; addEventListener('prevenir', f); return () => { clearTimeout(t); removeEventListener('prevenir', f); }; }, []);
-  return what ? <Offered what={what} close={() => setWhat('')} /> : null;
+  const [x, setX] = useState<Hint>();
+  useEffect(() => { let t = 0; const f = (e: Event) => { const d = (e as CustomEvent<Hint>).detail, l = offers(d.what); clearTimeout(t); if (l.length < 2 && Date.now() - (l.at(-1) ?? 0) > LATER) t = window.setTimeout(() => setX(d), 1200); }; addEventListener('prevenir', f); return () => { clearTimeout(t); removeEventListener('prevenir', f); }; }, []);
+  return x ? <Offered x={x} close={() => { if (x.img?.startsWith('blob:')) URL.revokeObjectURL(x.img); setX(undefined); }} /> : null;
 }
-function Offered({ what, close }: { what: string; close: () => void }) {
-  const { me } = useApp(), { on, busy, start, sheet } = useAlerts(), [gone, setGone] = useState(false), ok = !!me && on === false && (can() || ios()) && !('Notification' in window && Notification.permission === 'denied');
-  useEffect(() => { if (on === undefined) return; if (!ok) close(); else try { localStorage.setItem('alerte-apres', JSON.stringify([...offers(), Date.now()])); } catch { /* navigation privée */ } }, [on === undefined]); // eslint-disable-line
+function Offered({ x, close }: { x: Hint; close: () => void }) {
+  const { me } = useApp(), { on, busy, start, sheet } = useAlerts(), [gone, setGone] = useState(false), ok = !!me && on === false && way() && !('Notification' in window && Notification.permission === 'denied');
+  useEffect(() => { if (on === undefined) return; if (!ok) close(); else try { localStorage.setItem(slot(x.what), JSON.stringify([...offers(x.what), Date.now()])); } catch { /* navigation privée */ } }, [on === undefined]); // eslint-disable-line
   useEffect(() => { if (on) close(); }, [on]); // eslint-disable-line
+  const yes = async () => { const away = detour(); if (away) setGone(true); await start(); if (!away) close(); };
   if (gone) return sheet || null; if (!ok) return null;
-  return <><section className="offer" aria-labelledby="offer-t"><Icon n="bell" /><div><h2 id="offer-t">{what === 'dix' ? tr('On vous prévient demain à 10 h 10 ?') : what === 'photo' ? tr('On vous prévient si quelqu’un commente ?') : tr('On vous prévient si quelqu’un répond ?')}</h2><p>{tr('Une alerte sur cet appareil, et le silence la nuit.')}</p></div>
-    <div className="row"><button type="button" className="btn" disabled={busy} onClick={() => { start(); if (!can() || (phone() && !installed() && (ask || ios()))) setGone(true); }}>{tr('Me prévenir')}</button><button type="button" className="text" onClick={close}>{tr('Plus tard')}</button></div></section>{sheet}</>;
+  if (x.what !== 'mot' && x.img) return <Bell x={x} busy={busy} yes={yes} close={close} />;
+  return <section className="offer" aria-labelledby="offer-t"><Icon n="bell" /><div><h2 id="offer-t">{x.what === 'mot' ? tr('On vous prévient si quelqu’un répond ?') : tr('On vous prévient si quelqu’un commente ?')}</h2><p>{tr('Une alerte sur cet appareil, et le silence la nuit.')}</p></div>
+    <div className="row"><button type="button" className="btn" disabled={busy} onClick={yes}>{tr('Me prévenir')}</button><button type="button" className="text" onClick={close}>{tr('Plus tard')}</button></div></section>;
+}
+/** Après une photo : la sienne, avec l'alerte telle qu'elle arrivera. */
+function Bell({ x, busy, yes, close }: { x: Hint; busy: boolean; yes: () => void; close: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null), ten = x.what === 'dix'; useEffect(() => { ref.current?.showModal(); }, []);
+  return createPortal(<dialog ref={ref} className="bell-n" onClose={close} aria-labelledby="bell-t" onClick={(e) => { if (e.target === ref.current) ref.current.close(); }}><div>
+    <figure aria-hidden="true"><img src={x.img} alt="" /><figcaption><img src="/marque/appli-180.png" alt="" width={38} height={38} /><span><b>{ten ? tr('Il est 10 h 10') : tr('Nouveau commentaire')}<small>{tr('Aperçu')}</small></b>{ten ? tr('Vous avez jusqu’à 10 h 15 pour montrer votre montre.') : x.name ? tr('Sur votre photo : {0}', x.name) : tr('Sur votre photo')}</span></figcaption></figure>
+    <h2 id="bell-t">{ten ? tr('On vous prévient demain à 10 h 10 ?') : tr('On vous prévient quand quelqu’un commente votre montre ?')}</h2><p>{tr('Une alerte sur cet appareil, et le silence la nuit.')}</p>
+    <button type="button" className="btn go" disabled={busy} onClick={yes}>{tr('Me prévenir')}</button><button type="button" className="text" onClick={() => ref.current?.close()}>{tr('Plus tard')}</button></div></dialog>, document.body);
 }
 /** Le lien au bas des mails : couper sans se connecter. Un bouton, car certaines messageries ouvrent les liens toutes seules. */
 export function Unsubscribe() {

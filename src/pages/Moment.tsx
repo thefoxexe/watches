@@ -5,6 +5,7 @@ import { Camera, Crop, justNow, native, takePhoto, type Shot } from '../camera';
 import { NONE, Choose, Tag } from '../choose';
 import { A, go, useApp, useData } from '../lib/app';
 import { WHO, db, get, official, type Watch, type Who } from '../lib/db';
+import { offer } from '../lib/keep';
 import { days, done, lit, soon, ten } from '../lib/ten';
 import { Dial, Timer, punctual, shareTen } from '../ritual';
 import { ago, plural } from '../lib/util';
@@ -152,7 +153,7 @@ export function MomentPage() {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone; if (tz && (await db.from('push_prefs').insert({ tz })).error) await db.from('push_prefs').update({ tz }).eq('member', me!.id); // 10 h 10 se compte à l'heure du membre
       try { await get(db.from('moments').insert({ photo, w: shot.w, h: shot.h, line: String(f.get('line') ?? '').trim(), ...(v.brand ? { brand: v.brand, model: v.model } : {}) })); } catch (err) { await box().remove([photo]); throw err; }
       await reloadMe();
-    }))) { dispatchEvent(new CustomEvent('prevenir', { detail: 'dix' })); go('/', true); }
+    }))) { offer('dix', { img: URL.createObjectURL(shot.blob) }); go('/', true); }
     setBusy(false);
   };
   return <div className="wrap page narrow moment"><h1>{SAY}</h1><Chrono key={`${cam}`} />

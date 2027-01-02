@@ -17,4 +17,5 @@ export const stale = () => feeds.clear();
 export const clear = () => { seen.clear(); feeds.clear(); fixed.clear(); };
 export const forget = (id: string) => { lost.add(id); seen.delete(id); for (const x of feeds.values()) x.posts = x.posts.filter((p) => p.id !== id); };
 /** Après un commentaire, une réponse ou une photo : le bon moment pour proposer les notifications. */
-export const offer = (what: 'photo' | 'mot') => { dispatchEvent(new CustomEvent('prevenir', { detail: what })); };
+export interface Hint { what: 'photo' | 'mot' | 'dix'; img?: string; name?: string }
+export const offer = (what: Hint['what'], more: Omit<Hint, 'what'> = {}) => { dispatchEvent(new CustomEvent<Hint>('prevenir', { detail: { what, ...more } })); };
