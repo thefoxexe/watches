@@ -1,0 +1,41 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:A;src:url(a.woff2);font-weight:100 900;font-stretch:62% 125%}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:#000;overflow:hidden;position:relative;font-family:A;color:#f3f2ef}
+#cam,#v{position:absolute;inset:0;width:1080px;height:1920px;transform-origin:0 0}
+#ec{position:absolute;left:332px;top:474px;width:379.5px;height:802px;border-radius:44px;overflow:hidden;background:#0b0b0c}
+#ui{width:390px;height:825px;transform-origin:0 0;transform:scale(.973);position:relative;background:#0b0b0c}
+#ui .st{height:46px;padding:15px 30px 0;font-size:15px;font-weight:650;display:flex;justify-content:space-between}
+#ui .h{display:flex;align-items:center;gap:11px;padding:4px 16px 10px;font-size:15px;font-weight:650}#ui small{display:block;color:#97969a;font-weight:400;font-size:13px}
+.av{width:40px;height:40px;border-radius:50%;background:#232326;display:grid;place-items:center;font-weight:700;font-size:16px;flex:none}
+#ui img.p{width:390px;height:390px;object-fit:cover;display:block}
+.ac{display:flex;align-items:center;gap:12px;height:52px;padding:0 18px;font-weight:650;font-size:17px}.ac svg,.c svg{width:25px;height:25px;fill:none;stroke:#f3f2ef;stroke-width:1.7}
+.c{display:flex;gap:11px;padding:13px 16px;align-items:center;border-top:1px solid #1d1d20;font-size:15px;position:relative}.c .av{width:36px;height:36px;font-size:14px}.c b{font-weight:650;color:#97969a;font-size:13px;display:block}.c p{font-size:19px;letter-spacing:-.01em}.c svg{width:19px;margin-left:auto}
+#lu{position:absolute;inset:0;pointer-events:none}#nuit{position:absolute;inset:0;background:linear-gradient(#0009,#0000 34%)}
+#t{position:absolute;left:84px;right:84px;top:214px;text-align:center;font-weight:600;font-stretch:104%;font-size:70px;line-height:1.1;letter-spacing:-.022em;text-shadow:0 2px 30px #000c}#t span{display:inline-block;white-space:pre}
+#fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#060607b8}#fin img{width:640px}#fin h1{font-size:54px;font-weight:550;letter-spacing:-.015em;line-height:1.2;text-align:center;margin-top:70px}#fin p{margin-top:84px;font-size:42px;font-weight:650;color:#141210;background:linear-gradient(100deg,#fff1d2,#e0b880 55%,#b98a4b);padding:30px 62px;border-radius:99px}
+#fl{position:absolute;inset:0;background:#fff}
+</style><body><div id=cam><img id=v><div id=ec><div id=ui><div class=st><span>22:14</span><span>10-10</span></div><div class=h><i class=av style="font-style:normal">M</i><div>@maxime<small>à l’instant</small></div></div><img class=p src=photo.jpg><div class=ac><svg id=co viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.6 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.300-8.500 11.200-8.500 11.200z"/></svg><span id=n>0</span><svg viewBox="0 0 24 24" style="margin-left:14px"><path d="M4 20l1.300-4A8.200 8.200 0 1 1 8.300 19z"/></svg><span id=nc>0</span></div><div id=cs></div></div></div></div>
+<div id=nuit></div><div id=lu></div><div id=t></div><div id=fin><img src=10-10-or.png><h1>Le réseau social<br>des passionnés de montres</h1><p>Rejoins-nous, c’est gratuit</p></div><div id=fl></div>
+<script>
+const $=i=>document.getElementById(i),N=Math.round(21.5*24),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ez=x=>1-(1-cl(x))**3,io=x=>{x=cl(x);return x*x*(3-2*x)}
+// début, fin, plan, départ dans le plan, vitesse
+const S=[[0,2.7,1,.05,1.08],[2.7,4.95,2,.75,1],[4.95,8,3,0,.98],[8,10.55,4,.35,1],[10.55,14.4,5,0,1],[14.4,17.4,6,.4,1],[17.4,21.5,3,0,.5]]
+const L={1:73,2:73,3:73,4:73,5:97,6:121}
+const shot=t=>S.find(s=>t<s[1])||S.at(-1),src=t=>{const[a,,p,d,v]=shot(t);return`f/${p}/${String(Math.min(L[p],1+Math.floor((d+(t-a)*v)*24))).padStart(3,'0')}.jpg`}
+// textes, calés sur la voix
+const T=[[.1,2.62,[['T’as déjà essayé',.15],['de montrer ta montre',.84],['à tes potes ?',1.65]]],[2.95,4.85,[['Ils s’en fichent.',3.0]]],[5.2,7.9,[['Pourtant…',5.3],['elle mérite mieux que ça.',6.25]]],[14.5,17.3,[['Nous…',14.6],['on veut tout savoir.',15.22]]]]
+const C=[['hugo-b','H','Quel calibre, dedans ?',12.0],['ines-r','I','Ce cadran… magnifique.',12.6],['lea-t','L','Raconte son histoire !',13.2]]
+async function load(){$('cs').innerHTML=C.map(([h,a,x])=>`<div class=c><i class=av style="font-style:normal">${a}</i><div><b>@${h}</b><p>${x}</p></div></div>`).join('');await document.fonts.load('600 40px A');draw(0)}
+function draw(t){const s=shot(t),k=s[2],five=k==5&&s[0]>9,end=s[0]>17;$('v').src=src(t);
+ let z=1,x=0,y=0;if(five){const e=io((t-10.9)/1.7);z=1.04+.92*e+.02*Math.max(0,t-12.6);const cx=521.7+(1-e)*10,cy=875+(1-e)*60;x=540-cx*z;y=960-cy*z;x=Math.min(0,Math.max(1080-1080*z,x));y=Math.min(0,Math.max(1920-1920*z,y))}
+ if(end){z=1.06+.02*(t-17.4);x=-540*(z-1);y=-960*(z-1)}
+ $('cam').style.transform=`translate(${x}px,${y}px) scale(${z})`;$('v').style.filter=end?'blur(16px) brightness(.5)':'none';
+ const on=five?cl((t-10.78)/.1):0;$('ec').style.opacity=on;$('ec').style.display=five?'block':'none';
+ $('lu').style.background=five?`radial-gradient(ellipse 620px 820px at 540px 930px,#ffe2b010,#0000)`:'none';$('lu').style.opacity=on;
+ $('nuit').style.display=five||end?'none':'block';
+ const n=Math.round(38*ez((t-11.05)/3.3)**1.25);$('n').textContent=n;const co=$('co');co.style.stroke=n?'#e0b880':'#f3f2ef';co.style.fill=n?'#e0b880':'none';co.style.transform=`scale(${1+.16*Math.abs(Math.sin(cl(t-11.05,0,3.2)*Math.PI*1.667))*(n?1:0)})`;
+ $('nc').textContent=C.filter(c=>t>=c[3]).length;[...$('cs').children].forEach((e,i)=>{const p=ez((t-C[i][3])/.32);e.style.opacity=p;e.style.transform=`translateY(${(1-p)*26}px)`});
+ const b=T.find(b=>t>=b[0]&&t<b[1]);$('t').innerHTML=b?b[2].map(([w,a])=>{const p=ez((t-a)/.28);return`<span style="opacity:${p};transform:translateY(${(1-p)*18}px)">${w}</span>`}).join('<br>'):'';$('t').style.opacity=b?cl((b[1]-t)/.16):0;
+ $('fin').style.display=end?'flex':'none';if(end)[...$('fin').children].forEach((e,i)=>{const p=ez((t-17.42-[0,.75,1.7][i])/.5);e.style.opacity=p;e.style.transform=`translateY(${(1-p)*(i?22:0)}px) scale(${i?1:.94+.06*p})`});
+ const d=t-10.4;$('fl').style.opacity=d>0&&d<.3?.8*(1-d/.3)**2:0}
+</script>
