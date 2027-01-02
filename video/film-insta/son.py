@@ -13,7 +13,7 @@ fx(bruit(.04,110),10.38,.55);fx(bruit(.06,80),10.45,.35)                        
 fx(bulle(900),10.86,.14);fx(ding(1760),10.88,.07)
 for a in(12.0,12.6,13.2): fx(bulle(620),a,.30);fx(ding(1568,.6),a,.03)
 raws={k:raw(k+'.mp3',1)[:,0] for k in('v2','v3')}
-for k,a,b,at in(('v2',.14,2.56,.12),('v2',2.92,4.16,3.0),('v3',.20,2.4,5.2),('v2',4.36,6.44,14.56),('v2',6.66,9.84,17.68)):
+for k,a,b,at in(('v2',.14,2.56,.12),('v2',2.903,4.16,2.983),('v3',.20,2.4,5.2),('v2',4.247,6.44,14.447),('v2',6.427,9.84,17.447)):
     x=raws[k][int(a*R):int(b*R)].copy();h=int(.012*R);x[:h]*=np.linspace(0,1,h);x[-h:]*=np.linspace(1,0,h);x*=.13/np.sqrt(np.mean(x[np.abs(x)>.01]**2));i=int(at*R);V[i:i+len(x)]+=x[:N-i];G[i:i+len(x)]=1
 m=raw('mus.mp3',2);h=int(.012*R);OFF=1.2;c=int(16.8*R);r=int(14.4*R);p1=m[int(OFF*R):c+h].copy();p2=m[r:].copy();f=np.linspace(0,1,h)[:,None]   # une mesure répétée, pour finir sur l'accord
 p1[-h:]*=1-f;p2[:h]*=f;u=np.zeros((len(p1)+len(p2)-h,2));u[:len(p1)]+=p1;u[len(p1)-h:]+=p2;n=min(N,len(u));M[:n]=u[:n]
